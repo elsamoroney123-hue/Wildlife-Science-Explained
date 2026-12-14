@@ -1,0 +1,80 @@
+[
+  {
+    "id": "zanzibar-tree-hyrax-2026-12-11",
+    "date": "2026-12-11",
+    "category": "mammals",
+    "species": "Zanzibar tree hyrax (Dendrohyrax neumanni)",
+    "headline": "A small elephant relative on Zanzibar may be a species of its own, and it is already close to extinction",
+    "summary": "Researchers at the University of Helsinki compared tree hyraxes on the Zanzibar islands of Unguja and Pemba with those on the African mainland. The island animals differ in fur, skull shape and, most clearly, voice: they give a loud cry the team calls a \"chackle\" that has never been recorded in mainland tree hyraxes. Together the evidence suggests the Zanzibar tree hyrax has been evolving separately for a very long time, although genetic tests to confirm this are still under way. Most of Zanzibar's natural forest has been cut down, so the animals now depend on a handful of widely separated limestone caves, and fewer than 200 are estimated to remain on Unguja.",
+    "why": "The authors call for the remaining caves to be protected, the plants around them restored, numbers monitored and the species' extinction risk reassessed.",
+    "links": [
+      { "kind": "paper", "label": "Rosti et al. (2026), Annales Zoologici Fennici", "url": "https://doi.org/10.5735/086.063.0114" },
+      { "kind": "news", "label": "Phys.org (University of Helsinki), 11 Dec 2026", "url": "https://phys.org/news/2026-12-newly-zanzibar-tree-hyrax-extinction.html" }
+    ]
+  },
+  {
+    "id": "animal-pollinators-crops-2026-12-09",
+    "date": "2026-12-09",
+    "category": "insects",
+    "species": "Bees, flies, butterflies and other animal pollinators",
+    "headline": "Pollinators are behind more of the world's crops than we thought",
+    "summary": "An international research team pooled data from 893 earlier studies in 80 countries, covering 436 crops. That includes 254 regional crops, such as açaí and niger seed, which usually get far less attention than coffee or apples. Nearly 90% of the crops benefited from animal pollination in either yield or quality, and pollinators were responsible for 13.4% of total annual crop production worldwide. On average, taking pollinators away cut yields by 55% and quality by 30%, and regional crops depended on them more than the big global crops did.",
+    "why": "Pollinators are declining because of habitat loss, pesticides and climate change. This suggests the risk to food supplies is larger than earlier estimates, especially for crops that local communities rely on.",
+    "links": [
+      { "kind": "paper", "label": "Obregon et al. (2026), Nature (open access)", "url": "https://www.nature.com/articles/s41586-026-11389-4" }
+    ]
+  },
+  {
+    "id": "brazil-marine-forest-2026-12-07",
+    "date": "2026-12-07",
+    "category": "marine",
+    "species": "Sargassum and Dictyotales brown seaweeds on rhodolith beds",
+    "headline": "Scientists map a tropical underwater forest off Brazil that covers at least 14,500 km²",
+    "summary": "After nearly a decade of work on the Abrolhos Bank, off southern Bahia and northern Espírito Santo, Brazilian researchers report a continuous seaweed forest covering at least 14,500 km², about 19 times the size of New York City. It may reach 20,000 km² once the northern edge is mapped. The \"trees\" are mainly Sargassum and brown algae of the order Dictyotales, up to a metre tall, and they grow attached to rhodoliths, which are stone-like nodules built by living red algae. Kelp forests are well known in cold water, but the team says a continuous tropical marine forest of this scale had not been documented before. They estimate it locks away around 50,000 tonnes of carbon a year, as pieces of seaweed are carried into deep water.",
+    "why": "Marine forests shelter fish and other sea life and store carbon. The researchers name climate change and limestone mining as the main threats, and the work shows how much of Brazil's seabed is still unmapped.",
+    "links": [
+      { "kind": "paper", "label": "Carneiro et al. (2026), Current Biology", "url": "https://doi.org/10.1016/j.cub.2026.10.013" },
+      { "kind": "news", "label": "AFP, 8 Dec 2026", "url": "https://www.afp.com/en/largest-tropical-marine-forest-documented-brazil-study" }
+    ]
+  },
+  {
+    "id": "eagles-baboons-2026-12-03",
+    "date": "2026-12-03",
+    "category": "mammals",
+    "species": "Verreaux's eagle and Ennedi baboons (Chad)",
+    "headline": "Eagles can kill baboons far heavier than anyone thought",
+    "summary": "Scientists had assumed that eagles never killed primates heavier than about 13 kg. A team led by the University of St Andrews worked in the Ennedi Plateau in northern Chad, in the Sahara, where an isolated baboon population lives. They found skulls and bones of adult male baboons with talon puncture holes and rake marks on the shoulder bones, which are typical signs of eagle attacks. The paper is titled \"Signs of Eagle Predation on a 22-kg Adult Primate\". The baboons also gave alarm calls and dropped to safety when Verreaux's eagles flew over, while staying relaxed around other large birds of prey.",
+    "why": "These baboons are within the body-size range of several early human species, so eagles may have been a bigger danger to our ancestors than expected. The researchers suggest this could have helped shape cooperation and communication in groups.",
+    "links": [
+      { "kind": "paper", "label": "Hobaiter et al. (2026), American Journal of Biological Anthropology", "url": "https://doi.org/10.1002/ajpa.70377" },
+      { "kind": "news", "label": "ScienceDaily (University of St Andrews), 3 Dec 2026", "url": "https://www.sciencedaily.com/releases/2026/12/261202080908.htm" }
+    ]
+  },
+  {
+    "id": "american-redstart-migration-2026-12-01",
+    "date": "2026-12-01",
+    "category": "birds",
+    "species": "American redstart (Setophaga ruticilla)",
+    "headline": "Earlier migration is not always birds adapting to climate change",
+    "summary": "Georgetown University researchers analysed 30 years of data on American redstarts spending the winter at Font Hill in Jamaica. Between 1996 and 2019 the birds left Jamaica about five days earlier in spring, but arrival on the North American breeding grounds did not get earlier. Feather chemistry showed where each bird had bred, and the team found that drought in the Caribbean was killing more of the northern-breeding birds, which leave later and fly further. The wintering flock therefore shifted towards southern-breeding birds that leave earlier, and this change in the mix of birds explains about 59% of the earlier departure. The authors say evolution or individual changes in behaviour cannot be ruled out for the rest.",
+    "why": "An earlier migration date can look like birds adapting, but it may really be a sign that long-distance migrants are being lost. Conservationists need to know which populations are driving a change.",
+    "links": [
+      { "kind": "paper", "label": "Dossman and Marra (2026), Nature Climate Change", "url": "https://doi.org/10.1038/s41558-026-02816-5" },
+      { "kind": "news", "label": "Phys.org (Georgetown University), 1 Dec 2026", "url": "https://phys.org/news/2026-12-birds-migrating-earlier-necessarily-theyre.html" }
+    ]
+  },
+  {
+    "id": "himalayan-horned-frogs-2026-11-30",
+    "date": "2026-11-30",
+    "category": "amphibians-reptiles",
+    "species": "Miniature horned frogs (genus Jingophrys), Arunachal Pradesh, India",
+    "headline": "Five new tiny horned frogs found in the eastern Himalayas, one of which eats snails whole",
+    "summary": "During fieldwork in Arunachal Pradesh from 2021 to 2025, a team from Harvard University and the University of Delhi found five new species of horned frog in the genus Jingophrys. These frogs are only 22 to 41 mm long, and they bring the known species in the group from six to eleven. One of them, the snail-eating horned frog (Jingophrys tanogogo), had whole snail shells in its stomach, the first record of that diet in its family. DNA evidence suggests the frogs split into separate species as the Himalayas rose and the monsoon developed, with mountain valleys acting as barriers. Most of the new species live in very small areas and are exposed to threats such as road building.",
+    "why": "Finding five new species in a handful of small areas shows how much hidden diversity is left in the Himalayas. Small ranges also mean they are vulnerable, so they need protecting soon.",
+    "links": [
+      { "kind": "paper", "label": "Garg et al. (2026), Royal Society Open Science", "url": "https://royalsocietypublishing.org/rsos/article/13/11/261030/484169/Two-fold-hidden-diversity-of-diminutive-horned" },
+      { "kind": "news", "label": "BBC News, 12 Nov 2026", "url": "https://www.bbc.com/news/articles/c8kgkw7dr5rko" },
+      { "kind": "news", "label": "Mongabay, 30 Nov 2026", "url": "https://news.mongabay.com/short-article/2026/11/five-new-frogs-just-dropped-in-the-indian-himalayas-and-one-of-them-eats-snails-whole/" }
+    ]
+  }
+]

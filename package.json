@@ -1,0 +1,26 @@
+{
+  "name": "oxfordshire-wildlife-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Wildlife Science Explained by Elsa. A static site for field notes, a research library, and an in-browser writing desk.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/fraunces": "^5.2.9",
+    "@fontsource/source-sans-3": "^5.2.8",
+    "astro": "^5.16.0",
+    "dompurify": "^3.3.1",
+    "marked": "^17.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

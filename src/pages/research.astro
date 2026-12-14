@@ -1,0 +1,211 @@
+---
+import { getCollection, render } from "astro:content";
+import { categories, categoryLabel, type CategoryId } from "../data/categories";
+import { linkifyCitations, sourceById, sources, studies, unverified, visitSites } from "../data/research";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const notes = await getCollection("library");
+const order = categories.map((category) => category.id);
+const shelves = await Promise.all(
+  notes
+    .slice()
+    .sort((a, b) => order.indexOf(a.data.category) - order.indexOf(b.data.category))
+    .map(async (note) => ({ note, Content: (await render(note)).Content })),
+);
+
+const shelfAttr = (category: CategoryId) => (category === "birds" ? "all birds" : category);
+---
+
+<BaseLayout
+  title="Research library"
+  current="research"
+  description="Oxfordshire bird studies, places to visit, and the source list behind these notes. Other wildlife shelves are ready for notes still to be filed."
+>
+  <script slot="head" is:inline>
+    (function () {
+      var allowed = ["birds", "mammals", "insects", "amphibians-reptiles", "fish", "plants-habitats", "ecology", "places"];
+      var category = new URLSearchParams(location.search).get("category") || "all";
+      if (allowed.indexOf(category) === -1) category = "all";
+      document.documentElement.setAttribute("data-category", category);
+    })();
+  </script>
+
+  <div id="research-library">
+    <p class="kicker">Library</p>
+    <h1>Research library</h1>
+    <p class="lede">
+      Oxfordshire bird patterns, the studies behind them, places to visit, and every source. Other wildlife shelves are empty on purpose until you file notes of your own.
+    </p>
+    <noscript>
+      <p>Sorting and the search box use JavaScript. The studies, places and sources are all in the page.</p>
+    </noscript>
+
+    <nav class="toc" aria-label="On this page">
+      <a href="#patterns-across-the-county">Patterns</a>
+      <a href="#national-backdrop-in-numbers">National numbers</a>
+      <a href="#long-term-studies">Long-term studies</a>
+      <a href="#studies">Key studies</a>
+      <a href="#places">Places</a>
+      <a href="#unverified">What I could not verify</a>
+      <a href="#sources">Sources</a>
+    </nav>
+
+    <div class="filters">
+      <div class="cluster" role="group" aria-label="Wildlife category">
+        <button class="chip" type="button" data-category="all" aria-pressed="true">All</button>
+        {
+          categories.map((category) => (
+            <button class="chip" type="button" data-category={category.id} aria-pressed="false">
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+      <label class="field">
+        Search the tables and sources
+        <input id="library-search" class="search-input" type="search" placeholder="Curlew, Wytham, red kite…" />
+      </label>
+    </div>
+
+    {
+      shelves.map(({ note, Content }) => (
+        <article class="shelf-note prose" data-shelf={shelfAttr(note.data.category)} id={`shelf-${note.data.category}`}>
+          {note.data.category !== "birds" && <h2>{note.data.title}</h2>}
+          <Content />
+        </article>
+      ))
+    }
+
+    <section id="studies" aria-labelledby="studies-heading">
+      <h2 id="studies-heading">Key studies at a glance</h2>
+      <p class="meta" data-count-for="studies" aria-live="polite"></p>
+      <p class="empty-note" data-empty-for="studies" hidden>No studies are filed under this shelf yet.</p>
+      <p><button class="button" type="button" data-sort-reset>Original order</button></p>
+      <div class="table-wrap">
+        <table class="data-table" data-sortable>
+          <caption class="meta">
+            Studies from the Oxfordshire bird research. The water vole row is tagged mammals. The jay row is not an Oxfordshire study.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Study</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Who and years</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Main finding</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Shelf</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Ref</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              studies.map((study) => (
+                <tr data-filter-item data-collection="studies" data-categories={study.categories.join(" ")}>
+                  <th scope="row">{study.study}</th>
+                  <td>{study.who}</td>
+                  <td>{study.finding}</td>
+                  <td>{study.categories.map((id) => categoryLabel(id)).join(", ")}</td>
+                  <td>
+                    {study.refs.map((id, index) => {
+                      const source = sourceById(id);
+                      return (
+                        <>
+                          {index > 0 ? " " : ""}
+                          {source ? <a href={source.href}>[{id}]</a> : <span>[{id}]</span>}
+                        </>
+                      );
+                    })}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="places" aria-labelledby="places-heading">
+      <h2 id="places-heading">Places to visit near Oxford</h2>
+      <p class="meta" data-count-for="sites" aria-live="polite"></p>
+      <p class="empty-note" data-empty-for="sites" hidden>No places are filed under this shelf yet.</p>
+      <p><button class="button" type="button" data-sort-reset>Original order</button></p>
+      <div class="table-wrap">
+        <table class="data-table" data-sortable>
+          <caption class="meta">
+            Local sites from the bird research. Counts vary from year to year, and several come from council, club, trust or blog pages rather than papers.
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Place</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>What to see</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Practical notes</button></th>
+              <th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort>Ref</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              visitSites.map((place) => (
+                <tr data-filter-item data-collection="sites" data-categories={place.categories.join(" ")}>
+                  <th scope="row">{place.place}</th>
+                  <td>{place.see}</td>
+                  <td>{place.notes}</td>
+                  <td>
+                    {place.refs.map((id, index) => {
+                      const source = sourceById(id);
+                      return (
+                        <>
+                          {index > 0 ? " " : ""}
+                          {source ? <a href={source.href}>[{id}]</a> : <span>[{id}]</span>}
+                        </>
+                      );
+                    })}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>I have not checked travel times from Kennington, so check a map before planning.</p>
+    </section>
+
+    <section class="caveat" id="unverified" data-shelf="all birds">
+      <h2>What I could not verify</h2>
+      <ul>
+        {unverified.map((item) => <li set:html={linkifyCitations(item.text)} />)}
+      </ul>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p class="meta" data-count-for="sources" aria-live="polite"></p>
+      <p>
+        The numbers match the citations in the notes. Open the link before you reuse a figure.
+      </p>
+      <p class="empty-note" data-empty-for="sources" hidden>No sources are filed under this shelf yet.</p>
+      <ol class="source-list">
+        {
+          sources.map((source) => (
+            <li
+              id={`source-${source.id}`}
+              data-filter-item
+              data-collection="sources"
+              data-categories={source.categories.join(" ")}
+            >
+              <span class="source-num">{source.id}</span>
+              <span>
+                <a href={source.href}>{source.title}</a>
+                <span class="source-site">{source.site}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initResearchLibrary } from "../scripts/research-library";
+
+  const root = document.getElementById("research-library");
+  if (root) initResearchLibrary(root);
+</script>
