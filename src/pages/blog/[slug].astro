@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from "astro:content";
+import { categoryLabel, isCategoryId } from "../../data/categories";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MantisFoodWeb from "../../components/MantisFoodWeb.astro";
+import { formatDate } from "../../lib/dates";
+import { loadNotes } from "../../lib/notes";
+import FieldDeck from "../../components/FieldDeck.astro";
+import { deckFor } from "../../data/speciesDeck";
+import { themeForPost } from "../../data/marginThemes";
+import { readingMinutes, sourceCount } from "../../lib/postStats";
+import { withBase } from "../../lib/base";
+
+export async function getStaticPaths() {
+  const notes = await getCollection("posts");
+  return notes.map((note) => ({
+    params: { slug: note.id },
+    props: { note },
+  }));
+}
+
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+const tags = note.data.tags;
+const wide = note.data.widget !== undefined;
+
+// Sidebar facts, all computed from the site's own posts.
+const body = note.body ?? "";
+const minutes = readingMinutes(body);
+const sources = sourceCount(body);
+const toc = headings.filter((heading) => heading.depth === 2);
+const sourcesSlug = toc.find((heading) => /^sources$/i.test(heading.text.trim()))?.slug;
+const allNotes = await loadNotes();
+const moreNotes = allNotes.filter((other) => other.id !== note.id).slice(0, 5);
+const deck = deckFor(note.id);
+const pillTags = [...new Set([note.data.category as string, ...tags])];
+---
+
+<BaseLayout title={note.data.title} description={note.data.summary} marginTheme={themeForPost(note.id)}>
+  <article class:list={["post-layout", { "post-layout--wide": wide }]}>
+    <header class="post-head">
+      <p class="kicker">
+        <a href={withBase("/blog")}>Notes</a>
+      </p>
+      <h1>{note.data.title}</h1>
+      <p class="meta">
+        <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+        {" · "}
+        <a href={withBase(`/blog?category=${note.data.category}`)}>{categoryLabel(note.data.category)}</a>
+      </p>
+      <p class="standfirst">{note.data.summary}</p>
+    </header>
+    <FieldDeck photos={deck} uid="inline" placement="inline" />
+    {
+      note.data.cover && (
+        <img
+          class="cover"
+          src={note.data.cover ? withBase(note.data.cover) : undefined}
+          alt={note.data.coverAlt ?? ""}
+        />
+      )
+    }
+    <div class:list={["prose", "post-body", { "prose--wide": wide }]}>
+      <Content />
+    </div>
+    {note.data.widget === "mantis-food-web" && <MantisFoodWeb />}
+    <aside class="post-foot" aria-label="About this note">
+      <section class="side-card">
+        <h2 class="side-title">More field notes</h2>
+        <ul class="side-notes">
+          {moreNotes.map((other) => (
+            <li>
+              <a href={withBase(`/blog/${other.id}`)}>{other.data.title}</a>
+              <span class="side-meta">
+                <time datetime={other.data.date}>{formatDate(other.data.date)}</time>
+                {" · "}
+                {categoryLabel(other.data.category)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="side-card">
+        <h2 class="side-title">Note details</h2>
+        <dl class="side-facts">
+          <div>
+            <dt>Published</dt>
+            <dd><time datetime={note.data.date}>{formatDate(note.data.date)}</time></dd>
+          </div>
+          <div>
+            <dt>Reading time</dt>
+            <dd>{minutes} min read</dd>
+          </div>
+          {
+            sources > 0 && (
+              <div>
+                <dt>Sources</dt>
+                <dd>
+                  {sourcesSlug ? (
+                    <a href={`#${sourcesSlug}`}>{sources} cited {sources === 1 ? "source" : "sources"}</a>
+                  ) : (
+                    <>{sources} cited {sources === 1 ? "source" : "sources"}</>
+                  )}
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+        <div class="cluster side-tags">
+          {
+            pillTags.map((tag) =>
+              isCategoryId(tag) ? (
+                <a class="tag" data-cat={tag} href={withBase(`/blog?category=${tag}`)}>
+                  {categoryLabel(tag)}
+                </a>
+              ) : (
+                <span class="tag">{tag}</span>
+              ),
+            )
+          }
+        </div>
+        <p class="side-write"><a class="button" href={withBase("/write")}>Write a note</a></p>
+      </section>
+    </aside>
+    <dialog class="lightbox" data-sec-lightbox aria-label="Photo viewer">
+      <button class="lightbox-close" type="button" data-sec-close aria-label="Close photo viewer">×</button>
+      <figure>
+        <img data-sec-lb-img src="" alt="" />
+        <figcaption data-sec-lb-caption></figcaption>
+      </figure>
+    </dialog>
+  </article>
+</BaseLayout>
+
+<script>
+  import "../../scripts/section-lightbox";
+</script>

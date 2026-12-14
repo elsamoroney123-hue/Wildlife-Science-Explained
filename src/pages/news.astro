@@ -1,0 +1,73 @@
+---
+import { categories, categoryLabel } from "../data/categories";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate } from "../lib/dates";
+import { loadNews } from "../lib/news";
+
+const items = loadNews();
+const counts = new Map<string, number>();
+for (const item of items) counts.set(item.category, (counts.get(item.category) ?? 0) + 1);
+const used = categories.filter((category) => (counts.get(category.id) ?? 0) > 0);
+---
+
+<BaseLayout
+  title="Daily news"
+  description="Recent animal science and conservation research, explained in plain English with links to the papers."
+  current="news"
+>
+  <p class="kicker">Daily news</p>
+  <h1>Wildlife science news</h1>
+  <p class="lede news-lede">
+    New animal research, explained in plain English. Every story links to the original paper where there is one,
+    plus the news report it came from, so you can read the real thing.
+  </p>
+  <section class="note-browser news-browser" data-note-browser>
+    <div class="cluster" role="group" aria-label="Filter news by animal group">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">
+        All <span class="count">{items.length}</span>
+      </button>
+      {
+        used.map((category) => (
+          <button class="chip" type="button" data-filter={category.id} aria-pressed="false">
+            {category.label} <span class="count">{counts.get(category.id)}</span>
+          </button>
+        ))
+      }
+    </div>
+    <div class="news-grid">
+      {
+        items.map((item) => (
+          <article class="news-card" data-note data-categories={item.category} data-cat={item.category} id={item.id}>
+            <p class="news-meta">
+              <time datetime={item.date}>{formatDate(item.date)}</time>
+              <span class="tag" data-cat={item.category}>{categoryLabel(item.category)}</span>
+            </p>
+            <h2>{item.headline}</h2>
+            <p class="news-species">{item.species}</p>
+            <p>{item.summary}</p>
+            <p class="news-why"><strong>Why it matters.</strong> {item.why}</p>
+            <ul class="news-links" aria-label="Sources">
+              {
+                item.links.map((link) => (
+                  <li>
+                    <span class={`news-kind news-kind--${link.kind}`}>{link.kind === "paper" ? "Research paper" : "News report"}</span>
+                    <a href={link.url} rel="noopener" target="_blank">{link.label}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+    <p class="empty-note" data-empty-notes hidden>No stories in this group yet.</p>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initNoteFilter } from "../scripts/filter-notes";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-note-browser]")) {
+    initNoteFilter(root);
+  }
+</script>

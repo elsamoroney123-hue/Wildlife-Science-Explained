@@ -1,0 +1,103 @@
+---
+import { categories, categoryLabel, isCategoryId, type CategoryId } from "../data/categories";
+import { formatDate } from "../lib/dates";
+import { withBase } from "../lib/base";
+
+interface Note {
+  id: string;
+  data: {
+    title: string;
+    date: string;
+    category: CategoryId;
+    tags: string[];
+    summary: string;
+    scope?: "oxfordshire" | "global";
+  };
+}
+
+interface Props {
+  notes: Note[];
+  heading?: string;
+}
+
+const { notes, heading = "Latest notes" } = Astro.props;
+
+function noteCategories(note: Note): CategoryId[] {
+  const ids = [note.data.category, ...note.data.tags.filter(isCategoryId)];
+  return [...new Set(ids)];
+}
+
+const counts = new Map<CategoryId, number>();
+for (const category of categories) counts.set(category.id, 0);
+for (const note of notes) {
+  for (const id of noteCategories(note)) {
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+}
+
+const scopeLabels = { oxfordshire: "Oxfordshire", global: "Worldwide" } as const;
+const scopeCounts = { oxfordshire: 0, global: 0 };
+for (const note of notes) scopeCounts[note.data.scope ?? "oxfordshire"] += 1;
+---
+
+<section class="note-browser" data-note-browser>
+  <div class="cluster">
+    <h2 id="notes-heading">{heading}</h2>
+  </div>
+  <div class="filter-panel">
+    <div class="filter-group" role="group" aria-label="Filter notes by place">
+      <p class="filter-label">Where</p>
+      <div class="filter-grid filter-grid--scope">
+        <button class="chip chip--scope" type="button" data-scope-filter="all" aria-pressed="true">
+          <span class="chip-label">All</span> <span class="count">{notes.length}</span>
+        </button>
+        <button class="chip chip--scope" type="button" data-scope-filter="oxfordshire" aria-pressed="false">
+          <span class="chip-label">Oxfordshire</span> <span class="count">{scopeCounts.oxfordshire}</span>
+        </button>
+        <button class="chip chip--scope" type="button" data-scope-filter="global" aria-pressed="false">
+          <span class="chip-label">Worldwide</span> <span class="count">{scopeCounts.global}</span>
+        </button>
+      </div>
+    </div>
+    <div class="filter-group" role="group" aria-label="Filter notes by category">
+      <p class="filter-label">Topic</p>
+      <div class="filter-grid filter-grid--topic">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">
+          <span class="chip-label">All</span> <span class="count">{notes.length}</span>
+        </button>
+        {
+          categories.map((category) => (
+            <button class="chip" type="button" data-filter={category.id} aria-pressed="false">
+              <span class="chip-label">{category.label}</span> <span class="count">{counts.get(category.id) ?? 0}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  <div class="note-list">
+    {
+      notes.map((note) => (
+        <a class="note-card" data-cat={note.data.category} href={withBase(`/blog/${note.id}`)} data-note data-scope={note.data.scope ?? "oxfordshire"} data-categories={noteCategories(note).join(" ")}>
+          <p class="meta">
+            <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+            {" · "}
+            {categoryLabel(note.data.category)}
+            <span class={`scope-tag scope-tag--${note.data.scope ?? "oxfordshire"}`}>{scopeLabels[note.data.scope ?? "oxfordshire"]}</span>
+          </p>
+          <h3>{note.data.title}</h3>
+          <p>{note.data.summary}</p>
+        </a>
+      ))
+    }
+  </div>
+  <p class="empty-note" data-empty-notes hidden>No notes in this category yet.</p>
+</section>
+
+<script>
+  import { initNoteFilter } from "../scripts/filter-notes";
+
+  for (const root of document.querySelectorAll<HTMLElement>("[data-note-browser]")) {
+    initNoteFilter(root);
+  }
+</script>

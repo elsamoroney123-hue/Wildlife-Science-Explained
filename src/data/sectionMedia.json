@@ -1,0 +1,3085 @@
+{
+  "peacock-mantis-shrimp-coral-reef-food-web": {
+    "a-smasher-in-a-burrow": [
+      {
+        "photo": "reefscape",
+        "caption": "A healthy coral reef at Fiabacet, Raja Ampat, West Papua",
+        "alt": "A reef bommie covered in red and pink soft coral with a cloud of small fish swimming around it in blue water"
+      }
+    ],
+    "not-as-fussy-as-its-club-suggests": [
+      {
+        "facts": {
+          "title": "On the menu (from the cited records)",
+          "rows": [
+            [
+              "Preferred prey",
+              "Crabs"
+            ],
+            [
+              "Also eaten",
+              "Snails (gastropods), bivalves and other crustaceans"
+            ],
+            [
+              "Example",
+              "Scallops such as Annachlamys flabellata"
+            ],
+            [
+              "Diet study",
+              "deVries et al. (2016): specialised weapon, generalist diet"
+            ]
+          ],
+          "source": {
+            "label": "Animal Diversity Web",
+            "url": "https://animaldiversity.org/accounts/Odontodactylus_scyllarus/"
+          }
+        }
+      }
+    ],
+    "who-eats-it": [
+      {
+        "photo": "yellowfin-tuna-school",
+        "caption": "A school of yellowfin tuna (Thunnus albacares), off the Seychelles",
+        "alt": "Yellowfin tuna swimming together in blue water, seen from below"
+      },
+      {
+        "photo": "blue-ringed-octopus",
+        "caption": "A greater blue-ringed octopus (Hapalochlaena lunulata), Lembeh, Indonesia",
+        "alt": "A small yellow and brown octopus with bright blue rings sitting on rubble on the seabed"
+      }
+    ],
+    "the-larvae-live-a-different-life": [
+      {
+        "facts": {
+          "title": "The larval food chain",
+          "rows": [
+            [
+              "Base",
+              "Phytoplankton"
+            ],
+            [
+              "Then",
+              "Zooplankton, which the larva hunts"
+            ],
+            [
+              "Then",
+              "The stomatopod larva itself"
+            ],
+            [
+              "Top",
+              "Planktivorous fish"
+            ],
+            [
+              "Evidence",
+              "Stomatopod larvae found in the gut DNA of damselfish and other planktivores, in small amounts"
+            ]
+          ],
+          "source": {
+            "label": "Dietary partitioning on coral reefs (PMC)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6852152/"
+          }
+        }
+      }
+    ]
+  },
+  "chatham-island-black-robin-recovery": {
+    "down-to-one-breeding-female": [
+      {
+        "photo": "mangere-island",
+        "caption": "Mangere Island and neighbouring islets, Chatham Islands",
+        "alt": "A long low coastline in hazy light with small rocky islands in the distance"
+      },
+      {
+        "facts": {
+          "title": "Down to the last pair",
+          "rows": [
+            [
+              "Late 1893",
+              "20 to 35 birds, all on tiny Little Mangere Island"
+            ],
+            [
+              "1973",
+              "18 birds"
+            ],
+            [
+              "1976",
+              "7 birds, moved to Mangere Island"
+            ],
+            [
+              "1980",
+              "5 birds, and only one breeding pair: Old Blue (female) and Old Yellow (male)"
+            ]
+          ],
+          "source": {
+            "label": "Merton's account (Watchbird)",
+            "url": "https://watchbird-ojs-tamu.tdl.org/watchbird/article/download/662/645"
+          }
+        }
+      }
+    ],
+    "don-mertons-rescue-toolkit": [
+      {
+        "photo": "chatham-tomtit",
+        "caption": "A Chatham Island tomtit (Petroica macrocephala chathamensis), the foster parent from 1981",
+        "alt": "A small black and yellow-breasted bird with a white wing patch perched on a thin branch"
+      },
+      {
+        "facts": {
+          "title": "The rescue in numbers",
+          "rows": [
+            [
+              "Cross-fostering seasons",
+              "1980 to 1988"
+            ],
+            [
+              "Moved between islands, no losses",
+              "About 40 eggs, 10 nestlings and 25 independent birds"
+            ],
+            [
+              "Robins after the 1988 to 89 season",
+              "99"
+            ],
+            [
+              "The following season",
+              "119, up about 20 per cent with no manipulation"
+            ]
+          ],
+          "source": {
+            "label": "Merton's account (Watchbird)",
+            "url": "https://watchbird-ojs-tamu.tdl.org/watchbird/article/download/662/645"
+          }
+        }
+      }
+    ],
+    "the-rim-laying-twist": [
+      {
+        "facts": {
+          "title": "Rim eggs in numbers",
+          "rows": [
+            [
+              "First rim egg recorded",
+              "1984"
+            ],
+            [
+              "In 1989",
+              "18 of 35 females (51.4 per cent) laid rim eggs, 20.4 per cent of all eggs"
+            ],
+            [
+              "Repositioning stopped",
+              "1990"
+            ],
+            [
+              "2007 to 2011",
+              "An average of 9 per cent of females still laid rim eggs"
+            ]
+          ],
+          "source": {
+            "label": "Massaro et al. (2013), PLOS ONE",
+            "url": "https://doi.org/10.1371/journal.pone.0079066"
+          }
+        }
+      }
+    ],
+    "surviving-an-extreme-genetic-bottleneck": [
+      {
+        "photo": "chathams-from-space",
+        "caption": "The Chatham Islands from space (NASA astronaut photograph, north is up)",
+        "alt": "Satellite view of a large island with two lagoons and a smaller island to its south-east, surrounded by blue ocean"
+      },
+      {
+        "facts": {
+          "title": "Three genetic studies",
+          "rows": [
+            [
+              "1997",
+              "Ardern and Lambert: DNA variation among the lowest reported for any wild bird"
+            ],
+            [
+              "2014",
+              "Kennedy et al.: 1,342-bird pedigree, 6.85 lethal equivalents"
+            ],
+            [
+              "2022",
+              "von Seth et al.: 52 genomes, heterozygosity halved from about 1.0 to 0.48 to 0.53 per 1,000 bases"
+            ]
+          ],
+          "source": {
+            "label": "von Seth et al. (2022), PMC",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9647977/"
+          }
+        }
+      }
+    ],
+    "where-the-black-robin-stands-now": [
+      {
+        "photo": "rangatira-pyramid",
+        "caption": "South-East Island (Rangatira) and, in the distance, The Pyramid, seen from Pitt Island",
+        "alt": "Green farmland and a sandy bay in the foreground, with islands on the horizon under a cloudy sky"
+      },
+      {
+        "facts": {
+          "title": "Status today",
+          "rows": [
+            [
+              "IUCN Red List",
+              "Vulnerable (downlisted from Endangered in 2022)"
+            ],
+            [
+              "New Zealand",
+              "Nationally Critical"
+            ],
+            [
+              "Count, 2025",
+              "About 445: about 400 on Rangatira and 45 on Mangere (DOC media release; the DOC species page says c. 350)"
+            ]
+          ],
+          "source": {
+            "label": "DOC media release, 2025",
+            "url": "https://www.doc.govt.nz/news/media-releases/2025-media-releases/more-habitat-needed-for-black-robins/"
+          }
+        }
+      }
+    ]
+  },
+  "why-red-kites-rule-the-oxfordshire-sky": {
+    "_introSplits": [
+      3
+    ],
+    "intro-2": [
+      {
+        "photo": "chilterns-beech",
+        "caption": "Beech woodland in the Chilterns, where the 1989 to 1994 reintroduction took place",
+        "alt": "A sunlit path running through tall green beech trees"
+      },
+      {
+        "facts": {
+          "title": "The comeback in numbers",
+          "rows": [
+            [
+              "Reintroduction, 1989 to 1994",
+              "Five birds first, then another 88 over five years"
+            ],
+            [
+              "By 2014",
+              "At least 1,000 breeding pairs across four counties"
+            ],
+            [
+              "Breeding Bird Survey, England",
+              "Up 359 per cent in ten years and 19,069 per cent in 22 years to 2017"
+            ],
+            [
+              "Young supplied for releases elsewhere",
+              "237"
+            ]
+          ],
+          "source": {
+            "label": "British Birds: red kite reintroduction, 30 years",
+            "url": "https://britishbirds.co.uk/journal/article/bb-eye-red-kite-reintroduction-30-years"
+          }
+        }
+      }
+    ]
+  },
+  "wytham-woods-great-tits-and-climate": {
+    "_introSplits": [
+      2
+    ],
+    "intro-2": [
+      {
+        "photo": "winter-moth-caterpillar",
+        "caption": "A winter moth caterpillar (Operophtera brumata)",
+        "alt": "A pale green looping caterpillar on a brown twig"
+      },
+      {
+        "photo": "wytham-woodland",
+        "caption": "Woodland and bluebells in Wytham Woods, near Oxford",
+        "alt": "Mature trees in fresh leaf above a carpet of bluebells"
+      }
+    ]
+  },
+  "where-to-see-birds-near-oxford-this-winter": {
+    "port-meadow": [
+      {
+        "photo": "port-meadow",
+        "caption": "Port Meadow, Oxford",
+        "alt": "A wide flat meadow of short grass under a cloudy sky"
+      }
+    ],
+    "farmoor-reservoir": [
+      {
+        "photo": "farmoor",
+        "caption": "Farmoor Reservoir, about five miles from Oxford city centre",
+        "alt": "A reservoir with reeds and rough grass in the foreground and low hills beyond"
+      }
+    ],
+    "rspb-otmoor": [
+      {
+        "photo": "otmoor",
+        "caption": "Wetlands at RSPB Otmoor",
+        "alt": "Open water and reed beds stretching to a flat horizon"
+      }
+    ],
+    "radley-lakes": [
+      {
+        "photo": "radley-lakes",
+        "caption": "Reeds and seed heads at Radley Lakes",
+        "alt": "Reed mace and bare winter trees around a still lake"
+      }
+    ]
+  },
+  "otmoor-starling-murmuration": {
+    "why-do-starlings-murmurate": [
+      {
+        "photo": "starling-sparrowhawk",
+        "caption": "A male sparrowhawk with prey at Cumnor Hill, Oxfordshire: one of the predators starlings keep an eye out for",
+        "alt": "A male Eurasian sparrowhawk standing on stones with a pigeon it has caught"
+      },
+      {
+        "facts": {
+          "title": "The murmuration in numbers",
+          "rows": [
+            [
+              "UK breeding population",
+              "About 1.8 million pairs in 2016, down 61 per cent from 1995 to 2024 (BTO)"
+            ],
+            [
+              "Average murmuration",
+              "About 30,000 birds and 26 minutes; the biggest recorded had 750,000 birds"
+            ],
+            [
+              "Birds of prey present",
+              "At 29.6 per cent of murmurations, with bigger and longer displays when they were near"
+            ],
+            [
+              "Biggest UK roosts",
+              "Can top a million birds (BTO)"
+            ]
+          ],
+          "source": {
+            "label": "Goodenough et al., PLOS ONE 2017",
+            "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0179277"
+          }
+        }
+      }
+    ],
+    "how-does-a-flock-turn-as-one": [
+      {
+        "facts": {
+          "title": "How the flock turns as one",
+          "rows": [
+            [
+              "Who each bird watches",
+              "Its six or seven nearest neighbours, not every bird within a set distance"
+            ],
+            [
+              "Why that works",
+              "The flock stays together when it suddenly bunches up or thins out after a predator attack"
+            ],
+            [
+              "How far a change spreads",
+              "The range grows with the size of the flock, so a turn can ripple right across it"
+            ],
+            [
+              "Flight speed (models)",
+              "Around 45 kilometres per hour"
+            ]
+          ],
+          "source": {
+            "label": "Ballerini et al., PNAS 2008",
+            "url": "https://doi.org/10.1073/pnas.0711437105"
+          }
+        }
+      },
+      {
+        "photo": "starling-flock-dense",
+        "caption": "A dense flock of starlings in the sky, many hundreds of birds",
+        "alt": "A very large flock of small dark birds filling a blue sky"
+      }
+    ],
+    "why-otmoor-and-why-a-reedbed": [
+      {
+        "photo": "otmoor",
+        "caption": "Wetland at RSPB Otmoor, where the reserve's reedbed and wet meadows are",
+        "alt": "Wetland with open water and reeds at RSPB Otmoor under a cloudy sky"
+      },
+      {
+        "photo": "starling-roost-reeds",
+        "caption": "Starlings settling to roost over reeds and water at another UK wetland, not at Otmoor",
+        "alt": "A flock of starlings in the sky above a stretch of water and reeds at dusk"
+      }
+    ],
+    "where-do-the-starlings-come-from-and-where-do-they-go": [
+      {
+        "facts": {
+          "title": "Where winter starlings come from",
+          "rows": [
+            [
+              "Origins of winter visitors",
+              "Scandinavia, the Baltic States, the Low Countries, Germany, Poland and Russia"
+            ],
+            [
+              "Arrive",
+              "September and October"
+            ],
+            [
+              "Leave",
+              "February and March, heading back north to breed"
+            ],
+            [
+              "Daily commute",
+              "Regularly at least 8 km from roost to feeding ground, up to 50 km in good weather"
+            ]
+          ],
+          "source": {
+            "label": "BTO: seasonal movements",
+            "url": "https://www.bto.org/get-involved/volunteer/projects/birdtrack/bird-recording/by-migration-season/seasonal-movements"
+          }
+        }
+      }
+    ],
+    "does-it-happen-every-day-and-how-do-people-know": [
+      {
+        "facts": {
+          "title": "Murmuration season at a glance",
+          "rows": [
+            [
+              "Season",
+              "Displays grow from October to early February, then shrink until March"
+            ],
+            [
+              "Otmoor roost",
+              "Often many thousands of birds at dusk in early winter"
+            ],
+            [
+              "Time of day",
+              "Usually starts an hour or so before sunset"
+            ],
+            [
+              "Wild card",
+              "Birds can switch roost from night to night, so no evening is guaranteed"
+            ]
+          ],
+          "source": {
+            "label": "RSPB Oxford Local Group: Otmoor",
+            "url": "https://group.rspb.org.uk/oxford/local-wild-places/otmoor-rspb-reserve/"
+          }
+        }
+      }
+    ],
+    "visiting-rspb-otmoor-responsibly": [
+      {
+        "facts": {
+          "title": "Visiting RSPB Otmoor responsibly",
+          "rows": [
+            [
+              "Getting there",
+              "30 parking spaces at the end of Otmoor Lane, open dawn to dusk; non-members pay by PayByPhone"
+            ],
+            [
+              "Timing",
+              "Reach a viewing point an hour before sunset; it is a 45-minute walk from the car park"
+            ],
+            [
+              "Avoid if you can",
+              "Christmas and New Year, weekends, bank holidays and Fridays"
+            ],
+            [
+              "Facilities",
+              "No toilets; nearest public toilets are about 4.5 miles away in Headington"
+            ]
+          ],
+          "source": {
+            "label": "RSPB Otmoor",
+            "url": "https://www.rspb.org.uk/reserves-and-events/reserves-a-z/otmoor"
+          }
+        }
+      }
+    ]
+  },
+  "english-oak-ancient-woodland": {
+    "the-2300-species-study": [
+      {
+        "facts": {
+          "title": "Oak in numbers",
+          "rows": [
+            [
+              "Species using UK oaks",
+              "2,300"
+            ],
+            [
+              "Obligate oak species",
+              "326 (57 fungi, 257 invertebrates, 12 lichens)"
+            ],
+            [
+              "Ancient woodland cover",
+              "2.5 per cent of the UK"
+            ],
+            [
+              "Lifespan",
+              "Up to 1,000 years"
+            ]
+          ],
+          "source": {
+            "label": "Mitchell et al., Biological Conservation 2019",
+            "url": "https://doi.org/10.1016/j.biocon.2019.03.040"
+          }
+        }
+      }
+    ]
+  },
+  "wytham-woods-living-laboratory": {
+    "a-gift-with-conditions": [
+      {
+        "facts": {
+          "title": "Wytham at a glance",
+          "rows": [
+            [
+              "Given to Oxford",
+              "1942, by Raymond and Hope ffennell"
+            ],
+            [
+              "Size",
+              "About 1,000 acres"
+            ],
+            [
+              "Recorded species",
+              "Over 500 plants, 800 butterflies and moths"
+            ],
+            [
+              "Bird records since",
+              "1947"
+            ],
+            [
+              "Badger study since",
+              "1987"
+            ]
+          ],
+          "source": {
+            "label": "University of Oxford",
+            "url": "https://www.ox.ac.uk/news/pulse/nature-climate-universe/wytham-woods"
+          }
+        }
+      }
+    ]
+  },
+  "oxfordshire-chalk-grassland-orchids": {
+    "why-is-chalk-grassland-so-rich": [
+      {
+        "facts": {
+          "title": "Chalk downland facts",
+          "rows": [
+            [
+              "Plant species per m²",
+              "Up to 40"
+            ],
+            [
+              "Aston Rowant NNR",
+              "Just over 150 ha, grazed by 150 to 200 sheep"
+            ],
+            [
+              "Hartslock monkey orchids",
+              "From 7 plants to more than 400"
+            ],
+            [
+              "Orchid seed",
+              "Dust-sized, needs a fungus to germinate"
+            ]
+          ],
+          "source": {
+            "label": "BBOWT, Hartslock",
+            "url": "https://www.bbowt.org.uk/nature-reserves/hartslock"
+          }
+        }
+      }
+    ]
+  },
+  "snakes-head-fritillary-floodplain-meadows": {
+    "a-flower-of-flooded-hay-meadows": [
+      {
+        "facts": {
+          "title": "Iffley Meadows fritillary counts",
+          "rows": [
+            [
+              "First count (early 1980s)",
+              "500 flowers"
+            ],
+            [
+              "Peak (2015)",
+              "Nearly 90,000"
+            ],
+            [
+              "Low (2024)",
+              "6,087 after prolonged flooding"
+            ],
+            [
+              "Wild sites in the UK",
+              "Fewer than 30"
+            ]
+          ],
+          "source": {
+            "label": "BBOWT, 2025",
+            "url": "https://www.bbowt.org.uk/news/iconic-oxfordshire-flower-recovers-devastating-count"
+          }
+        }
+      }
+    ]
+  },
+  "hedgerows-wildlife-corridors": {
+    "what-makes-a-good-hedge": [
+      {
+        "facts": {
+          "title": "Hedgerows in numbers",
+          "rows": [
+            [
+              "UK hedgerows lost since WW2",
+              "About half (CPRE)"
+            ],
+            [
+              "Managed hedgerows in England, 2007",
+              "About 402,000 km"
+            ],
+            [
+              "Priority species linked to hedges",
+              "130"
+            ],
+            [
+              "England target by 2050",
+              "72,500 km created or restored"
+            ]
+          ],
+          "source": {
+            "label": "Hedgelink, CPRE, Countryside Survey and GOV.UK (see sources)",
+            "url": "https://hedgelink.org.uk/guidance/hedgerow-biodiversity/"
+          }
+        }
+      }
+    ]
+  },
+  "mycorrhizal-fungi-forest-networks": {
+    "how-common-are-mycorrhizas": [
+      {
+        "facts": {
+          "title": "Mycorrhizal types",
+          "rows": [
+            [
+              "Arbuscular",
+              "About 72 per cent of vascular plant species"
+            ],
+            [
+              "Ectomycorrhizal",
+              "About 2 per cent, including oak, beech, birch and pine"
+            ],
+            [
+              "Also",
+              "Orchid and ericoid mycorrhizas"
+            ]
+          ],
+          "source": {
+            "label": "Brundrett and Tedersoo, New Phytologist 2018",
+            "url": "https://nph.onlinelibrary.wiley.com/doi/full/10.1111/nph.14976"
+          }
+        }
+      }
+    ]
+  },
+  "mangrove-forests-blue-carbon": {
+    "how-much-is-there": [
+      {
+        "facts": {
+          "title": "Mangroves in numbers",
+          "rows": [
+            [
+              "Global area, 2020",
+              "147,359 km²"
+            ],
+            [
+              "Carbon per hectare",
+              "About 1,023 tonnes (Indo-Pacific average)"
+            ],
+            [
+              "Flood damage averted",
+              "Over US$65 billion a year"
+            ],
+            [
+              "At risk of collapse by 2050",
+              "More than half of mangrove ecosystems"
+            ]
+          ],
+          "source": {
+            "label": "Global Mangrove Watch and the sources below",
+            "url": "https://www.mdpi.com/2072-4292/14/15/3657"
+          }
+        }
+      }
+    ]
+  },
+  "seagrass-meadows-blue-carbon": {
+    "what-seagrass-meadows-do": [
+      {
+        "facts": {
+          "title": "Seagrass in numbers",
+          "rows": [
+            [
+              "Global carbon stock",
+              "Up to 19.9 billion tonnes organic carbon"
+            ],
+            [
+              "Global loss rate since 1990",
+              "7 per cent a year"
+            ],
+            [
+              "UK loss since 1936",
+              "At least 44 per cent, possibly up to 92 per cent"
+            ],
+            [
+              "UK species",
+              "Zostera marina and Zostera noltii"
+            ]
+          ],
+          "source": {
+            "label": "Green et al. 2021, Waycott et al. 2009, Fourqurean et al. 2012",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7970192/"
+          }
+        }
+      }
+    ]
+  },
+  "peatlands-sphagnum-carbon": {
+    "small-area-huge-carbon-store": [
+      {
+        "facts": {
+          "title": "Peatlands in numbers",
+          "rows": [
+            [
+              "Share of world land",
+              "About 3 to 4 per cent"
+            ],
+            [
+              "Share of soil carbon",
+              "About a third"
+            ],
+            [
+              "Sphagnum water holding",
+              "Over 20 times its dry weight"
+            ],
+            [
+              "UK peatlands damaged",
+              "About 80 per cent"
+            ]
+          ],
+          "source": {
+            "label": "UNEP 2022 and the sources below",
+            "url": "https://www.unep.org/en/news-and-stories/press-release/global-assessment-reveals-huge-potential-peatlands-climate-solution"
+          }
+        }
+      }
+    ]
+  },
+  "giant-kelp-forests-trophic-cascades": {
+    "why-kelp-forests-matter": [
+      {
+        "facts": {
+          "title": "Kelp forests in numbers",
+          "rows": [
+            [
+              "Giant kelp growth",
+              "Up to 60 cm a day"
+            ],
+            [
+              "Global value",
+              "About US$500 billion a year"
+            ],
+            [
+              "Western Australia loss after 2011 heatwave",
+              "43 per cent"
+            ],
+            [
+              "Northern California bull kelp loss",
+              "More than 90 per cent"
+            ]
+          ],
+          "source": {
+            "label": "Eger et al. 2023 and the sources below",
+            "url": "https://www.nature.com/articles/s41467-023-37385-0"
+          }
+        }
+      }
+    ]
+  },
+  "water-vole-decline-and-recovery": {
+    "how-a-riverbank-rodent-lives": [
+      {
+        "facts": {
+          "title": "Water voles in numbers",
+          "rows": [
+            [
+              "Decline since the 1970s",
+              "Up to 90 per cent"
+            ],
+            [
+              "Former sites lost",
+              "94 per cent"
+            ],
+            [
+              "Winter deaths",
+              "Up to 70 per cent of voles"
+            ],
+            [
+              "BBOWT surveys in 2025",
+              "353 surveys, about 176 km of bank"
+            ]
+          ],
+          "source": {
+            "label": "Mammal Society, Wildlife Trusts and BBOWT",
+            "url": "https://mammal.org.uk/british-mammals/water-vole"
+          }
+        }
+      }
+    ]
+  },
+  "eurasian-otter-return-oxfordshire": {
+    "why-otters-nearly-disappeared": [
+      {
+        "facts": {
+          "title": "Otter survey sites with signs (England)",
+          "rows": [
+            [
+              "1977–79",
+              "5.8 per cent"
+            ],
+            [
+              "1991–94",
+              "23.4 per cent"
+            ],
+            [
+              "2000–02",
+              "36.3 per cent"
+            ],
+            [
+              "2009–10",
+              "58.8 per cent"
+            ]
+          ],
+          "source": {
+            "label": "Fifth Otter Survey of England",
+            "url": "https://ptes.org/wp-content/uploads/2015/06/National-Otter-Survey.pdf"
+          }
+        }
+      }
+    ]
+  },
+  "hazel-dormouse-woods-and-hedgerows": {
+    "a-life-up-in-the-branches": [
+      {
+        "facts": {
+          "title": "Dormice in numbers",
+          "rows": [
+            [
+              "Decline since 2000",
+              "70 per cent"
+            ],
+            [
+              "Hibernation",
+              "About five months"
+            ],
+            [
+              "Litters",
+              "Usually one a year, about four young"
+            ],
+            [
+              "Habitat",
+              "Woodland and hedgerow shrub layer"
+            ]
+          ],
+          "source": {
+            "label": "PTES",
+            "url": "https://ptes.org/press-release-hazel-dormice-have-declined-by-70-since-2000-new-report-finds/"
+          }
+        }
+      }
+    ]
+  },
+  "hedgehogs-rural-decline-urban-hope": {
+    "two-very-different-trends": [
+      {
+        "facts": {
+          "title": "Hedgehogs in numbers",
+          "rows": [
+            [
+              "Rural decline since 2000",
+              "30 to 75 per cent"
+            ],
+            [
+              "Urban trend",
+              "Stable, possibly recovering"
+            ],
+            [
+              "Nightly travel",
+              "About a mile"
+            ],
+            [
+              "Killed on UK roads",
+              "About 250,000 a year (estimate)"
+            ],
+            [
+              "Hedgehog highway hole",
+              "13 cm by 13 cm"
+            ]
+          ],
+          "source": {
+            "label": "PTES, BHPS and Hedgehog Street",
+            "url": "https://ptes.org/press-release-new-state-of-britains-hedgehogs-2022-report/"
+          }
+        }
+      }
+    ]
+  },
+  "badgers-wytham-woods-social-lives": {
+    "forty-years-of-watching-badgers": [
+      {
+        "facts": {
+          "title": "The Wytham badgers",
+          "rows": [
+            [
+              "Study began",
+              "1987 (observations from the early 1970s)"
+            ],
+            [
+              "Adults at any one time",
+              "About 200 to 250"
+            ],
+            [
+              "Cubs per year",
+              "20 to 80"
+            ],
+            [
+              "Density in 1996",
+              "38 adults per km²"
+            ]
+          ],
+          "source": {
+            "label": "WildCRU",
+            "url": "https://www.wildcru.org/species/badgers/"
+          }
+        }
+      }
+    ]
+  },
+  "snow-leopard-mountain-ghost": {
+    "built-for-the-roof-of-the-world": [
+      {
+        "facts": {
+          "title": "Snow leopard facts",
+          "rows": [
+            [
+              "IUCN status",
+              "Vulnerable (2017)"
+            ],
+            [
+              "Snow tools",
+              "Snowshoe paws, wide nasal cavity, long tail"
+            ],
+            [
+              "Survey methods",
+              "Scat DNA and camera traps"
+            ],
+            [
+              "Coexistence",
+              "Predator-resistant corrals and livestock insurance"
+            ]
+          ],
+          "source": {
+            "label": "Snow Leopard Trust and IUCN",
+            "url": "https://snowleopard.org/snow-leopard-facts/physical-features/"
+          }
+        }
+      }
+    ]
+  },
+  "sunda-pangolin-trafficking-detection-dogs": {
+    "meet-the-sunda-pangolin": [
+      {
+        "facts": {
+          "title": "Pangolins and the trade",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered (2019)"
+            ],
+            [
+              "Scales made of",
+              "Keratin"
+            ],
+            [
+              "Traded illegally since 2000",
+              "More than a million pangolins (IUCN estimate)"
+            ],
+            [
+              "CITES",
+              "All eight species on Appendix I since 2016"
+            ]
+          ],
+          "source": {
+            "label": "IUCN",
+            "url": "https://iucn.org/news/secretariat/201610/what-does-new-trade-ban-mean-pangolin-conservation"
+          }
+        }
+      }
+    ]
+  },
+  "african-wild-dogs-sneeze-voting": {
+    "endangered-and-declining": [
+      {
+        "facts": {
+          "title": "Wild dogs in numbers",
+          "rows": [
+            [
+              "IUCN status",
+              "Endangered (2025)"
+            ],
+            [
+              "Mature individuals",
+              "About 1,676"
+            ],
+            [
+              "Decision signal",
+              "Sneezes during pre-hunt rallies"
+            ],
+            [
+              "Major disease risks",
+              "Rabies and canine distemper from domestic dogs"
+            ]
+          ],
+          "source": {
+            "label": "IUCN Red List and Walker et al. 2017",
+            "url": "https://www.iucnredlist.org/species/12436/221299510"
+          }
+        }
+      }
+    ]
+  },
+  "giant-anteater-cerrado-threats": {
+    "a-tongue-built-for-ants": [
+      {
+        "facts": {
+          "title": "Giant anteater facts",
+          "rows": [
+            [
+              "Tongue",
+              "About 60 cm, up to 150 flicks a minute"
+            ],
+            [
+              "Body temperature",
+              "About 33 °C"
+            ],
+            [
+              "IUCN status",
+              "Vulnerable"
+            ],
+            [
+              "Mato Grosso do Sul roads, 2017–20",
+              "12,400 wild animals killed on 85,000 km monitored"
+            ]
+          ],
+          "source": {
+            "label": "Smithsonian, Gaudin et al. 2018, IUCN and ICAS",
+            "url": "https://www.nationalzoo.si.edu/animals/giant-anteater"
+          }
+        }
+      }
+    ]
+  },
+  "black-footed-ferret-back-from-18": {
+    "totally-dependent-on-prairie-dogs": [
+      {
+        "facts": {
+          "title": "Ferret facts",
+          "rows": [
+            [
+              "Survivors caught",
+              "18 (1985–87)"
+            ],
+            [
+              "Prairie dogs in diet",
+              "About 90 per cent"
+            ],
+            [
+              "Prairie dogs eaten",
+              "More than 100 a year"
+            ],
+            [
+              "IUCN status",
+              "Endangered (2015)"
+            ]
+          ],
+          "source": {
+            "label": "Smithsonian and IUCN",
+            "url": "https://nationalzoo.si.edu/animals/news/black-footed-ferrets-top-milestones-species-once-presumed-extinct"
+          }
+        }
+      }
+    ]
+  },
+  "english-bluebell-ancient-woodland": {
+    "a-flower-that-britain-looks-after-for-the-world": [
+      {
+        "facts": {
+          "title": "Bluebells in numbers",
+          "rows": [
+            [
+              "Share of world population in the UK",
+              "About half"
+            ],
+            [
+              "Typical age of woods with bluebells",
+              "Often over 400 years"
+            ],
+            [
+              "Woodland sites with Spanish bluebells (survey)",
+              "Around one in six"
+            ],
+            [
+              "Genetic risk to British population",
+              "Negligible overall (NatureScot)"
+            ]
+          ],
+          "source": {
+            "label": "Plantlife",
+            "url": "https://www.plantlife.org.uk/plants-and-fungi/bluebell/"
+          }
+        }
+      }
+    ]
+  },
+  "bee-orchid-chalk-grassland": {
+    "dressed-up-as-a-bee": [
+      {
+        "facts": {
+          "title": "Bee orchid at a glance",
+          "rows": [
+            [
+              "Flowering",
+              "June to July"
+            ],
+            [
+              "Height",
+              "Up to 30 cm"
+            ],
+            [
+              "Pollination in the UK",
+              "Self-pollinated"
+            ],
+            [
+              "Seed germination",
+              "Needs a fungal partner"
+            ]
+          ],
+          "source": {
+            "label": "The Wildlife Trusts",
+            "url": "https://www.wildlifetrusts.org/wildlife-explorer/wildflowers/bee-orchid"
+          }
+        }
+      }
+    ]
+  },
+  "european-yew-churchyard-ancients": {
+    "how-old-can-a-yew-get": [
+      {
+        "facts": {
+          "title": "Yews in numbers",
+          "rows": [
+            [
+              "Typical height",
+              "About 15 m"
+            ],
+            [
+              "Age to count as ancient",
+              "900 years"
+            ],
+            [
+              "English churchyards with yews older than the church",
+              "At least 500"
+            ],
+            [
+              "Iffley yew age in 1886",
+              "Considered over 700 years"
+            ]
+          ],
+          "source": {
+            "label": "Woodland Trust",
+            "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/british-trees/a-z-of-british-trees/yew/"
+          }
+        }
+      }
+    ]
+  },
+  "wild-garlic-ramsons-spring-woodland": {
+    "racing-the-canopy": [
+      {
+        "facts": {
+          "title": "Wild garlic at a glance",
+          "rows": [
+            [
+              "Flowering",
+              "April to June"
+            ],
+            [
+              "Habitat",
+              "Deciduous woodland, chalky soils, hedgerows"
+            ],
+            [
+              "Key chemistry",
+              "Alliin breaking down to allicin"
+            ],
+            [
+              "Main insect herbivores",
+              "Two hoverflies (leaf and bulb miners)"
+            ]
+          ],
+          "source": {
+            "label": "Woodland Trust",
+            "url": "https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/wild-garlic/"
+          }
+        }
+      }
+    ]
+  },
+  "cothill-fen-alkaline-fen": {
+    "what-is-an-alkaline-fen": [
+      {
+        "facts": {
+          "title": "Cothill Fen in numbers",
+          "rows": [
+            [
+              "Size",
+              "About 2 hectares"
+            ],
+            [
+              "Main water source",
+              "Spring-line seepage from Corallian limestone"
+            ],
+            [
+              "Marsh helleborine at Parsonage Moor (survey)",
+              "2 flower stalks, 1 non-flowering plant"
+            ],
+            [
+              "Best time to visit Parsonage Moor",
+              "March to August"
+            ]
+          ],
+          "source": {
+            "label": "England's National Nature Reserves",
+            "url": "https://englandsnationalnaturereserves.co.uk/cothill-nnr/"
+          }
+        }
+      }
+    ]
+  },
+  "venus-flytrap-carolina-bogs": {
+    "a-plant-that-counts": [
+      {
+        "facts": {
+          "title": "Venus flytrap in numbers",
+          "rows": [
+            [
+              "Natural range",
+              "Within about 75 miles of Wilmington, NC"
+            ],
+            [
+              "Touches to close the trap",
+              "2 action potentials"
+            ],
+            [
+              "Plants in healthy populations",
+              "98%"
+            ],
+            [
+              "Poaching a felony in NC since",
+              "2014"
+            ]
+          ],
+          "source": {
+            "label": "U.S. Fish & Wildlife Service",
+            "url": "https://www.fws.gov/press-release/2023-07/successful-protection-and-management-efforts-keep-venus-flytrap-endangered"
+          }
+        }
+      }
+    ]
+  },
+  "coast-redwood-fog-forest": {
+    "how-to-grow-that-tall": [
+      {
+        "facts": {
+          "title": "Coast redwoods in numbers",
+          "rows": [
+            [
+              "Hyperion's height (2019)",
+              "116.07 m"
+            ],
+            [
+              "Bark thickness",
+              "Up to 12 inches"
+            ],
+            [
+              "Forest water input from fog drip",
+              "34% a year on average"
+            ],
+            [
+              "Summer redwood water from fog",
+              "About 19%"
+            ]
+          ],
+          "source": {
+            "label": "Oecologia (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28307672/"
+          }
+        }
+      }
+    ]
+  },
+  "baobabs-africa-madagascar": {
+    "a-trunk-full-of-water": [
+      {
+        "facts": {
+          "title": "Baobabs in numbers",
+          "rows": [
+            [
+              "Baobab species",
+              "8, with 6 only in Madagascar"
+            ],
+            [
+              "Oldest African baobabs lost (12 years)",
+              "9 of 13"
+            ],
+            [
+              "Largest African baobabs lost",
+              "5 of 6"
+            ],
+            [
+              "Giant baobab status",
+              "Endangered (IUCN)"
+            ]
+          ],
+          "source": {
+            "label": "Nature Plants",
+            "url": "https://www.nature.com/articles/s41477-018-0170-5"
+          }
+        }
+      }
+    ]
+  },
+  "corpse-flower-titan-arum": {
+    "not-one-flower-but-thousands": [
+      {
+        "facts": {
+          "title": "Titan arum in numbers",
+          "rows": [
+            [
+              "Inflorescence height",
+              "Up to 3 m"
+            ],
+            [
+              "Spadix temperature",
+              "About 36–38°C at night"
+            ],
+            [
+              "Main smell chemical",
+              "Dimethyl trisulfide"
+            ],
+            [
+              "First bloom outside Sumatra",
+              "Kew, 1889"
+            ]
+          ],
+          "source": {
+            "label": "Royal Botanic Gardens, Kew",
+            "url": "https://www.kew.org/plants/titan-arum"
+          }
+        }
+      }
+    ]
+  },
+  "welwitschia-namib-living-fossil": {
+    "only-two-leaves-ever": [
+      {
+        "facts": {
+          "title": "Welwitschia in numbers",
+          "rows": [
+            [
+              "Leaves in a lifetime",
+              "2"
+            ],
+            [
+              "Average age by carbon dating",
+              "500–600 years"
+            ],
+            [
+              "Oldest specimens",
+              "Thought to be over 2,000 years"
+            ],
+            [
+              "Stem width",
+              "About 90 cm on average"
+            ]
+          ],
+          "source": {
+            "label": "PlantZAfrica, SANBI",
+            "url": "https://pza.sanbi.org/welwitschia-mirabilis"
+          }
+        }
+      }
+    ]
+  },
+  "stag-beetle-deadwood-giant": {
+    "the-uks-biggest-land-beetle": [
+      {
+        "facts": {
+          "title": "Stag beetle at a glance",
+          "rows": [
+            [
+              "Male length",
+              "35 to 75 mm"
+            ],
+            [
+              "Female length",
+              "30 to 50 mm"
+            ],
+            [
+              "Larval stage",
+              "Several years underground"
+            ],
+            [
+              "UK status",
+              "Nationally Scarce"
+            ]
+          ],
+          "source": {
+            "label": "People's Trust for Endangered Species",
+            "url": "https://ptes.org/campaigns/stag-beetles-2/stag-beetle-facts/"
+          }
+        }
+      }
+    ]
+  },
+  "purple-emperor-canopy-butterfly": {
+    "a-butterfly-of-the-treetops": [
+      {
+        "facts": {
+          "title": "Purple emperor at a glance",
+          "rows": [
+            [
+              "Wingspan",
+              "75 to 84 mm"
+            ],
+            [
+              "Main caterpillar foodplant",
+              "Goat willow"
+            ],
+            [
+              "GB Red List (2022)",
+              "Least Concern"
+            ],
+            [
+              "Abundance trend 1979 to 2019",
+              "+110%"
+            ]
+          ],
+          "source": {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/butterflies/purple-emperor"
+          }
+        }
+      }
+    ]
+  },
+  "brown-hairstreak-blackthorn-hedges": {
+    "a-butterfly-that-hides-in-plain-sight": [
+      {
+        "facts": {
+          "title": "Brown hairstreak at a glance",
+          "rows": [
+            [
+              "Wingspan",
+              "38 to 40 mm"
+            ],
+            [
+              "Caterpillar foodplant",
+              "Young blackthorn"
+            ],
+            [
+              "GB Red List (2022)",
+              "Vulnerable"
+            ],
+            [
+              "Main threat",
+              "Annual hedge flailing"
+            ]
+          ],
+          "source": {
+            "label": "Butterfly Conservation",
+            "url": "https://butterfly-conservation.org/butterflies/brown-hairstreak"
+          }
+        }
+      }
+    ]
+  },
+  "buff-tailed-bumblebee-winter-worker": {
+    "one-of-the-big-eight": [
+      {
+        "facts": {
+          "title": "Buff-tailed bumblebee at a glance",
+          "rows": [
+            [
+              "Nest site",
+              "Old rodent holes underground"
+            ],
+            [
+              "Colony size",
+              "Around 350 workers"
+            ],
+            [
+              "Queens first seen",
+              "From February"
+            ],
+            [
+              "Winter activity",
+              "Southern UK and cities"
+            ]
+          ],
+          "source": {
+            "label": "Bumblebee Conservation Trust",
+            "url": "https://www.bumblebeeconservation.org/learn-about-bumblebees/species-guide/buff-tailed-bumblebee/"
+          }
+        }
+      }
+    ]
+  },
+  "emperor-dragonfly-pond-hunter": {
+    "britains-bulkiest-dragonfly": [
+      {
+        "facts": {
+          "title": "Emperor dragonfly at a glance",
+          "rows": [
+            [
+              "Length",
+              "78 mm"
+            ],
+            [
+              "Larva length",
+              "45 to 56 mm"
+            ],
+            [
+              "Male colours",
+              "Sky-blue abdomen, apple-green thorax"
+            ],
+            [
+              "Egg laying",
+              "Alone, in floating pondweed"
+            ]
+          ],
+          "source": {
+            "label": "British Dragonfly Society",
+            "url": "https://british-dragonflies.org.uk/species/emperor-dragonfly/"
+          }
+        }
+      }
+    ]
+  },
+  "monarch-butterfly-migration-milkweed": {
+    "a-journey-no-single-butterfly-completes": [
+      {
+        "facts": {
+          "title": "Monarch migration in numbers",
+          "rows": [
+            [
+              "Reserve size",
+              "56,259 ha"
+            ],
+            [
+              "Distance from Mexico City",
+              "About 100 km"
+            ],
+            [
+              "Generations in one yearly cycle",
+              "Four"
+            ],
+            [
+              "Butterflies arriving each autumn",
+              "Millions, perhaps a billion"
+            ]
+          ],
+          "source": {
+            "label": "UNESCO World Heritage Centre",
+            "url": "https://whc.unesco.org/en/list/1290"
+          }
+        }
+      }
+    ]
+  },
+  "leafcutter-ants-fungus-farmers": {
+    "a-society-of-sizes": [
+      {
+        "facts": {
+          "title": "Leafcutter castes (Atta sexdens)",
+          "rows": [
+            [
+              "Tasks recorded",
+              "29"
+            ],
+            [
+              "Physical castes",
+              "4"
+            ],
+            [
+              "Castes including age groups",
+              "At least 7"
+            ],
+            [
+              "Main roles",
+              "Gardener-nurses, nest workers, foragers, defenders"
+            ]
+          ],
+          "source": {
+            "label": "Wilson (1980), Behavioral Ecology and Sociobiology",
+            "url": "https://doi.org/10.1007/BF00299520"
+          }
+        }
+      }
+    ]
+  },
+  "orchid-mantis-flower-mimic": {
+    "a-flower-with-legs": [
+      {
+        "facts": {
+          "title": "Orchid mantis experiment",
+          "rows": [
+            [
+              "Study region",
+              "Malaysia"
+            ],
+            [
+              "Colour to a bee's eye",
+              "Same as local flowers"
+            ],
+            [
+              "Pollinator visits vs real flowers",
+              "Higher"
+            ],
+            [
+              "Published",
+              "2014, The American Naturalist"
+            ]
+          ],
+          "source": {
+            "label": "O'Hanlon, Holwell & Herberstein (2014)",
+            "url": "https://doi.org/10.1086/673858"
+          }
+        }
+      }
+    ]
+  },
+  "bombardier-beetle-boiling-spray": {
+    "escape-from-a-toad": [
+      {
+        "facts": {
+          "title": "Toad escape experiment",
+          "rows": [
+            [
+              "Toad species",
+              "Bufo japonicus and B. torrenticola"
+            ],
+            [
+              "Toads that vomited the beetle",
+              "43%"
+            ],
+            [
+              "Time until vomiting",
+              "12 to 107 minutes"
+            ],
+            [
+              "Vomited beetles alive",
+              "All"
+            ]
+          ],
+          "source": {
+            "label": "Sugiura & Sato (2018), Biology Letters",
+            "url": "https://doi.org/10.1098/rsbl.2017.0647"
+          }
+        }
+      }
+    ]
+  },
+  "wetapunga-giant-weta-hauturu": {
+    "breeding-a-comeback": [
+      {
+        "facts": {
+          "title": "Wētāpunga recovery in numbers",
+          "rows": [
+            [
+              "Wētā released (to 2025)",
+              "More than 11,000"
+            ],
+            [
+              "Translocations",
+              "45"
+            ],
+            [
+              "New wild sites",
+              "10"
+            ],
+            [
+              "NZ status (2022)",
+              "Threatened – Nationally Increasing"
+            ]
+          ],
+          "source": {
+            "label": "Department of Conservation, New Zealand",
+            "url": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/science-paper-outlines-blueprint-for-successful-giant-weta-recovery"
+          }
+        }
+      }
+    ]
+  },
+  "great-crested-newt-pond-networks": {
+    "britains-biggest-newt": [
+      {
+        "facts": {
+          "title": "Great crested newt at a glance",
+          "rows": [
+            [
+              "Length",
+              "Up to 17 cm"
+            ],
+            [
+              "Belly",
+              "Orange with black blotches"
+            ],
+            [
+              "Eggs",
+              "About 200, each wrapped in a leaf"
+            ],
+            [
+              "eDNA detection",
+              "99.3% of pond visits"
+            ]
+          ],
+          "source": {
+            "label": "Amphibian and Reptile Conservation",
+            "url": "https://www.arc-trust.org/great-crested-newt"
+          }
+        }
+      }
+    ]
+  },
+  "common-toad-spring-migration": {
+    "a-68-decline": [
+      {
+        "facts": {
+          "title": "Common toad at a glance",
+          "rows": [
+            [
+              "UK trend",
+              "About 68% decline over 30 years"
+            ],
+            [
+              "Populations analysed",
+              "153 in the UK"
+            ],
+            [
+              "Worst region",
+              "South-East England"
+            ],
+            [
+              "Breeding season",
+              "Often a week or less"
+            ]
+          ],
+          "source": {
+            "label": "Froglife",
+            "url": "https://www.froglife.org/2016/10/06/goodbye-mr-toad/"
+          }
+        }
+      }
+    ]
+  },
+  "barred-grass-snake-wetland-hunter": {
+    "britains-longest-snake": [
+      {
+        "facts": {
+          "title": "Barred grass snake at a glance",
+          "rows": [
+            [
+              "Length",
+              "Well over 1 m (up to 150 cm)"
+            ],
+            [
+              "Eggs",
+              "10 to 40, laid June to July"
+            ],
+            [
+              "Diet",
+              "Mainly amphibians and fish"
+            ],
+            [
+              "Species split",
+              "2017"
+            ]
+          ],
+          "source": {
+            "label": "Amphibian and Reptile Conservation",
+            "url": "https://www.arc-trust.org/grass-snake"
+          }
+        }
+      }
+    ]
+  },
+  "slow-worm-legless-lizard": {
+    "a-lizard-not-a-snake": [
+      {
+        "facts": {
+          "title": "Slow worm at a glance",
+          "rows": [
+            [
+              "Type",
+              "Legless lizard"
+            ],
+            [
+              "Giveaways",
+              "Eyelids, flat forked tongue, tail can drop"
+            ],
+            [
+              "Young",
+              "Born alive, about 4 cm long"
+            ],
+            [
+              "Favourite food",
+              "Small slugs"
+            ]
+          ],
+          "source": {
+            "label": "Amphibian and Reptile Conservation",
+            "url": "https://www.arc-trust.org/slow-worm"
+          }
+        }
+      }
+    ]
+  },
+  "common-frog-spawn-and-spring": {
+    "spring-is-arriving-earlier": [
+      {
+        "facts": {
+          "title": "Common frog at a glance",
+          "rows": [
+            [
+              "Adult size",
+              "Up to 9 cm"
+            ],
+            [
+              "Earliest spawning",
+              "January (southern Britain)"
+            ],
+            [
+              "Warming effect",
+              "5.1 days earlier per 1 °C"
+            ],
+            [
+              "Ranavirus impact",
+              "Median 81% decline in infected ponds"
+            ]
+          ],
+          "source": {
+            "label": "Global Change Biology",
+            "url": "https://doi.org/10.1111/j.1365-2486.2008.01726.x"
+          }
+        }
+      }
+    ]
+  },
+  "axolotl-xochimilco-regeneration": {
+    "critically-endangered-in-the-wild": [
+      {
+        "facts": {
+          "title": "Axolotl at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Wild home",
+              "Xochimilco canals, Mexico City"
+            ],
+            [
+              "Density 1998",
+              "About 6,000 per km²"
+            ],
+            [
+              "Density 2014",
+              "About 36 per km²"
+            ]
+          ],
+          "source": {
+            "label": "TecScience (UNAM researchers)",
+            "url": "https://tecscience.tec.mx/en/biotechnology/how-to-save-the-axolotl/"
+          }
+        }
+      }
+    ]
+  },
+  "komodo-dragon-venom-islands": {
+    "endangered-by-rising-seas": [
+      {
+        "facts": {
+          "title": "Komodo dragon at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Endangered (since 2021)"
+            ],
+            [
+              "Adults left",
+              "Fewer than 1,400"
+            ],
+            [
+              "Clutch",
+              "About 30 eggs"
+            ],
+            [
+              "Range",
+              "A few Indonesian islands"
+            ]
+          ],
+          "source": {
+            "label": "Natural History Museum",
+            "url": "https://www.nhm.ac.uk/discover/news/2021/september/komodo-dragon-is-now-listed-as-endangered-from-rising-sea-levels.html"
+          }
+        }
+      }
+    ]
+  },
+  "tuatara-living-fossil": {
+    "the-sole-survivor": [
+      {
+        "facts": {
+          "title": "Tuatara at a glance",
+          "rows": [
+            [
+              "NZ status",
+              "At Risk–Relict"
+            ],
+            [
+              "Lineage split",
+              "About 250 million years ago"
+            ],
+            [
+              "Lifespan",
+              "Average about 60, up to 100 years"
+            ],
+            [
+              "Wild range",
+              "32 islands"
+            ]
+          ],
+          "source": {
+            "label": "Department of Conservation, New Zealand",
+            "url": "https://www.doc.govt.nz/nature/native-animals/reptiles-and-frogs/tuatara/"
+          }
+        }
+      }
+    ]
+  },
+  "golden-poison-frog-batrachotoxin": {
+    "batrachotoxin": [
+      {
+        "facts": {
+          "title": "Golden poison frog at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Endangered"
+            ],
+            [
+              "Described",
+              "1978"
+            ],
+            [
+              "Home",
+              "Upper Río Saija, Cauca, Colombia"
+            ],
+            [
+              "Captive-bred toxin",
+              "None detectable"
+            ]
+          ],
+          "source": {
+            "label": "Science",
+            "url": "https://www.science.org/doi/10.1126/science.6246586"
+          }
+        }
+      }
+    ]
+  },
+  "gharial-river-specialist": {
+    "the-ghara": [
+      {
+        "facts": {
+          "title": "Gharial at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Clutch",
+              "About 40 eggs"
+            ],
+            [
+              "Decline 1997–2006",
+              "58%"
+            ],
+            [
+              "Stronghold",
+              "National Chambal Sanctuary (~80%)"
+            ]
+          ],
+          "source": {
+            "label": "Smithsonian's National Zoo",
+            "url": "https://www.nationalzoo.si.edu/animals/gharial"
+          }
+        }
+      }
+    ]
+  },
+  "european-eel-sargasso-migration": {
+    "a-collapse-in-glass-eels": [
+      {
+        "facts": {
+          "title": "European eel at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Breeding area",
+              "Sargasso Sea"
+            ],
+            [
+              "Size on arrival",
+              "About 8 cm glass eels"
+            ],
+            [
+              "Recruitment since 1980s",
+              "Down 90 to 95%"
+            ]
+          ],
+          "source": {
+            "label": "ZSL",
+            "url": "https://www.zsl.org/what-we-do/projects/european-eel-conservation"
+          }
+        }
+      }
+    ]
+  },
+  "northern-pike-freshwater-ambush": {
+    "built-to-ambush": [
+      {
+        "facts": {
+          "title": "Northern pike at a glance",
+          "rows": [
+            [
+              "Length",
+              "0.6 to 1.5 m"
+            ],
+            [
+              "Weight",
+              "Up to 35 kg"
+            ],
+            [
+              "Spawning",
+              "March to May"
+            ],
+            [
+              "Lifespan",
+              "10 to 25 years"
+            ]
+          ],
+          "source": {
+            "label": "The Wildlife Trusts",
+            "url": "https://www.wildlifetrusts.org/wildlife-explorer/freshwater-fish/pike"
+          }
+        }
+      }
+    ]
+  },
+  "brown-trout-chalk-stream-gravels": {
+    "nests-in-the-gravel": [
+      {
+        "facts": {
+          "title": "Brown trout at a glance",
+          "rows": [
+            [
+              "Spawning",
+              "Winter, in gravel redds"
+            ],
+            [
+              "Needs",
+              "Clean, cool, oxygen-rich water"
+            ],
+            [
+              "Main threat to eggs",
+              "Fine sediment smothering redds"
+            ],
+            [
+              "Sea-going form",
+              "Sea trout (same species)"
+            ]
+          ],
+          "source": {
+            "label": "Wild Trout Trust",
+            "url": "https://www.wildtrout.org/wttblog/life-between-gravel-grains"
+          }
+        }
+      }
+    ]
+  },
+  "bullhead-millers-thumb-riverbed": {
+    "devoted-dads": [
+      {
+        "facts": {
+          "title": "Bullhead at a glance",
+          "rows": [
+            [
+              "Length",
+              "8 to 12 cm"
+            ],
+            [
+              "Spawning",
+              "February to June"
+            ],
+            [
+              "Eggs",
+              "Laid under stones, guarded by the male"
+            ],
+            [
+              "Lifespan",
+              "3 to 4 years"
+            ]
+          ],
+          "source": {
+            "label": "The Wildlife Trusts",
+            "url": "https://www.wildlifetrusts.org/wildlife-explorer/freshwater-fish/bullhead"
+          }
+        }
+      }
+    ]
+  },
+  "barbel-thames-fast-water": {
+    "breeding-in-gravel": [
+      {
+        "facts": {
+          "title": "Barbel at a glance",
+          "rows": [
+            [
+              "Size",
+              "Up to 90 cm"
+            ],
+            [
+              "Spawning",
+              "May to June on stones and gravel"
+            ],
+            [
+              "Eggs",
+              "Up to 9,000"
+            ],
+            [
+              "Lifespan",
+              "15 to 20 years"
+            ]
+          ],
+          "source": {
+            "label": "Canal & River Trust",
+            "url": "https://canalrivertrust.org.uk/things-to-do/fishing/caring-for-our-fish/freshwater-fish-species/barbel"
+          }
+        }
+      }
+    ]
+  },
+  "coelacanth-living-lobe-fin": {
+    "a-century-long-life": [
+      {
+        "facts": {
+          "title": "Coelacanth at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Rediscovered",
+              "22 December 1938"
+            ],
+            [
+              "Maximum size",
+              "About 2 m and 100 kg"
+            ],
+            [
+              "Maturity",
+              "Around 55 years old"
+            ]
+          ],
+          "source": {
+            "label": "Natural History Museum and Phys.org",
+            "url": "https://www.nhm.ac.uk/discover/coelacanths-the-fish-that-outdid-the-loch-ness-monster.html"
+          }
+        }
+      }
+    ]
+  },
+  "archerfish-water-jet-sharpshooter": {
+    "tuning-the-jet": [
+      {
+        "facts": {
+          "title": "Banded archerfish at a glance",
+          "rows": [
+            [
+              "Habitat",
+              "Brackish mangrove estuaries"
+            ],
+            [
+              "Maximum length",
+              "About 30 cm"
+            ],
+            [
+              "Prey",
+              "Insects and floating debris"
+            ],
+            [
+              "Shooting range",
+              "More than 2 m"
+            ]
+          ],
+          "source": {
+            "label": "FishBase and BBC News",
+            "url": "https://www.fishbase.se/summary/Toxotes-jaculatrix.html"
+          }
+        }
+      }
+    ]
+  },
+  "mudskipper-fish-out-of-water": {
+    "fish-that-walk": [
+      {
+        "facts": {
+          "title": "Mudskipper at a glance",
+          "rows": [
+            [
+              "Group",
+              "Amphibious gobies"
+            ],
+            [
+              "Breathing",
+              "Facultative air-breathers"
+            ],
+            [
+              "Habitat",
+              "Mudflats, estuaries and mangroves"
+            ],
+            [
+              "Land stride",
+              "1.8 cm fin reach on land"
+            ]
+          ],
+          "source": {
+            "label": "Pace & Gibb (2009)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19561218/"
+          }
+        }
+      }
+    ]
+  },
+  "electric-eel-860-volts": {
+    "the-strongest-bioelectricity-on-earth": [
+      {
+        "facts": {
+          "title": "Electric eels at a glance",
+          "rows": [
+            [
+              "Species",
+              "3 (E. electricus, E. voltai, E. varii)"
+            ],
+            [
+              "Record discharge",
+              "860 V (E. voltai)"
+            ],
+            [
+              "Previous figure",
+              "650 V"
+            ],
+            [
+              "Hunting trick",
+              "Pulses that trigger prey's motor neurons"
+            ]
+          ],
+          "source": {
+            "label": "de Santana et al. (2019)",
+            "url": "https://www.nature.com/articles/s41467-019-11690-z"
+          }
+        }
+      }
+    ]
+  },
+  "mekong-giant-catfish-river-giant": {
+    "a-true-giant": [
+      {
+        "facts": {
+          "title": "Mekong giant catfish at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Size",
+              "Up to about 3 m"
+            ],
+            [
+              "Record weight",
+              "646 lb (about 293 kg)"
+            ],
+            [
+              "Adult diet",
+              "Plants and algae"
+            ]
+          ],
+          "source": {
+            "label": "National Geographic",
+            "url": "https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish"
+          }
+        }
+      }
+    ]
+  },
+  "basking-shark-gentle-giant": {
+    "a-giant-that-eats-the-smallest-food": [
+      {
+        "facts": {
+          "title": "Basking shark at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Endangered"
+            ],
+            [
+              "Largest recorded",
+              "12 m"
+            ],
+            [
+              "Weight",
+              "Up to 7 tonnes"
+            ],
+            [
+              "Diet",
+              "Plankton"
+            ]
+          ],
+          "source": {
+            "label": "The Shark Trust and IUCN Red List",
+            "url": "https://www.sharktrust.org/citizen-science/basking-shark-project/about-basking-sharks"
+          }
+        }
+      }
+    ]
+  },
+  "humpback-whale-song-culture": {
+    "songs-as-culture": [
+      {
+        "facts": {
+          "title": "Humpback whale at a glance",
+          "rows": [
+            [
+              "Length",
+              "Up to about 60 ft (18 m)"
+            ],
+            [
+              "Weight",
+              "Up to about 40 tons"
+            ],
+            [
+              "Lifespan",
+              "About 80 to 90 years"
+            ],
+            [
+              "Song study",
+              "11 years, South Pacific"
+            ]
+          ],
+          "source": {
+            "label": "NOAA Fisheries and Garland et al. 2011",
+            "url": "https://www.fisheries.noaa.gov/species/humpback-whale"
+          }
+        }
+      }
+    ]
+  },
+  "vaquita-rarest-porpoise": {
+    "caught-in-the-wrong-nets": [
+      {
+        "facts": {
+          "title": "Vaquita at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Critically Endangered"
+            ],
+            [
+              "Length",
+              "4 to 5 ft"
+            ],
+            [
+              "1997 population",
+              "Around 600"
+            ],
+            [
+              "2024 minimum count",
+              "6 to 8"
+            ]
+          ],
+          "source": {
+            "label": "NOAA Fisheries and IUCN SSC Cetacean Specialist Group",
+            "url": "https://www.fisheries.noaa.gov/species/vaquita"
+          }
+        }
+      }
+    ]
+  },
+  "green-sea-turtle-magnetic-homing": {
+    "when-hot-sand-makes-females": [
+      {
+        "facts": {
+          "title": "Green turtle at a glance",
+          "rows": [
+            [
+              "IUCN status (2025)",
+              "Least Concern"
+            ],
+            [
+              "Adult weight",
+              "300 to 350 lb"
+            ],
+            [
+              "Adult diet",
+              "Seagrasses and algae"
+            ],
+            [
+              "Northern GBR juveniles",
+              "99.1% female"
+            ]
+          ],
+          "source": {
+            "label": "NOAA Fisheries and Jensen et al. 2018",
+            "url": "https://www.fisheries.noaa.gov/species/green-turtle"
+          }
+        }
+      }
+    ]
+  },
+  "mimic-octopus-master-of-disguise": {
+    "dynamic-mimicry": [
+      {
+        "facts": {
+          "title": "Mimic octopus at a glance",
+          "rows": [
+            [
+              "Discovered",
+              "1998"
+            ],
+            [
+              "Described",
+              "2005"
+            ],
+            [
+              "Depth",
+              "0.5 to 37 m"
+            ],
+            [
+              "Length",
+              "About 2 ft (60 cm)"
+            ]
+          ],
+          "source": {
+            "label": "Norman & Hochberg 2005 and AMNH",
+            "url": "https://mapress.com/mrs/article/view/mr.25.2.1"
+          }
+        }
+      }
+    ]
+  },
+  "coral-reefs-bleaching-symbiosis": {
+    "a-partnership-inside-the-coral": [
+      {
+        "facts": {
+          "title": "Coral reefs at a glance",
+          "rows": [
+            [
+              "Marine species on reefs",
+              "About 25%"
+            ],
+            [
+              "Food from algae",
+              "Up to 90%"
+            ],
+            [
+              "People benefiting",
+              "About 1 billion"
+            ],
+            [
+              "Global bleaching events",
+              "4 (latest 2023 to 2024)"
+            ]
+          ],
+          "source": {
+            "label": "NOAA",
+            "url": "https://www.coast.noaa.gov/states/fast-facts/coral-reefs.html"
+          }
+        }
+      }
+    ]
+  },
+  "sea-otter-kelp-keystone": {
+    "a-keystone-in-the-kelp": [
+      {
+        "facts": {
+          "title": "Sea otter at a glance",
+          "rows": [
+            [
+              "IUCN status",
+              "Endangered"
+            ],
+            [
+              "Fur density",
+              "500,000 to 1,000,000 hairs per sq inch"
+            ],
+            [
+              "Daily food",
+              "About 25% of body weight"
+            ],
+            [
+              "Tool-use study",
+              "196 tagged otters"
+            ]
+          ],
+          "source": {
+            "label": "IUCN SSC Otter Specialist Group and Seattle Aquarium",
+            "url": "https://www.otterspecialistgroup.org/otter-species/enhydra-lutris/"
+          }
+        }
+      }
+    ]
+  },
+  "chambered-nautilus-living-shell": {
+    "up-and-down-the-reef-wall": [
+      {
+        "facts": {
+          "title": "Chambered nautilus at a glance",
+          "rows": [
+            [
+              "Protection",
+              "CITES Appendix II (2016)"
+            ],
+            [
+              "Daily depth range",
+              "130 to 700 m"
+            ],
+            [
+              "Age at maturity",
+              "About 15.5 years"
+            ],
+            [
+              "Lifespan",
+              "15 to 20 years"
+            ]
+          ],
+          "source": {
+            "label": "NOAA Fisheries and Dunstan et al. 2011",
+            "url": "https://www.fisheries.noaa.gov/species/chambered-nautilus"
+          }
+        }
+      }
+    ]
+  },
+  "giant-pacific-octopus-blue-blood": {
+    "three-hearts-and-blue-blood": [
+      {
+        "facts": {
+          "title": "Giant Pacific octopus at a glance",
+          "rows": [
+            [
+              "Typical weight",
+              "40 to 100 lb"
+            ],
+            [
+              "Hearts",
+              "3"
+            ],
+            [
+              "Eggs per clutch",
+              "20,000 to 100,000"
+            ],
+            [
+              "Lifespan",
+              "About 4 to 5 years"
+            ]
+          ],
+          "source": {
+            "label": "Seattle Aquarium, Oceana Canada and Animal Diversity Web",
+            "url": "https://www.seattleaquarium.org/animals/giant-pacific-octopus/"
+          }
+        }
+      }
+    ]
+  },
+  "barn-owl-silent-hunter": {
+    "a-conservation-comeback-helped-by-nest-boxes": [
+      {
+        "facts": {
+          "title": "Barn owl at a glance",
+          "rows": [
+            [
+              "UK status",
+              "Green list (since 2015)"
+            ],
+            [
+              "Global status",
+              "Least Concern (IUCN)"
+            ],
+            [
+              "UK estimate 1995 to 1997",
+              "About 4,000 pairs"
+            ],
+            [
+              "UK change 1995 to 2024",
+              "+223%"
+            ]
+          ],
+          "source": {
+            "label": "BTO BirdFacts and the Barn Owl Trust",
+            "url": "https://www.bto.org/learn/about-birds/birdfacts/barn-owl"
+          }
+        }
+      }
+    ]
+  },
+  "kakapo-flightless-night-parrot": {
+    "a-record-season-in-2026": [
+      {
+        "facts": {
+          "title": "Kākāpō at a glance",
+          "rows": [
+            [
+              "Status",
+              "Critically endangered"
+            ],
+            [
+              "Population in 1995",
+              "51 (20 females)"
+            ],
+            [
+              "Population, Sept 2026",
+              "325"
+            ],
+            [
+              "Breeds when",
+              "Rimu trees mast, every 2 to 4 years"
+            ]
+          ],
+          "source": {
+            "label": "New Zealand Department of Conservation",
+            "url": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/"
+          }
+        }
+      }
+    ]
+  },
+  "port-meadow-ancient-floodplain": {
+    "grazed-for-more-than-a-thousand-years": [
+      {
+        "facts": {
+          "title": "Port Meadow at a glance",
+          "rows": [
+            [
+              "SSSI area",
+              "166.7 ha"
+            ],
+            [
+              "Port Meadow",
+              "About 132 ha"
+            ],
+            [
+              "Grazed since",
+              "At least the Domesday survey of 1085"
+            ],
+            [
+              "Rare plant",
+              "Creeping marshwort"
+            ]
+          ],
+          "source": {
+            "label": "Natural England SSSI citation",
+            "url": "https://designatedsites.naturalengland.org.uk/PDFsForWeb/Citation/1000153.pdf"
+          }
+        }
+      }
+    ]
+  },
+  "danum-valley-kinabatangan-borneo": {
+    "danum-valley-an-ancient-forest-laboratory": [
+      {
+        "facts": {
+          "title": "Danum and Kinabatangan at a glance",
+          "rows": [
+            [
+              "Danum Valley area",
+              "43,892 ha"
+            ],
+            [
+              "Tree species",
+              "More than 200 per hectare"
+            ],
+            [
+              "Tallest tree (Menara)",
+              "100.8 m"
+            ],
+            [
+              "Bornean elephant status",
+              "Endangered (IUCN, 2024)"
+            ]
+          ],
+          "source": {
+            "label": "Danum Valley Conservation Area, Shenkin et al. 2019 and IUCN",
+            "url": "https://danumvalley.my/about/"
+          }
+        }
+      }
+    ]
+  },
+  "galapagos-islands-marine-reserve": {
+    "animals-found-nowhere-else": [
+      {
+        "facts": {
+          "title": "Galápagos at a glance",
+          "rows": [
+            [
+              "Distance from Ecuador",
+              "About 1,000 km"
+            ],
+            [
+              "World Heritage Site",
+              "1978 (extended 2001)"
+            ],
+            [
+              "Endemic plants",
+              "About 180 of 500 native species"
+            ],
+            [
+              "Hermandad Reserve (2022)",
+              "60,000 km² added"
+            ]
+          ],
+          "source": {
+            "label": "UNESCO World Heritage Centre and Galapagos Conservation Trust",
+            "url": "https://whc.unesco.org/en/list/1/"
+          }
+        }
+      }
+    ]
+  },
+  "otmoor-lapwing-wet-grassland": {
+    "why-are-lapwings-at-otmoor": [
+      {
+        "photo": "lapwing-standlake",
+        "caption": "A lapwing at the water's edge, Standlake Pit 60, Oxfordshire",
+        "alt": "A brown and white lapwing with a short crest standing in shallow water at the edge of a pit"
+      },
+      {
+        "facts": {
+          "title": "Lapwings at Otmoor",
+          "rows": [
+            [
+              "Reserve size",
+              "485 hectares, with floodplain grazing marsh, hedgerows and reedbed"
+            ],
+            [
+              "Managed for",
+              "Lapwings, redshanks, snipe and more"
+            ],
+            [
+              "Lapwings breed",
+              "Mid-March to June"
+            ],
+            [
+              "Main foods",
+              "Earthworms, leatherjackets, beetles and ants"
+            ]
+          ],
+          "source": {
+            "label": "RSPB: Otmoor",
+            "url": "https://www.rspb.org.uk/days-out/reserves/otmoor/"
+          }
+        }
+      }
+    ],
+    "how-does-the-rspb-manage-otmoor-for-lapwings": [
+      {
+        "facts": {
+          "title": "Wet features: the evidence",
+          "rows": [
+            [
+              "Invertebrate food",
+              "More than double the surface-active invertebrate biomass in wet features"
+            ],
+            [
+              "Chick feeding",
+              "Chicks fed two to three times more often in wet features"
+            ],
+            [
+              "Late-season condition",
+              "Better in fields with more than 150 m of footdrain per hectare"
+            ],
+            [
+              "Study area",
+              "Grazing marshes in eastern England"
+            ]
+          ],
+          "source": {
+            "label": "Eglington et al., J Appl Ecol 2010",
+            "url": "https://doi.org/10.1111/j.1365-2664.2010.01783.x"
+          }
+        }
+      },
+      {
+        "facts": {
+          "title": "Fences at a glance",
+          "rows": [
+            [
+              "Big Otmoor fence",
+              "Electric, designed to exclude mammals, installed 2010"
+            ],
+            [
+              "Needed for a stable population",
+              "About 0.6 fledged chicks per pair"
+            ],
+            [
+              "RSPB anti-predator fences (2017)",
+              "28 reserves, protecting breeding waders over 874 hectares"
+            ]
+          ],
+          "source": {
+            "label": "RSPB: The conservationist's dilemma",
+            "url": "https://www.rspb.org.uk/helping-nature/what-we-do/influence-government-and-business/policies-and-briefings/the-conservationists-dilemma-four"
+          }
+        }
+      }
+    ],
+    "winter-flocks-and-spring-pairs": [
+      {
+        "photo": "lapwing-flock",
+        "caption": "Lapwings in flight over the Weerdbeemden, Kessel, Netherlands",
+        "alt": "Lapwings flying in a loose group against a deep blue sky"
+      },
+      {
+        "facts": {
+          "title": "Counting Otmoor's lapwings",
+          "rows": [
+            [
+              "20 Feb 2023",
+              "Nearly 5,000 lapwings (RSPB WeBS count)"
+            ],
+            [
+              "18 Dec 2023",
+              "5,573 lapwings and 4,100 golden plovers"
+            ],
+            [
+              "2016 breeding season",
+              "At least one chick fledged per pair"
+            ],
+            [
+              "Flock behaviour",
+              "Lapwings spread out more than golden plovers when a raptor hunts"
+            ]
+          ],
+          "source": {
+            "label": "RSPB Otmoor team: Oxon Birding blog",
+            "url": "http://oxonbirding.blogspot.com/2023/12/rspb-otmoor-18th-december.html"
+          }
+        }
+      }
+    ],
+    "built-for-open-ground-crest-colour-and-wings": [
+      {
+        "facts": {
+          "title": "Lapwing in numbers",
+          "rows": [
+            [
+              "Adult weight",
+              "About 250 g (5th to 95th percentile 214 to 295 g)"
+            ],
+            [
+              "Adult wing length",
+              "About 231 mm"
+            ],
+            [
+              "Typical life expectancy",
+              "5 years once breeding age is reached"
+            ],
+            [
+              "Oldest ringed bird",
+              "21 years 1 month"
+            ]
+          ],
+          "source": {
+            "label": "BTO BirdFacts: Lapwing",
+            "url": "https://www.bto.org/learn/about-birds/birdfacts/lapwing"
+          }
+        }
+      }
+    ],
+    "the-tumbling-flight-and-the-peewit-call": [
+      {
+        "facts": {
+          "title": "The song-flight in order",
+          "rows": [
+            [
+              "Start",
+              "Slow, deep wingbeats: the butterfly flight"
+            ],
+            [
+              "Middle",
+              "Zigzag flight with dives; the wings make humming sounds"
+            ],
+            [
+              "Then",
+              "A climb, a high flight with song, then a vertical dive"
+            ],
+            [
+              "Who and when",
+              "Males, from setting up territories until after the eggs hatch"
+            ]
+          ],
+          "source": {
+            "label": "Dabelsteen, Behaviour 1978",
+            "url": "https://brill.com/view/journals/beh/66/1-2/article-p136_6.xml"
+          }
+        }
+      }
+    ],
+    "how-a-lapwing-finds-its-food": [
+      {
+        "facts": {
+          "title": "Feeding by day and night",
+          "rows": [
+            [
+              "Hunting style",
+              "Stop, run, stop, with foot-trembling in lapwings"
+            ],
+            [
+              "Foot-trembling",
+              "A hypothesis: it may bring prey to the surface"
+            ],
+            [
+              "At night",
+              "Fed on almost all nights, whatever the moon phase"
+            ],
+            [
+              "Night flocks",
+              "Smaller, more spread out, usually one species"
+            ]
+          ],
+          "source": {
+            "label": "Gillings et al., The Auk 2005",
+            "url": "https://doi.org/10.1093/auk/122.4.1249"
+          }
+        }
+      }
+    ],
+    "nests-eggs-and-chicks": [
+      {
+        "photo": "lapwing-nest",
+        "caption": "A lapwing nest: four speckled eggs in a grass-lined scrape on the ground",
+        "alt": "Four pale, dark-blotched eggs in a shallow nest among grass"
+      },
+      {
+        "photo": "lapwing-chick",
+        "caption": "A downy lapwing chick, Hollogne-sur-Geer, Belgium",
+        "alt": "A fluffy, mottled lapwing chick crouched on bare soil"
+      },
+      {
+        "facts": {
+          "title": "Nesting at a glance",
+          "rows": [
+            [
+              "Eggs",
+              "Usually 4; first eggs on average about 12 April"
+            ],
+            [
+              "Incubation",
+              "25 to 34 days, mostly by the female"
+            ],
+            [
+              "Chicks",
+              "Precocial and downy; fledge in 35 to 40 days"
+            ],
+            [
+              "Survival",
+              "Adults about 0.705 a year; first-year birds about 0.595"
+            ]
+          ],
+          "source": {
+            "label": "BTO BirdFacts: Lapwing",
+            "url": "https://www.bto.org/learn/about-birds/birdfacts/lapwing"
+          }
+        }
+      }
+    ],
+    "migration-and-cold-weather": [
+      {
+        "photo": "lapwing-snow",
+        "caption": "A lone lapwing on snow-covered ground",
+        "alt": "A small dark lapwing standing alone on a snowy field with bare trees behind"
+      }
+    ],
+    "red-list-status-and-the-numbers": [
+      {
+        "facts": {
+          "title": "Status and numbers",
+          "rows": [
+            [
+              "UK status",
+              "Red List (BoCC5, 2021)"
+            ],
+            [
+              "Global status",
+              "Near Threatened (IUCN, 2025)"
+            ],
+            [
+              "UK breeding pairs",
+              "About 98,000 in 2016; down 65% from 1967 to 2024 (BTO)"
+            ],
+            [
+              "RSPB figure",
+              "Down 56% from 1995 to 2024"
+            ],
+            [
+              "UK winter birds",
+              "About 635,000 in 2006 to 2007; down 41% from 1998 to 2023"
+            ]
+          ],
+          "source": {
+            "label": "BTO BirdFacts: Lapwing",
+            "url": "https://www.bto.org/learn/about-birds/birdfacts/lapwing"
+          }
+        }
+      }
+    ]
+  }
+}

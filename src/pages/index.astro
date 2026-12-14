@@ -1,0 +1,62 @@
+---
+import NoteList from "../components/NoteList.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { loadNotes } from "../lib/notes";
+import { loadNews } from "../lib/news";
+import { categoryLabel } from "../data/categories";
+import { formatDate } from "../lib/dates";
+import { withBase } from "../lib/base";
+
+const notes = await loadNotes();
+const latestNews = loadNews().slice(0, 3);
+---
+
+<BaseLayout title={site.name} current="notes" marginTheme="fox">
+  <section class="home-hero" aria-labelledby="home-title">
+    <img
+      class="hero-mouse hero-robin"
+      src={withBase("/art-robin-oak.webp")}
+      alt=""
+      aria-hidden="true"
+      width="520"
+      height="552"
+      decoding="async"
+    />
+    <p class="kicker">{site.eyebrow}</p>
+    <h1 id="home-title">{site.name.replace(/\s*Explained$/, "")} <em>Explained</em></h1>
+    <div class="about">
+      <p class="lede">{site.intro[0]}</p>
+      <p>{site.intro[1]}</p>
+    </div>
+  </section>
+  <section class="news-teaser" aria-labelledby="news-teaser-heading">
+    <div class="news-teaser-head">
+      <h2 id="news-teaser-heading">Latest wildlife science news</h2>
+      <a href={withBase("/news")}>All daily news →</a>
+    </div>
+    <ul>
+      {
+        latestNews.map((item) => (
+          <li>
+            <a href={withBase(`/news#${item.id}`)}>{item.headline}</a>
+            <span class="side-meta">
+              <time datetime={item.date}>{formatDate(item.date)}</time>
+              {" · "}
+              {categoryLabel(item.category)}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <NoteList notes={notes} />
+  <div slot="frame" class="home-frame" aria-hidden="true">
+    <img class="hf hf-ltop" src={withBase("/art-tree-l-top.webp")} alt="" width="420" height="457" decoding="async" />
+    <div class="hf hf-lvine"></div>
+    <img class="hf hf-rtop" src={withBase("/art-tree-r-top.webp")} alt="" width="345" height="1094" decoding="async" />
+    <div class="hf hf-rtrunk"></div>
+    <img class="hf hf-roots" src={withBase("/art-roots.webp")} alt="" width="720" height="693" loading="lazy" decoding="async" />
+    <img class="hf hf-fox" src={withBase("/art-fox-rock.webp")} alt="" width="480" height="273" loading="lazy" decoding="async" />
+  </div>
+</BaseLayout>
