@@ -8,8 +8,16 @@
     "summary": "In north-eastern British Columbia, West Moberly First Nations and Saulteau First Nations run a maternity pen where pregnant cows from the endangered Klinse-Za caribou herd give birth, looked after by Indigenous Guardians until mothers and calves are released together in summer. Researchers followed 66 adult cows and 192 calves from 2014 to 2023. Only 11% of calves born in the pen died within a year, compared with 40% of wild-born calves, most of which were killed by predators. Extra food in the pen made no obvious difference, as 92% of cows were already pregnant, so the pen's real value is protecting newborn calves through their first vulnerable weeks.",
     "why": "Alongside the wider recovery work led by the two Nations, the herd has grown more than fivefold, but a pen can only hold so many animals, so the researchers say it works best combined with other recovery tools.",
     "links": [
-      { "kind": "paper", "label": "McNay et al. (2026), Ecology and Evolution", "url": "https://doi.org/10.1002/ece3.74706" },
-      { "kind": "news", "label": "UBC Okanagan News, 14 Dec 2026", "url": "https://news.ok.ubc.ca/2026/12/14/maternity-pen-helps-endangered-caribou-calves-survive-their-first-year/" }
+      {
+        "kind": "paper",
+        "label": "McNay et al. (2026), Ecology and Evolution",
+        "url": "https://doi.org/10.1002/ece3.74706"
+      },
+      {
+        "kind": "news",
+        "label": "UBC Okanagan News, 14 Dec 2026",
+        "url": "https://news.ok.ubc.ca/2026/12/14/maternity-pen-helps-endangered-caribou-calves-survive-their-first-year/"
+      }
     ]
   },
   {
@@ -21,8 +29,16 @@
     "summary": "Erect-crested penguins breed only on New Zealand's remote, uninhabited Bounty and Antipodes Islands, and are listed as Endangered on the IUCN Red List. A team from the Tawaki Project and New Zealand's Department of Conservation counted them with ground surveys and drones, even flying drones down into sea caves where some of the birds nest. The crowded Bounty Islands population of about 28,000 pairs has stayed stable since the last count three decades ago. But on the Antipodes, historically the species' stronghold, the population of about 29,000 pairs has fallen by around 43% since 1995, and the researchers think climate change and its knock-on effects are largely to blame.",
     "why": "With its two populations heading in opposite directions, the study shows how hard it is to judge this penguin's true threat status, and the team says its funding runs out after this summer's expedition.",
     "links": [
-      { "kind": "paper", "label": "Mattern et al. (2026), PLOS ONE", "url": "https://doi.org/10.1371/journal.pone.0359075" },
-      { "kind": "news", "label": "Mongabay, 14 Dec 2026", "url": "https://news.mongabay.com/2026/12/survey-of-worlds-least-known-penguin-finds-boom-and-bust-in-the-sub-antarctic-pacific/" }
+      {
+        "kind": "paper",
+        "label": "Mattern et al. (2026), PLOS ONE",
+        "url": "https://doi.org/10.1371/journal.pone.0359075"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 14 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/survey-of-worlds-least-known-penguin-finds-boom-and-bust-in-the-sub-antarctic-pacific/"
+      }
     ]
   },
   {
@@ -34,8 +50,16 @@
     "summary": "Blind mole rats live alone in tunnels they dig themselves and send messages by drumming their heads against the tunnel walls, creating vibrations in the soil. Researchers from the Weizmann Institute of Science and Tel Aviv University buried a mesh cage in an outdoor setup surrounded by more than 30 sensitive vibration recorders, then let a second mole rat approach without the two touching. The vibrations were strongest in the direction of the intruder, and drumming nearly doubled, from about 3.5 to 6.5 bursts a minute, when the visitor was of the opposite sex. An AI analysis of thousands of drums could also tell individual mole rats apart by the timing, rhythm and shape of their beats.",
     "why": "It shows that ground vibrations can carry targeted, individual information rather than just a general announcement, even in an animal that lives almost its whole life alone in the dark. Whether mole rats actually recognise each other from these beats is still unknown.",
     "links": [
-      { "kind": "paper", "label": "Hamade et al. (2026), Current Biology", "url": "https://doi.org/10.1016/j.cub.2026.10.081" },
-      { "kind": "news", "label": "Phys.org (Weizmann Institute of Science), 14 Dec 2026", "url": "https://phys.org/news/2026-12-mole-rats-tunnel-walls-personalized.html" }
+      {
+        "kind": "paper",
+        "label": "Hamade et al. (2026), Current Biology",
+        "url": "https://doi.org/10.1016/j.cub.2026.10.081"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org (Weizmann Institute of Science), 14 Dec 2026",
+        "url": "https://phys.org/news/2026-12-mole-rats-tunnel-walls-personalized.html"
+      }
     ]
   },
   {
@@ -47,8 +71,16 @@
     "summary": "Researchers at the University of Helsinki compared tree hyraxes on the Zanzibar islands of Unguja and Pemba with those on the African mainland. The island animals differ in fur, skull shape and, most clearly, voice: they give a loud cry the team calls a \"chackle\" that has never been recorded in mainland tree hyraxes. Together the evidence suggests the Zanzibar tree hyrax has been evolving separately for a very long time, although genetic tests to confirm this are still under way. Most of Zanzibar's natural forest has been cut down, so the animals now depend on a handful of widely separated limestone caves, and fewer than 200 are estimated to remain on Unguja.",
     "why": "The authors call for the remaining caves to be protected, the plants around them restored, numbers monitored and the species' extinction risk reassessed.",
     "links": [
-      { "kind": "paper", "label": "Rosti et al. (2026), Annales Zoologici Fennici", "url": "https://doi.org/10.5735/086.063.0114" },
-      { "kind": "news", "label": "Phys.org (University of Helsinki), 11 Dec 2026", "url": "https://phys.org/news/2026-12-newly-zanzibar-tree-hyrax-extinction.html" }
+      {
+        "kind": "paper",
+        "label": "Rosti et al. (2026), Annales Zoologici Fennici",
+        "url": "https://doi.org/10.5735/086.063.0114"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org (University of Helsinki), 11 Dec 2026",
+        "url": "https://phys.org/news/2026-12-newly-zanzibar-tree-hyrax-extinction.html"
+      }
     ]
   },
   {
@@ -60,7 +92,11 @@
     "summary": "An international research team pooled data from 893 earlier studies in 80 countries, covering 436 crops. That includes 254 regional crops, such as açaí and niger seed, which usually get far less attention than coffee or apples. Nearly 90% of the crops benefited from animal pollination in either yield or quality, and pollinators were responsible for 13.4% of total annual crop production worldwide. On average, taking pollinators away cut yields by 55% and quality by 30%, and regional crops depended on them more than the big global crops did.",
     "why": "Pollinators are declining because of habitat loss, pesticides and climate change. This suggests the risk to food supplies is larger than earlier estimates, especially for crops that local communities rely on.",
     "links": [
-      { "kind": "paper", "label": "Obregon et al. (2026), Nature (open access)", "url": "https://www.nature.com/articles/s41586-026-11389-4" }
+      {
+        "kind": "paper",
+        "label": "Obregon et al. (2026), Nature (open access)",
+        "url": "https://www.nature.com/articles/s41586-026-11389-4"
+      }
     ]
   },
   {
@@ -72,8 +108,16 @@
     "summary": "After nearly a decade of work on the Abrolhos Bank, off southern Bahia and northern Espírito Santo, Brazilian researchers report a continuous seaweed forest covering at least 14,500 km², about 19 times the size of New York City. It may reach 20,000 km² once the northern edge is mapped. The \"trees\" are mainly Sargassum and brown algae of the order Dictyotales, up to a metre tall, and they grow attached to rhodoliths, which are stone-like nodules built by living red algae. Kelp forests are well known in cold water, but the team says a continuous tropical marine forest of this scale had not been documented before. They estimate it locks away around 50,000 tonnes of carbon a year, as pieces of seaweed are carried into deep water.",
     "why": "Marine forests shelter fish and other sea life and store carbon. The researchers name climate change and limestone mining as the main threats, and the work shows how much of Brazil's seabed is still unmapped.",
     "links": [
-      { "kind": "paper", "label": "Carneiro et al. (2026), Current Biology", "url": "https://doi.org/10.1016/j.cub.2026.10.013" },
-      { "kind": "news", "label": "AFP, 8 Dec 2026", "url": "https://www.afp.com/en/largest-tropical-marine-forest-documented-brazil-study" }
+      {
+        "kind": "paper",
+        "label": "Carneiro et al. (2026), Current Biology",
+        "url": "https://doi.org/10.1016/j.cub.2026.10.013"
+      },
+      {
+        "kind": "news",
+        "label": "AFP, 8 Dec 2026",
+        "url": "https://www.afp.com/en/largest-tropical-marine-forest-documented-brazil-study"
+      }
     ]
   },
   {
@@ -85,8 +129,16 @@
     "summary": "Scientists had assumed that eagles never killed primates heavier than about 13 kg. A team led by the University of St Andrews worked in the Ennedi Plateau in northern Chad, in the Sahara, where an isolated baboon population lives. They found skulls and bones of adult male baboons with talon puncture holes and rake marks on the shoulder bones, which are typical signs of eagle attacks. The paper is titled \"Signs of Eagle Predation on a 22-kg Adult Primate\". The baboons also gave alarm calls and dropped to safety when Verreaux's eagles flew over, while staying relaxed around other large birds of prey.",
     "why": "These baboons are within the body-size range of several early human species, so eagles may have been a bigger danger to our ancestors than expected. The researchers suggest this could have helped shape cooperation and communication in groups.",
     "links": [
-      { "kind": "paper", "label": "Hobaiter et al. (2026), American Journal of Biological Anthropology", "url": "https://doi.org/10.1002/ajpa.70377" },
-      { "kind": "news", "label": "ScienceDaily (University of St Andrews), 3 Dec 2026", "url": "https://www.sciencedaily.com/releases/2026/12/261202080908.htm" }
+      {
+        "kind": "paper",
+        "label": "Hobaiter et al. (2026), American Journal of Biological Anthropology",
+        "url": "https://doi.org/10.1002/ajpa.70377"
+      },
+      {
+        "kind": "news",
+        "label": "ScienceDaily (University of St Andrews), 3 Dec 2026",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261202080908.htm"
+      }
     ]
   },
   {
@@ -98,8 +150,16 @@
     "summary": "Georgetown University researchers analysed 30 years of data on American redstarts spending the winter at Font Hill in Jamaica. Between 1996 and 2019 the birds left Jamaica about five days earlier in spring, but arrival on the North American breeding grounds did not get earlier. Feather chemistry showed where each bird had bred, and the team found that drought in the Caribbean was killing more of the northern-breeding birds, which leave later and fly further. The wintering flock therefore shifted towards southern-breeding birds that leave earlier, and this change in the mix of birds explains about 59% of the earlier departure. The authors say evolution or individual changes in behaviour cannot be ruled out for the rest.",
     "why": "An earlier migration date can look like birds adapting, but it may really be a sign that long-distance migrants are being lost. Conservationists need to know which populations are driving a change.",
     "links": [
-      { "kind": "paper", "label": "Dossman and Marra (2026), Nature Climate Change", "url": "https://doi.org/10.1038/s41558-026-02816-5" },
-      { "kind": "news", "label": "Phys.org (Georgetown University), 1 Dec 2026", "url": "https://phys.org/news/2026-12-birds-migrating-earlier-necessarily-theyre.html" }
+      {
+        "kind": "paper",
+        "label": "Dossman and Marra (2026), Nature Climate Change",
+        "url": "https://doi.org/10.1038/s41558-026-02816-5"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org (Georgetown University), 1 Dec 2026",
+        "url": "https://phys.org/news/2026-12-birds-migrating-earlier-necessarily-theyre.html"
+      }
     ]
   },
   {
@@ -111,9 +171,21 @@
     "summary": "During fieldwork in Arunachal Pradesh from 2021 to 2025, a team from Harvard University and the University of Delhi found five new species of horned frog in the genus Jingophrys. These frogs are only 22 to 41 mm long, and they bring the known species in the group from six to eleven. One of them, the snail-eating horned frog (Jingophrys tanogogo), had whole snail shells in its stomach, the first record of that diet in its family. DNA evidence suggests the frogs split into separate species as the Himalayas rose and the monsoon developed, with mountain valleys acting as barriers. Most of the new species live in very small areas and are exposed to threats such as road building.",
     "why": "Finding five new species in a handful of small areas shows how much hidden diversity is left in the Himalayas. Small ranges also mean they are vulnerable, so they need protecting soon.",
     "links": [
-      { "kind": "paper", "label": "Garg et al. (2026), Royal Society Open Science", "url": "https://royalsocietypublishing.org/rsos/article/13/11/261030/484169/Two-fold-hidden-diversity-of-diminutive-horned" },
-      { "kind": "news", "label": "BBC News, 12 Nov 2026", "url": "https://www.bbc.com/news/articles/c8kgkw7dr5rko" },
-      { "kind": "news", "label": "Mongabay, 30 Nov 2026", "url": "https://news.mongabay.com/short-article/2026/11/five-new-frogs-just-dropped-in-the-indian-himalayas-and-one-of-them-eats-snails-whole/" }
+      {
+        "kind": "paper",
+        "label": "Garg et al. (2026), Royal Society Open Science",
+        "url": "https://royalsocietypublishing.org/rsos/article/13/11/261030/484169/Two-fold-hidden-diversity-of-diminutive-horned"
+      },
+      {
+        "kind": "news",
+        "label": "BBC News, 12 Nov 2026",
+        "url": "https://www.bbc.com/news/articles/c8kgkw7dr5rko"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 30 Nov 2026",
+        "url": "https://news.mongabay.com/short-article/2026/11/five-new-frogs-just-dropped-in-the-indian-himalayas-and-one-of-them-eats-snails-whole/"
+      }
     ]
   }
 ]

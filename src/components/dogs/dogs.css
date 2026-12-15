@@ -1,0 +1,53 @@
+/* Canine Conservation Research section. Light red accent; page colours come from the site CSS variables. */
+.dcr {
+  --dcr-red: #f6b7ac;      /* light red (nav pill background) */
+  --dcr-blush: #fbe3de;    /* very light red tint for panels */
+  --dcr-line: #e79a8e;     /* borders */
+  --dcr-deep: #8a2f2a;     /* deep red: active pills, rules, kickers (7.9:1 on white, 5.3:1+ on light red) */
+  --dcr-ink: #7a2520;      /* text on light red (5.8:1 on #f6b7ac) */
+}
+.dcr-kicker { color: var(--dcr-deep) !important; }
+.dcr-rule { border: 0; height: 3px; width: 4.5rem; background: var(--dcr-line); border-radius: 3px; margin: 0.4rem 0 1rem; }
+.dcr-hero { max-width: 50rem; margin-top: 0.5rem; }
+.dcr-hero h1 { margin: 0.2rem 0 0.6rem; }
+.dcr-lede { font-size: 1.18rem; max-width: var(--measure); }
+.dcr .rover-card { margin-top: 0.25rem; }
+
+.dcr-subnav { position: sticky; top: var(--dcr-header, 0px); z-index: 8; margin: 1.2rem -1rem 1.4rem; padding: 0.55rem 1rem; background: color-mix(in srgb, var(--paper) 96%, transparent); border-top: 1px solid var(--dcr-line); border-bottom: 1px solid var(--dcr-line); }
+.dcr-subnav-track { display: flex; gap: 0.45rem; overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+@media (min-width: 60rem) { .dcr-subnav-track { flex-wrap: wrap; overflow: visible; } }
+.dcr-pill { flex: 0 0 auto; scroll-snap-align: start; display: inline-flex; align-items: center; min-height: 40px; padding: 0.2rem 0.9rem; border-radius: 999px; border: 1.5px solid var(--dcr-line); background: var(--paper-2); color: var(--dcr-ink); font-weight: 600; font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
+.dcr-pill:hover { background: var(--dcr-blush); color: var(--dcr-ink); }
+.dcr-pill[aria-current="true"] { background: var(--dcr-deep); border-color: var(--dcr-deep); color: #fff; }
+.dcr-pill--quiet { border-style: dashed; }
+.dcr-pill:focus-visible { outline: 3px solid var(--dcr-deep); outline-offset: 2px; }
+
+.dcr-body { max-width: 50rem; }
+.dcr-sec { scroll-margin-top: var(--dcr-offset, 8rem); padding-top: 1.6rem; margin-top: 1.2rem; border-top: 1px solid var(--line); }
+.dcr-sec h2 { margin: 0.1rem 0 0; }
+.dcr-sec h3 { margin: 1.5rem 0 0.35rem; color: var(--dcr-deep); font-size: 1.18rem; }
+.dcr-sec p, .dcr-sec li { line-height: 1.6; }
+.dcr .bio-cite { font-size: 0.72em; line-height: 0; margin-left: 1px; }
+.dcr .bio-cite a { color: var(--dcr-deep); font-weight: 700; text-decoration: none; padding: 0 1px; }
+.dcr .bio-cite a:hover { text-decoration: underline; }
+
+.dcr-fig { margin: 1.4rem 0 1.6rem; background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.dcr-fig img { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: cover; }
+.dcr-fig--tall img { max-height: 34rem; object-fit: contain; background: var(--paper-2); }
+.dcr-fig figcaption { padding: 0.6rem 0.85rem 0.7rem; font-size: 0.95rem; line-height: 1.45; color: var(--ink); }
+.dcr-credit { display: block; margin-top: 0.25rem; font-size: 0.8rem; opacity: 0.9; }
+.dcr-figpair { display: grid; gap: 1rem; }
+@media (min-width: 44rem) { .dcr-figpair { grid-template-columns: 1fr 1fr; } .dcr-figpair .dcr-fig { margin: 0.4rem 0 1rem; } .dcr-figpair .dcr-fig img { aspect-ratio: 4 / 3; object-fit: cover; } }
+
+.dcr-callout { margin: 1.2rem 0; padding: 0.8rem 1rem; background: var(--dcr-blush); border-left: 4px solid var(--dcr-deep); border-radius: 0 8px 8px 0; color: var(--ink); }
+.dcr-callout p { margin: 0; }
+.dcr-steps { padding-left: 1.2rem; }
+.dcr-steps li { margin: 0.45rem 0; }
+.dcr-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.7rem; margin: 1rem 0 1.3rem; padding: 0; list-style: none; }
+.dcr-stats li { background: var(--paper-2); border: 1px solid var(--line); border-top: 4px solid var(--dcr-line); border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.92rem; line-height: 1.35; }
+.dcr-stats strong { display: block; font-family: var(--serif); font-size: 1.5rem; color: var(--dcr-deep); line-height: 1.15; }
+
+.dcr-refs ol { padding-left: 1.4rem; font-size: 0.92rem; }
+.dcr-refs li { margin: 0.35rem 0; scroll-margin-top: var(--dcr-offset, 8rem); overflow-wrap: anywhere; }
+.dcr-refs li:target { background: var(--dcr-blush); border-radius: 4px; }
+.dcr-note { font-size: 0.88rem; opacity: 0.9; }

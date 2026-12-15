@@ -4,12 +4,18 @@
  * and from the IUCN Red List (linked for each status).
  */
 import credits from "./speciesPhotoCredits.json";
-import { withBase } from "../lib/base";
+import extras from "./speciesPhotoExtras.json";
+import iucnLinks from "./iucnLinks.json";
+
+/** Every post deck should have this many photos (Elsa, 14 Dec 2026). */
+export const DECK_TARGET = 8;
 
 export interface FieldId {
   name: string;
   sci?: string;
   status?: { label: string; source: string; url: string };
+  /** That species' own IUCN Red List page. verified=false means a Red List search link (ID not confirmed). */
+  iucn?: { url: string; verified: boolean };
   where: string;
   note: string;
 }
@@ -538,12 +544,27 @@ const META: Record<string, { caption: string; alt: string; id: FieldId }[]> = {
 
 type Credit = { src: string; width: number; height: number; artist: string; licence: string; licenceUrl: string; source: string };
 
+type Extra = Credit & { caption: string; alt: string; idIndex: number };
+
+/** Adds the species' IUCN Red List link (from iucnLinks.json, keyed by scientific name). */
+function withIucn(id: FieldId): FieldId {
+  const link = id.sci ? (iucnLinks as Record<string, { url: string; verified: boolean }>)[id.sci] : undefined;
+  return link && !id.iucn ? { ...id, iucn: link } : id;
+}
+
 export function deckFor(slug: string): DeckPhoto[] {
   const list = (credits as Record<string, Credit[]>)[slug] ?? [];
   const meta = META[slug] ?? [];
-  return list.flatMap((c, i) => {
+  const base = list.flatMap((c, i) => {
     const m = meta[i];
     if (!m) return [];
-    return [{ src: withBase(c.src), width: c.width, height: c.height, artist: c.artist, licence: c.licence, licenceUrl: c.licenceUrl, source: c.source, ...m }];
+    return [{ src: c.src, width: c.width, height: c.height, artist: c.artist, licence: c.licence, licenceUrl: c.licenceUrl, source: c.source, ...m, id: withIucn(m.id) }];
   });
+  // Extra photos (to reach DECK_TARGET): each reuses the Field ID of one of the post's original photos.
+  const more = ((extras as Record<string, Extra[]>)[slug] ?? []).flatMap((e) => {
+    const m = meta[e.idIndex] ?? meta[0];
+    if (!m) return [];
+    return [{ src: e.src, width: e.width, height: e.height, artist: e.artist, licence: e.licence, licenceUrl: e.licenceUrl, source: e.source, caption: e.caption, alt: e.alt, id: withIucn(m.id) }];
+  });
+  return [...base, ...more];
 }

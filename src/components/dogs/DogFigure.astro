@@ -1,0 +1,17 @@
+---
+/** One credited Wikimedia Commons photo for the Canine Conservation Research page. */
+import type { DogPhoto } from "../../data/dogResearch";
+import { withBase } from "../../data/biology/birds";
+interface Props { photo: DogPhoto; tall?: boolean; eager?: boolean }
+const { photo: p, tall = false, eager = false } = Astro.props;
+---
+
+<figure class:list={["dcr-fig", { "dcr-fig--tall": tall }]}>
+  <img src={withBase(p.src)} alt={p.alt} width={p.width} height={p.height} loading={eager ? "eager" : "lazy"} decoding="async" />
+  <figcaption>
+    {p.caption}
+    <span class="dcr-credit">
+      Photo: <a href={p.source} rel="noopener" target="_blank">{p.artist}</a>, <a href={p.licenceUrl} rel="noopener license" target="_blank">{p.licence}</a>, Wikimedia Commons
+    </span>
+  </figcaption>
+</figure>

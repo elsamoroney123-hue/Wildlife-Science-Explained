@@ -1,0 +1,63 @@
+---
+/** 8-photo field photo deck for a Biology bird page (own component so it never clashes with the posts' deck). */
+import type { BioPhoto } from "../../data/biology/birds";
+import { withBase } from "../../data/biology/birds";
+interface Props { photos: BioPhoto[]; name: string }
+const { photos, name } = Astro.props;
+const list = photos.map((p) => ({ ...p, src: withBase(p.src) }));
+const first = list[0];
+---
+
+<section class="bio-deck" data-bio-deck data-photos={JSON.stringify(list)} aria-label={"Field photo deck: " + name}>
+  <p class="kicker bio-kicker">Field photo deck</p>
+  <figure class="bio-deck-frame">
+    <div class="bio-deck-stage">
+      <img data-main src={first.src} alt={first.caption} width={first.width} height={first.height} decoding="async" loading="lazy" />
+      <button class="bio-deck-nav bio-deck-prev" type="button" data-prev aria-label="Previous photo">‹</button>
+      <button class="bio-deck-nav bio-deck-next" type="button" data-next aria-label="Next photo">›</button>
+      <span class="bio-deck-count" data-count aria-live="polite">1 / {list.length}</span>
+    </div>
+    <figcaption>
+      <strong data-caption>{first.caption}</strong>
+      <span class="bio-deck-credit">
+        Photo: <a data-artist href={first.source} rel="noopener" target="_blank">{first.artist}</a>,
+        <a data-licence href={first.licenceUrl || first.source} rel="noopener license" target="_blank">{first.licence}</a>, Wikimedia Commons
+      </span>
+    </figcaption>
+  </figure>
+  <div class="bio-deck-thumbs" role="group" aria-label="Choose a photo">
+    {
+      list.map((p, i) => (
+        <button class="bio-deck-thumb" type="button" data-thumb={i} aria-pressed={i === 0 ? "true" : "false"} aria-label={"Photo " + (i + 1) + ": " + p.caption}>
+          <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-bio-deck]").forEach((deck) => {
+    const photos = JSON.parse(deck.dataset.photos || "[]");
+    const img = deck.querySelector<HTMLImageElement>("[data-main]")!;
+    const cap = deck.querySelector<HTMLElement>("[data-caption]")!;
+    const artist = deck.querySelector<HTMLAnchorElement>("[data-artist]")!;
+    const lic = deck.querySelector<HTMLAnchorElement>("[data-licence]")!;
+    const count = deck.querySelector<HTMLElement>("[data-count]")!;
+    const thumbs = Array.from(deck.querySelectorAll<HTMLButtonElement>("[data-thumb]"));
+    let i = 0;
+    const show = (n: number) => {
+      i = (n + photos.length) % photos.length;
+      const p = photos[i];
+      img.src = p.src; img.alt = p.caption; img.width = p.width; img.height = p.height;
+      cap.textContent = p.caption;
+      artist.textContent = p.artist; artist.href = p.source;
+      lic.textContent = p.licence; lic.href = p.licenceUrl || p.source;
+      count.textContent = i + 1 + " / " + photos.length;
+      thumbs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
+    };
+    deck.querySelector("[data-prev]")?.addEventListener("click", () => show(i - 1));
+    deck.querySelector("[data-next]")?.addEventListener("click", () => show(i + 1));
+    thumbs.forEach((t, k) => t.addEventListener("click", () => show(k)));
+  });
+</script>

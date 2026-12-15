@@ -1,0 +1,133 @@
+---
+/**
+ * One interactive diagram (Biology section). Original SVG art + clickable parts + info box + part buttons.
+ * Works with mouse, touch and keyboard; behaviour lives in ./bio-diagram.ts.
+ */
+import { diagrams, type DiagramKey } from "../../data/biology/diagrams";
+import { refLibrary } from "../../data/biology/refs";
+import SkeletonArt from "./art/SkeletonArt";
+import OrgansArt from "./art/OrgansArt";
+import RespiratoryArt from "./art/RespiratoryArt";
+import DigestiveArt from "./art/DigestiveArt";
+import FeatherArt from "./art/FeatherArt";
+import WingArt from "./art/WingArt";
+
+interface Props {
+  kind: DiagramKey;
+  /** unique on the page, used to prefix SVG ids */
+  uid: string;
+  birdName: string;
+  /** species-specific notes, keyed by part id */
+  notes?: Record<string, string>;
+  /** body diagram only: "muscles" (anatomy) or "repro" (egg formation) */
+  mode?: "muscles" | "repro";
+  title?: string;
+}
+const { kind, uid, birdName, notes = {}, mode = "muscles", title } = Astro.props;
+const def = diagrams[kind];
+const artRaw = { skeleton: SkeletonArt, body: OrgansArt, respiratory: RespiratoryArt, digestive: DigestiveArt, feather: FeatherArt, wing: WingArt }[kind];
+const art = artRaw.replaceAll("__P__", uid);
+let parts = def.parts;
+if (kind === "body" && mode === "muscles") parts = parts.filter((p) => p.group === "Flight muscles");
+const groups = [...new Set(parts.map((p) => p.group))];
+const first = parts.find((p) => notes[p.id]) ?? parts[0];
+const heading = title ?? (kind === "body" && mode === "repro" ? "Reproductive organs and egg formation" : kind === "body" ? "Flight muscles" : def.title);
+const srcKeys = kind === "body" && mode === "muscles" ? ["poore1997", "proctor1993"] : def.sources;
+const sources = srcKeys.map((k) => refLibrary[k]).filter(Boolean);
+const groupLabel = heading + ": parts";
+---
+
+<figure
+  class="bio-diagram"
+  id={uid}
+  data-bio-diagram={kind}
+  data-mode={kind === "body" ? mode : undefined}
+  data-sex={kind === "body" && mode === "repro" ? "f" : undefined}
+  data-bird={birdName}
+  data-parts={JSON.stringify(parts)}
+  data-notes={JSON.stringify(notes)}
+>
+  <div class="bio-diagram-head">
+    <h3>{heading}</h3>
+    <p class="bio-diagram-hint">{def.hint}</p>
+  </div>
+  <div class="bio-diagram-body">
+    <div class="bio-diagram-art" set:html={art} />
+    <div class="bio-diagram-side">
+      <div class="bio-info" aria-live="polite">
+        <p class="bio-info-label" data-info-label>{first.label}</p>
+        <p class="bio-info-text" data-info-text>{first.info}</p>
+        <p class="bio-info-note" data-info-note hidden={!notes[first.id]}>
+          <strong>In the {birdName.toLowerCase()}:</strong> <span data-info-note-text>{notes[first.id]}</span>
+        </p>
+      </div>
+      {
+        kind === "body" && mode === "repro" && (
+          <div class="bio-controls" role="group" aria-label="Show organs for">
+            <button class="bio-ctrl" type="button" data-sex-btn="f" aria-pressed="true">Female</button>
+            <button class="bio-ctrl" type="button" data-sex-btn="m" aria-pressed="false">Male</button>
+          </div>
+        )
+      }
+      <div class="bio-parts" role="group" aria-label={groupLabel}>
+        {
+          groups.map((g) => (
+            <>
+              <p class="bio-parts-group">{g}</p>
+              {parts
+                .filter((p) => p.group === g)
+                .map((p) => (
+                  <button
+                    class:list={["bio-part-btn", { "has-note": !!notes[p.id] }]}
+                    type="button"
+                    data-target={p.id}
+                    data-sex={p.sex}
+                    hidden={p.sex === "m" ? true : undefined}
+                    aria-pressed="false"
+                    title={notes[p.id] ? "Has a note about this bird" : undefined}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+            </>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+  {
+    kind === "body" && mode === "repro" && (
+      <div class="bio-controls" data-egg-controls>
+        <button class="bio-ctrl" type="button" data-egg-prev aria-label="Previous egg stage">◀</button>
+        <button class="bio-ctrl" type="button" data-egg-next>Make an egg: next stage ▶</button>
+        <button class="bio-ctrl" type="button" data-egg-play>Play all</button>
+        <p class="bio-step" data-step aria-live="polite">Press "next stage" to follow a yolk down the oviduct (timings measured in domestic hens).</p>
+      </div>
+    )
+  }
+  {
+    kind === "respiratory" && (
+      <div class="bio-controls" data-breath-controls>
+        <button class="bio-ctrl" type="button" data-breath-play>▶ Play two breaths</button>
+        <button class="bio-ctrl" type="button" data-breath-step>Step through</button>
+        <p class="bio-step" data-step aria-live="polite">Pink dot = air from breath 1, blue dot = breath 2. One parcel of air takes two full breaths to pass through a bird.</p>
+      </div>
+    )
+  }
+  <figcaption class="bio-diagram-src">
+    Original illustration drawn for this site (a stylised songbird). General anatomy from:{" "}
+    {
+      sources.map((s, i) => (
+        <>
+          <a href={s.url} rel="noopener" target="_blank">{s.short}</a>
+          {i < sources.length - 1 ? "; " : "."}
+        </>
+      ))
+    }
+  </figcaption>
+</figure>
+
+<script>
+  import { initBioDiagrams } from "./bio-diagram";
+  initBioDiagrams();
+</script>

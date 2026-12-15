@@ -8,7 +8,7 @@ interface Photo {
   licence: string;
   licenceUrl: string;
   source: string;
-  id: { name: string; sci?: string; status?: { label: string; source: string; url: string }; where: string; note: string };
+  id: { name: string; sci?: string; status?: { label: string; source: string; url: string }; iucn?: { url: string; verified: boolean }; where: string; note: string };
 }
 
 const esc = (s: string) =>
@@ -73,6 +73,11 @@ export function initFieldDeck(root: HTMLElement): void {
       st.href = p.id.status.url;
     }
     setText("[data-id-src]", p.id.status?.source ?? "");
+    const iucnRow = q<HTMLElement>("[data-id-iucn-row]");
+    if (iucnRow) iucnRow.hidden = !p.id.iucn;
+    const iucn = q<HTMLAnchorElement>("[data-id-iucn]");
+    if (iucn && p.id.iucn) iucn.href = p.id.iucn.url;
+    setText("[data-id-iucn-label]", p.id.iucn?.verified === false ? "Search the IUCN Red List" : "View on IUCN Red List");
     if (lbImg) {
       lbImg.src = p.src;
       lbImg.alt = p.alt;

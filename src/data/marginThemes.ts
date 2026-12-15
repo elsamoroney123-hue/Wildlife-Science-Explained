@@ -1,5 +1,5 @@
 /** Margin artwork per post, so each page frames the animal it is about. */
-export type MarginTheme = "woodland" | "reef" | "nz" | "kite" | "tit" | "wetland" | "lapwing" | "fox" | "eco-woodland" | "eco-grassland" | "eco-bog" | "eco-marine" | "mam-riverbank" | "mam-open" | "mam-hedgehog" | "nz-plants";
+export type MarginTheme = "woodland" | "reef" | "nz" | "kite" | "tit" | "wetland" | "lapwing" | "fox" | "eco-woodland" | "eco-grassland" | "eco-bog" | "eco-marine" | "mam-riverbank" | "mam-open" | "mam-hedgehog" | "nz-plants" | "dogs";
 
 interface Art {
   src: string;
@@ -22,6 +22,14 @@ const woodlandTl: Art = { src: "/art-top-left.webp", width: 460, height: 726 };
 const woodlandBottom: Art = { src: "/art-bottom-wildlife.webp", width: 1200, height: 384 };
 
 export const marginThemes: Record<MarginTheme, ThemeArt> = {
+  dogs: {
+    topLeft: woodlandTl,
+    topRight: { src: "/art-dog-tr.webp", width: 520, height: 314 },
+    bottom: woodlandBottom,
+    bottomMax: 68,
+    birdScale: 1.3,
+    label: "Canine Conservation Research: ferns and oak, an original watercolour of a springer spaniel detection dog sniffing in bracken, woodland floor",
+  },
   woodland: {
     topLeft: woodlandTl,
     topRight: { src: "/art-right-bird.webp", width: 480, height: 466 },

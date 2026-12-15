@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BioDiagram from "../../components/biology/BioDiagram.astro";
+import BioDeck from "../../components/biology/BioDeck.astro";
+import "../../components/biology/biology.css";
+import { birdList, birdContent, birdPhotos, refsFor, withBase, autoFacts, birdStatus } from "../../data/biology/birds";
+import { makeCiter } from "../../data/biology/cite";
+import { autoNotes } from "../../data/biology/common";
+import { sectionOrder, type BirdContent } from "../../data/biology/types";
+
+export function getStaticPaths() {
+  return Object.keys(birdContent).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const b: BirdContent = birdContent[slug];
+const photos = birdPhotos[slug];
+const hero = photos[0];
+const st = birdStatus[slug];
+const c = makeCiter(refsFor(b), slug);
+
+// Render every text block in reading order so citation numbers run 1, 2, 3...
+const statusCite = c.html("[[bto-" + slug + "|bocc5]]");
+const facts = [...autoFacts(slug), ...(b.facts ?? [])].map(([label, value, keys]) => ({ label, value, cite: keys ? c.html("[[" + keys + "]]") : "" }));
+const intro = c.html(b.intro);
+const sec: Record<string, string[]> = {};
+const repro: { title: string; paras: string[] }[] = [];
+const notes: Record<string, Record<string, string>> = {};
+const renderNotes = (k: "skeleton" | "body" | "respiratory" | "digestive" | "feather" | "wing") => {
+  const auto = (autoNotes(slug, b.name) as Record<string, Record<string, string>>)[k] ?? {};
+  notes[k] = Object.fromEntries(Object.entries({ ...auto, ...(b.notes?.[k] ?? {}) }).map(([id, t]) => [id, c.plain(t)]));
+};
+for (const s of sectionOrder) {
+  if (s.id === "reproduction") {
+    const r = b.reproduction;
+    const parts: [string, string[]][] = [
+      ["Mating system", r.mating], ["Courtship", r.courtship], ["Egg production and incubation", r.eggs],
+      ["Nesting", r.nesting], ["Hatching", r.hatching], ["Parental care", r.care],
+    ];
+    for (const [title, paras] of parts) {
+      repro.push({ title, paras: paras.map(c.html) });
+      if (title.startsWith("Egg")) renderNotes("body");
+    }
+  } else {
+    sec[s.id] = b.sections[s.id].map(c.html);
+    if (s.id === "anatomy") renderNotes("skeleton");
+    if (s.id === "feathers") { renderNotes("feather"); renderNotes("wing"); }
+    if (s.id === "feeding") renderNotes("digestive");
+    if (s.id === "communication") renderNotes("respiratory");
+  }
+}
+const refs = c.list();
+const idx = birdList.findIndex((x) => x.slug === slug);
+const live = birdList.filter((x) => birdContent[x.slug]);
+const li = live.findIndex((x) => x.slug === slug);
+const prev = live[(li - 1 + live.length) % live.length];
+const next = live[(li + 1) % live.length];
+const boccClass = "bio-status bio-status--" + st.bocc.toLowerCase();
+const num = (i: number) => String(i + 1).padStart(2, "0");
+const muscleNotes = Object.fromEntries(Object.entries(notes.body ?? {}).filter(([k]) => k === "pectoralis" || k === "supracoracoideus"));
+---
+
+<BaseLayout title={b.name + ": bird biology"} current="biology" description={"The biology of the " + b.name.toLowerCase() + " (" + b.sci + "): anatomy, evolution, feathers, feeding, song, migration, behaviour, habitat, development and reproduction, with interactive diagrams."}>
+  <article class="bio-page" data-bird={slug}>
+    <p class="bio-crumbs"><a href={withBase("/biology/")}>Biology</a> <span aria-hidden="true">›</span> {b.name}</p>
+    <header class="bio-hero">
+      <figure class="bio-hero-photo">
+        <img src={withBase(hero.src)} alt={hero.caption} width={hero.width} height={hero.height} decoding="async" fetchpriority="high" />
+        <figcaption>
+          Photo: <a href={hero.source} rel="noopener" target="_blank">{hero.artist}</a>, <a href={hero.licenceUrl || hero.source} rel="noopener license" target="_blank">{hero.licence}</a>, Wikimedia Commons
+        </figcaption>
+      </figure>
+      <div class="bio-hero-text">
+        <p class="kicker bio-kicker">Bird biology · {String(idx + 1)} of 28</p>
+        <h1>{b.name}</h1>
+        <p class="bio-sci"><em>{b.sci}</em> · {b.family} ({b.familyCommon}) · {b.order}</p>
+        <div class="bio-facts">
+          <p class="bio-facts-title">Quick facts</p>
+          <dl>
+            <div>
+              <dt>UK status</dt>
+              <dd><span class={boccClass}>{st.bocc} list</span> Birds of Conservation Concern 5 <Fragment set:html={statusCite} /></dd>
+            </div>
+            <div>
+              <dt>Global status</dt>
+              <dd><a class="bio-iucn" href={st.iucnUrl} rel="noopener" target="_blank">IUCN Red List: {st.iucn} <span aria-hidden="true">↗</span></a></dd>
+            </div>
+            {
+              facts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value} <Fragment set:html={f.cite} /></dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <nav class="bio-subnav" aria-label={b.name + " biology topics"} data-bio-subnav>
+      <div class="bio-subnav-track">
+        {sectionOrder.map((s) => <a class="bio-pill" href={"#" + s.id} data-pill={s.id}>{s.short}</a>)}
+        <a class="bio-pill bio-pill--quiet" href="#photos" data-pill="photos">Photos</a>
+        <a class="bio-pill bio-pill--quiet" href="#references" data-pill="references">Sources</a>
+      </div>
+    </nav>
+
+    <div class="bio-body">
+      <p class="lede bio-intro" set:html={intro} />
+
+      {
+        sectionOrder.map((s, i) => (
+          <section class="bio-sec" id={s.id} data-sec={s.id} aria-labelledby={s.id + "-h"}>
+            <p class="kicker bio-kicker">{num(i)} · {b.name}</p>
+            <h2 id={s.id + "-h"}>{s.label}</h2>
+            <hr class="bio-rule" />
+            {s.id !== "reproduction" && (sec[s.id] ?? []).slice(0, s.id === "anatomy" ? 2 : 99).map((p) => <p set:html={p} />)}
+            {s.id === "anatomy" && <BioDiagram kind="skeleton" uid="dia-skel" birdName={b.name} notes={notes.skeleton} />}
+            {s.id === "anatomy" && (sec.anatomy ?? []).slice(2).map((p) => <p set:html={p} />)}
+            {s.id === "anatomy" && <BioDiagram kind="body" mode="muscles" uid="dia-musc" birdName={b.name} notes={muscleNotes} />}
+            {s.id === "feathers" && <BioDiagram kind="feather" uid="dia-feat" birdName={b.name} notes={notes.feather} />}
+            {s.id === "feathers" && <BioDiagram kind="wing" uid="dia-wing" birdName={b.name} notes={notes.wing} />}
+            {s.id === "feeding" && <BioDiagram kind="digestive" uid="dia-dig" birdName={b.name} notes={notes.digestive} />}
+            {s.id === "communication" && <BioDiagram kind="respiratory" uid="dia-resp" birdName={b.name} notes={notes.respiratory} />}
+            {s.id === "reproduction" &&
+              repro.map((r) => (
+                <>
+                  <h3 class="bio-sub">{r.title}</h3>
+                  {r.paras.map((p) => <p set:html={p} />)}
+                  {r.title.startsWith("Egg") && <BioDiagram kind="body" mode="repro" uid="dia-repro" birdName={b.name} notes={notes.body} />}
+                </>
+              ))}
+          </section>
+        ))
+      }
+
+      <div id="photos" class="bio-sec">
+        <BioDeck photos={photos} name={b.name} />
+      </div>
+
+      <section id="references" class="bio-sec bio-refs" aria-labelledby="references-h">
+        <p class="kicker bio-kicker">Sources</p>
+        <h2 id="references-h">References</h2>
+        <hr class="bio-rule" />
+        <ol class="bio-ref-list">
+          {
+            refs.map((r) => (
+              <li id={"ref-" + r.n}>
+                {r.ref.full} <a href={r.ref.url} rel="noopener" target="_blank">{r.ref.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="bio-note">Species facts come from the pages and papers above; general anatomy in the diagrams is credited under each diagram. Photos: Wikimedia Commons, credited in the photo deck.</p>
+      </section>
+
+      <nav class="bio-prevnext" aria-label="More birds">
+        <a href={withBase("/biology/" + prev.slug + "/")}>‹ {prev.name}</a>
+        <a href={withBase("/biology/")}>All 28 birds</a>
+        <a href={withBase("/biology/" + next.slug + "/")}>{next.name} ›</a>
+      </nav>
+    </div>
+  </article>
+
+  <script>
+    import { initSubnav } from "../../components/biology/bio-subnav";
+    initSubnav();
+  </script>
+</BaseLayout>

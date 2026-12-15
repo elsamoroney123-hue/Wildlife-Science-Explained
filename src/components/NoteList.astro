@@ -1,7 +1,8 @@
 ---
 import { categories, categoryLabel, isCategoryId, type CategoryId } from "../data/categories";
 import { formatDate } from "../lib/dates";
-import { withBase } from "../lib/base";
+import { deckFor } from "../data/speciesDeck";
+import { withBase } from "../lib/url";
 
 interface Note {
   id: string;
@@ -40,7 +41,7 @@ const scopeCounts = { oxfordshire: 0, global: 0 };
 for (const note of notes) scopeCounts[note.data.scope ?? "oxfordshire"] += 1;
 ---
 
-<section class="note-browser" data-note-browser>
+<section class="note-browser" data-note-browser data-pagefind-ignore>
   <div class="cluster">
     <h2 id="notes-heading">{heading}</h2>
   </div>
@@ -78,11 +79,22 @@ for (const note of notes) scopeCounts[note.data.scope ?? "oxfordshire"] += 1;
   <div class="note-list">
     {
       notes.map((note) => (
-        <a class="note-card" data-cat={note.data.category} href={withBase(`/blog/${note.id}`)} data-note data-scope={note.data.scope ?? "oxfordshire"} data-categories={noteCategories(note).join(" ")}>
+        <a class="note-card" data-cat={note.data.category} href={`${withBase("/blog/" + note.id + "/")}`} data-note data-scope={note.data.scope ?? "oxfordshire"} data-categories={noteCategories(note).join(" ")}>
+          {deckFor(note.id)[0] && (
+            <img
+              class="note-card-photo"
+              src={withBase(deckFor(note.id)[0].src)}
+              alt={deckFor(note.id)[0].alt}
+              width={deckFor(note.id)[0].width}
+              height={deckFor(note.id)[0].height}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <p class="meta">
             <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
             {" · "}
-            {categoryLabel(note.data.category)}
+            <span class="cat-label" data-cat={note.data.category}>{categoryLabel(note.data.category)}</span>
             <span class={`scope-tag scope-tag--${note.data.scope ?? "oxfordshire"}`}>{scopeLabels[note.data.scope ?? "oxfordshire"]}</span>
           </p>
           <h3>{note.data.title}</h3>

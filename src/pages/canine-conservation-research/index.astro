@@ -1,0 +1,226 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RoverCard from "../../components/RoverCard.astro";
+import DogFigure from "../../components/dogs/DogFigure.astro";
+import "../../components/dogs/dogs.css";
+import { dogRefs, dogPhotos as ph } from "../../data/dogResearch";
+import { makeCiter } from "../../data/biology/cite";
+import { withBase } from "../../data/biology/birds";
+
+const c = makeCiter(dogRefs, "canine-conservation-research");
+const h = c.html;
+// Text is rendered here, top to bottom, so citation numbers run 1, 2, 3... in reading order.
+const T = {
+  lede: h("Dogs are helping conservationists find things people struggle to see: droppings from endangered whales, newts hidden underground, invasive mussels on boats and the trail of a poacher. This section explains the science behind it, where it started, how well it really works, how dogs and handlers are trained and kept safe, and how to get into this work in the UK."),
+  why: [
+    h("A dog's sense of smell starts with airflow. Using MRI scans of a dog's nose and computer models of the air moving through it, Craven and colleagues showed that when a dog sniffs, a special airflow pattern carries odour to the olfactory region at the back of the nose, where hundreds of millions of sensory neurons line rolled, scroll-like bones called turbinates [[craven2010]]. Each nostril also collects its own separate odour sample, which may let a dog compare the two sides and work out where a smell is coming from. Airflow in the human nose is very different [[craven2010]]."),
+    h("Dogs also have more working smell genes. Olfactory receptors are the proteins that odour molecules bind to. When Quignon and colleagues characterised about half of the dog's olfactory receptor genes, they predicted that only 18% were broken 'pseudogenes', compared with 63% in humans [[quignon2003]]. Popular figures put the number of scent receptors at around 6 million in people and upwards of 220 million [[addc2026]] or 300 million in dogs [[ptes]]. These are rough estimates, so treat them as a sense of scale rather than an exact count."),
+    h("How sensitive is that? In a test designed to be as natural as possible, with dogs searching boxes and their owners handling them, two dogs could detect the chemical amyl acetate at roughly 1 to 2 parts per trillion [[walker2006]]."),
+    h("Dogs even have a second smell system. Most odours are detected on the ethmoturbinates inside the nose, but the vomeronasal organ picks up chemical signals that trigger changes in behaviour or physiology [[jenkins2018]]. A dog's nose can also be dulled: inflammation, changes in blood flow and hydration, illness, high temperatures and poor fitness can all affect smell, which matters for working dogs [[jenkins2018]]."),
+  ],
+  history: [
+    h("New Zealand's Department of Conservation says New Zealand was the first country to use dogs for conservation, with Richard Henry pioneering the work in the 1890s [[doc]]. Henry trained his dog Lassie to sniff out kākāpō, the flightless parrots he moved to Resolution Island in Fiordland to give them a predator-free refuge [[teara]]. Sadly, stoats swam to the island in 1900 and killed the birds, but his idea of predator-free islands lives on: many native species now survive only on islands cleared of predators [[teara]]."),
+    h("Trained dog-handler teams have been used much more widely in New Zealand since the 1980s [[doc]]. Today DOC's Conservation Dogs Programme supports more than 120 certified dogs. Protected species dogs have played a major role in conserving kiwi, whio (blue duck), pāteke (brown teal), takahē and kākāpō, while pest dogs find stoats, rodents, plague skinks and Argentine ants [[doc]]. It takes around 18 months of daily training for a dog-handler team to be certified [[doc]]."),
+    h("In North America, the science of scat detection dogs grew out of Samuel Wasser's lab at the University of Washington. In 1997 his team was already extracting DNA and hormones from wildlife scat, and after hearing dog handlers describe their scent-training methods, Wasser started Conservation Canines [[uwcc]]. In their 2004 study in Alberta, Canada, dogs found grizzly and black bear scats across a 5,200 km² area. DNA from the scats showed the species and, for grizzlies, each bear's sex and identity, while hormones in the same scats gave clues to stress and breeding [[wasser2004]]. The programme often finds its dogs in rescue shelters, choosing energetic dogs that are obsessed with playing ball, because the ball is their reward [[uwcc]]."),
+  ],
+  scat: [
+    h("Scat (droppings) is a gold mine for researchers. It holds hormones, immune markers, toxins and DNA, and it can be collected without disturbing the animal, or even seeing it [[uworca]]."),
+    h("Conservation Canines dog Tucker worked from the bow of a research boat, sniffing the wind for floating scat from the endangered Southern Resident killer whales [[uworca]]. Hormone measurements from these samples supported the idea that the whales were short of their main prey, Chinook salmon [[ayres2012]]."),
+    h("For the Critically Endangered Cross River gorilla, dog-directed searches found more fresh faeces, with less bias, than human-only teams, which gave a more reliable genetic population estimate. The authors also found that bringing in US-based dog teams was too expensive to scale up, and recommended training teams in the countries where they work [[arandjelovic2015]]."),
+  ],
+  live: h("Some dogs find the animals themselves. In New Zealand, dogs locate kiwi so they can be health-checked or moved to start new populations [[doc]]. In the UK, a springer spaniel called Henry has found hedgehogs (see UK projects below)."),
+  plants: [
+    h("In a pasture trial with spotted knapweed, an invasive weed, three trained dogs were compared with human surveyors. The dogs were more accurate overall (81% against 59%) and much better at finding small, single plants (67% against 34%), although the humans made fewer false calls (100% precision against 94%) [[goodwin2010]]."),
+    h("In New Zealand, dogs can also be trained to find invasive weeds such as spartina, and the pathogen that causes kauri dieback disease [[doc]]."),
+  ],
+  invasive: [
+    h("Zebra and quagga mussels invade lakes and clog the pipes that supply water to towns and power plants. Working Dogs for Conservation reports that in its first test, dogs found 100% of the boats carrying mussels, while human inspectors found 75%, and that the dogs can even detect the mussels' microscopic larvae [[wd4c]]."),
+    h("On Guam, USDA Wildlife Services uses trained snake-detector dogs to check cargo, so that invasive brown treesnakes don't hitch a ride to other islands [[aphisbts]]."),
+    h("In Maryland, about 14,000 nutria (large invasive rodents) were removed from the Chesapeake Bay marshes. Dogs were trained to find nutria scat, which is easier to spot across a huge landscape than the animals themselves, and the US Fish & Wildlife Service said eradication would not have been possible without them [[fwsnutria]]."),
+  ],
+  crime: [
+    h("Dogs also work against poaching and trafficking. Big Life Foundation in Kenya runs a Tracker Dog Unit that follows the trail of poachers after an elephant or other animal is killed. Big Life says the dogs' presence also puts poachers off [[biglife]]."),
+    h("At Akagera National Park in Rwanda, the counter-poaching K-9 unit trains dogs to track both on and off the lead. Its biggest challenge has been illness caused by Trypanosoma parasites [[bantlin2021]]. Across Africa, handler-dog teams also search for ivory, pangolin scales, rhino horn, bushmeat, firearms and snares at roadblocks, ports and borders [[earnshaw2023]]."),
+  ],
+  uk: {
+    newt: h("Great crested newts are protected and spend much of the year hidden on land. In a 2023 study, a trained detection dog found every newt at distances of 0.25 to 2 metres, and could find newts buried under 200 mm of clay or sandy soil, although it was slower through sandy soil with no air vent [[glover2023]]. Co-author Louise Wilson founded Conservation K9 Consultancy and launched the first UK-based conservation dog section in 2010 [[addc2026]]."),
+    bats: h("Bats killed at wind turbines are hard to spot, so counts can miss them. In a blinded, randomised trial at wind-turbine sites, search dogs found 73% of bat carcasses (46 of 63) while people found 20% (12 of 60), and the dogs searched in less than a quarter of the time [[mathews2013]]."),
+    mink: h("In Norfolk, a Labrador called River was trained from 10 weeks old to find American mink for Waterlife Recovery East, a project removing mink to help endangered river wildlife. She found two mink on her first outing, and her reward is her favourite ball [[bbcmink]]. Mink are thought to be behind an almost 90% drop in UK water vole numbers between 1989 and 1998 [[bbcmink]]."),
+    marten: h("In a 2013 pine marten survey in southern Scotland, two surveyors worked with scat detection dogs. In Whitelee Forest, one dog reacted to two scats crushed into fresh tyre tracks. DNA later showed they came from two different martens, a male and a female, and the report's authors said a person would have been highly unlikely to spot them [[croose2014]]."),
+    hog: h("At Hartpury University, Dr Lucy Bearman-Brown worked with Louise Wilson and her rescue springer spaniel Henry to test whether a dog could find hedgehogs at night. Henry found significantly more hedgehogs than spotlight surveys and didn't miss a single hedgehog that thermal cameras found [[hartpury|ptes]]."),
+  },
+  accuracy: [
+    h("One classic test took place at 168 sites in Vermont, USA. Scat detection dogs, remote cameras and hair snares were compared for black bears, fishers and bobcats. The dogs had the highest detection rates for all three species. The chance of a dog detecting the species in one visit to a site where it lived was 0.87 for black bears, 0.84 for fishers and 0.27 for bobcats. Dogs cost more per survey, but they were so efficient that they were the most cost-effective method [[long2007]]."),
+    h("That number is called a detection probability: the chance of finding a species when it really is there. It matters because a survey that misses a species can wrongly suggest it has disappeared."),
+    h("The first dog trained on koala scats found 100% of scats when working off the lead. It was 19 times more efficient than standard scat surveys and found koala scats where human-only teams found none [[cristescu2015]]."),
+    h("The biggest review so far built a database of 1,220 publications, covering 2,464 cases since 1930. Dogs had worked in 62 countries on 408 animal, 42 plant, 26 fungus and 6 bacteria species, using 108 FCI-recognised breeds and 20 others. No breed was generally better than the rest, and detection dogs usually worked more effectively than other monitoring methods [[grimm2021]]."),
+    h("But dogs aren't magic. A 2024 critical review found that reported sensitivity (the share of targets found) ranged from 23.8% to 100%, and precision (the share of alerts that are correct) from 27% to 100%. Results depend on the target odour, training, the search method, the environment, the handler and the dog itself, and the authors call for more standard methods [[mckeague2024]]. That's why the bat study recommends testing each dog-handler team's accuracy at every site [[mathews2013]]."),
+  ],
+  training: [
+    h("Drive matters more than breed. Wasser's team chooses dogs with a strong focus on objects, a high play drive and a willingness to work for a reward [[wasser2004]]. A review of how conservation dogs are selected found that a good nose is essential but not enough: biological, psychological and social traits matter too, and no validated selection test had been published [[beebe2016]]."),
+    h("Training links the target scent with a reward. For the Scottish pine marten survey, handlers paired the smell of fresh pine marten scats of known origin, collected from den boxes and frozen, with praise and a game with a favourite toy. In the field, the dogs lingered on marten scent and looked at their owners, expecting their reward [[croose2014]]. Dogs also have to learn to ignore similar smells. River, the mink dog, practises picking out mink among other scents, such as stoat and squirrel [[bbcmink]]."),
+    h("Handlers can give the game away without meaning to. In one experiment, handlers of drug and explosive detection dogs were wrongly told that paper markers showed where target scent was hidden. There was no target scent anywhere, yet the teams made 225 incorrect alerts, and handlers reported more alerts at the marked spots. What the handlers believed affected the results [[lit2011]]."),
+    h("This is why good tests are blind: the handler doesn't know where the target is, and in a double-blind test nor does anyone watching. In McKeague and colleagues' review, 82% of the studies where blinding applied used it [[mckeague2024]]. The partnership matters too. Dogs working with an unfamiliar handler show more stress behaviours and search less well, if they search at all [[mckeague2024]]."),
+  ],
+  welfare: [
+    h("Detection surveys are non-invasive, so wildlife doesn't need to be caught or handled. But badly trained teams can be a threat to the wildlife they are looking for, which is why the UK guidelines set high standards [[addc2026]]."),
+    h("Heat, poor fitness and dehydration can all reduce a dog's sense of smell, as well as risking its health [[jenkins2018]]. UK good-practice guidelines say handlers should be first-aid trained, keep vaccinations and parasite treatments up to date (choosing ones that won't harm waterways), check for ticks, and keep dogs microchipped [[addc2026]]."),
+    h("Interviews with 14 organisations using conservation dogs in Africa found that a strong handler-dog bond, good handler training and respect for the tough environment were key to keeping dogs healthy, and called for more research on African canine trypanosomiasis [[earnshaw2023]]. At Akagera, setting up a small clinic and training handlers in basic veterinary care cut health risks and costs [[bantlin2021]]. Rest matters too: Big Life's dogs patrol daily except Sunday, their cleaning and rest day [[biglife]], and New Zealand's certified dogs keep training several times a week throughout their working lives [[doc]]."),
+  ],
+  career: {
+    intro: h("There's no single route in. The UK's first good-practice guidelines (2026) describe wildlife detection dogs as a survey tool still in its infancy here, but likely to grow fast. They stress that teams need individual training from specialist trainers with operational experience [[addc2026]]."),
+    steps: [
+      h("<strong>Know your ecology.</strong> Handlers need to understand the species and survey methods, not just dogs. New Zealand's certified handlers, for example, are skilled in wildlife management and pest control [[doc]]."),
+      h("<strong>Start with a foundation course.</strong> UK Rural Skills' Conservation Dog Handler Skills course covers canine welfare, handling, detection and basic search skills. It says clearly that it doesn't qualify you as a handler on its own, but it's a good starting point [[ukrs]]."),
+      h("<strong>Get accredited.</strong> Lantra's Conservation Detection Dog Handler Skills Card is delivered by approved training providers, has a minimum age of 16 and lasts 2 years before a refresher [[lantra]]."),
+      h("<strong>Learn the rules.</strong> Training a dog on a protected species involves licence applications reviewed by the relevant authorities, and the UK guidelines include advice for aspiring handlers [[addc2026]]."),
+      h("<strong>Read the research.</strong> The sources below are a great reading list, starting with the two big reviews [[grimm2021|mckeague2024]]."),
+    ],
+  },
+};
+const refs = c.list();
+const pills: [string, string][] = [
+  ["why", "Why dogs?"], ["history", "History"], ["targets", "What they find"], ["uk", "UK projects"],
+  ["accuracy", "How accurate?"], ["training", "Training"], ["welfare", "Welfare"], ["career", "Careers"],
+];
+---
+
+<BaseLayout title="Canine Conservation Research" current="dogs" marginTheme="dogs" description="How detection dogs help endangered species: the science of the dog's nose, history, what conservation dogs find, UK projects, accuracy, training, welfare and careers, with sources.">
+  <div class="dcr">
+    <RoverCard />
+
+    <header class="dcr-hero">
+      <p class="kicker dcr-kicker">Canine Conservation Research</p>
+      <h1>How dogs help save endangered species</h1>
+      <p class="dcr-lede" set:html={T.lede} />
+    </header>
+
+    <nav class="dcr-subnav" aria-label="Sections on this page" data-dcr-subnav>
+      <div class="dcr-subnav-track">
+        {pills.map(([id, label]) => <a class="dcr-pill" href={"#" + id} data-pill={id}>{label}</a>)}
+        <a class="dcr-pill dcr-pill--quiet" href="#sources" data-pill="sources">Sources</a>
+      </div>
+    </nav>
+
+    <div class="dcr-body">
+      <section class="dcr-sec" id="why" aria-labelledby="why-h">
+        <p class="kicker dcr-kicker">01 · The science</p>
+        <h2 id="why-h">Why dogs? Inside the nose</h2>
+        <hr class="dcr-rule" />
+        {T.why.slice(0, 2).map((p) => <p set:html={p} />)}
+        <DogFigure photo={ph.nose} tall />
+        {T.why.slice(2).map((p) => <p set:html={p} />)}
+      </section>
+
+      <section class="dcr-sec" id="history" aria-labelledby="history-h">
+        <p class="kicker dcr-kicker">02 · Where it started</p>
+        <h2 id="history-h">A short history</h2>
+        <hr class="dcr-rule" />
+        {T.history.map((p) => <p set:html={p} />)}
+      </section>
+
+      <section class="dcr-sec" id="targets" aria-labelledby="targets-h">
+        <p class="kicker dcr-kicker">03 · Targets</p>
+        <h2 id="targets-h">What the dogs find</h2>
+        <hr class="dcr-rule" />
+        <h3>Scat</h3>
+        {T.scat.map((p) => <p set:html={p} />)}
+        <h3>Live animals</h3>
+        <p set:html={T.live} />
+        <h3>Plants and plant diseases</h3>
+        {T.plants.map((p) => <p set:html={p} />)}
+        <DogFigure photo={ph.knapweed} />
+        <h3>Invasive species</h3>
+        <p set:html={T.invasive[0]} />
+        <div class="dcr-figpair">
+          <DogFigure photo={ph.frost4} />
+          <DogFigure photo={ph.frost7} />
+        </div>
+        {T.invasive.slice(1).map((p) => <p set:html={p} />)}
+        <div class="dcr-figpair">
+          <DogFigure photo={ph.bts} />
+          <DogFigure photo={ph.nutria} />
+        </div>
+        <h3>Wildlife crime</h3>
+        {T.crime.map((p) => <p set:html={p} />)}
+        <p>Read more: <a href={withBase("/blog/sunda-pangolin-trafficking-detection-dogs/")}>The Sunda pangolin and the dogs sniffing out wildlife crime</a>.</p>
+      </section>
+
+      <section class="dcr-sec" id="uk" aria-labelledby="uk-h">
+        <p class="kicker dcr-kicker">04 · Close to home</p>
+        <h2 id="uk-h">UK projects</h2>
+        <hr class="dcr-rule" />
+        <h3>Great crested newts</h3>
+        <p set:html={T.uk.newt} />
+        <h3>Bats at wind farms</h3>
+        <p set:html={T.uk.bats} />
+        <h3>American mink and water voles</h3>
+        <p set:html={T.uk.mink} />
+        <h3>Pine martens</h3>
+        <p set:html={T.uk.marten} />
+        <h3>Hedgehogs</h3>
+        <p set:html={T.uk.hog} />
+      </section>
+
+      <section class="dcr-sec" id="accuracy" aria-labelledby="accuracy-h">
+        <p class="kicker dcr-kicker">05 · The evidence</p>
+        <h2 id="accuracy-h">How accurate are they?</h2>
+        <hr class="dcr-rule" />
+        <ul class="dcr-stats" aria-label="Key results">
+          <li><strong>0.87</strong>chance a dog detects black bears in one visit (Vermont)</li>
+          <li><strong>73% vs 20%</strong>bat carcasses found by dogs vs people</li>
+          <li><strong>19×</strong>more efficient than standard koala scat surveys</li>
+          <li><strong>2,464</strong>detection dog cases reviewed worldwide</li>
+        </ul>
+        {T.accuracy.map((p) => <p set:html={p} />)}
+      </section>
+
+      <section class="dcr-sec" id="training" aria-labelledby="training-h">
+        <p class="kicker dcr-kicker">06 · Dogs and handlers</p>
+        <h2 id="training-h">Choosing and training the team</h2>
+        <hr class="dcr-rule" />
+        {T.training.slice(0, 2).map((p) => <p set:html={p} />)}
+        <DogFigure photo={ph.trainer} />
+        {T.training.slice(2).map((p) => <p set:html={p} />)}
+        <DogFigure photo={ph.cone} />
+      </section>
+
+      <section class="dcr-sec" id="welfare" aria-labelledby="welfare-h">
+        <p class="kicker dcr-kicker">07 · Looking after the dogs</p>
+        <h2 id="welfare-h">Welfare and field risks</h2>
+        <hr class="dcr-rule" />
+        {T.welfare.map((p) => <p set:html={p} />)}
+      </section>
+
+      <section class="dcr-sec" id="career" aria-labelledby="career-h">
+        <p class="kicker dcr-kicker">08 · Careers</p>
+        <h2 id="career-h">Getting into this work in the UK</h2>
+        <hr class="dcr-rule" />
+        <p set:html={T.career.intro} />
+        <ol class="dcr-steps">
+          {T.career.steps.map((s) => <li set:html={s} />)}
+        </ol>
+        <div class="dcr-callout"><p>Course prices change, so check the provider's own page for the current cost in £ before you book.</p></div>
+      </section>
+
+      <section class="dcr-sec dcr-refs" id="sources" aria-labelledby="sources-h">
+        <p class="kicker dcr-kicker">Sources</p>
+        <h2 id="sources-h">References</h2>
+        <hr class="dcr-rule" />
+        <ol>
+          {refs.map((r) => (
+            <li id={"ref-" + r.n}>
+              {r.ref.full} <a href={r.ref.url} rel="noopener" target="_blank">{r.ref.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+            </li>
+          ))}
+        </ol>
+        <p class="dcr-note">Photos are from Wikimedia Commons and are credited under each one. The margin illustration is original artwork made for this blog.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    import { initDogSubnav } from "../../components/dogs/dog-subnav";
+    initDogSubnav();
+  </script>
+</BaseLayout>

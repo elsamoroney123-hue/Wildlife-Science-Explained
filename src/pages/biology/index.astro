@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../components/biology/biology.css";
+import { birdList, birdPhotos, birdContent, withBase } from "../../data/biology/birds";
+import { refLibrary } from "../../data/biology/refs";
+import { makeCiter } from "../../data/biology/cite";
+
+const c = makeCiter(refLibrary, "index");
+const intro = [
+  "Birds are living dinosaurs: they descend from small feathered theropods, and while a few modern lineages, such as relatives of ducks and geese, were already around before the asteroid impact 66 million years ago, most of today's groups diversified rapidly after it [[clarke2005|prum2015]]. Everything on these pages builds on that history, from hollow bones to one-way breathing.",
+  "Pick a bird below and you will find the same ten topics on every page, so you can compare a 5 g goldcrest with a 9 kg mute swan. Each page has tap-to-explore diagrams: tap a bone, organ, air sac or feather part and it lights up pink with a short explanation, plus a note on how it works in that species.",
+];
+const topics: [string, string][] = [
+  ["Anatomy and physiology", "A skeleton fused and lightened for flight, with a deep keel anchoring huge flight muscles [[proctor1993|dumont2010]]."],
+  ["Evolution", "Where each family sits on the bird family tree worked out from whole genomes, and the fossils that date it [[jarvis2014|prum2015]]."],
+  ["Feathers and flight", "How barbs and hooked barbules zip a feather into a flight surface, and how moult replaces it [[prum2002|kiat2019]]."],
+  ["Feeding", "No teeth: a crop, a glandular stomach and a muscular gizzard do the work instead [[svihus2014]]."],
+  ["Communication", "Song comes from the syrinx, a voice box where the windpipe splits, and is often learned [[elemans2015|thorpe1958]]."],
+  ["Migration", "From swallows wintering in Africa to sedentary owls, using ringing data and magnetic compasses [[wiltschko1972]]."],
+  ["Behaviour", "Territory, flocks, caching and problem solving, especially in the crow family [[emery2004]]."],
+  ["Habitats", "Woodland, farmland, wetland, coast and towns, and how city life changes birds [[partecke2006]]."],
+  ["Development", "Helpless altricial chicks versus downy precocial chicks that walk within hours [[starck1998]]."],
+  ["Reproduction", "Mating systems, courtship, egg formation, nests, hatching and parental care, which vary widely between species [[ohioline|brennan2007]]."],
+];
+const introHtml = intro.map(c.html);
+const topicHtml = topics.map(([t, d]) => [t, c.html(d)]);
+const refs = c.list();
+const cards = birdList.map((b) => ({ ...b, photo: birdPhotos[b.slug]?.[0], live: !!birdContent[b.slug] }));
+---
+
+<BaseLayout title="Bird biology" current="biology" description="Bird biology explained: anatomy, evolution, feathers and flight, feeding, song, migration, behaviour, habitats, development and reproduction for 28 UK birds, with interactive diagrams.">
+  <section class="bio-index-hero">
+    <p class="kicker bio-kicker">Biology</p>
+    <h1>How birds work</h1>
+    {introHtml.map((p) => <p set:html={p} />)}
+  </section>
+
+  <section class="bio-index-sec" aria-labelledby="topics-h">
+    <p class="kicker bio-kicker">On every bird page</p>
+    <h2 id="topics-h">Ten topics in bird biology</h2>
+    <hr class="bio-rule" />
+    <ul class="bio-topics">
+      {topicHtml.map(([t, d]) => <li><strong>{t}</strong><span set:html={d} /></li>)}
+    </ul>
+  </section>
+
+  <section class="bio-index-sec" aria-labelledby="birds-h">
+    <p class="kicker bio-kicker">28 UK birds</p>
+    <h2 id="birds-h">Choose a bird</h2>
+    <hr class="bio-rule" />
+    <div class="bio-grid">
+      {
+        cards.filter((b) => b.live).map((b) => (
+          <a class="bio-card" href={withBase("/biology/" + b.slug + "/")}>
+            {b.photo && <img src={withBase(b.photo.src)} alt={b.photo.caption} width={b.photo.width} height={b.photo.height} loading="lazy" decoding="async" />}
+            <div class="bio-card-body">
+              <h3>{b.name}</h3>
+              <p class="bio-card-sci">{b.sci}</p>
+              <p class="bio-card-fam">{b.family}</p>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <p class="bio-index-credits">Card photos are from Wikimedia Commons; each photographer and licence is credited on that bird's page.</p>
+  </section>
+
+  <section class="bio-index-sec bio-refs" aria-labelledby="ir-h">
+    <h2 id="ir-h">References</h2>
+    <hr class="bio-rule" />
+    <ol class="bio-ref-list">
+      {refs.map((r) => <li id={"ref-" + r.n}>{r.ref.full} <a href={r.ref.url} rel="noopener" target="_blank">{r.ref.url.replace(/^https?:\/\//, "")}</a></li>)}
+    </ol>
+  </section>
+</BaseLayout>

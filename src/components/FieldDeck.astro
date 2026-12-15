@@ -1,5 +1,6 @@
 ---
 import type { DeckPhoto } from "../data/speciesDeck";
+import { withBase } from "../lib/url";
 
 interface Props {
   photos: DeckPhoto[];
@@ -14,13 +15,13 @@ const first = photos[0];
 
 {
   first && (
-    <section class={`deck deck--${placement}`} data-deck data-photos={JSON.stringify(photos)} aria-label="Field photo deck">
+    <section class={`deck deck--${placement}`} data-deck data-photos={JSON.stringify(photos.map((p) => ({ ...p, src: withBase(p.src) })))} aria-label="Field photo deck">
       <span class="deck-tape" aria-hidden="true" />
       <p class="deck-kicker">Field photo deck</p>
       <figure class="deck-frame">
         <div class="deck-stage">
           <button class="deck-photo" type="button" data-open aria-label={`Expand photo: ${first.caption}`}>
-            <img data-main src={first.src} alt={first.alt} width={first.width} height={first.height} decoding="async" />
+            <img data-main src={withBase(first.src)} alt={first.alt} width={first.width} height={first.height} decoding="async" />
           </button>
           <button class="deck-nav deck-prev" type="button" data-prev aria-label="Previous photo">‹</button>
           <button class="deck-nav deck-next" type="button" data-next aria-label="Next photo">›</button>
@@ -38,7 +39,7 @@ const first = photos[0];
       <div class="deck-thumbs" role="group" aria-label="Choose a photo">
         {photos.map((p, i) => (
           <button class="deck-thumb" type="button" data-thumb={i} aria-pressed={i === 0 ? "true" : "false"} aria-label={`Photo ${i + 1}: ${p.caption}`}>
-            <img src={p.src} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
+            <img src={withBase(p.src)} alt="" width={p.width} height={p.height} loading="lazy" decoding="async" />
           </button>
         ))}
       </div>
@@ -56,6 +57,14 @@ const first = photos[0];
               <span class="deck-id-src" data-id-src>{first.id.status?.source}</span>
             </dd>
           </div>
+          <div data-id-iucn-row hidden={!first.id.iucn}>
+            <dt>Red List</dt>
+            <dd>
+              <a class="deck-id-iucn" data-id-iucn href={first.id.iucn?.url ?? "#"} rel="noopener" target="_blank">
+                <span data-id-iucn-label>{first.id.iucn?.verified === false ? "Search the IUCN Red List" : "View on IUCN Red List"}</span> <span aria-hidden="true">↗</span>
+              </a>
+            </dd>
+          </div>
           <div>
             <dt>Where to spot</dt>
             <dd data-id-where>{first.id.where}</dd>
@@ -69,7 +78,7 @@ const first = photos[0];
       <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
         <button class="lightbox-close" type="button" data-close aria-label="Close photo viewer">×</button>
         <figure>
-          <img data-lb-img src={first.src} alt={first.alt} />
+          <img data-lb-img src={withBase(first.src)} alt={first.alt} />
           <figcaption>
             <strong data-lb-caption>{first.caption}</strong>
             <span data-lb-credit />

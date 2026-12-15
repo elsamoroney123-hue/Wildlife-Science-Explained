@@ -1,0 +1,132 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { withBase } from "../../lib/url";
+
+const bundle = withBase("/pagefind/");
+---
+
+<BaseLayout
+  title="Search"
+  current="search"
+  description="Search every note, Biology page, the Canine Conservation Research section, daily news and the research library on Wildlife Science Explained."
+  searchable={false}
+>
+  <p class="kicker">Search</p>
+  <h1>Search the blog</h1>
+  <p class="lede">Search all notes, Biology pages, Canine Conservation Research, daily news and the research library.</p>
+
+  <div class="site-search" data-site-search data-bundle={bundle}>
+    <form class="site-search-form" role="search" data-search-form>
+      <label class="site-search-label" for="site-search-input">Search for a species, place or topic</label>
+      <div class="site-search-row">
+        <input
+          class="search-input site-search-input"
+          id="site-search-input"
+          name="q"
+          type="search"
+          placeholder="e.g. lapwing, otters, detection dogs"
+          autocomplete="off"
+          data-search-input
+        />
+        <button class="button site-search-button" type="submit">Search</button>
+      </div>
+    </form>
+    <p class="site-search-status" role="status" aria-live="polite" data-search-status></p>
+    <ol class="site-search-results" data-search-results></ol>
+    <noscript><p class="empty-note">Search needs JavaScript. You can still browse <a href={withBase("/blog/")}>all notes</a> and use the topic filters.</p></noscript>
+  </div>
+</BaseLayout>
+
+<script>
+  type PagefindResultData = {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  };
+  type Pagefind = {
+    init?: () => Promise<void>;
+    search: (q: string) => Promise<{ results: { data: () => Promise<PagefindResultData> }[] }>;
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-site-search]");
+  if (root) {
+    const bundle = root.dataset.bundle ?? "/pagefind/";
+    const form = root.querySelector<HTMLFormElement>("[data-search-form]")!;
+    const input = root.querySelector<HTMLInputElement>("[data-search-input]")!;
+    const status = root.querySelector<HTMLElement>("[data-search-status]")!;
+    const list = root.querySelector<HTMLOListElement>("[data-search-results]")!;
+    let pagefind: Promise<Pagefind> | null = null;
+    let latest = 0;
+
+    const load = () => {
+      if (!pagefind) {
+        pagefind = import(/* @vite-ignore */ bundle + "pagefind.js").then(async (pf: Pagefind) => {
+          await pf.init?.();
+          return pf;
+        });
+      }
+      return pagefind;
+    };
+
+    const run = async (q: string) => {
+      const id = ++latest;
+      list.replaceChildren();
+      if (!q.trim()) {
+        status.textContent = "";
+        return;
+      }
+      status.textContent = "Searching…";
+      try {
+        const pf = await load();
+        const search = await pf.search(q);
+        const items = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
+        if (id !== latest) return;
+        const n = search.results.length;
+        status.textContent = n === 0 ? `No results for "${q}". Try a different word.` : `${n} result${n === 1 ? "" : "s"} for "${q}"${n > 30 ? ", showing the first 30" : ""}`;
+        for (const item of items) {
+          const li = document.createElement("li");
+          li.className = "site-search-result";
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.className = "site-search-title";
+          a.textContent = item.meta.title ?? item.url;
+          const p = document.createElement("p");
+          p.className = "site-search-excerpt";
+          p.innerHTML = item.excerpt;
+          li.append(a, p);
+          list.append(li);
+        }
+      } catch {
+        if (id === latest) status.textContent = "Search is not available right now. Please try again later.";
+      }
+    };
+
+    const sync = (q: string) => {
+      const url = new URL(window.location.href);
+      if (q) url.searchParams.set("q", q);
+      else url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+    };
+
+    let timer = 0;
+    input.addEventListener("input", () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        sync(input.value);
+        void run(input.value);
+      }, 180);
+    });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sync(input.value);
+      void run(input.value);
+    });
+
+    const initial = new URL(window.location.href).searchParams.get("q") ?? "";
+    if (initial) {
+      input.value = initial;
+      void run(initial);
+    }
+    input.focus({ preventScroll: true });
+  }
+</script>

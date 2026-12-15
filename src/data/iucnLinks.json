@@ -1,0 +1,298 @@
+{
+ "Milvus milvus": {
+  "url": "https://www.iucnredlist.org/species/22695072/181651010",
+  "verified": true
+ },
+ "Petroica traversi": {
+  "url": "https://www.iucnredlist.org/species/22704831/209015125",
+  "verified": true
+ },
+ "Odontodactylus scyllarus": {
+  "url": "https://www.iucnredlist.org/search?query=Odontodactylus%20scyllarus",
+  "verified": false
+ },
+ "Parus major": {
+  "url": "https://www.iucnredlist.org/species/22735990/87431138",
+  "verified": true
+ },
+ "Cyanistes caeruleus": {
+  "url": "https://www.iucnredlist.org/species/103761667/200218007",
+  "verified": true
+ },
+ "Vanellus vanellus": {
+  "url": "https://www.iucnredlist.org/species/22693949/205921412",
+  "verified": true
+ },
+ "Pluvialis apricaria": {
+  "url": "https://www.iucnredlist.org/species/22693727/86551440",
+  "verified": true
+ },
+ "Mareca penelope": {
+  "url": "https://www.iucnredlist.org/species/22680157/111892532",
+  "verified": true
+ },
+ "Alcedo atthis": {
+  "url": "https://www.iucnredlist.org/species/22683027/264589271",
+  "verified": true
+ },
+ "Tyto alba": {
+  "url": "https://www.iucnredlist.org/species/22688504/155542941",
+  "verified": true
+ },
+ "Sturnus vulgaris": {
+  "url": "https://www.iucnredlist.org/species/22710886/137493608",
+  "verified": true
+ },
+ "Quercus robur": {
+  "url": "https://www.iucnredlist.org/species/63532/3126467",
+  "verified": true
+ },
+ "Orchis simia": {
+  "url": "https://www.iucnredlist.org/species/175980/209155997",
+  "verified": true
+ },
+ "Fritillaria meleagris": {
+  "url": "https://www.iucnredlist.org/search?query=Fritillaria%20meleagris",
+  "verified": false
+ },
+ "Muscardinus avellanarius": {
+  "url": "https://www.iucnredlist.org/species/13992/197519168",
+  "verified": true
+ },
+ "Rhizophora mangle": {
+  "url": "https://www.iucnredlist.org/species/178851/69024847",
+  "verified": true
+ },
+ "Zostera marina": {
+  "url": "https://www.iucnredlist.org/species/153538/4516675",
+  "verified": true
+ },
+ "Macrocystis pyrifera": {
+  "url": "https://www.iucnredlist.org/search?query=Macrocystis%20pyrifera",
+  "verified": false
+ },
+ "Arvicola amphibius": {
+  "url": "https://www.iucnredlist.org/species/2149/197271401",
+  "verified": true
+ },
+ "Lutra lutra": {
+  "url": "https://www.iucnredlist.org/species/12419/218069689",
+  "verified": true
+ },
+ "Erinaceus europaeus": {
+  "url": "https://www.iucnredlist.org/species/29650/213411773",
+  "verified": true
+ },
+ "Meles meles": {
+  "url": "https://www.iucnredlist.org/species/29673/45203002",
+  "verified": true
+ },
+ "Panthera uncia": {
+  "url": "https://www.iucnredlist.org/species/22732/300410481",
+  "verified": true
+ },
+ "Manis javanica": {
+  "url": "https://www.iucnredlist.org/species/12763/123584856",
+  "verified": true
+ },
+ "Lycaon pictus": {
+  "url": "https://www.iucnredlist.org/species/12436/221299510",
+  "verified": true
+ },
+ "Myrmecophaga tridactyla": {
+  "url": "https://www.iucnredlist.org/species/14224/210444314",
+  "verified": true
+ },
+ "Mustela nigripes": {
+  "url": "https://www.iucnredlist.org/species/14020/45200314",
+  "verified": true
+ },
+ "Hyacinthoides non-scripta": {
+  "url": "https://www.iucnredlist.org/search?query=Hyacinthoides%20non-scripta",
+  "verified": false
+ },
+ "Ophrys apifera": {
+  "url": "https://www.iucnredlist.org/species/176031/7178911",
+  "verified": true
+ },
+ "Taxus baccata": {
+  "url": "https://www.iucnredlist.org/species/42546/2986660",
+  "verified": true
+ },
+ "Allium ursinum": {
+  "url": "https://www.iucnredlist.org/species/172110/209147368",
+  "verified": true
+ },
+ "Dionaea muscipula": {
+  "url": "https://www.iucnredlist.org/species/39636/10253384",
+  "verified": true
+ },
+ "Sequoia sempervirens": {
+  "url": "https://www.iucnredlist.org/species/34051/2841558",
+  "verified": true
+ },
+ "Adansonia digitata and A. grandidieri": {
+  "url": "https://www.iucnredlist.org/species/30388/64007143",
+  "verified": true
+ },
+ "Amorphophallus titanum": {
+  "url": "https://www.iucnredlist.org/species/118042834/118043213",
+  "verified": true
+ },
+ "Welwitschia mirabilis": {
+  "url": "https://www.iucnredlist.org/search?query=Welwitschia%20mirabilis",
+  "verified": false
+ },
+ "Lucanus cervus": {
+  "url": "https://www.iucnredlist.org/species/157554/44186100",
+  "verified": true
+ },
+ "Apatura iris": {
+  "url": "https://www.iucnredlist.org/search?query=Apatura%20iris",
+  "verified": false
+ },
+ "Thecla betulae": {
+  "url": "https://www.iucnredlist.org/species/174468/53713977",
+  "verified": true
+ },
+ "Bombus terrestris": {
+  "url": "https://www.iucnredlist.org/species/221880141/221880274",
+  "verified": true
+ },
+ "Anax imperator": {
+  "url": "https://www.iucnredlist.org/species/59812/72311295",
+  "verified": true
+ },
+ "Danaus plexippus": {
+  "url": "https://www.iucnredlist.org/species/159971/806727",
+  "verified": true
+ },
+ "Hymenopus coronatus": {
+  "url": "https://www.iucnredlist.org/search?query=Hymenopus%20coronatus",
+  "verified": false
+ },
+ "Brachinus crepitans": {
+  "url": "https://www.iucnredlist.org/search?query=Brachinus%20crepitans",
+  "verified": false
+ },
+ "Deinacrida heteracantha": {
+  "url": "https://www.iucnredlist.org/species/6305/12602299",
+  "verified": true
+ },
+ "Triturus cristatus": {
+  "url": "https://www.iucnredlist.org/species/22212/89706893",
+  "verified": true
+ },
+ "Bufo bufo": {
+  "url": "https://www.iucnredlist.org/species/88316072/200188858",
+  "verified": true
+ },
+ "Natrix helvetica": {
+  "url": "https://www.iucnredlist.org/species/165594257/165594282",
+  "verified": true
+ },
+ "Anguis fragilis": {
+  "url": "https://www.iucnredlist.org/species/47113126/744263",
+  "verified": true
+ },
+ "Rana temporaria": {
+  "url": "https://www.iucnredlist.org/species/58734/11834246",
+  "verified": true
+ },
+ "Ambystoma mexicanum": {
+  "url": "https://www.iucnredlist.org/species/1095/53947343",
+  "verified": true
+ },
+ "Varanus komodoensis": {
+  "url": "https://www.iucnredlist.org/species/22884/123633058",
+  "verified": true
+ },
+ "Sphenodon punctatus": {
+  "url": "https://www.iucnredlist.org/species/131735762/120191347",
+  "verified": true
+ },
+ "Phyllobates terribilis": {
+  "url": "https://www.iucnredlist.org/species/55264/85887889",
+  "verified": true
+ },
+ "Gavialis gangeticus": {
+  "url": "https://www.iucnredlist.org/species/8966/149227430",
+  "verified": true
+ },
+ "Anguilla anguilla": {
+  "url": "https://www.iucnredlist.org/species/60344/152845178",
+  "verified": true
+ },
+ "Esox lucius": {
+  "url": "https://www.iucnredlist.org/species/135631/133427422",
+  "verified": true
+ },
+ "Salmo trutta": {
+  "url": "https://www.iucnredlist.org/species/19861/58301467",
+  "verified": true
+ },
+ "Cottus gobio": {
+  "url": "https://www.iucnredlist.org/species/5445/97802083",
+  "verified": true
+ },
+ "Barbus barbus": {
+  "url": "https://www.iucnredlist.org/species/2561/9454585",
+  "verified": true
+ },
+ "Latimeria chalumnae": {
+  "url": "https://www.iucnredlist.org/species/11375/3274618",
+  "verified": true
+ },
+ "Toxotes jaculatrix": {
+  "url": "https://www.iucnredlist.org/species/196451/2458352",
+  "verified": true
+ },
+ "Periophthalmus barbarus": {
+  "url": "https://www.iucnredlist.org/species/182285/21913503",
+  "verified": true
+ },
+ "Electrophorus electricus / E. voltai": {
+  "url": "https://www.iucnredlist.org/species/167700/6369863",
+  "verified": true
+ },
+ "Pangasianodon gigas": {
+  "url": "https://www.iucnredlist.org/species/15944/5324699",
+  "verified": true
+ },
+ "Cetorhinus maximus": {
+  "url": "https://www.iucnredlist.org/species/4292/194720078",
+  "verified": true
+ },
+ "Megaptera novaeangliae": {
+  "url": "https://www.iucnredlist.org/species/13006/50362794",
+  "verified": true
+ },
+ "Phocoena sinus": {
+  "url": "https://www.iucnredlist.org/species/17028/214541137",
+  "verified": true
+ },
+ "Chelonia mydas": {
+  "url": "https://www.iucnredlist.org/species/4615/285108125",
+  "verified": true
+ },
+ "Thaumoctopus mimicus": {
+  "url": "https://www.iucnredlist.org/species/87585522/87585525",
+  "verified": true
+ },
+ "Enhydra lutris": {
+  "url": "https://www.iucnredlist.org/species/7750/219377647",
+  "verified": true
+ },
+ "Nautilus pompilius": {
+  "url": "https://www.iucnredlist.org/species/162636/933767",
+  "verified": true
+ },
+ "Enteroctopus dofleini": {
+  "url": "https://www.iucnredlist.org/species/162958/958049",
+  "verified": true
+ },
+ "Strigops habroptilus": {
+  "url": "https://www.iucnredlist.org/species/22685245/129751169",
+  "verified": true
+ }
+}
