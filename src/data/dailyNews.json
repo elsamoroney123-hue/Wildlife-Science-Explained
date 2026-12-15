@@ -1,5 +1,44 @@
 [
   {
+    "id": "klinse-za-caribou-maternity-pen-2026-12-15",
+    "date": "2026-12-15",
+    "category": "mammals",
+    "species": "Caribou (Rangifer tarandus), Klinse-Za herd",
+    "headline": "Endangered caribou calves born in a protective pen are almost four times more likely to survive their first year",
+    "summary": "In north-eastern British Columbia, West Moberly First Nations and Saulteau First Nations run a maternity pen where pregnant cows from the endangered Klinse-Za caribou herd give birth, looked after by Indigenous Guardians until mothers and calves are released together in summer. Researchers followed 66 adult cows and 192 calves from 2014 to 2023. Only 11% of calves born in the pen died within a year, compared with 40% of wild-born calves, most of which were killed by predators. Extra food in the pen made no obvious difference, as 92% of cows were already pregnant, so the pen's real value is protecting newborn calves through their first vulnerable weeks.",
+    "why": "Alongside the wider recovery work led by the two Nations, the herd has grown more than fivefold, but a pen can only hold so many animals, so the researchers say it works best combined with other recovery tools.",
+    "links": [
+      { "kind": "paper", "label": "McNay et al. (2026), Ecology and Evolution", "url": "https://doi.org/10.1002/ece3.74706" },
+      { "kind": "news", "label": "UBC Okanagan News, 14 Dec 2026", "url": "https://news.ok.ubc.ca/2026/12/14/maternity-pen-helps-endangered-caribou-calves-survive-their-first-year/" }
+    ]
+  },
+  {
+    "id": "erect-crested-penguin-survey-2026-12-15",
+    "date": "2026-12-15",
+    "category": "birds",
+    "species": "Erect-crested penguin (Eudyptes sclateri)",
+    "headline": "The first count of the world's least-known penguin in nearly 30 years finds one population stable and the other crashing",
+    "summary": "Erect-crested penguins breed only on New Zealand's remote, uninhabited Bounty and Antipodes Islands, and are listed as Endangered on the IUCN Red List. A team from the Tawaki Project and New Zealand's Department of Conservation counted them with ground surveys and drones, even flying drones down into sea caves where some of the birds nest. The crowded Bounty Islands population of about 28,000 pairs has stayed stable since the last count three decades ago. But on the Antipodes, historically the species' stronghold, the population of about 29,000 pairs has fallen by around 43% since 1995, and the researchers think climate change and its knock-on effects are largely to blame.",
+    "why": "With its two populations heading in opposite directions, the study shows how hard it is to judge this penguin's true threat status, and the team says its funding runs out after this summer's expedition.",
+    "links": [
+      { "kind": "paper", "label": "Mattern et al. (2026), PLOS ONE", "url": "https://doi.org/10.1371/journal.pone.0359075" },
+      { "kind": "news", "label": "Mongabay, 14 Dec 2026", "url": "https://news.mongabay.com/2026/12/survey-of-worlds-least-known-penguin-finds-boom-and-bust-in-the-sub-antarctic-pacific/" }
+    ]
+  },
+  {
+    "id": "blind-mole-rat-head-drumming-2026-12-15",
+    "date": "2026-12-15",
+    "category": "mammals",
+    "species": "Blind mole rat",
+    "headline": "Solitary blind mole rats aim their head-drumming at intruders, and each one has its own signature beat",
+    "summary": "Blind mole rats live alone in tunnels they dig themselves and send messages by drumming their heads against the tunnel walls, creating vibrations in the soil. Researchers from the Weizmann Institute of Science and Tel Aviv University buried a mesh cage in an outdoor setup surrounded by more than 30 sensitive vibration recorders, then let a second mole rat approach without the two touching. The vibrations were strongest in the direction of the intruder, and drumming nearly doubled, from about 3.5 to 6.5 bursts a minute, when the visitor was of the opposite sex. An AI analysis of thousands of drums could also tell individual mole rats apart by the timing, rhythm and shape of their beats.",
+    "why": "It shows that ground vibrations can carry targeted, individual information rather than just a general announcement, even in an animal that lives almost its whole life alone in the dark. Whether mole rats actually recognise each other from these beats is still unknown.",
+    "links": [
+      { "kind": "paper", "label": "Hamade et al. (2026), Current Biology", "url": "https://doi.org/10.1016/j.cub.2026.10.081" },
+      { "kind": "news", "label": "Phys.org (Weizmann Institute of Science), 14 Dec 2026", "url": "https://phys.org/news/2026-12-mole-rats-tunnel-walls-personalized.html" }
+    ]
+  },
+  {
     "id": "zanzibar-tree-hyrax-2026-12-11",
     "date": "2026-12-11",
     "category": "mammals",
