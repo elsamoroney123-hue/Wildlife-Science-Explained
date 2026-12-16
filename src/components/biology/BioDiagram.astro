@@ -2,6 +2,7 @@
 /**
  * One interactive diagram (Biology section). Original SVG art + clickable parts + info box + part buttons.
  * Works with mouse, touch and keyboard; behaviour lives in ./bio-diagram.ts.
+ * When WebGL is available the drawing is shown as a turnable 3D model (./bio-3d.ts), loaded when it scrolls near.
  */
 import { diagrams, type DiagramKey } from "../../data/biology/diagrams";
 import { refLibrary } from "../../data/biology/refs";
@@ -52,7 +53,13 @@ const groupLabel = heading + ": parts";
     <p class="bio-diagram-hint">{def.hint}</p>
   </div>
   <div class="bio-diagram-body">
-    <div class="bio-diagram-art" set:html={art} />
+    <div class="bio-diagram-stage">
+      <div class="bio-diagram-art" set:html={art} />
+      <div class="bio-3d-ui" hidden>
+        <span class="bio-3d-hint" aria-hidden="true">↔ Drag or swipe sideways to turn it all the way round</span>
+        <button class="bio-3d-reset" type="button" data-3d-reset>↺ Reset view</button>
+      </div>
+    </div>
     <div class="bio-diagram-side">
       <div class="bio-info" aria-live="polite">
         <p class="bio-info-label" data-info-label>{first.label}</p>

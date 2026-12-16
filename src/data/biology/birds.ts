@@ -32,7 +32,7 @@ export const birdList: BirdSummary[] = [
   { slug: "barn-owl", name: "Barn owl", sci: "Tyto alba", family: "Tytonidae (barn owls)", group: "Owls" },
   { slug: "tawny-owl", name: "Tawny owl", sci: "Strix aluco", family: "Strigidae (typical owls)", group: "Owls" },
   { slug: "great-spotted-woodpecker", name: "Great spotted woodpecker", sci: "Dendrocopos major", family: "Picidae (woodpeckers)", group: "Woodland birds" },
-  { slug: "kingfisher", name: "Kingfisher", sci: "Alcedo atthis", family: "Alcedinidae (kingfishers)", group: "Freshwater birds" },
+  { slug: "kingfisher", name: "Common kingfisher", sci: "Alcedo atthis", family: "Alcedinidae (kingfishers)", group: "Freshwater birds" },
   { slug: "grey-heron", name: "Grey heron", sci: "Ardea cinerea", family: "Ardeidae (herons)", group: "Freshwater birds" },
   { slug: "mute-swan", name: "Mute swan", sci: "Cygnus olor", family: "Anatidae (ducks, geese and swans)", group: "Waterfowl" },
   { slug: "mallard", name: "Mallard", sci: "Anas platyrhynchos", family: "Anatidae (ducks, geese and swans)", group: "Waterfowl" },

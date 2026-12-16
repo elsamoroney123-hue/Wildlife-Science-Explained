@@ -5,6 +5,10 @@
 export const rover = {
   profileUrl: "https://www.rover.com/sit/elsam43168",
   promoCode: "",
+  /** Owner-facing offer from Rover (profile link: £15 off a new customer's first booking). Empty = hidden. */
+  offer: "Use my profile link to get £15 off your first Rover booking.",
+  offerTerms: "New customers; Rover's terms apply.",
+  location: "Based in Oxfordshire.",
 };
 
 /** Dog-related posts (conservation detection dogs) that show the card near the end. Max one card per page. */

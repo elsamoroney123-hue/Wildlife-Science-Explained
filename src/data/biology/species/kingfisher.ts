@@ -1,7 +1,7 @@
 import type { BirdContent } from "../types";
 import * as C from "../common";
 
-const name = "Kingfisher";
+const name = "Common kingfisher";
 const b: BirdContent = {
   slug: "kingfisher", name, sci: "Alcedo atthis", family: "Alcedinidae", familyCommon: "kingfishers", order: "Coraciiformes",
   intro: "Despite its brilliant plumage, the kingfisher can be hard to spot on a waterside branch; you usually hear its piping call first [[bto-kingfisher]]. It hunts fish by plunging from a perch [[rspb-kingfisher]].",

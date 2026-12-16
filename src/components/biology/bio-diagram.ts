@@ -1,4 +1,4 @@
-/** Behaviour for the Biology diagrams: select parts, egg formation, two-breath airflow. */
+/** Behaviour for the Biology diagrams: select parts, egg formation, two-breath airflow, and loading the 3D models. */
 interface Part { id: string; label: string; info: string; group: string; sex?: "f" | "m" }
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -205,6 +205,28 @@ function setup(fig: HTMLElement) {
   }
 }
 
+/** Load the 3D version of each diagram when it comes near the screen (keeps the page light until then). */
+function setup3d(figs: HTMLElement[]) {
+  if (!figs.length || !("IntersectionObserver" in window)) return;
+  const probe = document.createElement("canvas");
+  if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return; // flat drawings stay
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        import("./bio-3d")
+          .then((m) => m.init3d(en.target as HTMLElement))
+          .catch((err) => console.warn("3D diagram unavailable", err));
+      });
+    },
+    { rootMargin: "400px 0px" },
+  );
+  figs.forEach((f) => io.observe(f));
+}
+
 export function initBioDiagrams() {
-  document.querySelectorAll<HTMLElement>("[data-bio-diagram]").forEach(setup);
+  const figs = Array.from(document.querySelectorAll<HTMLElement>("[data-bio-diagram]"));
+  figs.forEach(setup);
+  setup3d(figs);
 }
