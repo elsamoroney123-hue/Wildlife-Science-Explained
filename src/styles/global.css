@@ -3933,6 +3933,9 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .site-nav a[aria-current="page"]:hover { background: #f0e7d5 !important; }
 .site-nav a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }
 
+/* ==== v17 (Elsa, 16 Dec 2026, 3:33pm "Don't make the tabs go black just make it a slightly darker shade of the colour"):
+   active tab only: outline #7d5536 (a slightly darker Dirt #a1704b) and bold text #6b3816 (a slightly darker Deep Earth #8a4a1f),
+   still 2.5px, on the cream #e6d7b9 fill. The black v16d values were #1a1a12. Backup: /workspace/drafts/khaki-earth/v17-darker-selected-tab/global-before-v17.css ==== */
 /* ==== v16d (Elsa, 15 Dec 2026, 4:47pm "Black outline and black letters", "Just for the selected tab"):
    active tab only: black #1a1a12 2.5px outline + bold black #1a1a12 text on the cream #e6d7b9 fill.
    Other tabs unchanged. Focus ring: 3px white with 2px offset (distinct from the black outline).
@@ -3943,8 +3946,8 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"],
 .site-nav a[aria-current="page"]:hover {
   border-width: 2.5px !important;
-  border-color: #1a1a12 !important;
-  color: #1a1a12 !important;
+  border-color: #7d5536 !important;
+  color: #6b3816 !important;
   font-weight: 800;
 }
 .site-nav a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }

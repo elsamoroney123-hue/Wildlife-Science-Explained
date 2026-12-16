@@ -9,6 +9,11 @@
  *
  * Turning: drag with a mouse, or swipe sideways with a finger (the canvas uses touch-action: pan-y, so an up/down
  * swipe still scrolls the page). Arrow keys turn it too. A short tap or click selects a part as before.
+ *
+ * Zooming (Dec 2026): pinch with two fingers, press the Zoom in / Zoom out buttons, press + / - on the keyboard, or
+ * hold Ctrl (or Cmd) and scroll the wheel over the diagram (plain scrolling is left alone so the page still scrolls).
+ * Zoom runs from ZOOM_MIN to ZOOM_MAX and "Reset view" puts the zoom back to 1 as well as the angle. When zoomed in,
+ * two fingers (or Shift + drag with a mouse) slide the view around.
  */
 import {
   AmbientLight, BackSide, BufferAttribute, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color, DirectionalLight,
@@ -642,7 +647,7 @@ export function init3d(fig: HTMLElement): boolean {
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
   const title = fig.querySelector("h3")?.textContent || "diagram";
-  canvas.setAttribute("aria-label", "3D model: " + title + ". Drag or swipe sideways to turn it all the way round, or use the arrow keys. Press R to reset.");
+  canvas.setAttribute("aria-label", "3D model: " + title + ". Drag or swipe sideways to turn it all the way round, or use the arrow keys. Pinch, or press plus and minus, to zoom. Press R to reset.");
   art.insertBefore(canvas, art.firstChild);
   const resize = () => {
     const w = art.clientWidth, h = svg.getBoundingClientRect().height || art.clientHeight;
@@ -655,7 +660,14 @@ export function init3d(fig: HTMLElement): boolean {
   };
 
   let yaw = 0, pitch = 0, vel = 0;
-  let anim: { from: [number, number]; to: [number, number]; t0: number; ms: number } | null = null;
+  const ZOOM_MIN = 0.6, ZOOM_MAX = 4, ZOOM_STEP = 1.4;
+  let zoom = 1, panX = 0, panY = 0;
+  const clampZoom = (z: number) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, z));
+  const zoomInBtn = fig.querySelector<HTMLButtonElement>("[data-3d-zoom-in]");
+  const zoomOutBtn = fig.querySelector<HTMLButtonElement>("[data-3d-zoom-out]");
+  const zoomHint = fig.querySelector<HTMLElement>(".bio-3d-hint-zoomed");
+  // anim values: [yaw, pitch, zoom, panX, panY]
+  let anim: { from: number[]; to: number[]; t0: number; ms: number } | null = null;
   let liveUntil = 0;
   let lastFull = 0;
   let raf = 0;
@@ -665,8 +677,12 @@ export function init3d(fig: HTMLElement): boolean {
     if (anim) {
       const k = Math.min(1, (now - anim.t0) / anim.ms);
       const e = 1 - Math.pow(1 - k, 3);
-      yaw = anim.from[0] + (anim.to[0] - anim.from[0]) * e;
-      pitch = anim.from[1] + (anim.to[1] - anim.from[1]) * e;
+      const at = (i: number) => anim!.from[i] + (anim!.to[i] - anim!.from[i]) * e;
+      yaw = at(0);
+      pitch = at(1);
+      zoom = at(2);
+      panX = at(3);
+      panY = at(4);
       if (k >= 1) anim = null;
       else more = true;
     } else if (Math.abs(vel) > 0.0004 && !drag) {
@@ -683,8 +699,22 @@ export function init3d(fig: HTMLElement): boolean {
     }
     rot.rotation.set(pitch, yaw, 0, "XYZ");
     const need = fitDist(yaw, pitch);
-    camera.position.z = dist * Math.max(1, need / Math.max(1, restNeed));
+    zoom = clampZoom(zoom);
+    // when zoomed in the view can slide about, but never off the model; zoomed out it stays centred
+    const halfH = dist * tanY, lim = Math.max(0, 1 - 1 / zoom);
+    panX = Math.max(-halfH * camera.aspect * lim, Math.min(halfH * camera.aspect * lim, panX));
+    panY = Math.max(-halfH * lim, Math.min(halfH * lim, panY));
+    camera.position.set(cx + panX, cy + panY, dist * Math.max(1, need / Math.max(1, restNeed)));
+    if (camera.zoom !== zoom) {
+      camera.zoom = zoom;
+      camera.updateProjectionMatrix();
+    }
     renderer.render(scene, camera);
+    const zTarget = anim ? anim.to[2] : zoom;
+    if (zoomInBtn) zoomInBtn.disabled = zTarget >= ZOOM_MAX - 0.001;
+    if (zoomOutBtn) zoomOutBtn.disabled = zTarget <= ZOOM_MIN + 0.001;
+    if (zoomHint) zoomHint.hidden = zoom < 1.05;
+    fig.dataset.zoom = zoom.toFixed(2);
     fig.dataset.yaw = String(Math.round((yaw * 180) / Math.PI));
     fig.dataset.pitch = String(Math.round((pitch * 180) / Math.PI));
     if (more) requestRender();
@@ -704,22 +734,64 @@ export function init3d(fig: HTMLElement): boolean {
     const ndc = new Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     rot.rotation.set(pitch, yaw, 0, "XYZ");
     scene.updateMatrixWorld();
+    camera.updateMatrixWorld();
     ray.setFromCamera(ndc, camera);
     const pickable = units.filter((u) => u.mesh.visible && u.part && !u.part.classList.contains("is-static")).map((u) => u.mesh as Object3D);
     const hit = ray.intersectObjects(pickable, false)[0];
     return hit ? ((hit.object.userData.unit as Unit).part ?? null) : null;
   };
   let drag = false;
-  let down: { id: number; x: number; y: number; lx: number; ly: number; t: number; type: string } | null = null;
+  let down: { id: number; x: number; y: number; lx: number; ly: number; t: number; type: string; pan: boolean } | null = null;
   const perPx = () => (Math.PI * 2) / Math.max(260, canvas.clientWidth * 1.05);
+  // two fingers = pinch to zoom (and slide the view when zoomed in)
+  const touches = new Map<number, { x: number; y: number }>();
+  let pinch: { d0: number; z0: number; mx: number; my: number } | null = null;
+  const panBy = (dx: number, dy: number) => {
+    if (zoom <= 1.001) return;
+    const wpp = (2 * camera.position.z * tanY) / zoom / Math.max(1, canvas.clientHeight);
+    panX -= dx * wpp;
+    panY += dy * wpp;
+  };
+  const pinchState = () => {
+    const [a, b] = [...touches.values()];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 };
+  };
   canvas.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    down = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), type: e.pointerType };
+    if (e.pointerType !== "mouse") {
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) {
+        const s = pinchState();
+        pinch = { d0: s.d, z0: zoom, mx: s.mx, my: s.my };
+        down = null;
+        drag = false;
+        canvas.classList.remove("is-dragging");
+        anim = null;
+        vel = 0;
+        try { touches.forEach((_v, id) => canvas.setPointerCapture(id)); } catch { /* ignore */ }
+        return;
+      }
+      if (touches.size > 2) return;
+    }
+    down = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), type: e.pointerType, pan: e.pointerType === "mouse" && e.shiftKey };
     drag = false;
     vel = 0;
     anim = null;
   });
   canvas.addEventListener("pointermove", (e) => {
+    if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch) {
+      if (touches.size >= 2) {
+        const s = pinchState();
+        zoom = clampZoom(pinch.z0 * (s.d / pinch.d0));
+        panBy(s.mx - pinch.mx, s.my - pinch.my);
+        pinch.mx = s.mx;
+        pinch.my = s.my;
+        if (e.cancelable) e.preventDefault();
+        requestRender();
+      }
+      return;
+    }
     if (!down || e.pointerId !== down.id) {
       if (e.pointerType === "mouse" && !down) {
         const p = pickAt(e.clientX, e.clientY);
@@ -748,15 +820,24 @@ export function init3d(fig: HTMLElement): boolean {
     }
     const k = perPx();
     const dx = e.clientX - down.lx, dy = e.clientY - down.ly;
-    yaw += dx * k;
-    pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy * k));
-    vel = reduceMotion() ? 0 : Math.max(-0.08, Math.min(0.08, dx * k));
+    if (down.pan) {
+      panBy(dx, dy);
+      vel = 0;
+    } else {
+      yaw += dx * k;
+      pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy * k));
+      vel = reduceMotion() ? 0 : Math.max(-0.08, Math.min(0.08, dx * k));
+    }
     down.lx = e.clientX;
     down.ly = e.clientY;
     if (e.cancelable) e.preventDefault();
     requestRender();
   });
   const end = (e: PointerEvent, cancelled: boolean) => {
+    if (touches.delete(e.pointerId) && pinch) {
+      if (touches.size < 2) pinch = null;
+      return;
+    }
     if (!down || e.pointerId !== down.id) return;
     const wasDrag = drag;
     const quick = performance.now() - down.t < 650;
@@ -781,22 +862,51 @@ export function init3d(fig: HTMLElement): boolean {
     }
   });
 
-  const turnTo = (ty: number, tp: number) => {
+  // a two-finger gesture on the diagram belongs to the diagram (pinch), not to the page
+  canvas.addEventListener("touchstart", (e) => { if (e.touches.length >= 2 && e.cancelable) e.preventDefault(); }, { passive: false });
+  canvas.addEventListener("touchmove", (e) => { if (e.touches.length >= 2 && e.cancelable) e.preventDefault(); }, { passive: false });
+
+  const goTo = (to: number[], ms: number) => {
     vel = 0;
     if (reduceMotion()) {
-      yaw = ty;
-      pitch = tp;
+      [yaw, pitch, zoom, panX, panY] = to;
       anim = null;
-    } else anim = { from: [yaw, pitch], to: [ty, tp], t0: performance.now(), ms: 650 };
+    } else anim = { from: [yaw, pitch, zoom, panX, panY], to, t0: performance.now(), ms };
     requestRender();
   };
-  const reset = () => turnTo(Math.round(yaw / (Math.PI * 2)) * Math.PI * 2, 0);
+  const target = () => (anim ? anim.to.slice() : [yaw, pitch, zoom, panX, panY]);
+  const turnTo = (ty: number, tp: number) => {
+    const t = target();
+    t[0] = ty;
+    t[1] = tp;
+    goTo(t, 650);
+  };
+  const zoomBy = (f: number, ms = 260) => {
+    const t = target();
+    t[2] = clampZoom(t[2] * f);
+    if (t[2] <= 1) t[3] = t[4] = 0;
+    goTo(t, ms);
+  };
+  // Reset view: back to the starting angle AND the starting zoom
+  const reset = () => goTo([Math.round(yaw / (Math.PI * 2)) * Math.PI * 2, 0, 1, 0, 0], 650);
+  fig.querySelector("[data-3d-zoom-in]")?.addEventListener("click", () => zoomBy(ZOOM_STEP));
+  fig.querySelector("[data-3d-zoom-out]")?.addEventListener("click", () => zoomBy(1 / ZOOM_STEP));
+  // Ctrl/Cmd + wheel (also a laptop trackpad pinch) zooms; a plain wheel is left alone so the page scrolls
+  canvas.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    anim = null;
+    zoom = clampZoom(zoom * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01));
+    requestRender();
+  }, { passive: false });
   canvas.addEventListener("keydown", (e) => {
     const step = Math.PI / 12;
     if (e.key === "ArrowLeft") turnTo(yaw - step, pitch);
     else if (e.key === "ArrowRight") turnTo(yaw + step, pitch);
     else if (e.key === "ArrowUp") turnTo(yaw, Math.max(-Math.PI / 2, pitch - step));
     else if (e.key === "ArrowDown") turnTo(yaw, Math.min(Math.PI / 2, pitch + step));
+    else if (e.key === "+" || e.key === "=") zoomBy(ZOOM_STEP);
+    else if (e.key === "-" || e.key === "_") zoomBy(1 / ZOOM_STEP);
     else if (e.key === "r" || e.key === "R" || e.key === "Home") reset();
     else return;
     e.preventDefault();
@@ -809,6 +919,12 @@ export function init3d(fig: HTMLElement): boolean {
     pitch = (p * Math.PI) / 180;
     anim = null;
     vel = 0;
+    requestRender();
+  };
+
+  (fig as HTMLElement & { bio3dZoom?: (z: number) => void }).bio3dZoom = (z: number) => {
+    zoom = clampZoom(z);
+    anim = null;
     requestRender();
   };
 
