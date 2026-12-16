@@ -1,5 +1,68 @@
 [
   {
+    "id": "white-giant-panda-adulthood-2026-12-16",
+    "date": "2026-12-16",
+    "category": "mammals",
+    "species": "Giant panda (Ailuropoda melanoleuca), all-white individual",
+    "headline": "An all-white giant panda has survived into adulthood in the wild, and a second white cub has been spotted nearby",
+    "summary": "In 2019 a camera trap in the Wolong area of China's Giant Panda National Park photographed a young panda, about 2 years old, with no black patches at all, just white to pale yellow fur and a pink nose and eyes. Researchers led by Tingting Dou of China West Normal University then followed it with 135 infrared cameras across roughly 16 km², collecting more than 400 photos and videos over seven years. The panda, now confirmed as a male, has reached adulthood, and its pink eyes suggest albinism rather than leucism, although only genetic tests can confirm that. In July 2024 the cameras also picked up a second white panda following its normal black-and-white mother in the same area.",
+    "why": "Panda colouring is thought to help camouflage cubs from predators such as leopards, so a white panda surviving this long is a surprise. The researchers think dense forest, low light, snow and a solitary, scent-based lifestyle may have helped, and the second white cub raises the question of whether the trait runs in the local population.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Dou et al. (2026), Ecology and Evolution",
+        "url": "https://doi.org/10.1002/ece3.74724"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org, 15 Dec 2026",
+        "url": "https://phys.org/news/2026-12-rare-white-giant-panda-odds.html"
+      }
+    ]
+  },
+  {
+    "id": "squid-cuttlefish-venom-genes-2026-12-16",
+    "date": "2026-12-16",
+    "category": "marine",
+    "species": "Squid and cuttlefish (Decapodiformes)",
+    "headline": "Squid and cuttlefish share a hidden family of venom genes that is switched on even before they hatch",
+    "summary": "Until now, only one cephalopod venom protein with confirmed paralysing power and a known sequence had been described, from the golden cuttlefish. A team led by Mandë Holford at Harvard searched available genomes and found 29 related genes across 20 squid and cuttlefish species, a family they named deca-ctx that is missing from octopuses and appears to have evolved once in the shared ancestor of squid and cuttlefish. Using fluorescent imaging, they showed for the first time where these venom genes are switched on inside the venom gland, and they detected five of the venom proteins in the longfin inshore squid, the hummingbird bobtail squid and the dwarf cuttlefish. The genes were already active in late-stage embryos and hatchlings, suggesting young animals may be able to use venom soon after hatching.",
+    "why": "Cephalopod venoms are still barely studied, even though venoms from other animals have led to medicines for blood pressure, diabetes and chronic pain. The next step is testing what these proteins actually do to prey.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Naidu et al. (2026), Molecular Systems Biology",
+        "url": "https://doi.org/10.1038/s44320-026-00262-1"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org, 15 Dec 2026",
+        "url": "https://phys.org/news/2026-12-squid-cuttlefish-hidden-family-venom.html"
+      }
+    ]
+  },
+  {
+    "id": "middle-east-wild-bird-trade-2026-12-16",
+    "date": "2026-12-16",
+    "category": "birds",
+    "species": "Steppe eagle (Aquila nipalensis), saker falcon (Falco cherrug) and other Palearctic birds",
+    "headline": "Nearly 7,000 live wild birds, including endangered eagles and falcons, found for sale in Middle East markets",
+    "summary": "Over 12 months, an international team surveyed 36 physical and online markets in Egypt, Iraq, Jordan, Kuwait, Lebanon, Türkiye and Yemen and recorded 6,920 live wild birds of at least 135 species for sale. About a third were birds of prey, from 50 species, and more than 300 birds belonged to nine species listed as Endangered or Vulnerable, including 246 Endangered steppe eagles and 16 Endangered saker falcons. Chemical signatures in 67 shed feathers collected in Lebanese markets showed that more than 60% of those birds had grown their feathers at least 300 km away, and some as far as 3,500 km away, on breeding grounds across Europe and Asia.",
+    "why": "Steppe eagle numbers have fallen by about half in four decades, and this trade could be undermining conservation work right along their migration routes. Because threatened raptors were mostly on sale in autumn and winter, and much of the trade happens openly, the researchers say enforcement could be targeted.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Katzner et al. (2026), Scientific Reports",
+        "url": "https://www.nature.com/articles/s41598-026-77330-x"
+      },
+      {
+        "kind": "news",
+        "label": "The Peregrine Fund, 15 Dec 2026",
+        "url": "https://peregrinefund.org/news/thousands-live-wild-birds-including-endangered-eagles-and-falcons-found-sale-middle-east"
+      }
+    ]
+  },
+  {
     "id": "klinse-za-caribou-maternity-pen-2026-12-15",
     "date": "2026-12-15",
     "category": "mammals",
