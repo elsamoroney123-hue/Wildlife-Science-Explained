@@ -1,5 +1,73 @@
 [
   {
+    "id": "london-foxes-problem-solving-2026-12-17",
+    "date": "2026-12-17",
+    "category": "mammals",
+    "species": "Red fox (Vulpes vulpes)",
+    "headline": "Foxes from long-established city populations, especially London's, are far better at solving food puzzles than rural or newer urban foxes",
+    "summary": "Researchers from the University of Hull, led by Dr Blake Morton, placed food puzzles and camera traps at 284 rural and urban sites across Great Britain, from fields and forests to gardens and parks in cities such as London, Glasgow, Edinburgh, Bristol, Southampton and York. The cameras recorded 124 red foxes, and the team used historical survey data to sort urban populations into well established (at least 40 years) and newer ones. A quarter of foxes from older urban populations solved the puzzles (12 of 46), compared with just 2 of 60 rural foxes and none of the 16 foxes from newer urban populations. A cluster of 13 hotspots where foxes were especially good at noticing and solving the puzzles was found entirely in and around London, where foxes have lived for more than 90 years.",
+    "why": "The results suggest that city life does not instantly make animals bolder and cleverer: curiosity may appear quickly, but real problem-solving seems to build up over many generations, possibly helped by social learning in dense populations. The researchers also link London's hotspot to people feeding foxes, and warn that well-meant feeding elsewhere could increase human-wildlife conflict as towns grow. The work is being presented at the British Ecological Society Annual Meeting on 17 December.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Morton et al. (2026), Animal Behaviour",
+        "url": "https://doi.org/10.1016/j.anbehav.2026.123644"
+      },
+      {
+        "kind": "news",
+        "label": "The Guardian, 16 Dec 2026",
+        "url": "https://www.theguardian.com/environment/2026/dec/16/how-londons-foxes-learned-to-outfox-their-country-cousins-and-urban-rivals"
+      },
+      {
+        "kind": "news",
+        "label": "British Ecological Society via EurekAlert!, 15 Dec 2026",
+        "url": "https://www.eurekalert.org/news-releases/1156085"
+      }
+    ]
+  },
+  {
+    "id": "pirarucu-acoustic-monitoring-2026-12-17",
+    "date": "2026-12-17",
+    "category": "fish",
+    "species": "Pirarucu, or arapaima (Arapaima gigas)",
+    "headline": "Underwater microphones can track one of the world's biggest freshwater fish by listening for it coming up to breathe",
+    "summary": "Pirarucu can grow up to about 3 metres long and must surface to gulp air every 8 to 15 minutes, often with a loud splash. A team led by Marisol Valverde of Cornell's K. Lisa Yang Center for Conservation Bioacoustics, working with the Mamirauá Institute in Brazil, placed six underwater sound recorders in the Mamirauá Reserve: three in lakes all year and three in flooded forest once the rains came. Between October 2022 and August 2023 they detected 50,273 air-breathing sounds, 94% of them in lakes. The recordings showed that pirarucu are especially active at night, and that detections in the lakes dropped sharply as the forests flooded and rose again when the water went down, tracking the fish's seasonal migration.",
+    "why": "Pirarucu are prized by fishers and have been overfished in some areas, but they are hard to count, especially in the wet season when they spread into flooded forest. Local communities already count them by watching them surface once a year, and the recorders add continuous, year-round monitoring. The same method could help track other large freshwater fish, many of which are declining worldwide.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Valverde et al. (2026), Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-026-80855-w"
+      },
+      {
+        "kind": "news",
+        "label": "Cornell Chronicle, 15 Dec 2026",
+        "url": "https://news.cornell.edu/stories/2026/12/underwater-recorders-help-track-giant-amazonian-fish"
+      }
+    ]
+  },
+  {
+    "id": "new-caledonia-alien-species-2026-12-17",
+    "date": "2026-12-17",
+    "category": "ecology",
+    "species": "Alien (non-native) animal species in New Caledonia",
+    "headline": "More than one new alien animal species now settles in New Caledonia every month, mostly as stowaways in imported goods",
+    "summary": "Scientists from French research institutes, including the National Museum of Natural History, built the first full list of the alien animals living wild in New Caledonia, a Pacific island biodiversity hotspot: 1,044 established species. For 919 of them they traced when each was first recorded, using expedition accounts, pest catalogues, biosecurity records and museum specimens. The number of new species recorded each year rose from 2.9 in 1889 to 5.3 in 1969, then accelerated to 13.9 in 2014, a trend best explained by human population growth linked to nickel mining. Almost all arrived by accident (867 compared with 55 introduced on purpose), mainly as contaminants of imported goods, such as insect pests travelling on imported plants.",
+    "why": "Invasive species are one of the five main drivers of biodiversity loss, and islands with many endemic species are especially vulnerable. Under the Kunming-Montreal Global Biodiversity Framework, countries aim to halve the rate of new invasive species by 2030, which for New Caledonia means no more than about 7 a year, but without action the rate could reach about 14.5 a year, with some 225 new species arriving between 2015 and 2030. The authors say tighter checks on imported goods are the key to slowing new arrivals.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Jourdan et al. (2026), NeoBiota",
+        "url": "https://doi.org/10.3897/neobiota.110.180477"
+      },
+      {
+        "kind": "news",
+        "label": "Pensoft blog, 16 Dec 2026",
+        "url": "https://blog.pensoft.net/2026/12/16/biological-invasions-in-new-caledonia-more-than-one-new-alien-animal-species-becomes-established-every-month/"
+      }
+    ]
+  },
+  {
     "id": "white-giant-panda-adulthood-2026-12-16",
     "date": "2026-12-16",
     "category": "mammals",
