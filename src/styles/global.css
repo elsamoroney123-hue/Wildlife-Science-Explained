@@ -3951,3 +3951,12 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   font-weight: 800;
 }
 .site-nav a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }
+
+/* ==== Study tab (Elsa, 16 Dec 2026): new "Study" header tab ==== */
+/* phones: keep the header tabs on two rows now that Study is there (Search shows its magnifier only; the word stays for screen readers) */
+@media (max-width: 26rem) {
+  .site-nav { gap: 0.25rem 0.2rem; }
+  .site-nav a, .site-nav a:hover, .site-nav a[aria-current="page"] { padding: 0 0.4rem; }
+  .site-nav a.nav-search { font-size: 0; gap: 0; padding: 0 0.55rem; }
+  .site-nav a.nav-search .nav-search-icon { width: 18px; height: 18px; }
+}

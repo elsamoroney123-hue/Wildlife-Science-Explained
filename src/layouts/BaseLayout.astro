@@ -17,11 +17,12 @@ import { site } from "../data/site";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
 import { withBase, social } from "../lib/url";
+import seoTitles from "../data/seoTitles.json";
 
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "dogs" | "about" | "search";
+  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "dogs" | "about" | "search";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -29,6 +30,8 @@ interface Props {
   imageAlt?: string;
   /** og:type, "article" for notes. */
   ogType?: "website" | "article";
+  /** Publication date (YYYY-MM-DD) for notes; adds Article structured data for search engines. */
+  datePublished?: string;
   /** Include this page in the site search index (Pagefind). */
   searchable?: boolean;
   /** Ask search engines not to index this page (the private writing desk). */
@@ -43,27 +46,61 @@ const {
   image = "/art-robin-oak.webp",
   imageAlt = "Watercolour painting of a robin on an oak twig",
   ogType = "website",
+  datePublished,
   searchable = true,
   noindex = false,
 } = Astro.props;
 const art = marginThemes[marginTheme];
 const footerRatio = art.bottom.height / art.bottom.width;
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const longTitle = title === site.name ? title : `${title} · ${site.name}`;
+// Search results cut titles at about 60 characters, so long pages use a shorter title from seoTitles.json
+// (the page heading itself is unchanged).
+const pagePath = Astro.url.pathname.replace(/\/$/, "").replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "").replace(/^\//, "");
+const fullTitle = longTitle.length > 60 ? ((seoTitles as Record<string, string>)[pagePath] ?? longTitle) : longTitle;
 const nav = [
   { href: "/", id: "notes", label: "Home" },
   { href: "/blog", id: "blog", label: "All notes" },
   { href: "/news", id: "news", label: "Daily news" },
   { href: "/research", id: "research", label: "Research" },
   { href: "/biology", id: "biology", label: "Biology" },
+  { href: "/study", id: "study", label: "Study" },
   { href: "/canine-conservation-research", id: "dogs", label: "Canine Conservation Research", short: "Canine Research" },
   { href: "/about", id: "about", label: "About" },
   { href: "/search", id: "search", label: "Search" },
 ];
 
 const siteUrl = Astro.site ?? new URL("https://oxon-wildlife-blog.netlify.app");
-const canonical = new URL(Astro.url.pathname, siteUrl).href;
+// Canonical URLs use the folder form with a trailing slash, matching the sitemap (the home page included).
+const canonicalPath = /\.[A-Za-z0-9]+$/.test(Astro.url.pathname) || Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
+const canonical = new URL(canonicalPath, siteUrl).href;
 const ogImage = new URL(withBase(image), siteUrl).href;
 const rssUrl = withBase("/rss.xml");
+
+// Structured data (JSON-LD) so search engines know who writes the site and which pages are articles.
+const homeUrl = new URL(withBase("/"), siteUrl).href;
+const author = { "@type": "Person", name: "Elsa", url: new URL(withBase("/about/"), siteUrl).href };
+const publisher = { "@type": "Organization", name: site.name, url: homeUrl, logo: { "@type": "ImageObject", url: new URL(withBase("/logo-bluebell.webp"), siteUrl).href } };
+const isHome = pagePath === "";
+const jsonLd: Record<string, unknown>[] = [];
+if (isHome) {
+  jsonLd.push({ "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: homeUrl, description: site.description, inLanguage: "en-GB", publisher, author });
+}
+if (ogType === "article" && datePublished) {
+  jsonLd.push({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title.length > 110 ? title.slice(0, 107) + "..." : title,
+    description,
+    image: [ogImage],
+    datePublished,
+    dateModified: datePublished,
+    inLanguage: "en-GB",
+    author,
+    publisher,
+    mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
+  });
+}
+const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
 ---
 
 <!doctype html>
@@ -91,6 +128,7 @@ const rssUrl = withBase("/rss.xml");
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={imageAlt} />
+    {jsonLdHtml.map((block) => <script type="application/ld+json" set:html={block} />)}
     <slot name="head" />
     <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
     <link rel="icon" href={withBase("/favicon-32.png")} type="image/png" sizes="32x32" />

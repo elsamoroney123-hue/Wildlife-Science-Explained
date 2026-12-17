@@ -6,7 +6,19 @@
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   if (/^(https?:)?\/\//.test(path) || path.startsWith("#") || path.startsWith("mailto:")) return path;
-  return base + (path.startsWith("/") ? path : "/" + path);
+  return addSlash(base + (path.startsWith("/") ? path : "/" + path));
+}
+
+/**
+ * Pages are served as folders, so give page links a trailing slash (the form search engines list in the sitemap).
+ * Files (anything with an extension), queries and #anchors are left alone.
+ */
+export function addSlash(path: string): string {
+  const m = path.match(/^([^?#]*)(.*)$/);
+  const p = m ? m[1] : path;
+  const rest = m ? m[2] : "";
+  if (p === "" || p.endsWith("/") || /\.[A-Za-z0-9]+$/.test(p.split("/").pop() ?? "")) return path;
+  return p + "/" + rest;
 }
 
 /** Public profiles and contact details shown on the About page and in the footer. */

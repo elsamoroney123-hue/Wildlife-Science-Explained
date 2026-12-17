@@ -53,6 +53,11 @@ const lib: Record<string, Ref> = {
   partecke2006: { short: "Partecke et al. 2006", full: "Partecke, J., Schwabl, I. & Gwinner, E. (2006) Stress and the city: urbanization and its effects on the stress physiology in European blackbirds. Ecology 87: 1945–1952.", url: "https://doi.org/10.1890/0012-9658(2006)87[1945:SATCUA]2.0.CO;2" },
   thorpe1958: { short: "Thorpe 1958", full: "Thorpe, W.H. (1958) The learning of song patterns by birds, with especial reference to the song of the chaffinch Fringilla coelebs. Ibis 100: 535–570.", url: "https://doi.org/10.1111/j.1474-919X.1958.tb07960.x" },
   tucker1998: { short: "Tucker 1998", full: "Tucker, V.A. (1998) Gliding flight: speed and acceleration of ideal falcons during diving and pull out. Journal of Experimental Biology 201: 403–414.", url: "https://doi.org/10.1242/jeb.201.3.403" },
+  // ---- other vertebrate skeletons (Study bone quiz) ----
+  kardong2019: { short: "Kardong 2019", full: "Kardong, K.V. (2019) Vertebrates: Comparative Anatomy, Function, Evolution, 8th edn. McGraw-Hill Education.", url: "https://search.worldcat.org/title/Vertebrates-:-comparative-anatomy-function-evolution-(8th-ed.)/oclc/1227422618" },
+  helfman2009: { short: "Helfman et al. 2009", full: "Helfman, G.S., Collette, B.B., Facey, D.E. & Bowen, B.W. (2009) The Diversity of Fishes: Biology, Evolution, and Ecology, 2nd edn. Wiley-Blackwell.", url: "https://www.wiley.com/en-us/The+Diversity+of+Fishes:+Biology,+Evolution,+and+Ecology,+2nd+Edition-p-x000423054" },
+  duellman1994: { short: "Duellman & Trueb 1994", full: "Duellman, W.E. & Trueb, L. (1994) Biology of Amphibians. Johns Hopkins University Press.", url: "https://search.worldcat.org/title/Biology-of-amphibians/oclc/28413191" },
+  pianka2003: { short: "Pianka & Vitt 2003", full: "Pianka, E.R. & Vitt, L.J. (2003) Lizards: Windows to the Evolution of Diversity. University of California Press.", url: "https://doi.org/10.1525/california/9780520234017.001.0001" },
 };
 
 const btoName: Record<string, string> = {};

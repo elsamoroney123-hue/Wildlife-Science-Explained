@@ -12,6 +12,10 @@ import RespiratoryArt from "./art/RespiratoryArt";
 import DigestiveArt from "./art/DigestiveArt";
 import FeatherArt from "./art/FeatherArt";
 import WingArt from "./art/WingArt";
+import MammalSkeletonArt from "./art/MammalSkeletonArt";
+import FishSkeletonArt from "./art/FishSkeletonArt";
+import FrogSkeletonArt from "./art/FrogSkeletonArt";
+import LizardSkeletonArt from "./art/LizardSkeletonArt";
 
 interface Props {
   kind: DiagramKey;
@@ -23,10 +27,12 @@ interface Props {
   /** body diagram only: "muscles" (anatomy) or "repro" (egg formation) */
   mode?: "muscles" | "repro";
   title?: string;
+  /** Study bone quiz: hide the labelled part list and info box (the quiz panel replaces them) */
+  quiz?: boolean;
 }
-const { kind, uid, birdName, notes = {}, mode = "muscles", title } = Astro.props;
+const { kind, uid, birdName, notes = {}, mode = "muscles", title, quiz = false } = Astro.props;
 const def = diagrams[kind];
-const artRaw = { skeleton: SkeletonArt, body: OrgansArt, respiratory: RespiratoryArt, digestive: DigestiveArt, feather: FeatherArt, wing: WingArt }[kind];
+const artRaw = { skeleton: SkeletonArt, body: OrgansArt, respiratory: RespiratoryArt, digestive: DigestiveArt, feather: FeatherArt, wing: WingArt, "skeleton-mammal": MammalSkeletonArt, "skeleton-fish": FishSkeletonArt, "skeleton-frog": FrogSkeletonArt, "skeleton-lizard": LizardSkeletonArt }[kind];
 const art = artRaw.replaceAll("__P__", uid);
 let parts = def.parts;
 if (kind === "body" && mode === "muscles") parts = parts.filter((p) => p.group === "Flight muscles");
@@ -39,8 +45,9 @@ const groupLabel = heading + ": parts";
 ---
 
 <figure
-  class="bio-diagram"
+  class:list={["bio-diagram", { "bio-diagram--quiz": quiz }]}
   id={uid}
+  data-quiz={quiz ? "1" : undefined}
   data-bio-diagram={kind}
   data-mode={kind === "body" ? mode : undefined}
   data-sex={kind === "body" && mode === "repro" ? "f" : undefined}
@@ -50,7 +57,7 @@ const groupLabel = heading + ": parts";
 >
   <div class="bio-diagram-head">
     <h3>{heading}</h3>
-    <p class="bio-diagram-hint">{def.hint}</p>
+    <p class="bio-diagram-hint">{quiz ? "Turn and zoom the skeleton, then tap the bone the quiz asks for." : def.hint}</p>
   </div>
   <div class="bio-diagram-body">
     <div class="bio-diagram-stage">
@@ -127,7 +134,7 @@ const groupLabel = heading + ": parts";
     )
   }
   <figcaption class="bio-diagram-src">
-    Original illustration drawn for this site (a stylised songbird). General anatomy from:{" "}
+    {def.caption ?? "Original illustration drawn for this site (a stylised songbird)."} General anatomy from:{" "}
     {
       sources.map((s, i) => (
         <>

@@ -1,0 +1,95 @@
+---
+/**
+ * Study flashcards: pick a group, guess the animal from its photo, tap to flip, mark right or wrong.
+ * Facts and IUCN statuses: src/data/study/flashcards.json (statuses as cited from each species' IUCN Red List assessment).
+ * Photos: Wikimedia Commons (CC0, public domain, CC BY, CC BY-SA), credited on the back of each card.
+ */
+import cardsRaw from "../../data/study/flashcards.json";
+import { withBase } from "../../lib/url";
+
+const groups = [
+  { id: "birds", label: "Birds", icon: "🪶", type: "Bird" },
+  { id: "mammals", label: "Mammals", icon: "🐾", type: "Mammal" },
+  { id: "aquatic", label: "Aquatic life", icon: "🌊", type: "Fish and sea mammals" },
+  { id: "amphibians", label: "Amphibians", icon: "🐸", type: "Amphibian" },
+  { id: "reptiles", label: "Reptiles", icon: "🦎", type: "Reptile" },
+  { id: "insects", label: "Insects", icon: "🦋", type: "Insect" },
+  { id: "invertebrates", label: "Other invertebrates", icon: "🐚", type: "Crabs, snails, octopus, coral and more" },
+];
+const cards = cardsRaw.map((c) => ({ ...c, photo: { ...c.photo, src: withBase(c.photo.src) } }));
+const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c.cat === g.id).length]));
+---
+
+<section class="study-sec" id="flashcards" aria-labelledby="fc-h" data-flashcards>
+  <p class="kicker">Flashcards</p>
+  <h2 id="fc-h">Which animal is this?</h2>
+  <p class="study-lead">Choose a group. Each card shows a photo with no name. Pick a name (or just think of one), then tap the card to spin it round and check.</p>
+
+  <div class="fc-groups" role="group" aria-label="Choose a group of animals">
+    {
+      groups.map((g) => (
+        <button class="fc-group" type="button" data-group={g.id} data-type={g.id} aria-pressed="false">
+          <span class="fc-group-icon" aria-hidden="true">{g.icon}</span>
+          <span class="fc-group-name">{g.label}</span>
+          <span class="fc-group-meta">{counts[g.id]} cards · {g.type}</span>
+          <span class="fc-group-done" data-done hidden></span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="fc-play" data-play hidden>
+    <div class="fc-bar">
+      <p class="fc-progress" data-progress aria-live="polite"></p>
+      <p class="fc-score" data-score aria-live="polite"></p>
+    </div>
+    <div class="fc-card" data-card data-type="birds">
+      <div class="fc-inner" data-inner>
+        <div class="fc-face fc-front" data-front>
+          <p class="fc-type-chip" data-front-chip></p>
+          <button class="fc-photo-btn" type="button" data-flip aria-label="Flip the card to see the answer">
+            <img class="fc-photo" data-photo alt="Photo of the mystery animal" width="900" height="600" decoding="async" />
+          </button>
+          <p class="fc-q">Which animal is this?</p>
+          <div class="fc-choices" role="group" aria-label="Pick a name" data-choices></div>
+          <button class="fc-flip-btn" type="button" data-flip>Just flip it ↻</button>
+        </div>
+        <div class="fc-face fc-back" data-back aria-hidden="true">
+          <p class="fc-type-chip" data-back-chip></p>
+          <h3 class="fc-name" data-name></h3>
+          <p class="fc-sci" data-sci></p>
+          <p class="fc-verdict" data-verdict aria-live="polite"></p>
+          <dl class="fc-facts">
+            <div><dt>Type</dt><dd data-type-text></dd></div>
+            <div><dt>Where it's from</dt><dd data-where></dd></div>
+            <div><dt>IUCN Red List</dt><dd><a class="fc-iucn" data-iucn target="_blank" rel="noopener"></a></dd></div>
+          </dl>
+          <p class="fc-info" data-info></p>
+          <p class="fc-credit">Photo: <a data-credit target="_blank" rel="noopener"></a>. Facts: <a data-wiki target="_blank" rel="noopener">Wikipedia</a> and the IUCN Red List.</p>
+        </div>
+      </div>
+    </div>
+    <div class="fc-actions" data-actions>
+      <p class="fc-hint" data-hint>Tap the photo or a name to flip the card.</p>
+      <div class="fc-self" data-self hidden>
+        <p class="fc-self-q">Did you get it right?</p>
+        <button class="fc-btn fc-btn--right" type="button" data-mark="right">✓ I got it right</button>
+        <button class="fc-btn fc-btn--wrong" type="button" data-mark="wrong">✗ I got it wrong</button>
+      </div>
+      <button class="fc-btn fc-btn--next" type="button" data-next hidden>Next card →</button>
+    </div>
+    <div class="fc-end" data-end hidden>
+      <h3>Round complete!</h3>
+      <p data-end-text></p>
+      <button class="fc-btn fc-btn--next" type="button" data-again>Play this group again</button>
+      <button class="fc-btn" type="button" data-choose>Choose another group</button>
+    </div>
+  </div>
+  <p class="study-note">IUCN Red List statuses are from each species' latest assessment that we could check (the year is shown on the card), with a link to its own Red List page. Photos are from Wikimedia Commons; the photographer and licence are on the back of each card.</p>
+  <script type="application/json" data-fc-json set:html={JSON.stringify(cards)} />
+</section>
+
+<script>
+  import { initFlashcards } from "../../scripts/study-flashcards";
+  initFlashcards();
+</script>

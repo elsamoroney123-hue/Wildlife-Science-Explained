@@ -1,0 +1,1402 @@
+[
+ {
+  "id": "birds-01",
+  "cat": "birds",
+  "common": "Atlantic puffin",
+  "sci": "Fratercula arctica",
+  "type": "Bird · seabird (auk family)",
+  "info": "Dives for small fish such as sand eels and can carry several at once crosswise in its bill. It spends the winter out at sea and comes ashore only to breed, nesting in burrows on clifftops and islands.",
+  "where": "North Atlantic: breeds from Russia, Norway, Iceland, Britain and Ireland across to eastern Canada.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2018",
+   "url": "https://www.iucnredlist.org/species/22694927/132581443"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Atlantic_puffin",
+  "photo": {
+   "src": "/study-photos/birds-01.webp",
+   "w": 900,
+   "h": 900,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-02",
+  "cat": "birds",
+  "common": "Eurasian curlew",
+  "sci": "Numenius arquata",
+  "type": "Bird · wader (sandpiper family)",
+  "info": "A very large wader with a long, down-curved bill for probing mud and soft soil for worms and shellfish. Its bubbling call is a classic sound of moorland and wet meadows in spring.",
+  "where": "Breeds across temperate Europe and Asia; winters on coasts of Europe, Africa and southern Asia.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2017",
+   "url": "https://www.iucnredlist.org/species/22693190/117917038"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Eurasian_curlew",
+  "photo": {
+   "src": "/study-photos/birds-02.webp",
+   "w": 900,
+   "h": 900,
+   "author": "Andreas Trepte",
+   "licence": "CC BY-SA 2.5",
+   "file": "https://commons.wikimedia.org/wiki/File:Eurasian_Curlew.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-03",
+  "cat": "birds",
+  "common": "Snowy owl",
+  "sci": "Bubo scandiacus",
+  "type": "Bird · bird of prey (owl)",
+  "info": "A large white owl that often hunts in daylight, which it needs in the 24-hour light of an Arctic summer. Lemmings are a key prey, and its breeding success rises and falls with lemming numbers.",
+  "where": "Arctic tundra of North America and Eurasia; some move south in winter.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2021",
+   "url": "https://www.iucnredlist.org/species/22689055/205475036"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Snowy_owl",
+  "photo": {
+   "src": "/study-photos/birds-03.webp",
+   "w": 800,
+   "h": 603,
+   "author": "NaturesPhotoAdventures",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:A_Snowy_Owl_in_Flight_David_Hemmings.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-04",
+  "cat": "birds",
+  "common": "Shoebill",
+  "sci": "Balaeniceps rex",
+  "type": "Bird · large wading bird (its own family)",
+  "info": "Named for its enormous shoe-shaped bill, which it uses to grab lungfish, catfish and other prey in swamps. It is famous for standing almost motionless for long periods while it waits.",
+  "where": "Freshwater swamps of tropical East Africa, from South Sudan to Zambia.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2018",
+   "url": "https://www.iucnredlist.org/species/22697583/133840708"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Shoebill",
+  "photo": {
+   "src": "/study-photos/birds-04.webp",
+   "w": 598,
+   "h": 900,
+   "author": "Bob Owen",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_-Ueno_Zoo,_Tokyo,_Japan-8a.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-05",
+  "cat": "birds",
+  "common": "Emperor penguin",
+  "sci": "Aptenodytes forsteri",
+  "type": "Bird · seabird (penguin)",
+  "info": "The tallest and heaviest living penguin. Males keep the single egg warm on their feet through the Antarctic winter, going without food for weeks.",
+  "where": "Found only in Antarctica, breeding on sea ice.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2026",
+   "url": "https://www.iucnredlist.org/species/22697752/197622453"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Emperor_penguin",
+  "photo": {
+   "src": "/study-photos/birds-05.webp",
+   "w": 561,
+   "h": 900,
+   "author": "Ian Duffy from UK",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-06",
+  "cat": "birds",
+  "common": "Resplendent quetzal",
+  "sci": "Pharomachrus mocinno",
+  "type": "Bird · trogon",
+  "info": "Breeding males grow long green tail streamers. It eats a lot of fruit, especially wild avocados, and helps spread the seeds through the forest.",
+  "where": "Montane cloud forests from southern Mexico to western Panama.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/22682727/221577625"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Resplendent_quetzal",
+  "photo": {
+   "src": "/study-photos/birds-06.webp",
+   "w": 720,
+   "h": 900,
+   "author": "lwolfartist",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-07",
+  "cat": "birds",
+  "common": "Common hoopoe",
+  "sci": "Upupa epops",
+  "type": "Bird · hoopoe",
+  "info": "A cinnamon-coloured bird with black-and-white wings, a tall crest it can raise, and a long down-curved bill for probing the ground for insects. Its name copies its soft 'oop-oop-oop' call.",
+  "where": "Warmer parts of Europe, Asia and Africa; a rare visitor to Britain, mostly in spring.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2020",
+   "url": "https://www.iucnredlist.org/species/22682655/181836360"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Common_hoopoe",
+  "photo": {
+   "src": "/study-photos/birds-07.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Greg Schechter from San Francisco, USA",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Israel._Eurasian_Hoopoe_(6497645007).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "birds-08",
+  "cat": "birds",
+  "common": "Golden eagle",
+  "sci": "Aquila chrysaetos",
+  "type": "Bird · bird of prey (eagle)",
+  "info": "The most widely distributed eagle in the world. It hunts mainly mammals such as hares, rabbits and marmots, and a pair may reuse the same nests (eyries) for many years.",
+  "where": "Across the Northern Hemisphere: Eurasia, North Africa and North America; in the UK mainly in the Scottish Highlands.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2021",
+   "url": "https://www.iucnredlist.org/species/22696060/202078899"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Golden_eagle",
+  "photo": {
+   "src": "/study-photos/birds-08.webp",
+   "w": 720,
+   "h": 900,
+   "author": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:015_Wild_Golden_Eagle_in_flight_at_Pfyn-Finges_(Switzerland)_Photo_by_Giles_Laurent.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-01",
+  "cat": "mammals",
+  "common": "Red squirrel",
+  "sci": "Sciurus vulgaris",
+  "type": "Mammal · rodent",
+  "info": "A tree squirrel that feeds on conifer seeds, nuts and fungi, and buries stores of food for winter. In Britain it has disappeared from many areas where introduced grey squirrels spread, partly because greys carry squirrelpox.",
+  "where": "Forests across Europe and northern Asia.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/221730864/221731049"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Red_squirrel",
+  "photo": {
+   "src": "/study-photos/mammals-01.webp",
+   "w": 900,
+   "h": 752,
+   "author": "Peter Trimming",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-02",
+  "cat": "mammals",
+  "common": "Brown hare (European hare)",
+  "sci": "Lepus europaeus",
+  "type": "Mammal · lagomorph (hares and rabbits)",
+  "info": "Larger than a rabbit, with long black-tipped ears. It does not dig burrows but rests in a shallow dip in the ground called a form. Spring 'boxing' is usually a female fending off a male.",
+  "where": "Native to Europe and western Asia; introduced to other places such as Australia, New Zealand and the Americas.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2019",
+   "url": "https://www.iucnredlist.org/species/41280/45187424"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/European_hare",
+  "photo": {
+   "src": "/study-photos/mammals-02.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Nagusb",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:European_hare_(_Lepus_europaeus).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-03",
+  "cat": "mammals",
+  "common": "Sumatran orangutan",
+  "sci": "Pongo abelii",
+  "type": "Mammal · primate (great ape)",
+  "info": "Spends almost all its life in the trees, eating mainly fruit such as figs. Females usually have a baby only about once every 8 to 9 years, one of the slowest breeding rates of any mammal.",
+  "where": "Only in the north of the island of Sumatra, Indonesia.",
+  "iucn": {
+   "code": "CR",
+   "label": "Critically Endangered",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/121097935/247631244"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Sumatran_orangutan",
+  "photo": {
+   "src": "/study-photos/mammals-03.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Fiver, der Hellseher",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Sumatra-Orang-Utan_im_Pongoland.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-04",
+  "cat": "mammals",
+  "common": "Giant panda",
+  "sci": "Ailuropoda melanoleuca",
+  "type": "Mammal · carnivoran (bear family)",
+  "info": "Although it belongs to the carnivores, over 99% of its diet is bamboo. An enlarged wrist bone works like a 'false thumb' for gripping stems.",
+  "where": "Mountain forests of central China (Sichuan, Shaanxi and Gansu).",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2016",
+   "url": "https://www.iucnredlist.org/species/712/121745669"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Giant_panda",
+  "photo": {
+   "src": "/study-photos/mammals-04.webp",
+   "w": 900,
+   "h": 600,
+   "author": "J. Patrick Fischer",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-05",
+  "cat": "mammals",
+  "common": "Cheetah",
+  "sci": "Acinonyx jubatus",
+  "type": "Mammal · carnivoran (cat family)",
+  "info": "The fastest land animal, reaching around 100 km/h (about 60 mph) in short sprints when chasing gazelles and other antelopes.",
+  "where": "Mostly eastern and southern Africa, with a tiny population of Asiatic cheetahs in Iran.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2024",
+   "url": "https://www.iucnredlist.org/species/219/259025524"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Cheetah",
+  "photo": {
+   "src": "/study-photos/mammals-05.webp",
+   "w": 900,
+   "h": 600,
+   "author": "AfricanConservation",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-06",
+  "cat": "mammals",
+  "common": "African bush elephant",
+  "sci": "Loxodonta africana",
+  "type": "Mammal · proboscidean (elephant)",
+  "info": "The largest living land animal. Family herds are led by an older female, the matriarch, and elephants communicate partly with low rumbles that are too deep for humans to hear.",
+  "where": "Sub-Saharan Africa, in savanna, woodland and desert edges.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/181008073/223031019"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/African_bush_elephant",
+  "photo": {
+   "src": "/study-photos/mammals-06.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Giles Laurent",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-07",
+  "cat": "mammals",
+  "common": "Red panda",
+  "sci": "Ailurus fulgens",
+  "type": "Mammal · carnivoran (its own family)",
+  "info": "Not closely related to the giant panda. It eats mainly bamboo leaves, spends most of its time in trees and uses its long ringed tail for balance.",
+  "where": "Forests of the eastern Himalayas and south-western China.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2015",
+   "url": "https://www.iucnredlist.org/species/714/110023718"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Red_panda",
+  "photo": {
+   "src": "/study-photos/mammals-07.webp",
+   "w": 900,
+   "h": 596,
+   "author": "Mathias Appel",
+   "licence": "CC0",
+   "file": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "mammals-08",
+  "cat": "mammals",
+  "common": "Platypus",
+  "sci": "Ornithorhynchus anatinus",
+  "type": "Mammal · monotreme (egg-laying mammal)",
+  "info": "One of the very few mammals that lay eggs. Its bill can sense the tiny electrical signals of prey underwater, and males have a venomous spur on each back ankle.",
+  "where": "Eastern Australia, including Tasmania.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2016",
+   "url": "https://www.iucnredlist.org/species/40488/21964009"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Platypus",
+  "photo": {
+   "src": "/study-photos/mammals-08.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-01",
+  "cat": "aquatic",
+  "common": "Great white shark",
+  "sci": "Carcharodon carcharias",
+  "type": "Fish · shark (mackerel shark family)",
+  "info": "The largest predatory fish alive, growing to about 6 m long. Adults hunt seals and sea lions, often attacking from below.",
+  "where": "Cool and temperate coastal waters of all the major oceans.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/3855/212629880"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Great_white_shark",
+  "photo": {
+   "src": "/study-photos/aquatic-01.webp",
+   "w": 900,
+   "h": 626,
+   "author": "Pterantula (Terry Goss) at en.wikipedia",
+   "licence": "CC BY 2.5",
+   "file": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-02",
+  "cat": "aquatic",
+  "common": "Whale shark",
+  "sci": "Rhincodon typus",
+  "type": "Fish · shark (carpet shark order)",
+  "info": "The largest living fish, reaching around 18 m. Despite its size it is a gentle filter feeder that sieves plankton and small fish from the water.",
+  "where": "Warm tropical and subtropical seas around the world.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2016",
+   "url": "https://www.iucnredlist.org/species/19488/2365291"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Whale_shark",
+  "photo": {
+   "src": "/study-photos/aquatic-02.webp",
+   "w": 900,
+   "h": 450,
+   "author": "Abe Khao Lak",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Similan_Dive_Center_-_great_whale_shark.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-03",
+  "cat": "aquatic",
+  "common": "Atlantic salmon",
+  "sci": "Salmo salar",
+  "type": "Fish · ray-finned fish (salmon family)",
+  "info": "Hatches in rivers, migrates to sea to feed and grow, then returns (often to the river where it hatched) to spawn. It can leap up waterfalls on the way upstream.",
+  "where": "The North Atlantic and the rivers that flow into it in Europe and north-eastern North America.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/19855/67373433"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Atlantic_salmon",
+  "photo": {
+   "src": "/study-photos/aquatic-03.webp",
+   "w": 850,
+   "h": 297,
+   "author": "User:Wolfgang Striewski",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:Wst_atlantischer_lachs_stoer_001.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-04",
+  "cat": "aquatic",
+  "common": "Orca (killer whale)",
+  "sci": "Orcinus orca",
+  "type": "Marine mammal · toothed whale (dolphin family)",
+  "info": "The largest member of the dolphin family. Orcas live in family groups called pods, and different populations specialise in different prey, from fish to seals.",
+  "where": "Every ocean, most common in cold polar and coastal waters.",
+  "iucn": {
+   "code": "DD",
+   "label": "Data Deficient",
+   "year": "2017",
+   "url": "https://www.iucnredlist.org/species/15421/50368125"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Orca",
+  "photo": {
+   "src": "/study-photos/aquatic-04.webp",
+   "w": 900,
+   "h": 598,
+   "author": "Robert Pittman",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-05",
+  "cat": "aquatic",
+  "common": "Dugong",
+  "sci": "Dugong dugon",
+  "type": "Marine mammal · sea cow (sirenian)",
+  "info": "A plant-eater that grazes on seagrass meadows. Its closest living relatives are the manatees, and sea cows are more distantly related to elephants.",
+  "where": "Warm coastal waters of the Indian Ocean and western Pacific, from East Africa to Australia.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2019",
+   "url": "https://www.iucnredlist.org/species/6909/160756767"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Dugong",
+  "photo": {
+   "src": "/study-photos/aquatic-05.webp",
+   "w": 900,
+   "h": 638,
+   "author": "Gejuni",
+   "licence": "CC BY-SA 3.0 de",
+   "file": "https://commons.wikimedia.org/wiki/File:Dugong.JPG",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-06",
+  "cat": "aquatic",
+  "common": "Giant oceanic manta ray",
+  "sci": "Mobula birostris",
+  "type": "Fish · ray (cartilaginous fish)",
+  "info": "The largest ray, with a 'wingspan' of up to about 7 m. It filter-feeds on plankton and visits reef 'cleaning stations' where small fish pick off its parasites.",
+  "where": "Tropical, subtropical and temperate oceans worldwide.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/198921/214397182"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Giant_oceanic_manta_ray",
+  "photo": {
+   "src": "/study-photos/aquatic-06.webp",
+   "w": 800,
+   "h": 600,
+   "author": "jon hanson from london, UK",
+   "licence": "CC BY-SA 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Manta_birostris-Thailand4.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-07",
+  "cat": "aquatic",
+  "common": "Ocellaris clownfish",
+  "sci": "Amphiprion ocellaris",
+  "type": "Fish · ray-finned fish (damselfish family)",
+  "info": "Lives among the stinging tentacles of sea anemones, protected by a coat of mucus. Clownfish all start life as males, and the largest fish in a group can change into the female.",
+  "where": "Coral reefs of the eastern Indian Ocean and western Pacific.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/188321/1857718"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Ocellaris_clownfish",
+  "photo": {
+   "src": "/study-photos/aquatic-07.webp",
+   "w": 900,
+   "h": 603,
+   "author": "Ritiks",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "aquatic-08",
+  "cat": "aquatic",
+  "common": "Short-snouted seahorse",
+  "sci": "Hippocampus hippocampus",
+  "type": "Fish · ray-finned fish (seahorse and pipefish family)",
+  "info": "As in all seahorses, the male carries the eggs in a pouch and gives birth to the young. It grips seaweed with its curling tail.",
+  "where": "North-east Atlantic and the Mediterranean, including UK coasts.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2026",
+   "url": "https://www.iucnredlist.org/species/10069/154843651"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Short-snouted_seahorse",
+  "photo": {
+   "src": "/study-photos/aquatic-08.webp",
+   "w": 675,
+   "h": 900,
+   "author": "Hans Hillewaert",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-01",
+  "cat": "amphibians",
+  "common": "Natterjack toad",
+  "sci": "Epidalea calamita",
+  "type": "Amphibian · frog (true toad family)",
+  "info": "Has a yellow stripe down its back and tends to run rather than hop. Males have one of the loudest calls of any European amphibian, heard on spring nights.",
+  "where": "Sandy heaths, dunes and salt marshes of western and central Europe; rare and protected in the UK.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/54598/89700822"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Natterjack_toad",
+  "photo": {
+   "src": "/study-photos/amphibians-01.webp",
+   "w": 900,
+   "h": 620,
+   "author": "Christian Fischer",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:BufoCalamitaByNight.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-02",
+  "cat": "amphibians",
+  "common": "Fire salamander",
+  "sci": "Salamandra salamandra",
+  "type": "Amphibian · salamander",
+  "info": "Its black and yellow colours warn predators of toxins in its skin. Many females give birth to larvae in streams instead of laying eggs. It is threatened by a skin-eating chytrid fungus called Bsal.",
+  "where": "Woodlands of central and southern Europe.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/59467/219148292"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Fire_salamander",
+  "photo": {
+   "src": "/study-photos/amphibians-02.webp",
+   "w": 900,
+   "h": 565,
+   "author": "Didier Descouens",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Salamandra_salamandra_MHNT_1.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-03",
+  "cat": "amphibians",
+  "common": "Red-eyed tree frog",
+  "sci": "Agalychnis callidryas",
+  "type": "Amphibian · frog (tree frog)",
+  "info": "Sleeps on leaves by day with its eyes closed; if disturbed, it flashes its bright red eyes, which may startle a predator. It lays its eggs on leaves over water so the tadpoles drop in when they hatch.",
+  "where": "Rainforests from southern Mexico through Central America to Colombia.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2020",
+   "url": "https://www.iucnredlist.org/species/55290/3028059"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Agalychnis_callidryas",
+  "photo": {
+   "src": "/study-photos/amphibians-03.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Bernard DUPONT from FRANCE",
+   "licence": "CC BY-SA 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Red-eyed_Tree_Frog_(Agalychnis_callidryas)_(6941089388).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-04",
+  "cat": "amphibians",
+  "common": "Chinese giant salamander",
+  "sci": "Andrias davidianus",
+  "type": "Amphibian · salamander (giant salamander family)",
+  "info": "One of the largest amphibians in the world, growing up to about 1.8 m. Wild populations have crashed because of over-collection for food and loss of clean rivers.",
+  "where": "Mountain streams and rivers of China.",
+  "iucn": {
+   "code": "CR",
+   "label": "Critically Endangered",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/179010104/48438418"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Chinese_giant_salamander",
+  "photo": {
+   "src": "/study-photos/amphibians-04.webp",
+   "w": 900,
+   "h": 601,
+   "author": "Petr Hamerník",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Velemlok_%C4%8D%C3%ADnsk%C3%BD_zoo_praha_1.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-05",
+  "cat": "amphibians",
+  "common": "Cane toad",
+  "sci": "Rhinella marina",
+  "type": "Amphibian · frog (true toad family)",
+  "info": "Has large poison glands behind its eyes. It was introduced to Australia in 1935 to control beetles in sugar cane, and became a damaging invasive species there.",
+  "where": "Native to Central and South America and southern Texas; invasive in Australia and on many islands.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2009",
+   "url": "https://www.iucnredlist.org/species/41065/10382424"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Cane_toad",
+  "photo": {
+   "src": "/study-photos/amphibians-05.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Cane_toad_(Rhinella_marina)_Taveuni.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-06",
+  "cat": "amphibians",
+  "common": "Strawberry poison dart frog",
+  "sci": "Oophaga pumilio",
+  "type": "Amphibian · frog (poison dart frog)",
+  "info": "Gets the toxins in its skin from the ants and mites it eats. Mothers carry their tadpoles one by one to tiny pools of water in plants and feed them unfertilised eggs.",
+  "where": "Rainforests of Central America, from Nicaragua to Panama.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2015",
+   "url": "https://www.iucnredlist.org/species/55196/3025630"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Strawberry_poison_dart_frog",
+  "photo": {
+   "src": "/study-photos/amphibians-06.webp",
+   "w": 900,
+   "h": 725,
+   "author": "Rhododendrites",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Strawberry_poison_dart_frog_(70539).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-07",
+  "cat": "amphibians",
+  "common": "Hellbender",
+  "sci": "Cryptobranchus alleganiensis",
+  "type": "Amphibian · salamander (giant salamander family)",
+  "info": "North America's largest salamander. Folds of wrinkly skin give it a big surface for absorbing oxygen from fast, clean streams.",
+  "where": "Rivers and streams of the eastern and central United States.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/59077/82473431"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Hellbender",
+  "photo": {
+   "src": "/study-photos/amphibians-07.webp",
+   "w": 900,
+   "h": 591,
+   "author": "Brian Gratwicke",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Hellbender.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "amphibians-08",
+  "cat": "amphibians",
+  "common": "Dyeing poison dart frog",
+  "sci": "Dendrobates tinctorius",
+  "type": "Amphibian · frog (poison dart frog)",
+  "info": "One of the largest poison dart frogs, with colour patterns that vary from place to place. Like other poison frogs, the parent carries the tadpoles on its back to water.",
+  "where": "Rainforests of the Guiana Shield (Guyana, Suriname, French Guiana) and nearby Brazil.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/55204/61395760"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Dyeing_poison_dart_frog",
+  "photo": {
+   "src": "/study-photos/amphibians-08.webp",
+   "w": 900,
+   "h": 614,
+   "author": "H. Zell",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Dendrobates_tinctorius_-_Karlsruhe_Zoo_05.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-01",
+  "cat": "reptiles",
+  "common": "Adder",
+  "sci": "Vipera berus",
+  "type": "Reptile · snake (viper)",
+  "info": "Britain's only venomous snake, usually with a dark zigzag down its back. It gives birth to live young and hibernates through the winter.",
+  "where": "Across most of Europe and east through northern Asia, including Britain.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2021",
+   "url": "https://www.iucnredlist.org/species/47756146/743903"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Adder",
+  "photo": {
+   "src": "/study-photos/reptiles-01.webp",
+   "w": 900,
+   "h": 450,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-02",
+  "cat": "reptiles",
+  "common": "Leatherback sea turtle",
+  "sci": "Dermochelys coriacea",
+  "type": "Reptile · sea turtle",
+  "info": "The largest living turtle, with a tough, leathery shell instead of hard plates. It feeds mainly on jellyfish and can dive to over 1,000 m.",
+  "where": "Oceans worldwide, reaching colder waters than any other reptile; nests on tropical beaches.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2013",
+   "url": "https://www.iucnredlist.org/species/6494/43526147"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Leatherback_sea_turtle",
+  "photo": {
+   "src": "/study-photos/reptiles-02.webp",
+   "w": 900,
+   "h": 524,
+   "author": "U.S. Fish and Wildlife Service Southeast Region",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:Leatherback_sea_turtle_Tinglar,_USVI_(5839996547).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-03",
+  "cat": "reptiles",
+  "common": "Saltwater crocodile",
+  "sci": "Crocodylus porosus",
+  "type": "Reptile · crocodilian",
+  "info": "The largest living reptile; big males can be over 6 m long. Despite its name it lives in rivers, estuaries and mangrove swamps as well as at sea.",
+  "where": "Coasts and rivers from eastern India and Southeast Asia to northern Australia.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2021",
+   "url": "https://www.iucnredlist.org/species/5668/3047556"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Saltwater_crocodile",
+  "photo": {
+   "src": "/study-photos/reptiles-03.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Obtained from Molly Ebersold of the St. Augustine Alligator Farm",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:SaltwaterCrocodile(%27Maximo%27).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-04",
+  "cat": "reptiles",
+  "common": "Panther chameleon",
+  "sci": "Furcifer pardalis",
+  "type": "Reptile · lizard (chameleon)",
+  "info": "Males are brightly coloured, and the colours differ from region to region. It moves each eye on its own and catches insects with a fast, sticky tongue.",
+  "where": "Northern and eastern Madagascar.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2011",
+   "url": "https://www.iucnredlist.org/species/172955/6947909"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Panther_chameleon",
+  "photo": {
+   "src": "/study-photos/reptiles-04.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-05",
+  "cat": "reptiles",
+  "common": "Marine iguana",
+  "sci": "Amblyrhynchus cristatus",
+  "type": "Reptile · lizard (iguana)",
+  "info": "The only lizard that feeds in the sea, grazing algae off rocks. It sneezes out extra salt from glands near its nose.",
+  "where": "Only on the Galápagos Islands, Ecuador.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2004",
+   "url": "https://www.iucnredlist.org/species/1086/3222951"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Marine_iguana",
+  "photo": {
+   "src": "/study-photos/reptiles-05.webp",
+   "w": 900,
+   "h": 600,
+   "author": "RAF-YYC from Calgary, Canada",
+   "licence": "CC BY-SA 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Amblyrhynchus_cristatus_(3838137696).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-06",
+  "cat": "reptiles",
+  "common": "King cobra",
+  "sci": "Ophiophagus hannah",
+  "type": "Reptile · snake (cobra family)",
+  "info": "The world's longest venomous snake, reaching about 5.5 m. It feeds mainly on other snakes, and females build a nest of leaves for their eggs.",
+  "where": "Forests of India and Southeast Asia.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2012",
+   "url": "https://www.iucnredlist.org/species/177540/1491874"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/King_cobra",
+  "photo": {
+   "src": "/study-photos/reptiles-06.webp",
+   "w": 900,
+   "h": 673,
+   "author": "Michael Allen Smith from Seattle, USA",
+   "licence": "CC BY-SA 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:12_-_The_Mystical_King_Cobra_and_Coffee_Forests.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-07",
+  "cat": "reptiles",
+  "common": "Gila monster",
+  "sci": "Heloderma suspectum",
+  "type": "Reptile · lizard (venomous lizard)",
+  "info": "One of the few venomous lizards. It stores fat in its thick tail and may only need a few big meals a year. A type 2 diabetes medicine was developed from a hormone found in its saliva.",
+  "where": "Deserts of the south-western United States and north-western Mexico.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2007",
+   "url": "https://www.iucnredlist.org/species/9865/13022716"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Gila_monster",
+  "photo": {
+   "src": "/study-photos/reptiles-07.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Blueag9",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Gila_monster2.JPG",
+   "cropped": false
+  }
+ },
+ {
+  "id": "reptiles-08",
+  "cat": "reptiles",
+  "common": "Thorny devil",
+  "sci": "Moloch horridus",
+  "type": "Reptile · lizard (dragon lizard family)",
+  "info": "Covered in spikes, it eats mainly ants. Tiny grooves between its scales draw water across its skin to the corners of its mouth.",
+  "where": "Deserts and scrubland of central and western Australia.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2017",
+   "url": "https://www.iucnredlist.org/species/83492011/83492039"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Thorny_devil",
+  "photo": {
+   "src": "/study-photos/reptiles-08.webp",
+   "w": 900,
+   "h": 534,
+   "author": "Bäras (talk · contribs)",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Thornydevil.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-01",
+  "cat": "insects",
+  "common": "Monarch butterfly",
+  "sci": "Danaus plexippus",
+  "type": "Insect · butterfly",
+  "info": "North American monarchs migrate thousands of kilometres to spend the winter in Mexico and California. The caterpillars eat milkweed, whose toxins make them taste bad to predators.",
+  "where": "Native to the Americas; has also spread to other regions such as Australia and New Zealand.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2022",
+   "url": "https://www.iucnredlist.org/species/159971/806727"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Monarch_butterfly",
+  "photo": {
+   "src": "/study-photos/insects-01.webp",
+   "w": 900,
+   "h": 756,
+   "author": "Mike's Birds from Riverside, CA, US",
+   "licence": "CC BY-SA 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Danaus_plexippus_on_flowers_(48483505276).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-02",
+  "cat": "insects",
+  "common": "Apollo",
+  "sci": "Parnassius apollo",
+  "type": "Insect · butterfly (swallowtail family)",
+  "info": "A mountain butterfly with red eyespots on its white wings. Its caterpillars feed on stonecrop plants.",
+  "where": "Mountains of Europe and central Asia.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2021",
+   "url": "https://www.iucnredlist.org/species/16249/122600528"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Apollo_(butterfly)",
+  "photo": {
+   "src": "/study-photos/insects-02.webp",
+   "w": 804,
+   "h": 574,
+   "author": "Hinox",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Parnassius_apollo_Pirineus.JPG",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-03",
+  "cat": "insects",
+  "common": "Southern damselfly",
+  "sci": "Coenagrion mercuriale",
+  "type": "Insect · damselfly",
+  "info": "A small blue damselfly. Males have a black mark near the top of the abdomen shaped like the symbol of the planet Mercury, which gives the species its name. It needs shallow, slow, sunny streams, often on heathland.",
+  "where": "Western and southern Europe and North Africa; in Britain mainly on southern heaths.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2023",
+   "url": "https://www.iucnredlist.org/species/203582437/220527463"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Coenagrion_mercuriale",
+  "photo": {
+   "src": "/study-photos/insects-03.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Southern_damselfly_(Coenagrion_mercuriale)_female_Dry_Sandford.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-04",
+  "cat": "insects",
+  "common": "Hermit beetle",
+  "sci": "Osmoderma eremita",
+  "type": "Insect · beetle (scarab family)",
+  "info": "Its larvae live for several years in the crumbly wood mould inside old hollow trees. Males give off a fruity, peach-like scent; its scientific name means 'scented skin'.",
+  "where": "Old broadleaved woodland and wood pasture in Europe.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2025",
+   "url": "https://www.iucnredlist.org/species/15632/213070649"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Osmoderma_eremita",
+  "photo": {
+   "src": "/study-photos/insects-04.webp",
+   "w": 900,
+   "h": 592,
+   "author": "Siga",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:Osmoderma_eremita_female.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-05",
+  "cat": "insects",
+  "common": "Queen Alexandra's birdwing",
+  "sci": "Ornithoptera alexandrae",
+  "type": "Insect · butterfly (swallowtail family)",
+  "info": "The largest butterfly in the world; females can have a wingspan of over 25 cm. Its caterpillars feed only on particular pipevine (Aristolochia) plants. (Photo: a museum specimen.)",
+  "where": "Only in the rainforests of Oro Province, Papua New Guinea.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2018",
+   "url": "https://www.iucnredlist.org/species/15513/88565197"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Queen_Alexandra's_birdwing",
+  "photo": {
+   "src": "/study-photos/insects-05.webp",
+   "w": 900,
+   "h": 531,
+   "author": "Peter_Wing",
+   "licence": "CC BY 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:010361534_Ornithoptera_alexandrae_dorsal_male.jpg",
+   "cropped": true
+  }
+ },
+ {
+  "id": "insects-06",
+  "cat": "insects",
+  "common": "Banded demoiselle",
+  "sci": "Calopteryx splendens",
+  "type": "Insect · damselfly",
+  "info": "Males have a dark blue band across each wing and flutter like butterflies. It needs slow-flowing rivers and streams with plenty of plants along the banks.",
+  "where": "Across Europe and into Asia; common along lowland rivers in England.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2020",
+   "url": "https://www.iucnredlist.org/species/158701/138711145"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Banded_demoiselle",
+  "photo": {
+   "src": "/study-photos/insects-06.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Banded_demoiselle_damselfly_(Calopteryx_splendens)_male_4.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-07",
+  "cat": "insects",
+  "common": "Emperor dragonfly",
+  "sci": "Anax imperator",
+  "type": "Insect · dragonfly (hawker family)",
+  "info": "One of the largest dragonflies in Europe. It catches other insects in flight and often eats them on the wing. Males have a blue abdomen; females are mostly green.",
+  "where": "Europe, Africa and western Asia; common in southern Britain.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2016",
+   "url": "https://www.iucnredlist.org/species/59812/72311295"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Emperor_dragonfly",
+  "photo": {
+   "src": "/study-photos/insects-07.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Unknown author",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:Anax_imperator_female.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "insects-08",
+  "cat": "insects",
+  "common": "Marsh fritillary",
+  "sci": "Euphydryas aurinia",
+  "type": "Insect · butterfly (brush-footed family)",
+  "info": "The caterpillars live together in silk webs on devil's-bit scabious. It has declined across Europe as damp, flowery grassland has been lost.",
+  "where": "Europe and across temperate Asia; in the UK mainly in the west.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2014",
+   "url": "https://www.iucnredlist.org/species/174182/53714349"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Marsh_fritillary",
+  "photo": {
+   "src": "/study-photos/insects-08.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Marsh_fritillary_(Euphydryas_aurinia)_male.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-01",
+  "cat": "invertebrates",
+  "common": "Coconut crab",
+  "sci": "Birgus latro",
+  "type": "Crustacean · land hermit crab",
+  "info": "The largest land-living arthropod, with legs spanning up to about 1 m. Its claws are strong enough to break into coconuts.",
+  "where": "Islands of the Indian and Pacific Oceans.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2020",
+   "url": "https://www.iucnredlist.org/species/2811/126813586"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Coconut_crab",
+  "photo": {
+   "src": "/study-photos/invertebrates-01.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Drew Avery",
+   "licence": "CC BY 2.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Coconut_Crab_Birgus_latro.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-02",
+  "cat": "invertebrates",
+  "common": "European medicinal leech",
+  "sci": "Hirudo medicinalis",
+  "type": "Annelid · leech (segmented worm)",
+  "info": "Has three jaws lined with tiny teeth, and its saliva contains hirudin, which stops blood clotting. Leeches are still used in medicine to help blood flow after some surgery.",
+  "where": "Ponds and wetlands of Europe and western Asia.",
+  "iucn": {
+   "code": "NT",
+   "label": "Near Threatened",
+   "year": "2014",
+   "url": "https://www.iucnredlist.org/species/10190/21415816"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Hirudo_medicinalis",
+  "photo": {
+   "src": "/study-photos/invertebrates-02.webp",
+   "w": 900,
+   "h": 615,
+   "author": "Holger Krisp",
+   "licence": "CC BY 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Hirudo_medicinalis.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-03",
+  "cat": "invertebrates",
+  "common": "Freshwater pearl mussel",
+  "sci": "Margaritifera margaritifera",
+  "type": "Mollusc · bivalve (mussel)",
+  "info": "Can live for over 100 years. Its larvae spend months attached to the gills of salmon or trout, so it needs clean rivers with healthy fish.",
+  "where": "Clean rivers of northern and central Europe and north-eastern North America.",
+  "iucn": {
+   "code": "EN",
+   "label": "Endangered",
+   "year": "2017",
+   "url": "https://www.iucnredlist.org/species/12799/128686456"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Freshwater_pearl_mussel",
+  "photo": {
+   "src": "/study-photos/invertebrates-03.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Joel Berglund",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Group_of_Margaritifera_margaritifera.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-04",
+  "cat": "invertebrates",
+  "common": "Roman snail",
+  "sci": "Helix pomatia",
+  "type": "Mollusc · land snail",
+  "info": "One of Europe's largest land snails, with a globe-shaped brown shell. It likes chalk and limestone, where there is plenty of calcium for its shell, and is protected in Britain.",
+  "where": "Native to Europe; in Britain mainly on chalk and limestone in southern England.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2025",
+   "url": "https://www.iucnredlist.org/species/215128878/215129049"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Helix_pomatia",
+  "photo": {
+   "src": "/study-photos/invertebrates-04.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Waugsberg",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Helix_pomatia_89a.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-05",
+  "cat": "invertebrates",
+  "common": "Atlantic horseshoe crab",
+  "sci": "Limulus polyphemus",
+  "type": "Arthropod · horseshoe crab (related to spiders and scorpions)",
+  "info": "Not a true crab. Its blue blood is used to test medicines and vaccines for harmful bacteria, and huge numbers come ashore to spawn on beaches in late spring.",
+  "where": "The Atlantic coast of North America and the Gulf of Mexico.",
+  "iucn": {
+   "code": "VU",
+   "label": "Vulnerable",
+   "year": "2016",
+   "url": "https://www.iucnredlist.org/species/11987/80159830"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Atlantic_horseshoe_crab",
+  "photo": {
+   "src": "/study-photos/invertebrates-05.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Hans Hillewaert",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Limulus_polyphemus_(aq.).jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-06",
+  "cat": "invertebrates",
+  "common": "Giant clam",
+  "sci": "Tridacna gigas",
+  "type": "Mollusc · bivalve (clam)",
+  "info": "The largest living bivalve, which can grow over 1 m across. Algae living in its colourful mantle make food from sunlight and share it with the clam.",
+  "where": "Coral reefs of the Indo-Pacific.",
+  "iucn": {
+   "code": "CR",
+   "label": "Critically Endangered",
+   "year": "2024",
+   "url": "https://www.iucnredlist.org/species/22137/119167161"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Giant_clam",
+  "photo": {
+   "src": "/study-photos/invertebrates-06.webp",
+   "w": 900,
+   "h": 731,
+   "author": "Charles J. Sharp",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Giant_clam_(Tridacna_gigas)_Michaelmas_Cay.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-07",
+  "cat": "invertebrates",
+  "common": "Common octopus",
+  "sci": "Octopus vulgaris",
+  "type": "Mollusc · cephalopod (octopus)",
+  "info": "One of the most studied and intelligent octopuses. It can solve problems and change the colour and texture of its skin in a fraction of a second.",
+  "where": "The eastern Atlantic from southern England to Africa, and the Mediterranean.",
+  "iucn": {
+   "code": "LC",
+   "label": "Least Concern",
+   "year": "2018",
+   "url": "https://www.iucnredlist.org/species/162571/918906"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Common_octopus",
+  "photo": {
+   "src": "/study-photos/invertebrates-07.webp",
+   "w": 900,
+   "h": 685,
+   "author": "albert kok",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "invertebrates-08",
+  "cat": "invertebrates",
+  "common": "Elkhorn coral",
+  "sci": "Acropora palmata",
+  "type": "Cnidarian · stony coral (coral animal)",
+  "info": "A fast-growing, reef-building coral with branches shaped like elk antlers that shelter many other reef animals. Disease, bleaching and storms have destroyed most of it since the 1980s.",
+  "where": "The Caribbean, the Bahamas, Florida and the Gulf of Mexico.",
+  "iucn": {
+   "code": "CR",
+   "label": "Critically Endangered",
+   "year": "2008",
+   "url": "https://www.iucnredlist.org/species/133006/3536699"
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Elkhorn_coral",
+  "photo": {
+   "src": "/study-photos/invertebrates-08.webp",
+   "w": 900,
+   "h": 675,
+   "author": "Magnefl",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Acropora_palmata.jpg",
+   "cropped": false
+  }
+ }
+]

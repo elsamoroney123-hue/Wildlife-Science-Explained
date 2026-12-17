@@ -43,6 +43,7 @@ const pillTags = [...new Set([note.data.category as string, ...tags])];
   description={note.data.summary}
   marginTheme={themeForPost(note.id)}
   ogType="article"
+  datePublished={note.data.date}
   image={deck[0]?.src}
   imageAlt={deck[0]?.alt}
 >

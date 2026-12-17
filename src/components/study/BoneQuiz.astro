@@ -1,0 +1,45 @@
+---
+/**
+ * 3D bone quiz: the quiz names a bone, the learner taps it on the 3D skeleton (same Three.js diagrams as the Biology pages).
+ * The bird skeleton is the existing Biology diagram; mammal, fish, frog and lizard skeletons were drawn for this page.
+ */
+import BioDiagram from "../biology/BioDiagram.astro";
+const sets = [
+  { id: "bird", label: "Birds", kind: "skeleton", name: "Songbird" },
+  { id: "mammal", label: "Mammals", kind: "skeleton-mammal", name: "Mammal" },
+  { id: "fish", label: "Aquatic life (fish)", kind: "skeleton-fish", name: "Fish" },
+  { id: "frog", label: "Amphibians (frog)", kind: "skeleton-frog", name: "Frog" },
+  { id: "lizard", label: "Reptiles (lizard)", kind: "skeleton-lizard", name: "Lizard" },
+] as const;
+---
+
+<section class="study-sec" id="bone-quiz" aria-labelledby="bq-h" data-bone-quiz>
+  <p class="kicker">3D bone quiz</p>
+  <h2 id="bq-h">Find the bone</h2>
+  <p class="study-lead">Pick a skeleton. The quiz names a bone: turn and zoom the 3D skeleton, then tap the bone you think it is. Get it wrong and the right bone lights up so you can learn it.</p>
+  <div class="bq-tabs" role="group" aria-label="Choose a skeleton">
+    {sets.map((s, i) => (<button class="bq-tab" type="button" data-set={s.id} aria-pressed={i === 0 ? "true" : "false"}>{s.label}</button>))}
+  </div>
+  {
+    sets.map((s, i) => (
+      <div class="bq-set" data-set-panel={s.id} hidden={i !== 0}>
+        <div class="bq-panel" data-bq-panel>
+          <p class="bq-prompt">Find the <strong data-bq-target>…</strong></p>
+          <p class="bq-feedback" data-bq-feedback aria-live="polite">Tap a bone on the skeleton.</p>
+          <div class="bq-row">
+            <p class="bq-score" data-bq-score aria-live="polite"></p>
+            <button class="fc-btn fc-btn--next" type="button" data-bq-next hidden>Next bone →</button>
+            <button class="fc-btn bq-skip" type="button" data-bq-skip>Show me</button>
+          </div>
+        </div>
+        <BioDiagram kind={s.kind} uid={"bq-" + s.id} birdName={s.name} quiz title={s.label === "Birds" ? "The bird skeleton" : undefined} />
+      </div>
+    ))
+  }
+  <p class="study-note">Insects, spiders, crabs, snails and other invertebrates have no bony skeleton (many have a hard outer exoskeleton or a shell instead), so there is no bone quiz for them.</p>
+</section>
+
+<script>
+  import { initBoneQuiz } from "../../scripts/study-bone-quiz";
+  initBoneQuiz();
+</script>

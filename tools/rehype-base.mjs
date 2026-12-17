@@ -4,10 +4,18 @@
  */
 const base = (process.env.BASE_PATH ?? "/").replace(/\/$/, "");
 
+/** Page links (no file extension) get a trailing slash, to match the folder-style URLs in the sitemap. */
+function slash(path) {
+  const m = path.match(/^([^?#]*)(.*)$/);
+  const p = m ? m[1] : path;
+  if (p === "" || p.endsWith("/") || /\.[A-Za-z0-9]+$/.test(p.split("/").pop() ?? "")) return path;
+  return p + "/" + (m ? m[2] : "");
+}
+
 function fix(value) {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//")) return value;
-  if (base && (value === base || value.startsWith(base + "/"))) return value;
-  return base + value;
+  if (base && (value === base || value.startsWith(base + "/"))) return slash(value);
+  return slash(base + value);
 }
 
 function walk(node) {

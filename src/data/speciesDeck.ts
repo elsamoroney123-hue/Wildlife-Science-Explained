@@ -6,6 +6,7 @@
 import credits from "./speciesPhotoCredits.json";
 import extras from "./speciesPhotoExtras.json";
 import iucnLinks from "./iucnLinks.json";
+import photoAlts from "./photoAlts.json";
 
 /** Every post deck should have this many photos (Elsa, 14 Dec 2026). */
 export const DECK_TARGET = 8;
@@ -566,5 +567,6 @@ export function deckFor(slug: string): DeckPhoto[] {
     if (!m) return [];
     return [{ src: e.src, width: e.width, height: e.height, artist: e.artist, licence: e.licence, licenceUrl: e.licenceUrl, source: e.source, caption: e.caption, alt: e.alt, id: withIucn(m.id) }];
   });
-  return [...base, ...more];
+  const alts = photoAlts as Record<string, string>;
+  return [...base, ...more].map((p) => ({ ...p, alt: alts[p.src] ?? p.alt }));
 }

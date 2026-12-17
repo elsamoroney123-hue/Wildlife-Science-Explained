@@ -29,6 +29,8 @@ export interface DiagramCfg {
   classes?: Record<string, PartCfg>;
   /** extra z added to every point, for curved sheets such as a spread wing */
   bend?: (x: number, y: number) => number;
+  /** a whole skeleton diagram of its own (not the songbird): parts inside .skel use this config, not skeletonCfg */
+  skeletal?: boolean;
 }
 
 const wingSplay = (_x: number, y: number) => 34 + 0.32 * Math.max(0, 262 - y);
@@ -149,6 +151,44 @@ export const configs: Record<string, DiagramCfg> = {
       alula: { t: 2.2, stack: 0.5, z: 10 },
     },
     bend: (_x, y) => 16 * Math.sin(Math.PI * Math.min(1, Math.max(0, (y - 70) / 360))),
+  },
+};
+
+
+/* ---- Study bone quiz skeletons (Dec 2026): same depth rules, own part ids. "skeletal" = every part inside .skel uses this config ---- */
+const ribArc = (k: number, base = 8) => (_x: number, _y: number, _u: number, v: number) => base + k * Math.sin(Math.PI * Math.min(1, v * 0.85 + 0.15));
+configs["skeleton-mammal"] = {
+  skeletal: true,
+  parts: {
+    skull: { t: 70 }, mandible: { pair: (_x, _y, u) => 6 + 22 * u, t: 6 },
+    cervical: {}, thoracic: {}, lumbar: {}, sacrum: { t: 30 }, caudal: {},
+    ribs: { pair: ribArc(34, 10), t: 5 }, sternum: {}, scapula: { pair: 40, t: 6 },
+    humerus: { pair: 38 }, radius: { pair: 36 }, ulna: { pair: 36 }, carpals: { pair: 34 }, metacarpals: { pair: 32 }, "phalanges-fore": { pair: 32 },
+    pelvis: { pair: 22, t: 8 }, femur: { pair: 34 }, patella: { pair: 36 }, tibia: { pair: 32 }, fibula: { pair: 36 }, tarsals: { pair: 30 }, metatarsals: { pair: 30 }, "phalanges-hind": { pair: 30 },
+  },
+};
+configs["skeleton-fish"] = {
+  skeletal: true,
+  parts: {
+    skull: { t: 50 }, premaxilla: { pair: 8, t: 6 }, mandible: { pair: (_x, _y, u) => 4 + 16 * u, t: 5 }, operculum: { pair: 24, t: 4 }, cleithrum: { pair: 22, t: 5 },
+    vertebrae: {}, spines: { t: 3 }, ribs: { pair: ribArc(18, 6), t: 3 }, pterygiophores: { t: 3 },
+    "dorsal-spiny": { t: 2 }, "dorsal-soft": { t: 2 }, "anal-fin": { t: 2 }, "pectoral-fin": { pair: 26, t: 2 }, "pelvic-fin": { pair: 10, t: 2 }, hypural: { t: 6 }, "caudal-fin": { t: 2 },
+  },
+};
+configs["skeleton-frog"] = {
+  skeletal: true,
+  parts: {
+    skull: { t: 80 }, mandible: { pair: (_x, _y, u) => 6 + 30 * u, t: 5 }, vertebrae: {}, sacral: { t: 40 }, urostyle: {}, ilium: { pair: 16 },
+    scapula: { pair: 40, t: 6 }, humerus: { pair: 42 }, radioulna: { pair: 44 }, hand: { pair: 44, t: 3 },
+    femur: { pair: 40 }, tibiofibula: { pair: 46 }, tarsals: { pair: 44 }, foot: { pair: 44, t: 3 },
+  },
+};
+configs["skeleton-lizard"] = {
+  skeletal: true,
+  parts: {
+    skull: { t: 40 }, mandible: { pair: (_x, _y, u) => 3 + 16 * u, t: 4 }, cervical: {}, dorsal: {}, ribs: { pair: ribArc(22, 6), t: 3 }, sacral: {}, caudal: {},
+    girdle: { pair: 20, t: 5 }, humerus: { pair: 30 }, radius: { pair: 36 }, ulna: { pair: 36 }, forefoot: { pair: 40, t: 3 },
+    pelvis: { pair: 16, t: 6 }, femur: { pair: 30 }, tibia: { pair: 38 }, fibula: { pair: 38 }, hindfoot: { pair: 42, t: 3 },
   },
 };
 

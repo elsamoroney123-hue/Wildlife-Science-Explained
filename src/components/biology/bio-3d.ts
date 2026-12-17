@@ -256,7 +256,7 @@ export function init3d(fig: HTMLElement): boolean {
 
   const cfgFor = (el: Element) => {
     const inSkel = !!el.closest(".skel");
-    const set = inSkel ? skeletonCfg : dcfg;
+    const set = inSkel && !dcfg.skeletal ? skeletonCfg : dcfg;
     const partEl = el.closest<SVGGElement>("[data-part]");
     const pid = partEl?.dataset.part ?? (inSkel ? faint.get(sig(el)) : undefined);
     let pc: PartCfg = { ...(pid ? set.parts[pid] : undefined) };

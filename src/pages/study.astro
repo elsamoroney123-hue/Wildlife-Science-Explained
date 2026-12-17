@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../components/biology/biology.css";
+import "../styles/study.css";
+import Flashcards from "../components/study/Flashcards.astro";
+import BoneQuiz from "../components/study/BoneQuiz.astro";
+---
+
+<BaseLayout
+  title="Study: flashcards and bone quiz"
+  current="study"
+  marginTheme="eco-woodland"
+  image="/study-photos/mammals-07.webp"
+  imageAlt="A red panda resting on a branch"
+  description="Study wildlife with flip flashcards (birds, mammals, aquatic life, amphibians, reptiles, insects and other invertebrates) and a 3D bone quiz on bird, mammal, fish, frog and lizard skeletons."
+>
+  <section class="study-hero">
+    <p class="kicker">Study</p>
+    <h1>Quizzes and flashcards</h1>
+    <p>A place to test yourself and learn. Collect the animal groups like a set of cards: guess each animal from its photo, then flip the card to see its name, what kind of animal it is, where it lives and its IUCN Red List status. Or try the 3D bone quiz and find each bone on a real-looking skeleton.</p>
+    <nav class="study-jump" aria-label="On this page">
+      <a href="#flashcards">Flashcards</a>
+      <a href="#bone-quiz">3D bone quiz</a>
+    </nav>
+  </section>
+
+  <Flashcards />
+  <BoneQuiz />
+</BaseLayout>

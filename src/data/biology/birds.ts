@@ -62,7 +62,11 @@ export function refsFor(b: BirdContent): Record<string, Ref> {
 
 export const withBase = (path: string) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-  return base + path;
+  const full = base + path;
+  const m = full.match(/^([^?#]*)(.*)$/);
+  const p = m ? m[1] : full;
+  if (p === "" || p.endsWith("/") || /\.[A-Za-z0-9]+$/.test(p.split("/").pop() ?? "")) return full;
+  return p + "/" + (m ? m[2] : "");
 };
 
 import btoFacts from "./btoFacts.json";

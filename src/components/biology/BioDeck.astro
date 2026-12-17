@@ -2,9 +2,11 @@
 /** 8-photo field photo deck for a Biology bird page (own component so it never clashes with the posts' deck). */
 import type { BioPhoto } from "../../data/biology/birds";
 import { withBase } from "../../data/biology/birds";
+import photoAlts from "../../data/photoAlts.json";
 interface Props { photos: BioPhoto[]; name: string }
 const { photos, name } = Astro.props;
-const list = photos.map((p) => ({ ...p, src: withBase(p.src) }));
+const alts = photoAlts as Record<string, string>;
+const list = photos.map((p) => ({ ...p, alt: alts[p.src] ?? p.caption, src: withBase(p.src) }));
 const first = list[0];
 ---
 
@@ -12,7 +14,7 @@ const first = list[0];
   <p class="kicker bio-kicker">Field photo deck</p>
   <figure class="bio-deck-frame">
     <div class="bio-deck-stage">
-      <img data-main src={first.src} alt={first.caption} width={first.width} height={first.height} decoding="async" loading="lazy" />
+      <img data-main src={first.src} alt={first.alt} width={first.width} height={first.height} decoding="async" loading="lazy" />
       <button class="bio-deck-nav bio-deck-prev" type="button" data-prev aria-label="Previous photo">‹</button>
       <button class="bio-deck-nav bio-deck-next" type="button" data-next aria-label="Next photo">›</button>
       <span class="bio-deck-count" data-count aria-live="polite">1 / {list.length}</span>
@@ -49,7 +51,7 @@ const first = list[0];
     const show = (n: number) => {
       i = (n + photos.length) % photos.length;
       const p = photos[i];
-      img.src = p.src; img.alt = p.caption; img.width = p.width; img.height = p.height;
+      img.src = p.src; img.alt = p.alt || p.caption; img.width = p.width; img.height = p.height;
       cap.textContent = p.caption;
       artist.textContent = p.artist; artist.href = p.source;
       lic.textContent = p.licence; lic.href = p.licenceUrl || p.source;
