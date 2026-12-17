@@ -1,0 +1,58 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../components/dogs/dogs.css";
+import { dogArticles, articleRefs } from "../../data/dogArticles";
+import { makeCiter } from "../../data/biology/cite";
+import { withBase } from "../../lib/url";
+
+export function getStaticPaths() {
+  return dogArticles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+const { article } = Astro.props;
+const c = makeCiter(articleRefs, article.slug);
+const h = c.html;
+// Render text top to bottom so citation numbers run 1, 2, 3... in reading order.
+const lede = h(article.lede);
+const sections = article.sections.map((s) => ({ ...s, paras: s.paras.map((p) => h(p)) }));
+const refs = c.list();
+const other = dogArticles.filter((a) => a.slug !== article.slug);
+---
+
+<BaseLayout title={article.title} current="dogs" marginTheme="dogs" description={article.summary}>
+  <div class="dcr">
+    <header class="dcr-hero">
+      <p class="kicker dcr-kicker"><a href={withBase("/canine-conservation-research/")}>Canine Conservation Research</a> · {article.kicker}</p>
+      <h1>{article.title}</h1>
+      <p class="dcr-lede" set:html={lede} />
+    </header>
+    <div class="dcr-body">
+      {sections.map((s) => (
+        <section class="dcr-sec" id={s.id} aria-labelledby={s.id + "-h"}>
+          <h2 id={s.id + "-h"}>{s.heading}</h2>
+          <hr class="dcr-rule" />
+          {s.paras.map((p) => <p set:html={p} />)}
+        </section>
+      ))}
+      <div class="dcr-callout"><p><strong>The short version:</strong> {article.takeaway}</p></div>
+      <section class="dcr-sec" aria-labelledby="more-h">
+        <h2 id="more-h">Keep reading</h2>
+        <ul>
+          <li><a href={withBase("/canine-conservation-research/")}>Canine Conservation Research: the full guide</a></li>
+          {other.map((o) => <li><a href={withBase("/canine-conservation-research/" + o.slug + "/")}>{o.title}</a></li>)}
+        </ul>
+      </section>
+      <section class="dcr-sec dcr-refs" id="sources" aria-labelledby="sources-h">
+        <p class="kicker dcr-kicker">Sources</p>
+        <h2 id="sources-h">References</h2>
+        <hr class="dcr-rule" />
+        <ol>
+          {refs.map((r) => (
+            <li id={"ref-" + r.n}>
+              {r.ref.full} <a href={r.ref.url} rel="noopener" target="_blank">{r.ref.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

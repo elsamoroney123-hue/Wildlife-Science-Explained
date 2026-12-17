@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { loadNotes } from "../../lib/notes";
+import { postCoords } from "../../data/postCoords";
+import { deckFor } from "../../data/speciesDeck";
+import { categoryLabel } from "../../data/categories";
+import { withBase } from "../../lib/url";
+
+const notes = await loadNotes();
+const pins = notes.flatMap((n) => {
+  const c = postCoords[n.id];
+  if (!c) return [];
+  const photo = deckFor(n.id)[0];
+  return [{
+    slug: n.id,
+    title: n.data.title,
+    url: withBase("/blog/" + n.id + "/"),
+    region: n.data.scope,
+    cat: categoryLabel(n.data.category),
+    place: c.place,
+    example: Boolean(c.example),
+    lat: c.lat,
+    lng: c.lng,
+    thumb: photo ? withBase(photo.src) : "",
+    alt: photo?.alt ?? "",
+  }];
+});
+const missing = notes.filter((n) => !postCoords[n.id]).map((n) => n.id);
+if (missing.length) throw new Error("Map: these posts have no pin in src/data/postCoords.ts: " + missing.join(", "));
+const ox = pins.filter((p) => p.region === "oxfordshire");
+const world = pins.filter((p) => p.region !== "oxfordshire");
+---
+
+<BaseLayout
+  marginTheme="eco-woodland"
+  title="Where in the world: a map of every note"
+  description="An interactive map of every Wildlife Science Explained note: tap a pin to see the species or place, a photo and a link to the full note, from Oxfordshire to the rest of the world."
+>
+  <section class="wmap-hero">
+    <p class="kicker">Map</p>
+    <h1>Where in the world</h1>
+    <p>Every note on the blog, pinned on a map: {ox.length} from Oxfordshire and {world.length} from around the world. Tap a pin to see a photo and jump straight into that note.</p>
+    <div class="wmap-controls" role="group" aria-label="Map view">
+      <button type="button" class="wmap-btn is-on" data-view="world" aria-pressed="true">World view</button>
+      <button type="button" class="wmap-btn" data-view="oxon" aria-pressed="false">Oxfordshire view</button>
+    </div>
+    <ul class="wmap-legend" aria-label="Key">
+      <li><span class="wmap-dot wmap-dot--ox" aria-hidden="true"></span>Oxfordshire</li>
+      <li><span class="wmap-dot wmap-dot--world" aria-hidden="true"></span>Around the world</li>
+    </ul>
+  </section>
+
+  <div class="wmap" id="wmap" data-pins={JSON.stringify(pins)} role="region" aria-label="Interactive map of notes"></div>
+  <p class="wmap-note">Pins show a place named in the note. For species found across a wide area, the pin marks one real place in its range and the popup says so. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> contributors, shown with <a href="https://leafletjs.com" rel="noopener" target="_blank">Leaflet</a>.</p>
+
+  <section class="wmap-list" aria-labelledby="wmap-list-h">
+    <h2 id="wmap-list-h">All places on the map</h2>
+    <div class="wmap-cols">
+      <div>
+        <h3>Oxfordshire</h3>
+        <ul>{ox.map((p) => <li><a href={p.url}>{p.title}</a> <span>· {p.place}</span></li>)}</ul>
+      </div>
+      <div>
+        <h3>Around the world</h3>
+        <ul>{world.map((p) => <li><a href={p.url}>{p.title}</a> <span>· {p.place}</span></li>)}</ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .wmap-hero h1 { margin-bottom: 0.4rem; }
+  .wmap-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0.6rem; }
+  .wmap-btn { min-height: 2.75rem; padding: 0.5rem 1.1rem; border-radius: 99px; border: 1px solid #55663e; background: var(--paper-2); color: var(--ink); font: 700 1rem var(--sans); cursor: pointer; }
+  .wmap-btn.is-on { background: #6b7f4e; color: #fff; }
+  .wmap-legend { list-style: none; display: flex; gap: 1.1rem; padding: 0; margin: 0 0 0.8rem; font-size: 0.95rem; }
+  .wmap-legend li { display: flex; align-items: center; gap: 0.4rem; }
+  .wmap-dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35); }
+  .wmap-dot--ox { background: #6b7f4e; }
+  .wmap-dot--world { background: #8a4a1f; }
+  .wmap { height: min(78vh, 32rem); min-height: 28rem; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: #dfe7df; z-index: 0; }
+  .wmap-note { font-size: 0.85rem; margin: 0.5rem 0 1.5rem; }
+  .wmap-pop { width: 12.5rem; font-family: var(--sans); }
+  .wmap-pop img { width: 100%; height: 6rem; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 0.45rem; }
+  .wmap-badge { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.5rem; border-radius: 99px; color: #fff; background: #8a4a1f; }
+  .wmap-badge--oxfordshire { background: #6b7f4e; }
+  .wmap-pop-title { font-family: var(--serif); font-size: 1rem; line-height: 1.25; margin: 0.35rem 0 0.2rem; color: #4c3d19; }
+  .wmap-pop-place { font-size: 0.82rem; margin: 0 0 0.4rem; color: #4c3d19; }
+  .wmap-pop a.wmap-go { font-weight: 700; color: #8a4a1f; }
+  .leaflet-popup-content { margin: 0.7rem 0.8rem; }
+  .wmap-list h2 { font-family: var(--serif); }
+  .wmap-cols { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .wmap-cols ul { padding-left: 1.1rem; }
+  .wmap-cols li { margin: 0.25rem 0; }
+  .wmap-cols span { font-size: 0.9rem; }
+</style>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  interface Pin { slug: string; title: string; url: string; region: string; cat: string; place: string; example: boolean; lat: number; lng: number; thumb: string; alt: string }
+  const el = document.getElementById("wmap");
+  if (el) {
+    const pins: Pin[] = JSON.parse(el.dataset.pins ?? "[]");
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+    const map = L.map(el, { worldCopyJump: true, scrollWheelZoom: false, minZoom: 1, tap: true } as L.MapOptions);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    const worldBounds = L.latLngBounds([[-50, -130], [62, 180]]);
+    const oxBounds = L.latLngBounds(pins.filter((p) => p.region === "oxfordshire").map((p) => [p.lat, p.lng] as [number, number])).pad(0.12);
+    for (const p of pins) {
+      const ox = p.region === "oxfordshire";
+      const html =
+        '<div class="wmap-pop">' +
+        (p.thumb ? '<img src="' + esc(p.thumb) + '" alt="' + esc(p.alt) + '" loading="lazy">' : "") +
+        '<span class="wmap-badge wmap-badge--' + (ox ? "oxfordshire" : "world") + '">' + (ox ? "Oxfordshire" : "Around the world") + "</span>" +
+        '<p class="wmap-pop-title">' + esc(p.title) + "</p>" +
+        '<p class="wmap-pop-place">' + esc(p.cat) + " · " + esc(p.place) + (p.example ? " (example place in its range)" : "") + "</p>" +
+        '<a class="wmap-go" href="' + esc(p.url) + '">Read the note →</a></div>';
+      const marker = L.circleMarker([p.lat, p.lng], { radius: 7, color: "#ffffff", weight: 2, fillColor: ox ? "#6b7f4e" : "#8a4a1f", fillOpacity: 0.95 })
+        .bindPopup(html, { maxWidth: 220, autoPanPaddingTopLeft: [16, 16], autoPanPaddingBottomRight: [16, 24] })
+        .addTo(map);
+      (marker as unknown as { _pinTitle: string })._pinTitle = p.title;
+    }
+    if (window.matchMedia("(hover: hover)").matches) {
+      // Hover tooltips only on devices with a mouse; on phones they would sit on top of the popup.
+      map.eachLayer((l) => { const m = l as L.CircleMarker; const i = (l as unknown as { _pinTitle?: string })._pinTitle; if (i) m.bindTooltip(i, { direction: "top", offset: [0, -8] }); });
+    }
+    // Keep an opened popup clear of the sticky site header.
+    map.on("popupopen", (e) => {
+      const node = e.popup.getElement();
+      if (!node) return;
+      const top = node.getBoundingClientRect().top;
+      const header = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      if (top < header + 12) window.scrollBy({ top: top - header - 12, behavior: "smooth" });
+    });
+    map.fitBounds(worldBounds, { animate: false });
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-view]");
+    buttons.forEach((b) =>
+      b.addEventListener("click", () => {
+        buttons.forEach((o) => { const on = o === b; o.classList.toggle("is-on", on); o.setAttribute("aria-pressed", String(on)); });
+        map.closePopup();
+        map.flyToBounds(b.dataset.view === "oxon" ? oxBounds : worldBounds, { duration: 0.8 });
+      }),
+    );
+    if (location.hash === "#oxfordshire") buttons[1]?.click();
+  }
+</script>

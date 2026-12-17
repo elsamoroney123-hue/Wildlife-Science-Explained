@@ -248,6 +248,9 @@ export const postThemes: Record<string, MarginTheme> = {
   "giant-pacific-octopus-blue-blood": "eco-marine",
   // Birds and Places posts (Batch 8): plant-only art (tussock grassland, reeds, woodland, seaweed, NZ ferns). No robin, no birds.
   "barn-owl-silent-hunter": "eco-grassland",
+  // New garden bird posts (17 Dec 2026): no robin art.
+  "green-woodpecker-garden-yaffle": "eco-woodland",
+  "long-tailed-tit-family-flocks": "tit",
   "kakapo-flightless-night-parrot": "nz-plants",
   "port-meadow-ancient-floodplain": "eco-bog",
   "danum-valley-kinabatangan-borneo": "eco-woodland",

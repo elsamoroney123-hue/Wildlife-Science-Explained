@@ -8,7 +8,7 @@ interface Photo {
   licence: string;
   licenceUrl: string;
   source: string;
-  id: { name: string; sci?: string; status?: { label: string; source: string; url: string }; iucn?: { url: string; verified: boolean }; where: string; note: string };
+  id: { name: string; sci?: string; status?: { label: string; source: string; url: string }; iucn?: { url: string; verified: boolean }; bird?: { merlinUrl: string; ebirdUrl: string; ebirdName: string }; where: string; note: string };
 }
 
 const esc = (s: string) =>
@@ -77,7 +77,24 @@ export function initFieldDeck(root: HTMLElement): void {
     if (iucnRow) iucnRow.hidden = !p.id.iucn;
     const iucn = q<HTMLAnchorElement>("[data-id-iucn]");
     if (iucn && p.id.iucn) iucn.href = p.id.iucn.url;
+    const merlin = q<HTMLAnchorElement>("[data-merlin]");
+    if (merlin) {
+      merlin.hidden = !p.id.bird;
+      if (p.id.bird) merlin.href = p.id.bird.merlinUrl;
+    }
+    setText("[data-merlin-name]", p.id.bird?.ebirdName ?? "");
+    const birdRow = q<HTMLElement>("[data-id-bird-row]");
+    if (birdRow) birdRow.hidden = !p.id.bird;
+    const idMerlin = q<HTMLAnchorElement>("[data-id-merlin]");
+    if (idMerlin && p.id.bird) idMerlin.href = p.id.bird.merlinUrl;
+    const idEbird = q<HTMLAnchorElement>("[data-id-ebird]");
+    if (idEbird && p.id.bird) idEbird.href = p.id.bird.ebirdUrl;
     setText("[data-id-iucn-label]", p.id.iucn?.verified === false ? "Search the IUCN Red List" : "View on IUCN Red List");
+    root.querySelectorAll<HTMLElement>("[data-id-call]").forEach((el) => {
+      const match = el.dataset.sci === (p.id.sci ?? "");
+      el.hidden = !match;
+      if (!match) el.querySelector<HTMLAudioElement>("audio")?.pause();
+    });
     if (lbImg) {
       lbImg.src = p.src;
       lbImg.alt = p.alt;

@@ -1,0 +1,54 @@
+{
+ "Tyto alba": {
+  "code": "webowl1",
+  "name": "Western Barn Owl"
+ },
+ "Alcedo atthis": {
+  "code": "comkin1",
+  "name": "Common Kingfisher"
+ },
+ "Cyanistes caeruleus": {
+  "code": "blutit",
+  "name": "Eurasian Blue Tit"
+ },
+ "Parus major": {
+  "code": "gretit1",
+  "name": "Great Tit"
+ },
+ "Petroica traversi": {
+  "code": "charob1",
+  "name": "Black Robin"
+ },
+ "Vanellus vanellus": {
+  "code": "norlap",
+  "name": "Northern Lapwing"
+ },
+ "Sturnus vulgaris": {
+  "code": "eursta",
+  "name": "European Starling"
+ },
+ "Pluvialis apricaria": {
+  "code": "eugplo",
+  "name": "European Golden-Plover"
+ },
+ "Mareca penelope": {
+  "code": "eurwig",
+  "name": "Eurasian Wigeon"
+ },
+ "Milvus milvus": {
+  "code": "redkit1",
+  "name": "Red Kite"
+ },
+ "Strigops habroptilus": {
+  "code": "kakapo2",
+  "name": "Kakapo"
+ },
+ "Picus viridis": {
+  "code": "eugwoo2",
+  "name": "Eurasian Green Woodpecker"
+ },
+ "Aegithalos caudatus": {
+  "code": "lottit1",
+  "name": "Long-tailed Tit"
+ }
+}

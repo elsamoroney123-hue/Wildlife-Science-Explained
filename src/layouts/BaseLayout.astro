@@ -12,7 +12,12 @@ import "@fontsource/fraunces/latin-300.css";
 import "@fontsource/fraunces/latin-300-italic.css";
 import "@fontsource/source-sans-3/latin-300.css";
 import "@fontsource/courier-prime/400.css";
+import "@fontsource/cormorant-garamond/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "../styles/global.css";
+import "../styles/serene.css";
 import { site } from "../data/site";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
@@ -36,6 +41,8 @@ interface Props {
   searchable?: boolean;
   /** Ask search engines not to index this page (the private writing desk). */
   noindex?: boolean;
+  /** Home page only: switches on the full-width serene bands. */
+  homeStyle?: boolean;
 }
 
 const {
@@ -49,6 +56,7 @@ const {
   datePublished,
   searchable = true,
   noindex = false,
+  homeStyle = false,
 } = Astro.props;
 const art = marginThemes[marginTheme];
 const footerRatio = art.bottom.height / art.bottom.width;
@@ -109,7 +117,7 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#556b4d" />
+    <meta name="theme-color" content="#F6F2EB" />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{fullTitle}</title>
@@ -134,47 +142,65 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
     <link rel="icon" href={withBase("/favicon-32.png")} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
   </head>
-  <body>
+  <body class:list={["sr", homeStyle && "sr-home"]}>
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href={withBase("/")}>
           <img class="brand-logo" src={withBase("/logo-bluebell.webp")} width="50" height="50" alt="" decoding="async" />
           <span class="brand-text">
-            <span class="brand-kicker">Field notes</span>
             <span class="brand-name">{site.name}</span>
           </span>
         </a>
-        <p class="header-rover">
-          <a class="header-rover-link" href={rover.profileUrl} target="_blank" rel="sponsored noopener">
-            <span class="header-rover-logo"><img src={withBase("/rover-logo.svg")} width="62" height="21" alt="Rover" decoding="async" /></span>
-            <span class="header-rover-label header-rover-label--full">Book me for dog sitting</span>
-            <span class="header-rover-label header-rover-label--short">Dog sitting</span>
-            <span class="header-rover-sr"> (opens in a new tab)</span>
-          </a>
-          <span class="header-rover-ad">Ad</span>
-        </p>
-        <nav class="site-nav" aria-label="Pages">
-          {
-            nav.map((item) => (
-              <a
-                href={withBase(item.href)}
-                aria-current={current === item.id ? "page" : undefined}
-                class:list={[item.id === "biology" ? "nav-bio" : item.id === "dogs" ? "nav-dogs" : undefined, item.id === "search" ? "nav-search" : undefined]}
-              >
-                {item.id === "search" && (
-                  <svg class="nav-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                    <circle cx="10.5" cy="10.5" r="6.5" />
-                    <path d="M15.5 15.5 21 21" />
-                  </svg>
-                )}
-                {item.short ? (<><span class="nav-label-full">{item.label}</span><span class="nav-label-short">{item.short}</span></>) : item.label}
-              </a>
-            ))
-          }
-        </nav>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+          <span class="menu-toggle-bars" aria-hidden="true"></span>
+          <span class="menu-toggle-label">Menu</span>
+        </button>
+        <div class="header-menu" id="site-menu" data-menu>
+          <nav class="site-nav" aria-label="Pages">
+            {
+              nav.map((item) => (
+                <a
+                  href={withBase(item.href)}
+                  aria-current={current === item.id ? "page" : undefined}
+                  class:list={[item.id === "biology" ? "nav-bio" : item.id === "dogs" ? "nav-dogs" : undefined, item.id === "search" ? "nav-search" : undefined]}
+                >
+                  {item.id === "search" && (
+                    <svg class="nav-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                      <circle cx="10.5" cy="10.5" r="6.5" />
+                      <path d="M15.5 15.5 21 21" />
+                    </svg>
+                  )}
+                  {item.short ? (<><span class="nav-label-full">{item.label}</span><span class="nav-label-short">{item.short}</span></>) : item.label}
+                </a>
+              ))
+            }
+          </nav>
+          <p class="header-rover">
+            <a class="header-rover-link" href={rover.profileUrl} target="_blank" rel="sponsored noopener">
+              <span class="header-rover-logo"><img src={withBase("/rover-logo.svg")} width="62" height="21" alt="Rover" decoding="async" /></span>
+              <span class="header-rover-label header-rover-label--full">Book me for dog sitting</span>
+              <span class="header-rover-label header-rover-label--short">Dog sitting</span>
+              <span class="header-rover-sr"> (opens in a new tab)</span>
+            </a>
+            <span class="header-rover-ad">Ad</span>
+          </p>
+        </div>
       </div>
     </header>
+    <script>
+      // Mobile menu: the nav folds into a Menu button on phones and small tablets.
+      const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+      const menu = document.querySelector<HTMLElement>("[data-menu]");
+      if (toggle && menu) {
+        const set = (open: boolean) => {
+          toggle.setAttribute("aria-expanded", String(open));
+          menu.dataset.open = open ? "true" : "false";
+        };
+        toggle.addEventListener("click", () => set(toggle.getAttribute("aria-expanded") !== "true"));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+      }
+    </script>
     <div class="art-top" aria-hidden="true">
       <img class="art art-tl" src={withBase(art.topLeft.src)} alt="" aria-hidden="true" width={art.topLeft.width} height={art.topLeft.height} decoding="async" />
       <img class="art art-bird" style={`--k:${art.birdScale}`} src={withBase(art.topRight.src)} alt="" aria-hidden="true" width={art.topRight.width} height={art.topRight.height} decoding="async" />
@@ -196,6 +222,10 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
         <nav class="footer-nav" aria-label="Footer">
           <a href={withBase("/about")}>About</a>
           <a href={withBase("/research")}>Research library</a>
+          <a href={withBase("/map")}>Map of every note</a>
+          <a href={withBase("/lookalikes")}>Lookalikes</a>
+          <a href={withBase("/tally")}>Garden bird tally</a>
+          <a href={withBase("/2026-in-conservation-science")}>2026 in Conservation Science</a>
           <a href={rssUrl}>RSS feed</a>
         </nav>
         <p class="footer-small">Nothing on this site is tracked.</p>

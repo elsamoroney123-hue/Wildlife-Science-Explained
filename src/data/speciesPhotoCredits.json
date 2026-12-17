@@ -2780,5 +2780,75 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
       "description": "Lapwings during courtship in flight in the moor"
     }
+  ],
+  "green-woodpecker-garden-yaffle": [
+    {
+      "src": "/species-photos/green-woodpecker-garden-yaffle/1.jpg",
+      "width": 1200,
+      "height": 800,
+      "file": "File:Erdspecht, Grasspecht (32652506614).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Erdspecht,_Grasspecht_(32652506614).jpg",
+      "artist": "Rolf Dietrich Brecher",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "description": "A green woodpecker standing in short grass"
+    },
+    {
+      "src": "/species-photos/green-woodpecker-garden-yaffle/2.jpg",
+      "width": 878,
+      "height": 1200,
+      "file": "File:European green woodpecker (Picus viridis).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:European_green_woodpecker_(Picus_viridis).jpg",
+      "artist": "Clément Bardot",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "A green woodpecker perched on a branch"
+    },
+    {
+      "src": "/species-photos/green-woodpecker-garden-yaffle/3.jpg",
+      "width": 1200,
+      "height": 800,
+      "file": "File:Bayerischer Spessart Naturpark, Grünspecht (Picus viridis).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Bayerischer_Spessart_Naturpark,_Grünspecht_(Picus_viridis).jpg",
+      "artist": "Thomas Fuhrmann",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "description": "A green woodpecker looking out from a tree hole"
+    }
+  ],
+  "long-tailed-tit-family-flocks": [
+    {
+      "src": "/species-photos/long-tailed-tit-family-flocks/1.jpg",
+      "width": 1200,
+      "height": 800,
+      "file": "File:Aegithalos caudatus -Manchester, England-8a.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_-Manchester,_England-8a.jpg",
+      "artist": "Pete Birkinshaw",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "A long-tailed tit on a rowan branch"
+    },
+    {
+      "src": "/species-photos/long-tailed-tit-family-flocks/2.jpg",
+      "width": 1200,
+      "height": 794,
+      "file": "File:Aegithalos caudatus 8.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_8.jpg",
+      "artist": "Tony Hisgett",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "Two long-tailed tits on a post"
+    },
+    {
+      "src": "/species-photos/long-tailed-tit-family-flocks/3.jpg",
+      "width": 1200,
+      "height": 831,
+      "file": "File:Aegithalos caudatus Apley 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Aegithalos_caudatus_Apley_1.jpg",
+      "artist": "David Friel",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "description": "A long-tailed tit on a snowy branch"
+    }
   ]
 }

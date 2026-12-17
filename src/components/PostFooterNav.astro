@@ -1,0 +1,121 @@
+---
+/** Bottom-of-post navigation: 3 related notes, previous and next notes, and simple share links. */
+import { categoryLabel } from "../data/categories";
+import { loadNotes } from "../lib/notes";
+import { withBase } from "../lib/url";
+import { deckFor } from "../data/speciesDeck";
+import { site } from "../data/site";
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const notes = await loadNotes();
+const i = notes.findIndex((n) => n.id === slug);
+const note = notes[i];
+// Newest first, so "newer" is the one before and "older" the one after.
+const newer = i > 0 ? notes[i - 1] : undefined;
+const older = i >= 0 && i < notes.length - 1 ? notes[i + 1] : undefined;
+
+const score = (other: (typeof notes)[number]): number => {
+  let s = 0;
+  if (other.data.category === note.data.category) s += 4;
+  s += other.categories.filter((c) => note.categories.includes(c)).length;
+  if (other.data.scope === note.data.scope) s += 1;
+  const tags = new Set(note.data.tags);
+  s += other.data.tags.filter((t) => tags.has(t)).length * 0.5;
+  return s;
+};
+const related = notes
+  .filter((other) => other.id !== slug)
+  .map((other) => ({ other, s: score(other) }))
+  .sort((a, b) => b.s - a.s || (a.other.data.date < b.other.data.date ? 1 : -1))
+  .slice(0, 3)
+  .map(({ other }) => ({ other, photo: deckFor(other.id)[0] }));
+
+const pageUrl = new URL(withBase("/blog/" + slug + "/"), import.meta.env.SITE ?? "https://elsamoroney123-hue.github.io").href;
+const shareText = note.data.title + " · " + site.name;
+const wa = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + pageUrl);
+const x = "https://x.com/intent/post?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(pageUrl);
+---
+
+<nav class="pfn" aria-label="Keep reading">
+  <section class="pfn-share" aria-labelledby="pfn-share-h">
+    <h2 class="pfn-h" id="pfn-share-h">Share this note</h2>
+    <div class="pfn-share-row">
+      <a class="pfn-share-btn" href={wa} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="pfn-share-btn" href={x} target="_blank" rel="noopener">X</a>
+      <button class="pfn-share-btn" type="button" data-copy-link={pageUrl}><span data-copy-label>Copy link</span></button>
+    </div>
+  </section>
+
+  <section class="pfn-related" aria-labelledby="pfn-rel-h">
+    <h2 class="pfn-h" id="pfn-rel-h">Related notes</h2>
+    <ul class="pfn-cards">
+      {related.map(({ other, photo }) => (
+        <li>
+          <a class="pfn-card" href={withBase("/blog/" + other.id + "/")}>
+            {photo && <img src={withBase(photo.src)} alt="" width={photo.width} height={photo.height} loading="lazy" decoding="async" />}
+            <span class="pfn-card-text">
+              <span class="pfn-card-cat">{categoryLabel(other.data.category)}</span>
+              <span class="pfn-card-title">{other.data.title}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="pfn-prevnext">
+    {older ? (
+      <a class="pfn-pn pfn-pn--prev" href={withBase("/blog/" + older.id + "/")} rel="prev">
+        <span class="pfn-pn-label">‹ Previous note</span>
+        <span class="pfn-pn-title">{older.data.title}</span>
+      </a>
+    ) : <span />}
+    {newer ? (
+      <a class="pfn-pn pfn-pn--next" href={withBase("/blog/" + newer.id + "/")} rel="next">
+        <span class="pfn-pn-label">Next note ›</span>
+        <span class="pfn-pn-title">{newer.data.title}</span>
+      </a>
+    ) : <span />}
+  </div>
+</nav>
+
+<style is:global>
+  .pfn { grid-column: 1 / -1; margin: 2.2rem 0 1rem; display: grid; gap: 1.6rem; }
+  .pfn-h { font-family: var(--serif); font-size: 1.25rem; margin: 0 0 0.7rem; }
+  .pfn-share-row { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .pfn-share-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.5rem 1.05rem; border-radius: 99px; border: 1px solid #55663e; background: var(--paper-2); color: var(--ink); font: 600 0.98rem var(--sans); text-decoration: none; cursor: pointer; }
+  .pfn-share-btn:hover { background: #6b7f4e; color: #fff; }
+  .pfn-share-btn.is-copied { background: #6b7f4e; color: #fff; }
+  .pfn-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  .pfn-card { display: flex; flex-direction: column; height: 100%; border-radius: 14px; overflow: hidden; background: var(--paper-2); border: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .pfn-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+  .pfn-card-text { padding: 0.65rem 0.8rem 0.8rem; display: grid; gap: 0.2rem; }
+  .pfn-card-cat { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--forest); font-weight: 700; }
+  .pfn-card-title { font-family: var(--serif); font-size: 1.02rem; line-height: 1.3; }
+  .pfn-card:hover .pfn-card-title { text-decoration: underline; }
+  .pfn-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .pfn-pn { display: grid; gap: 0.2rem; padding: 0.8rem 0.9rem; border-radius: 14px; border: 1px solid var(--line); background: var(--paper-2); color: var(--ink); text-decoration: none; }
+  .pfn-pn--next { text-align: right; }
+  .pfn-pn-label { font-size: 0.82rem; font-weight: 700; color: var(--forest); }
+  .pfn-pn-title { font-family: var(--serif); line-height: 1.3; }
+  @media (max-width: 34rem) { .pfn-prevnext { grid-template-columns: 1fr; } .pfn-pn--next { text-align: left; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.dataset.copyLink ?? location.href;
+      const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const t = document.createElement("textarea");
+        t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+      }
+      btn.classList.add("is-copied");
+      if (label) label.textContent = "Copied!";
+      setTimeout(() => { btn.classList.remove("is-copied"); if (label) label.textContent = "Copy link"; }, 2000);
+    });
+  });
+</script>

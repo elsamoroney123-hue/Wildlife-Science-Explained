@@ -1,16 +1,21 @@
 ---
 import type { DeckPhoto } from "../data/speciesDeck";
+import type { BirdCall } from "../data/birdAudio";
+import BirdAudioPlayer from "./BirdAudioPlayer.astro";
 import { withBase } from "../lib/url";
 
 interface Props {
   photos: DeckPhoto[];
   uid: string;
   placement: "inline" | "side";
+  /** Bird calls to show on the Field ID card when the card's species matches (by scientific name). */
+  calls?: BirdCall[];
 }
 
-const { photos, uid, placement } = Astro.props;
+const { photos, uid, placement, calls = [] } = Astro.props;
 const idCard = `deck-id-${uid}`;
 const first = photos[0];
+const hasBird = photos.some((p) => p.id.bird);
 ---
 
 {
@@ -46,6 +51,12 @@ const first = photos[0];
       <div class="deck-actions">
         <button class="deck-btn" type="button" data-open>Expand</button>
         <button class="deck-btn deck-btn--id" type="button" data-flip aria-expanded="false" aria-controls={idCard}>Field ID card</button>
+        {hasBird && (
+        <a class="deck-merlin" data-merlin href={first.id.bird?.merlinUrl ?? "#"} rel="noopener" target="_blank" hidden={!first.id.bird}>
+          <span class="deck-merlin-main">Open <span data-merlin-name>{first.id.bird?.ebirdName ?? ""}</span> in Merlin Bird ID <span aria-hidden="true">↗</span></span>
+          <span class="deck-merlin-hint">Opens in the free Merlin app if you have it, or in your browser if not</span>
+        </a>
+        )}
       </div>
       <div class="deck-id" id={idCard} data-idcard hidden>
         <p class="deck-id-name"><strong data-id-name>{first.id.name}</strong> <em data-id-sci>{first.id.sci ?? ""}</em></p>
@@ -65,6 +76,15 @@ const first = photos[0];
               </a>
             </dd>
           </div>
+          {hasBird && (
+          <div data-id-bird-row hidden={!first.id.bird}>
+            <dt>Merlin &amp; eBird</dt>
+            <dd class="deck-id-links">
+              <a class="deck-id-iucn" data-id-merlin href={first.id.bird?.merlinUrl ?? "#"} rel="noopener" target="_blank">Open in Merlin Bird ID <span aria-hidden="true">↗</span></a>
+              <a class="deck-id-iucn" data-id-ebird href={first.id.bird?.ebirdUrl ?? "#"} rel="noopener" target="_blank">Map &amp; sightings on eBird <span aria-hidden="true">↗</span></a>
+            </dd>
+          </div>
+          )}
           <div>
             <dt>Where to spot</dt>
             <dd data-id-where>{first.id.where}</dd>
@@ -74,6 +94,12 @@ const first = photos[0];
             <dd data-id-note>{first.id.note}</dd>
           </div>
         </dl>
+        {calls.map((c) => (
+          <div class="deck-id-call" data-id-call data-sci={c.sci} hidden={c.sci !== first.id.sci}>
+            <p class="deck-id-call-h">Hear its call</p>
+            <BirdAudioPlayer call={c} compact />
+          </div>
+        ))}
       </div>
       <dialog class="lightbox" data-lightbox aria-label="Photo viewer">
         <button class="lightbox-close" type="button" data-close aria-label="Close photo viewer">×</button>

@@ -1,84 +1,192 @@
 ---
-import NoteList from "../components/NoteList.astro";
 import RoverCard from "../components/RoverCard.astro";
 import { site } from "../data/site";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { withBase } from "../lib/url";
+import { withBase, social } from "../lib/url";
 import { loadNotes } from "../lib/notes";
-import { loadNews } from "../lib/news";
 import { categoryLabel } from "../data/categories";
 import { formatDate } from "../lib/dates";
+import credits from "../data/speciesPhotoCredits.json";
+import sectionPhotos from "../data/sectionPhotos.json";
 
 const notes = await loadNotes();
-const latestNews = loadNews().slice(0, 3);
+
+const cardSlugs = ["why-red-kites-rule-the-oxfordshire-sky", "eurasian-otter-return-oxfordshire", "humpback-whale-song-culture"];
+const mosaicSlugs = ["wytham-woods-great-tits-and-climate", "english-bluebell-ancient-woodland", "giant-kelp-forests-trophic-cascades", "sea-otter-kelp-keystone", "hazel-dormouse-woods-and-hedgerows", "birds-of-kennington-and-oxfordshire", "baobabs-africa-madagascar"];
+
+type Credit = { src: string; artist: string; licence: string; licenceUrl: string; source: string };
+const creditMap = credits as unknown as Record<string, Credit[]>;
+const bySlug = (slug: string) => {
+  const note = notes.find((n) => n.id === slug);
+  const photo = creditMap[slug]?.[0];
+  if (!note || !photo) throw new Error("Homepage photo or note missing for " + slug);
+  return { slug, note, photo };
+};
+const cards = cardSlugs.map(bySlug);
+const mosaic = mosaicSlugs.map(bySlug);
+const wytham = (sectionPhotos as unknown as Record<string, Credit>)["wytham-bluebells"];
+
+// Section photos added for the redesign (all Wikimedia Commons, credited at the foot of the page).
+const extraCredits = [
+  { what: "Hero (misty valley)", title: "Cloudy and foggy near Clydach, Monmouthshire", artist: "David Elliott", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Cloudy_and_foggy_near_Clydach,_Monmouthshire.jpg" },
+  { what: "Woodland path", title: "Bij de Duvelsdel", artist: "Alex Hoekerd", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Bij_de_Duvelsdel_(30880400502).jpg" },
+  { what: "Misty wood", title: "A Misty Day in Shobdon Hill Wood", artist: "Des Blenkinsopp", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:A_Misty_Day_in_Shobdon_Hill_Wood_-_geograph.org.uk_-_4731211.jpg" },
+];
+const noteCount = notes.length;
+const rssUrl = withBase("/rss.xml");
 ---
 
-<BaseLayout title={site.name} current="notes" marginTheme="fox">
-  <section class="home-top" aria-labelledby="home-title">
-    <div class="fhero">
-      <img class="fhero-photo" src={withBase("/section-photos/home-hero-bluebells-box-wood.webp")} alt="A carpet of bluebells in Box Wood, Stevenage" width="1600" height="1067" decoding="async" fetchpriority="high" />
-      <div class="fhero-text">
-        <h1 id="home-title">Wildlife Science <em>Explained</em></h1>
-        <p class="fhero-sub">{site.description}</p>
-      </div>
-      <p class="fhero-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Bluebells_-_Box_Wood_(26459973636).jpg" target="_blank" rel="noopener">Airwolfhound (Tim Felce)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, Wikimedia Commons</p>
-    </div>
-    <div class="elsa-band">
-      <svg class="elsa-fern elsa-fern--l" viewBox="0 0 120 420" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M60 410 C58 300 62 160 60 12"/><path d="M60 360 C40 350 22 338 10 318 M60 360 C80 350 98 338 110 318"/><path d="M60 315 C42 306 26 294 16 276 M60 315 C78 306 94 294 104 276"/><path d="M60 270 C44 262 30 250 22 234 M60 270 C76 262 90 250 98 234"/><path d="M60 225 C46 218 34 208 28 194 M60 225 C74 218 86 208 92 194"/><path d="M60 180 C48 174 40 164 35 152 M60 180 C72 174 80 164 85 152"/><path d="M60 136 C50 131 44 123 41 113 M60 136 C70 131 76 123 79 113"/><path d="M60 94 C53 90 49 84 47 76 M60 94 C67 90 71 84 73 76"/><path d="M60 54 C56 51 54 47 53 42 M60 54 C64 51 66 47 67 42"/></g></svg>
-      <svg class="elsa-fern elsa-fern--r" viewBox="0 0 120 420" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M60 410 C58 300 62 160 60 12"/><path d="M60 360 C40 350 22 338 10 318 M60 360 C80 350 98 338 110 318"/><path d="M60 315 C42 306 26 294 16 276 M60 315 C78 306 94 294 104 276"/><path d="M60 270 C44 262 30 250 22 234 M60 270 C76 262 90 250 98 234"/><path d="M60 225 C46 218 34 208 28 194 M60 225 C74 218 86 208 92 194"/><path d="M60 180 C48 174 40 164 35 152 M60 180 C72 174 80 164 85 152"/><path d="M60 136 C50 131 44 123 41 113 M60 136 C70 131 76 123 79 113"/><path d="M60 94 C53 90 49 84 47 76 M60 94 C67 90 71 84 73 76"/><path d="M60 54 C56 51 54 47 53 42 M60 54 C64 51 66 47 67 42"/></g></svg>
-      <div class="elsa-inner">
-        <figure class="elsa-photo">
-          <img src={withBase("/about/elsa.jpg")} alt="Elsa Moroney" width="951" height="1189" loading="eager" decoding="async" />
-        </figure>
-        <div class="elsa-text">
-          <h2>Hi, I'm Elsa</h2>
-          <p class="elsa-strong">A wildlife conservation enthusiast with a passion for bird watching.</p>
-          <p>I'm based in Kennington, Oxfordshire, and I love researching new and interesting topics in animal science, ecology and conservation, from Oxfordshire's wetlands and woodlands to species around the world.</p>
-          <p>I studied for a City &amp; Guilds Level 3 Advanced Technical Extended Diploma in Animal Management (Zoos), and I'm especially interested in conservation detection dogs. I also look after dogs near Oxford through Rover.</p>
-          <p><a class="elsa-more" href={withBase("/about/")}>More about me →</a></p>
-        </div>
-      </div>
-      <div class="tw-box tw-box--khaki">
-        <span class="tw-star tw-star--l" aria-hidden="true">✦</span>
-        <p>{site.intro[1]}</p>
-        <span class="tw-star tw-star--r" aria-hidden="true">✦</span>
-      </div>
+<BaseLayout title={site.name} current="notes" marginTheme="fox" homeStyle>
+  <!-- Band 1: atmospheric hero -->
+  <section class="sr-hero" aria-labelledby="home-title">
+    <img class="sr-hero-photo" src={withBase("/section-photos/serene-hero-clydach-mist.webp")} alt="Mist lying in a green Welsh valley beneath soft grey cloud" width="2000" height="1502" decoding="async" fetchpriority="high" />
+    <svg class="sr-wave sr-wave--tl" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 0H800C770 70 640 96 540 150C430 210 400 300 280 356C190 398 80 380 0 430Z" fill="#CED8CC" fill-opacity="0.9"/>
+      <path d="M0 0H560C520 50 430 76 340 120C250 164 220 236 140 276C90 300 40 296 0 322Z" fill="#99AA98" fill-opacity="0.78"/>
+      <path d="M0 0H300C262 34 196 52 130 82C78 106 40 140 0 176Z" fill="#7A8E7A" fill-opacity="0.85"/>
+    </svg>
+    <svg class="sr-wave sr-wave--br" viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d="M0 380V262C180 214 360 246 560 280C760 314 920 306 1080 262C1230 222 1350 168 1440 104V380Z" fill="#7A8E7A" fill-opacity="0.9"/>
+      <path d="M560 380C760 350 960 330 1130 262C1260 210 1370 140 1440 40V380Z" fill="#D39A7C" fill-opacity="0.78"/>
+      <path d="M900 380C1100 350 1290 300 1440 188V380Z" fill="#BD7958"/>
+      <path d="M0 380V346C260 326 520 360 820 346C1080 334 1280 350 1440 338V380Z" fill="#F6F2EB"/>
+    </svg>
+    <div class="sr-hero-copy">
+      <h1 id="home-title">Wildlife Science Explained</h1>
+      <p class="sr-hero-sub">Explore. Learn. Protect.</p>
+      <p class="sr-hero-lede">Wildlife science, field notes &amp; conservation.</p>
+      <a class="sr-pill" href={withBase("/blog/")}>Explore Field Notes</a>
     </div>
   </section>
-  <section class="news-teaser" aria-labelledby="news-teaser-heading">
-    <div class="news-teaser-head">
-      <h2 id="news-teaser-heading"><img class="news-emblem" src={withBase("/logo-bluebell.webp")} alt="" aria-hidden="true" width="44" height="44" decoding="async" />Latest wildlife science news</h2>
-      <a href={withBase("/news/")}>All daily news →</a>
+
+  <!-- Band 2: what you'll find here -->
+  <section class="sr-philosophy" aria-labelledby="sr-find-title">
+    <div class="sr-blob-wrap">
+      <svg class="sr-blob" viewBox="0 0 560 620" aria-hidden="true" focusable="false">
+        <path d="M60 70C150 -10 330 10 420 80C520 156 570 260 520 380C470 500 360 600 230 590C110 582 20 500 10 380C0 260 -10 150 60 70Z" fill="#CED8CC" fill-opacity="0.7"/>
+        <path d="M0 330C30 260 90 250 130 300C170 350 150 450 90 520C40 580 -30 560 -20 480C-12 420 -20 380 0 330Z" fill="#EAE2D6"/>
+      </svg>
+      <img class="sr-circle-photo" src={withBase("/section-photos/serene-forest-path-duvelsdel.webp")} alt="A sandy path running through a quiet pine wood" width="1100" height="736" loading="lazy" decoding="async" />
     </div>
-    <ul>
-      {
-        latestNews.map((item) => (
-          <li>
-            <a href={`${withBase("/news/")}#${item.id}`}>{item.headline}</a>
-            <span class="side-meta">
-              <time datetime={item.date}>{formatDate(item.date)}</time>
-              {" · "}
-              <span class="cat-label" data-cat={item.category}>{categoryLabel(item.category)}</span>
+    <div class="sr-philosophy-text">
+      <h2 id="sr-find-title">Wildlife Science, Made Clear</h2>
+      <p>{site.description} Every note has real photographs and links to the original studies, so you can read the science for yourself.</p>
+      <ul class="sr-cards">
+        <li>
+          <a class="sr-card" href={withBase("/blog/")}>
+            <span class="sr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
             </span>
-          </li>
-        ))
-      }
-    </ul>
+            <span class="sr-card-text"><strong>Species Field Notes</strong><span>{noteCount} global &amp; Oxfordshire species guides</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="sr-card" href={withBase("/canine-conservation-research/")}>
+            <span class="sr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.6 1.3 2.3 2.7 2.3 1 0 1.8-.5 2.8-.5s1.800.5 2.8.5c1.400 0 2.700-.7 2.700-2.300C17.500 15 15 12 12 12Z"/></svg>
+            </span>
+            <span class="sr-card-text"><strong>Conservation Detection Dogs</strong><span>Scentwork, scat detection &amp; field science</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="sr-card" href={withBase("/study/")}>
+            <span class="sr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v15H5.500C4.700 19 4 18.300 4 17.500Z"/><path d="M20 5.500C20 4.700 19.300 4 18.500 4H13v15h5.500c.8 0 1.500-.7 1.500-1.500Z"/></svg>
+            </span>
+            <span class="sr-card-text"><strong>Study &amp; Daily News</strong><span>Flashcards, bone quiz &amp; daily wildlife science</span></span>
+          </a>
+        </li>
+      </ul>
+    </div>
   </section>
-  <RoverCard class="rover-home" />
-  <div class="tw-box tw-box--sage">
-    <span class="tw-star tw-star--l" aria-hidden="true">✦</span>
-    <p>Wildlife, conservation and animal behaviour from around the world, explained with real science.</p>
-    <a class="tw-btn" href={withBase("/blog/")}>Browse all notes</a>
-    <span class="tw-star tw-star--r" aria-hidden="true">✦</span>
-  </div>
-  <NoteList notes={notes} />
-  <div slot="frame" class="home-frame" aria-hidden="true">
-    <img class="hf hf-ltop" src={withBase("/art-tree-l-top.webp")} alt="" width="420" height="457" decoding="async" />
-    <div class="hf hf-lvine"></div>
-    <img class="hf hf-rtop" src={withBase("/art-tree-r-top.webp")} alt="" width="345" height="1094" decoding="async" />
-    <div class="hf hf-rtrunk"></div>
-    <img class="hf hf-roots" src={withBase("/art-roots.webp")} alt="" width="720" height="693" loading="lazy" decoding="async" />
-    <img class="hf hf-fox" src={withBase("/art-fox-rock.webp")} alt="" width="480" height="273" loading="lazy" decoding="async" />
-  </div>
+
+  <!-- Band 3: latest field notes -->
+  <section class="sr-notes" aria-labelledby="sr-notes-title">
+    <div class="sr-notes-box">
+      <h2 id="sr-notes-title">Latest Field Notes</h2>
+      <ul class="sr-photo-cards">
+        {
+          cards.map(({ slug, note, photo }) => (
+            <li>
+              <a class="sr-photo-card" href={withBase("/blog/" + slug + "/")}>
+                <img src={withBase(photo.src)} alt="" width="900" height="600" loading="lazy" decoding="async" />
+                <span class="sr-badge">{categoryLabel(note.data.category)}</span>
+                <span class="sr-photo-card-title">
+                  <strong>{note.data.title}</strong>
+                  <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="sr-notes-links"><a href={withBase("/blog/")}>All notes →</a><a href={withBase("/news/")}>Daily news →</a></p>
+    </div>
+  </section>
+
+  <!-- Band 4: quote -->
+  <section class="sr-quote" aria-label="A note from Elsa">
+    <span class="sr-quote-mark" aria-hidden="true">“</span>
+    <blockquote>
+      <p>Every note starts with real photographs and the original studies behind it, so you can explore the science for yourself.</p>
+      <footer>Elsa · <a href={withBase("/about/")}>About me</a></footer>
+    </blockquote>
+    <img class="sr-quote-badge" src={withBase("/logo-bluebell.webp")} alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async" />
+  </section>
+
+  <!-- Band 5: photo mosaic -->
+  <section class="sr-mosaic" aria-labelledby="sr-mosaic-title">
+    <div class="sr-mosaic-inner">
+      <h2 id="sr-mosaic-title">Explore the Fieldbook</h2>
+      <div class="sr-tiles">
+        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[0].slug + "/")} aria-label={mosaic[0].note.data.title}><img src={withBase(mosaic[0].photo.src)} alt="" loading="lazy" decoding="async" width="900" height="704" /></a>
+        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[1].slug + "/")} aria-label={mosaic[1].note.data.title}><img src={withBase(mosaic[1].photo.src)} alt="" loading="lazy" decoding="async" width="960" height="960" /></a>
+        <div class="sr-mini">
+          {
+            mosaic.slice(2, 6).map(({ slug, note, photo }) => (
+              <a class="sr-tile" href={withBase("/blog/" + slug + "/")} aria-label={note.data.title}><img src={withBase(photo.src)} alt="" loading="lazy" decoding="async" width="900" height="600" /></a>
+            ))
+          }
+        </div>
+        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[6].slug + "/")} aria-label={mosaic[6].note.data.title}><img src={withBase(mosaic[6].photo.src)} alt="" loading="lazy" decoding="async" width="960" height="720" /></a>
+      </div>
+      <p class="sr-follow">
+        <a href={social.youtube.url} target="_blank" rel="noopener">YouTube {social.youtube.handle}</a>
+        <a href={social.tiktok.url} target="_blank" rel="noopener">TikTok {social.tiktok.handle}</a>
+        <a href={social.etsy.url} target="_blank" rel="noopener">Etsy · {social.etsy.handle}</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Band 6: stay connected -->
+  <section class="sr-connect" aria-labelledby="sr-connect-title">
+    <svg class="sr-connect-wave" viewBox="0 0 700 560" aria-hidden="true" focusable="false">
+      <path d="M0 40C120 20 230 80 300 180C370 280 330 400 220 470C150 515 70 540 0 540Z" fill="#CED8CC"/>
+      <path d="M0 150C90 140 170 190 200 270C230 350 180 430 110 470C70 492 30 500 0 500Z" fill="#99AA98" fill-opacity="0.8"/>
+    </svg>
+    <img class="sr-connect-photo" src={withBase("/section-photos/serene-misty-wood-shobdon.webp")} alt="Mist drifting between trees in an English wood" width="800" height="532" loading="lazy" decoding="async" />
+    <div class="sr-connect-text">
+      <h2 id="sr-connect-title">Stay Connected</h2>
+      <p>No sign-up needed. Follow along whichever way suits you.</p>
+      <ul class="sr-links">
+        <li><a class="sr-card sr-card--link" href={rssUrl}><strong>RSS feed</strong><span>New notes in your reader</span></a></li>
+        <li><a class="sr-card sr-card--link" href={withBase("/news/")}><strong>Daily news</strong><span>Wildlife science, every day</span></a></li>
+        <li><a class="sr-card sr-card--link" href={withBase("/study/")}><strong>Study tab</strong><span>Flashcards &amp; bone quiz</span></a></li>
+        <li><a class="sr-card sr-card--link" href={withBase("/about/")}><strong>About Elsa</strong><span>Who writes the notes</span></a></li>
+      </ul>
+      <RoverCard class="rover-home" />
+    </div>
+  </section>
+
+  <details class="sr-credits">
+    <summary>Photo credits</summary>
+    <ul>
+      <li>Home page scenery (Wikimedia Commons):
+        {extraCredits.map((c, i) => (<>{i > 0 && "; "}{c.what}: <a href={c.source} target="_blank" rel="noopener">{c.title}</a> by {c.artist}, <a href={c.licenceUrl} target="_blank" rel="noopener">{c.licence}</a></>))}.
+      </li>
+      <li>Species photos (Wikimedia Commons):
+        {[...cards, ...mosaic].map((c, i) => (<>{i > 0 && "; "}<a href={c.photo.source} target="_blank" rel="noopener">{c.note.data.title.split(":")[0]}</a> by {c.photo.artist}, <a href={c.photo.licenceUrl} target="_blank" rel="noopener">{c.photo.licence}</a></>))}.
+      </li>
+    </ul>
+  </details>
 </BaseLayout>

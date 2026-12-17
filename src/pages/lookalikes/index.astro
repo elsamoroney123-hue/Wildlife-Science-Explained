@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { lookalikePairs, type LookSide } from "../../data/lookalikes";
+import { withBase } from "../../lib/url";
+const sideLabel = (s: LookSide) => s.name;
+---
+
+<BaseLayout
+  marginTheme="eco-woodland"
+  title="Lookalikes: how to tell similar species apart"
+  description="Side-by-side ID cards for four classic UK lookalikes: blue tit vs great tit, common frog vs common toad, grass snake vs adder, and red kite vs common buzzard."
+  image={lookalikePairs[3].a.photo.src}
+  imageAlt={lookalikePairs[3].a.photo.alt}
+>
+  <section class="lk-hero">
+    <p class="kicker">Lookalikes</p>
+    <h1>Which one is it?</h1>
+    <p>Four pairs of UK animals that people often mix up, side by side, with the quick ticks that tell them apart.</p>
+    <nav class="lk-jump" aria-label="Pairs on this page">
+      {lookalikePairs.map((p) => <a href={"#" + p.id}>{p.title}</a>)}
+    </nav>
+  </section>
+
+  {lookalikePairs.map((pair) => (
+    <section class="lk-pair" id={pair.id} aria-labelledby={pair.id + "-h"}>
+      <h2 id={pair.id + "-h"}>{pair.title}</h2>
+      <p class="lk-intro">{pair.intro}</p>
+      <div class="lk-grid">
+        {[pair.a, pair.b].map((s, i) => (
+          <article class:list={["lk-card", i === 0 ? "lk-card--a" : "lk-card--b"]} aria-label={sideLabel(s)}>
+            <figure>
+              <img src={withBase(s.photo.src)} alt={s.photo.alt} width={s.photo.width} height={s.photo.height} loading="lazy" decoding="async" />
+              <figcaption>
+                {s.photo.caption}.{" "}
+                <span class="lk-credit">Photo: <a href={s.photo.source} rel="noopener" target="_blank">{s.photo.artist}</a>, <a href={s.photo.licenceUrl} rel="noopener license" target="_blank">{s.photo.licence}</a>, Wikimedia Commons</span>
+              </figcaption>
+            </figure>
+            <h3>{s.name} <em>{s.sci}</em></h3>
+            <ul class="lk-ticks">
+              {s.ticks.map((t) => <li>{t}</li>)}
+            </ul>
+          </article>
+        ))}
+        <span class="lk-vs" aria-hidden="true">vs</span>
+      </div>
+      <p class="lk-tip"><strong>Tip:</strong> {pair.tip}</p>
+      <p class="lk-src">Sources: {pair.sources.map((s, i) => <>{i > 0 && " · "}<a href={s.url} rel="noopener" target="_blank">{s.label}</a></>)}</p>
+    </section>
+  ))}
+</BaseLayout>
+
+<style is:global>
+  .lk-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+  .lk-jump a { padding: 0.45rem 0.9rem; border-radius: 99px; border: 1px solid #55663e; background: var(--paper-2); text-decoration: none; font-weight: 600; color: var(--ink); }
+  .lk-pair { margin: 2.2rem 0; }
+  .lk-pair h2 { font-family: var(--serif); margin-bottom: 0.3rem; }
+  .lk-intro { margin: 0 0 1rem; }
+  .lk-grid { position: relative; display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+  .lk-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .lk-card--a { border-top: 6px solid #6b7f4e; }
+  .lk-card--b { border-top: 6px solid #8a4a1f; }
+  .lk-card figure { margin: 0; }
+  .lk-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .lk-card figcaption { font-size: 0.78rem; padding: 0.45rem 0.8rem 0; line-height: 1.35; }
+  .lk-card h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0.6rem 0.8rem 0.3rem; }
+  .lk-card h3 em { display: block; font-size: 0.85rem; font-weight: 400; }
+  .lk-ticks { list-style: none; margin: 0 0.8rem 0.9rem; padding: 0; display: grid; gap: 0.4rem; }
+  .lk-ticks li { position: relative; padding-left: 1.6rem; line-height: 1.35; }
+  .lk-ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #6b7f4e; color: #fff; font-size: 0.78rem; font-weight: 700; display: grid; place-items: center; }
+  .lk-card--b .lk-ticks li::before { background: #8a4a1f; }
+  .lk-vs { position: absolute; left: 50%; top: 5.5rem; transform: translateX(-50%); width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #f8dde3; border: 2px solid #4c3d19; display: grid; place-items: center; font: 700 0.95rem var(--serif); color: #4c3d19; }
+  .lk-tip { margin: 0.9rem 0 0.3rem; padding: 0.7rem 0.9rem; border-radius: 12px; background: #f8dde3; }
+  .lk-src { font-size: 0.85rem; margin: 0.3rem 0 0; }
+  @media (max-width: 30rem) {
+    .lk-grid { gap: 0.55rem; }
+    .lk-card h3 { font-size: 1rem; margin: 0.5rem 0.55rem 0.25rem; }
+    .lk-ticks { margin: 0 0.55rem 0.7rem; font-size: 0.92rem; }
+    .lk-ticks li { padding-left: 1.4rem; }
+    .lk-card figcaption { padding: 0.4rem 0.55rem 0; font-size: 0.72rem; }
+    .lk-vs { top: 3.6rem; width: 2.2rem; height: 2.2rem; font-size: 0.85rem; }
+  }
+</style>

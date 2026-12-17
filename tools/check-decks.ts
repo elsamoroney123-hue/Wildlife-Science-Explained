@@ -14,6 +14,7 @@ const posts = fs.readdirSync(path.resolve("src/content/posts")).filter((f) => /\
 let bad = 0;
 for (const slug of posts) {
   const deck = deckFor(slug);
+  const birdPost = /^category:\s*birds\s*$/m.test(fs.readFileSync(path.resolve("src/content/posts/" + slug + ".md"), "utf8"));
   const problems: string[] = [];
   if (deck.length < DECK_TARGET && !DECK_EXCEPTIONS[slug]) problems.push(`${deck.length}/${DECK_TARGET} deck photos`);
   const srcs = new Set();
@@ -21,6 +22,7 @@ for (const slug of posts) {
     if (srcs.has(p.src)) problems.push(`duplicate photo ${p.src}`);
     srcs.add(p.src);
     if (!fs.existsSync(path.resolve("public" + p.src))) problems.push(`missing file ${p.src}`);
+    if (birdPost && p.id.sci && /^[A-Z][a-z]+ [a-z-]+$/.test(p.id.sci) && !p.id.bird) problems.push(`no Merlin/eBird code for ${p.id.sci} (add it to src/data/ebirdCodes.json)`);
     if (p.id.sci && /^[A-Z][a-z]+ [a-z-]+$/.test(p.id.sci) && !p.id.iucn) problems.push(`no IUCN link for ${p.id.sci} (add it to src/data/iucnLinks.json)`);
   }
   if (problems.length) {

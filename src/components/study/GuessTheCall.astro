@@ -1,0 +1,156 @@
+---
+/**
+ * "Guess the call": play a real bird recording, pick the bird. Uses the same verified Wikimedia Commons
+ * recordings as the birdsong player (src/data/birdAudio.ts), saved locally in public/audio/birds.
+ * Styled with Elsa's Study choices: pink #f8dde3 cards and the moss green #6B7F4E .fc-btn--next button.
+ */
+import { birdCalls, postCalls } from "../../data/birdAudio";
+import { withBase } from "../../lib/url";
+const postFor = (sci: string) => Object.entries(postCalls).find(([slug, list]) => list[0] === sci && !slug.startsWith("where-") && !slug.startsWith("birds-of"))?.[0] ?? Object.entries(postCalls).find(([, list]) => list.includes(sci))?.[0];
+const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src), post: postFor(c.sci) ? withBase("/blog/" + postFor(c.sci) + "/") : "" }));
+---
+
+<section class="study-sec" id="guess-the-call" aria-labelledby="gc-h" data-gcall data-calls={JSON.stringify(calls)}>
+  <p class="kicker">Guess the call</p>
+  <h2 id="gc-h">Whose song is this?</h2>
+  <p class="study-lead">Press play, listen to a real wild bird, then pick who you think it is. There are {calls.length} birds from the blog, all recorded by wildlife sound recordists and shared on Wikimedia Commons.</p>
+
+  <div class="gc-card" data-type="birds">
+    <div class="fc-bar gc-bar">
+      <p data-gc-progress aria-live="polite"></p>
+      <p data-gc-score aria-live="polite"></p>
+    </div>
+    <div class="gc-face">
+      <p class="fc-type-chip">Bird call</p>
+      <button type="button" class="gc-play" data-gc-play aria-label="Play the mystery bird call" aria-pressed="false">
+        <svg class="gc-ico gc-ico--play" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+        <svg class="gc-ico gc-ico--pause" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" /></svg>
+        <span class="gc-play-label" data-gc-play-label>Play the call</span>
+      </button>
+      <div class="gc-wave" aria-hidden="true"><span data-gc-fill></span></div>
+      <p class="fc-q">Which bird is calling?</p>
+      <div class="fc-choices" role="group" aria-label="Pick a bird" data-gc-choices></div>
+      <p class="fc-verdict" data-gc-verdict aria-live="polite"></p>
+      <div class="gc-reveal" data-gc-reveal hidden>
+        <h3 class="fc-name" data-gc-name></h3>
+        <p class="fc-sci" data-gc-sci></p>
+        <p class="gc-type" data-gc-type></p>
+        <p class="fc-credit" data-gc-credit></p>
+        <p class="gc-more" data-gc-more></p>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="fc-btn fc-btn--next" data-gc-next hidden>Next call →</button>
+    </div>
+  </div>
+
+  <div class="fc-end" data-gc-end hidden>
+    <h3>Round complete!</h3>
+    <p data-gc-final></p>
+    <button type="button" class="fc-btn fc-btn--next" data-gc-again>Play again</button>
+  </div>
+  <audio preload="none" data-gc-audio></audio>
+  <p class="study-note">Recordings are re-encoded short clips (30 seconds at most) of Wikimedia Commons files under CC BY or CC BY-SA licences, credited after each answer. Some were recorded outside the UK, so the background sounds may be unfamiliar.</p>
+</section>
+
+<style is:global>
+  .gc-card { max-width: 26rem; margin: 0 auto; }
+  .gc-face { border-radius: 20px; border: 6px solid #556b4d; background: #f8dde3; padding: 0.8rem; box-shadow: 0 6px 18px rgb(76 61 25 / 0.22); display: flex; flex-direction: column; gap: 0.6rem; }
+  .gc-play { display: grid; justify-items: center; gap: 0.3rem; width: 100%; padding: 1.1rem 0.6rem 0.9rem; border-radius: 14px; border: 3px solid #4c3d19; background: #f0e7d5; color: #4c3d19; cursor: pointer; font: 700 1.05rem var(--sans); }
+  .gc-play .gc-ico { width: 4.2rem; height: 4.2rem; padding: 0.7rem; border-radius: 50%; background: #6B7F4E; color: #fff; }
+  .gc-play:hover .gc-ico { background: #5a6c41; }
+  .gc-play:focus-visible { outline: 3px solid #8a4a1f; outline-offset: 2px; }
+  .gc-ico--pause { display: none; }
+  .gc-play.is-playing .gc-ico--pause { display: block; }
+  .gc-play.is-playing .gc-ico--play { display: none; }
+  .gc-wave { height: 0.5rem; border-radius: 99px; background: rgb(85 107 77 / 0.25); overflow: hidden; }
+  .gc-wave span { display: block; height: 100%; width: 0; background: #6B7F4E; }
+  .gc-reveal h3 { margin-top: 0.2rem; }
+  .gc-type { margin: 0.2rem 0; }
+  .gc-more { margin: 0.3rem 0 0; font-weight: 700; }
+  .gc-more a, .gc-reveal a { color: #8a4a1f; }
+  .fc-choice.is-right { background: #556b4d; border-color: #556b4d; color: #fff; }
+  .fc-choice.is-wrong { background: #8a4a1f; border-color: #8a4a1f; color: #fff; }
+  .fc-choice:disabled { cursor: default; opacity: 1; }
+</style>
+
+<script>
+  interface Call { id: string; name: string; sci: string; type: string; where: string; src: string; artist: string; licence: string; licenceUrl: string; source: string; post: string }
+  const root = document.querySelector<HTMLElement>("[data-gcall]");
+  if (root) {
+    const all: Call[] = JSON.parse(root.dataset.calls ?? "[]");
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
+    const audio = $<HTMLAudioElement>("[data-gc-audio]")!;
+    const play = $<HTMLButtonElement>("[data-gc-play]")!;
+    const playLabel = $("[data-gc-play-label]");
+    const fill = $("[data-gc-fill]");
+    const choices = $("[data-gc-choices]")!;
+    const verdict = $("[data-gc-verdict]")!;
+    const reveal = $("[data-gc-reveal]")!;
+    const next = $<HTMLButtonElement>("[data-gc-next]")!;
+    const card = root.querySelector<HTMLElement>(".gc-card")!;
+    const end = $("[data-gc-end]")!;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+    const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    let order: Call[] = [], i = 0, score = 0, answered = false;
+
+    function start(): void { order = shuffle(all); i = 0; score = 0; end.hidden = true; card.hidden = false; show(); }
+    function show(): void {
+      const c = order[i];
+      answered = false;
+      audio.pause(); audio.src = c.src; audio.currentTime = 0;
+      if (fill) fill.style.width = "0";
+      if (playLabel) playLabel.textContent = "Play the call";
+      verdict.textContent = ""; verdict.className = "fc-verdict";
+      reveal.hidden = true; next.hidden = true;
+      $("[data-gc-progress]")!.textContent = "Call " + (i + 1) + " of " + order.length;
+      $("[data-gc-score]")!.textContent = "Score " + score;
+      const opts = shuffle([c, ...shuffle(all.filter((o) => o.id !== c.id)).slice(0, 3)]);
+      choices.innerHTML = "";
+      for (const o of opts) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "fc-choice"; b.textContent = o.name; b.dataset.id = o.id;
+        b.addEventListener("click", () => answer(o.id));
+        choices.appendChild(b);
+      }
+    }
+    function answer(id: string): void {
+      if (answered) return;
+      answered = true;
+      const c = order[i];
+      const ok = id === c.id;
+      if (ok) score += 1;
+      choices.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.id === c.id) b.classList.add("is-right");
+        else if (b.dataset.id === id) b.classList.add("is-wrong");
+      });
+      verdict.textContent = ok ? "Yes! Well done." : "Not quite: it's a " + c.name.toLowerCase() + ".";
+      verdict.className = "fc-verdict " + (ok ? "is-right" : "is-wrong");
+      $("[data-gc-name]")!.textContent = c.name;
+      $("[data-gc-sci]")!.textContent = c.sci;
+      $("[data-gc-type]")!.textContent = c.type + ", recorded in " + c.where + ".";
+      $("[data-gc-credit]")!.innerHTML = 'Recording: <a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + esc(c.artist) + '</a>, <a href="' + esc(c.licenceUrl) + '" target="_blank" rel="noopener license">' + esc(c.licence) + "</a>, Wikimedia Commons";
+      $("[data-gc-more]")!.innerHTML = c.post ? '<a href="' + esc(c.post) + '">Read the note about this bird →</a>' : "";
+      reveal.hidden = false;
+      $("[data-gc-score]")!.textContent = "Score " + score;
+      next.hidden = false;
+      next.textContent = i + 1 < order.length ? "Next call →" : "See my score";
+    }
+    play.addEventListener("click", () => {
+      if (audio.paused) { document.querySelectorAll<HTMLAudioElement>("audio").forEach((a) => { if (a !== audio) a.pause(); }); void audio.play(); }
+      else audio.pause();
+    });
+    audio.addEventListener("play", () => { play.classList.add("is-playing"); play.setAttribute("aria-pressed", "true"); if (playLabel) playLabel.textContent = "Pause"; });
+    audio.addEventListener("pause", () => { play.classList.remove("is-playing"); play.setAttribute("aria-pressed", "false"); if (playLabel) playLabel.textContent = "Play again"; });
+    audio.addEventListener("timeupdate", () => { if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration) * 100 + "%"; });
+    next.addEventListener("click", () => {
+      audio.pause();
+      if (i + 1 < order.length) { i += 1; show(); return; }
+      card.hidden = true; end.hidden = false;
+      $("[data-gc-final]")!.textContent = "You got " + score + " out of " + order.length + " birds right." + (score === order.length ? " A perfect ear!" : "");
+    });
+    $("[data-gc-again]")?.addEventListener("click", start);
+    start();
+  }
+</script>

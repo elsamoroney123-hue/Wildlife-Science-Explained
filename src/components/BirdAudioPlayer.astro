@@ -1,0 +1,92 @@
+---
+/** A small, credited birdsong player. Audio is local (public/audio/birds) and only loads when played. */
+import type { BirdCall } from "../data/birdAudio";
+import { withBase } from "../lib/url";
+interface Props { call: BirdCall; compact?: boolean }
+const { call, compact = false } = Astro.props;
+---
+
+<div class:list={["bap", { "bap--compact": compact }]} data-bap>
+  <button class="bap-btn" type="button" data-bap-toggle aria-label={`Play the ${call.name} recording`} aria-pressed="false">
+    <svg class="bap-ico bap-ico--play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+    <svg class="bap-ico bap-ico--pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor" /></svg>
+  </button>
+  <div class="bap-main">
+    <p class="bap-name"><strong>{call.name}</strong> <em>{call.sci}</em> <span class="bap-type">· {call.type}</span></p>
+    <div class="bap-bar" data-bap-bar role="slider" tabindex="0" aria-label={`${call.name} recording position`} aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="bap-fill" data-bap-fill></span></div>
+    <p class="bap-meta"><span data-bap-time>0:00</span> / {Math.floor(call.seconds / 60)}:{String(call.seconds % 60).padStart(2, "0")} · Recorded in {call.where}</p>
+    <p class="bap-credit">
+      Recording: <a href={call.source} rel="noopener" target="_blank">{call.artist}</a>,{" "}
+      <a href={call.licenceUrl} rel="noopener license" target="_blank">{call.licence}</a>, Wikimedia Commons
+    </p>
+  </div>
+  <audio preload="none" src={withBase(call.src)} data-bap-audio></audio>
+</div>
+
+<style is:global>
+  .bap { display: flex; gap: 0.8rem; align-items: flex-start; background: var(--paper-2); border: 1px solid var(--line); border-radius: 14px; padding: 0.8rem 0.9rem; }
+  .bap + .bap { margin-top: 0.6rem; }
+  .bap-btn { flex: none; width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid #55663e; background: #6b7f4e; color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .bap-btn:hover { background: #5a6c41; }
+  .bap-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .bap-ico--pause { display: none; }
+  .bap.is-playing .bap-ico--pause { display: block; }
+  .bap.is-playing .bap-ico--play { display: none; }
+  .bap-main { flex: 1; min-width: 0; }
+  .bap-name { margin: 0 0 0.35rem; font-size: 1rem; line-height: 1.3; }
+  .bap-type { color: var(--ink); opacity: 0.85; font-size: 0.9rem; }
+  .bap-bar { position: relative; height: 0.5rem; border-radius: 99px; background: rgb(85 107 77 / 0.22); cursor: pointer; overflow: hidden; }
+  .bap-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #6b7f4e; border-radius: inherit; }
+  .bap-meta { margin: 0.3rem 0 0; font-size: 0.82rem; }
+  .bap-credit { margin: 0.2rem 0 0; font-size: 0.78rem; line-height: 1.35; }
+  .bap--compact { padding: 0.6rem 0.7rem; }
+  .bap--compact .bap-btn { width: 2.5rem; height: 2.5rem; }
+</style>
+
+<script>
+  function fmt(s: number): string {
+    const t = Math.max(0, Math.floor(s || 0));
+    return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0");
+  }
+  function init(root: HTMLElement): void {
+    if (root.dataset.ready) return;
+    root.dataset.ready = "1";
+    const audio = root.querySelector<HTMLAudioElement>("[data-bap-audio]");
+    const btn = root.querySelector<HTMLButtonElement>("[data-bap-toggle]");
+    const bar = root.querySelector<HTMLElement>("[data-bap-bar]");
+    const fill = root.querySelector<HTMLElement>("[data-bap-fill]");
+    const time = root.querySelector<HTMLElement>("[data-bap-time]");
+    if (!audio || !btn) return;
+    const sync = () => {
+      const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+      if (fill) fill.style.width = pct + "%";
+      bar?.setAttribute("aria-valuenow", String(Math.round(pct)));
+      if (time) time.textContent = fmt(audio.currentTime);
+    };
+    btn.addEventListener("click", () => {
+      if (audio.paused) {
+        document.querySelectorAll<HTMLAudioElement>("audio").forEach((a) => { if (a !== audio) a.pause(); });
+        void audio.play();
+      } else audio.pause();
+    });
+    audio.addEventListener("play", () => { root.classList.add("is-playing"); btn.setAttribute("aria-pressed", "true"); });
+    audio.addEventListener("pause", () => { root.classList.remove("is-playing"); btn.setAttribute("aria-pressed", "false"); });
+    audio.addEventListener("ended", () => { audio.currentTime = 0; sync(); });
+    audio.addEventListener("timeupdate", sync);
+    const seek = (ratio: number) => {
+      if (!audio.duration) return;
+      audio.currentTime = Math.min(Math.max(ratio, 0), 1) * audio.duration;
+      sync();
+    };
+    bar?.addEventListener("click", (e) => {
+      const r = bar.getBoundingClientRect();
+      seek((e.clientX - r.left) / r.width);
+    });
+    bar?.addEventListener("keydown", (e) => {
+      if (!audio.duration) return;
+      if (e.key === "ArrowRight") seek(audio.currentTime / audio.duration + 0.1);
+      if (e.key === "ArrowLeft") seek(audio.currentTime / audio.duration - 0.1);
+    });
+  }
+  document.querySelectorAll<HTMLElement>("[data-bap]").forEach(init);
+</script>

@@ -1,26 +1,26 @@
 :root {
-  /* Elsa's palette (14 Dec 2026): Egyptian Earth (superseded) · Creased Khaki #f8d794 · Ivory Sand #e6d7b9. Deep earth #8a4a1f = darker Egyptian Earth for text contrast; ivory card #f0e7d5 = lighter Ivory Sand. Body ink #4c3d19 kept. */
-  --paper: #e6d7b9;
-  --paper-2: #f0e7d5;
-  --paper-3: #f8d794;
-  --ink: #4c3d19;
-  --muted: #4c3d19;
-  --line: rgb(85 107 77 / 0.35);
-  --forest: #8a4a1f;
-  --forest-2: #8a4a1f;
-  --moss: #556b4d;
-  --moss-deep: #8a4a1f;
-  --sage-mist: rgb(85 107 77 / 0.35);
-  --sand: rgb(85 107 77 / 0.35);
-  --river: #4c3d19;
-  --earth: #4c3d19;
-  --clay: #4c3d19;
-  --link: #8a4a1f;
-  --sage: #556b4d;
-  --ochre: #8a4a1f;
-  --river-deep: #8a4a1f;
-  --focus: #8a4a1f;
-  --focus-on-dark: #f8d794;
+  /* Elsa's palette (14 Dec 2026): Egyptian Earth (superseded) · Creased Khaki #CED8CC · Ivory Sand #EAE2D6. Deep earth #2F362F = darker Egyptian Earth for text contrast; ivory card #FFFFFF = lighter Ivory Sand. Body ink #525850 kept. */
+  --paper: #EAE2D6;
+  --paper-2: #FFFFFF;
+  --paper-3: #CED8CC;
+  --ink: #525850;
+  --muted: #525850;
+  --line: rgb(122 142 122 / 0.35);
+  --forest: #2F362F;
+  --forest-2: #2F362F;
+  --moss: #7A8E7A;
+  --moss-deep: #2F362F;
+  --sage-mist: rgb(122 142 122 / 0.35);
+  --sand: rgb(122 142 122 / 0.35);
+  --river: #525850;
+  --earth: #525850;
+  --clay: #525850;
+  --link: #2F362F;
+  --sage: #7A8E7A;
+  --ochre: #2F362F;
+  --river-deep: #2F362F;
+  --focus: #2F362F;
+  --focus-on-dark: #CED8CC;
   --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Source Sans 3", "Segoe UI", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -105,10 +105,10 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #f0e7d5;
+  background: #FFFFFF;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgb(85 107 77 / 0.35);
+  border-bottom: 1px solid rgb(122 142 122 / 0.35);
 }
 
 .header-inner,
@@ -191,7 +191,7 @@ a:hover {
 }
 
 .site-footer {
-  border-top: 1px solid rgb(85 107 77 / 0.35);
+  border-top: 1px solid rgb(122 142 122 / 0.35);
   padding-block: 1.5rem 2.5rem;
   color: var(--muted);
   font-size: 0.98rem;
@@ -359,7 +359,7 @@ button,
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: #f0e7d5;
+  background: #FFFFFF;
   border: 1px solid var(--line);
   border-left: 6px solid var(--moss);
   padding: 1.1rem 1.15rem 1.15rem;
@@ -396,7 +396,7 @@ button,
 }
 
 .note-card:hover {
-  background: #f0e7d5;
+  background: #FFFFFF;
   border-color: var(--moss);
 }
 
@@ -605,7 +605,7 @@ button,
   gap: 0.75rem;
   margin: 1rem 0 1.25rem;
   padding-bottom: 0.75rem;
-  background: #f0e7d5;
+  background: #FFFFFF;
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
 }
@@ -842,7 +842,7 @@ label.field {
 }
 
 .issues {
-  color: #4c3d19;
+  color: #525850;
   margin: 0;
   padding-left: 1.1rem;
 }
@@ -1227,8 +1227,8 @@ body:has(.post-layout--wide) .art-top {
 }
 
 .side-card {
-  background: #f0e7d5;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 10px;
   padding: 0.95rem 1.05rem 1.05rem;
   font-size: 0.98rem;
@@ -1263,7 +1263,7 @@ body:has(.post-layout--wide) .art-top {
   justify-content: space-between;
   gap: 0.75rem;
   padding-bottom: 0.4rem;
-  border-bottom: 1px dotted rgb(85 107 77 / 0.35);
+  border-bottom: 1px dotted rgb(122 142 122 / 0.35);
 }
 
 .side-facts dt {
@@ -1382,10 +1382,10 @@ body:has(.post-layout--wide) .art-top {
 .deck {
   position: relative;
   padding: 1.1rem 0.85rem 0.9rem;
-  background: #f0e7d5;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 4px;
-  box-shadow: 0 1px 0 #f0e7d5 inset, 0 6px 16px rgb(76 61 25 / 0.16), 0 1px 3px rgb(76 61 25 / 0.14);
+  box-shadow: 0 1px 0 #FFFFFF inset, 0 6px 16px rgb(47 54 47 / 0.16), 0 1px 3px rgb(47 54 47 / 0.14);
   transform: rotate(-0.6deg);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -1393,7 +1393,7 @@ body:has(.post-layout--wide) .art-top {
 .deck:hover,
 .deck:focus-within {
   transform: rotate(0deg) translateY(-2px);
-  box-shadow: 0 1px 0 #f0e7d5 inset, 0 12px 26px rgb(76 61 25 / 0.2), 0 2px 5px rgb(76 61 25 / 0.14);
+  box-shadow: 0 1px 0 #FFFFFF inset, 0 12px 26px rgb(47 54 47 / 0.2), 0 2px 5px rgb(47 54 47 / 0.14);
 }
 
 .deck-tape {
@@ -1403,10 +1403,10 @@ body:has(.post-layout--wide) .art-top {
   width: 5.5rem;
   height: 1.4rem;
   transform: translateX(-50%) rotate(-3deg);
-  background: #f8d794;
-  border-left: 1px dashed rgb(76 61 25 / 0.18);
-  border-right: 1px dashed rgb(76 61 25 / 0.18);
-  box-shadow: 0 1px 2px rgb(76 61 25 / 0.12);
+  background: #CED8CC;
+  border-left: 1px dashed rgb(47 54 47 / 0.18);
+  border-right: 1px dashed rgb(47 54 47 / 0.18);
+  box-shadow: 0 1px 2px rgb(47 54 47 / 0.12);
 }
 
 .deck-kicker {
@@ -1425,9 +1425,9 @@ body:has(.post-layout--wide) .art-top {
 
 .deck-stage {
   position: relative;
-  border: 6px solid #f0e7d5;
-  outline: 1px solid rgb(85 107 77 / 0.35);
-  background: #1a1a12;
+  border: 6px solid #FFFFFF;
+  outline: 1px solid rgb(122 142 122 / 0.35);
+  background: #2F362F;
 }
 
 .deck-photo {
@@ -1467,7 +1467,7 @@ body:has(.post-layout--wide) .art-top {
   height: 2.25rem;
   border: 0;
   border-radius: 999px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--forest);
   font-size: 1.5rem;
   line-height: 1;
@@ -1487,7 +1487,7 @@ body:has(.post-layout--wide) .art-top {
 }
 
 .deck-nav:hover {
-  background: #f0e7d5;
+  background: #FFFFFF;
 }
 
 .deck-count {
@@ -1538,9 +1538,9 @@ body:has(.post-layout--wide) .art-top {
   padding: 0;
   border: 2px solid transparent;
   border-radius: 3px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgb(76 61 25 / 0.18);
+  box-shadow: 0 1px 3px rgb(47 54 47 / 0.18);
   overflow: hidden;
   min-height: 44px;
 }
@@ -1574,7 +1574,7 @@ body:has(.post-layout--wide) .art-top {
   min-height: 40px;
   border-radius: 999px;
   border: 1px solid var(--moss);
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--forest);
   font-size: 0.9rem;
   font-weight: 600;
@@ -1594,8 +1594,8 @@ body:has(.post-layout--wide) .art-top {
 .deck-id {
   margin-top: 0.65rem;
   padding: 0.7rem 0.8rem 0.75rem;
-  background: #f0e7d5;
-  border: 1px dashed rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border: 1px dashed rgb(122 142 122 / 0.35);
   border-radius: 3px;
   font-size: 0.88rem;
   line-height: 1.4;
@@ -1653,9 +1653,9 @@ body:has(.post-layout--wide) .art-top {
   width: min(64rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 0.9rem 0.9rem 1rem;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 6px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--ink);
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
 }
@@ -1675,7 +1675,7 @@ body:has(.post-layout--wide) .art-top {
   width: 100%;
   max-height: calc(100vh - 9rem);
   object-fit: contain;
-  background: #1a1a12;
+  background: #2F362F;
 }
 
 .lightbox figcaption {
@@ -1700,7 +1700,7 @@ body:has(.post-layout--wide) .art-top {
   height: 2.5rem;
   border: 0;
   border-radius: 999px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--forest);
   font-size: 1.6rem;
   line-height: 1;
@@ -1715,7 +1715,7 @@ body:has(.post-layout--wide) .art-top {
   height: 2.5rem;
   border: 1px solid var(--moss);
   border-radius: 999px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--forest);
   font-size: 1.5rem;
   line-height: 1;
@@ -1804,7 +1804,7 @@ body:has(.post-layout--wide) .art-top {
 .news-card {
   display: flex;
   flex-direction: column;
-  background: #f0e7d5;
+  background: #FFFFFF;
   border: 1px solid var(--line);
   border-left: 4px solid var(--moss);
   border-radius: 10px;
@@ -1821,7 +1821,7 @@ body:has(.post-layout--wide) .art-top {
 }
 
 .news-card[data-cat="insects"] {
-  border-left-color: #4c3d19;
+  border-left-color: #525850;
 }
 
 .news-card[data-cat="amphibians-reptiles"] {
@@ -1851,17 +1851,17 @@ body:has(.post-layout--wide) .art-top {
   align-items: center;
   margin: 0 !important;
   font-size: 0.88rem !important;
-  color: #4c3d19;
+  color: #525850;
 }
 
 .news-species {
   font-style: italic;
-  color: #4c3d19;
+  color: #525850;
   font-size: 0.92rem !important;
 }
 
 .news-why {
-  background: #f8d794;
+  background: #CED8CC;
   border-radius: 8px;
   padding: 0.6rem 0.8rem;
 }
@@ -1889,18 +1889,18 @@ body:has(.post-layout--wide) .art-top {
   text-transform: uppercase;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  border: 1px solid #8a4a1f;
-  color: #8a4a1f;
+  border: 1px solid #2F362F;
+  color: #2F362F;
 }
 
 .news-kind--news {
-  border-color: #4c3d19;
-  color: #8a4a1f;
+  border-color: #525850;
+  color: #2F362F;
 }
 
 .news-teaser {
   margin: 1.5rem 0 1rem;
-  background: #f0e7d5;
+  background: #FFFFFF;
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.9rem 1.2rem 1rem;
@@ -1934,7 +1934,7 @@ body:has(.post-layout--wide) .art-top {
 .news-teaser .side-meta {
   display: block;
   font-size: 0.85rem;
-  color: #4c3d19;
+  color: #525850;
 }
 
 /* ---- Post layout v2: text column + photo/fact column, never an empty gutter ---- */
@@ -2003,7 +2003,7 @@ article.post-layout.post-layout .deck--inline {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.5rem 0.5rem 0.7rem;
-  box-shadow: 0 1px 0 rgb(76 61 25 / 0.08), 0 8px 18px -12px rgb(76 61 25 / 0.4);
+  box-shadow: 0 1px 0 rgb(47 54 47 / 0.08), 0 8px 18px -12px rgb(47 54 47 / 0.4);
 }
 
 .sec-fig-btn {
@@ -2045,7 +2045,7 @@ article.post-layout.post-layout .deck--inline {
 }
 
 .fact-card {
-  background: #f8d794;
+  background: #CED8CC;
   border: 1px solid var(--line);
   border-left: 4px solid var(--moss);
   border-radius: 10px;
@@ -2201,13 +2201,13 @@ article.post-layout.post-layout .deck--inline {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--forest);
-  background: #f0e7d5;
+  background: #FFFFFF;
   vertical-align: 0.05em;
 }
 .scope-tag--global {
   border-color: var(--river-deep);
   color: var(--river-deep);
-  background: #f8d794;
+  background: #CED8CC;
 }
 .note-card[data-scope="global"] {
   border-left-color: var(--river);
@@ -2215,8 +2215,8 @@ article.post-layout.post-layout .deck--inline {
 
 /* Homepage welcome panel: a soft sage wash so it reads apart from the cream news card below */
 .home-hero {
-  background: linear-gradient(135deg, #556b4d, #556b4d);
-  border: 1px solid rgb(85 107 77 / 0.35);
+  background: linear-gradient(135deg, #7A8E7A, #7A8E7A);
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 14px;
   padding: 1.6rem 1.9rem 1.5rem;
   margin: 0.25rem 0 0.5rem;
@@ -2393,7 +2393,7 @@ body:has(.home-frame) .art-top {
   min-width: 1.6rem;
   padding: 0.12rem 0.4rem;
   border-radius: 999px;
-  background: #f8d794;
+  background: #CED8CC;
   text-align: center;
   font-size: 0.78rem;
   font-weight: 700;
@@ -2458,9 +2458,9 @@ body:has(.home-frame) .art-top {
   gap: 0.4rem;
   min-height: 2.4rem;
   padding: 0.3rem 0.7rem;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 8px;
-  background: #f0e7d5;
+  background: #FFFFFF;
   color: var(--forest);
   font-size: 0.84rem;
   font-weight: 500;
@@ -2470,10 +2470,10 @@ body:has(.home-frame) .art-top {
 }
 .filter-grid .chip:hover {
   background: #ffffff;
-  border-color: rgb(85 107 77 / 0.35);
+  border-color: rgb(122 142 122 / 0.35);
 }
 .filter-grid .chip[data-filter="marine"] {
-  border-color: rgb(85 107 77 / 0.35);
+  border-color: rgb(122 142 122 / 0.35);
 }
 .filter-grid .chip[aria-pressed="true"],
 .filter-grid .chip[aria-pressed="true"]:hover {
@@ -2613,25 +2613,25 @@ body:has(.home-frame) .art-top {
 /* ==== Verde theme: Elsa's palette card only ====
    Recoloured 14 Dec 2026 to Egyptian Earth / Creased Khaki / Ivory Sand (old Kombu/Moss/Tan/Bone names kept as variable names only) */
 :root {
-  --noir: #4c3d19;
-  --kombu: #8a4a1f;
-  --moss-green: #556b4d;
-  --tan: rgb(85 107 77 / 0.35);
-  --bone: #f0e7d5;
-  --near-black: #1a1a12;
-  --sage-mist: #f8d794;
+  --noir: #525850;
+  --kombu: #2F362F;
+  --moss-green: #7A8E7A;
+  --tan: rgb(122 142 122 / 0.35);
+  --bone: #FFFFFF;
+  --near-black: #2F362F;
+  --sage-mist: #CED8CC;
 }
 html,
 body {
-  background: #e6d7b9;
+  background: #EAE2D6;
   background-image: none;
-  color: #4c3d19;
+  color: #525850;
 }
 h1,
 h2,
 h3 {
   font-weight: 400;
-  color: #8a4a1f;
+  color: #2F362F;
   letter-spacing: -0.01em;
 }
 h1 em,
@@ -2641,20 +2641,20 @@ h2 em {
 }
 hr {
   border: 0;
-  border-top: 1px solid rgb(85 107 77 / 0.35);
+  border-top: 1px solid rgb(122 142 122 / 0.35);
 }
 a {
-  color: #8a4a1f;
-  text-decoration-color: rgb(85 107 77 / 0.35);
+  color: #2F362F;
+  text-decoration-color: rgb(122 142 122 / 0.35);
   text-underline-offset: 0.18em;
 }
 
 /* Header: Egyptian Earth band */
 .site-header {
-  background: #556b4d;
+  background: #7A8E7A;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-bottom: 1px solid rgb(85 107 77 / 0.35);
+  border-bottom: 1px solid rgb(122 142 122 / 0.35);
 }
 .brand-mark,
 .brand-name,
@@ -2674,20 +2674,20 @@ a {
 }
 .site-nav a:hover {
   color: #ffffff;
-  border-bottom-color: rgb(248 215 148 / 0.75); /* soft khaki underline as the hover cue */
+  border-bottom-color: rgb(206 216 204 / 0.75); /* soft khaki underline as the hover cue */
 }
 .site-nav a[aria-current="page"] {
-  border-bottom-color: rgb(85 107 77 / 0.35);
+  border-bottom-color: rgb(122 142 122 / 0.35);
 }
 .site-header :focus-visible,
 .site-footer :focus-visible,
 .home-hero :focus-visible {
-  outline-color: #f8d794;
+  outline-color: #CED8CC;
 }
 
 /* Homepage welcome: Egyptian Earth feature band, Creased Khaki serif headline */
 .home-hero {
-  background: #556b4d;
+  background: #7A8E7A;
   border: 0;
   border-radius: 6px;
   color: #ffffff;
@@ -2713,7 +2713,7 @@ a {
 /* Eyebrow labels */
 .kicker,
 .filter-label {
-  color: #4c3d19;
+  color: #525850;
   font-weight: 600;
   letter-spacing: 0.18em;
 }
@@ -2723,14 +2723,14 @@ a {
 .news-card,
 .fact-card,
 .news-teaser {
-  background: #f0e7d5;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 6px;
 }
 .note-card,
 .news-card,
 .fact-card {
-  border-left: 3px solid #556b4d;
+  border-left: 3px solid #7A8E7A;
 }
 .note-card[data-cat="marine"],
 .note-card[data-scope="global"],
@@ -2738,12 +2738,12 @@ a {
 .news-card[data-cat="mammals"],
 .news-card[data-cat="insects"],
 .news-card[data-cat="amphibians-reptiles"] {
-  border-left-color: #8a4a1f;
+  border-left-color: #2F362F;
 }
 .note-card:hover,
 .news-card:hover {
-  background: #f0e7d5;
-  border-color: rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border-color: rgb(122 142 122 / 0.35);
 }
 .note-card h2,
 .note-card h3 {
@@ -2751,35 +2751,35 @@ a {
 }
 .note-card p,
 .note-card .meta {
-  color: #4c3d19;
+  color: #525850;
 }
 
 /* Scope tags */
 .scope-tag {
-  background: #f0e7d5;
-  border-color: rgb(85 107 77 / 0.35);
-  color: #8a4a1f;
+  background: #FFFFFF;
+  border-color: rgb(122 142 122 / 0.35);
+  color: #2F362F;
   font-weight: 600;
 }
 .scope-tag--global {
-  background: #f8d794;
-  border-color: rgb(85 107 77 / 0.35);
-  color: #4c3d19;
+  background: #CED8CC;
+  border-color: rgb(122 142 122 / 0.35);
+  color: #525850;
 }
 
 /* Filter pills: bone with tan hairline; active = Moss with near-black text (5.2:1) */
 .filter-grid .chip,
 .filter-grid--scope .chip,
 .filter-grid .chip[data-filter="marine"] {
-  background: #f0e7d5;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 999px;
-  color: #4c3d19;
+  color: #525850;
   box-shadow: none;
 }
 .filter-grid .chip:hover {
-  background: #f0e7d5;
-  border-color: rgb(85 107 77 / 0.35);
+  background: #FFFFFF;
+  border-color: rgb(122 142 122 / 0.35);
 }
 .filter-grid .chip .count,
 .filter-grid--scope .chip .count,
@@ -2795,33 +2795,33 @@ a {
 .chip[data-filter="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"]:hover {
-  background: #f0e7d5;
-  border: 2px solid rgb(85 107 77 / 0.35);
-  color: #8a4a1f;
+  background: #FFFFFF;
+  border: 2px solid rgb(122 142 122 / 0.35);
+  color: #2F362F;
   font-weight: 600;
 }
 .chip[aria-pressed="true"]:focus-visible {
-  outline-color: #8a4a1f;
+  outline-color: #2F362F;
 }
 
 /* Buttons: pill shapes; primary = deep earth with khaki text */
 .button {
   border-radius: 999px;
-  border-color: #8a4a1f;
-  background: #f0e7d5;
-  color: #8a4a1f;
+  border-color: #2F362F;
+  background: #FFFFFF;
+  color: #2F362F;
 }
 .button:hover {
-  background: #f8d794;
+  background: #CED8CC;
 }
 .button.primary,
 .button.primary:hover {
-  background: #8a4a1f;
-  border-color: #8a4a1f;
+  background: #2F362F;
+  border-color: #2F362F;
   color: #ffffff;
 }
 .button.primary:hover {
-  color: #f8d794;
+  color: #CED8CC;
 }
 
 /* Section headings: a little more air, Verde-style */
@@ -2832,14 +2832,14 @@ a {
 
 /* Footer: Egyptian Earth band, no illustration */
 .site-footer {
-  background: #556b4d;
+  background: #7A8E7A;
   color: #ffffff;
   border-top: 0;
   padding-block: 2.2rem 2.4rem;
 }
 .site-footer a {
   color: #ffffff;
-  text-decoration-color: #f8d794;
+  text-decoration-color: #CED8CC;
 }
 .site-footer a:hover {
   color: #ffffff;
@@ -2865,7 +2865,7 @@ a {
   }
 }
 .filter-grid .chip[aria-pressed="true"] .count {
-  color: #8a4a1f;
+  color: #2F362F;
   font-weight: 600;
 }
 
@@ -2884,7 +2884,7 @@ a {
 /* Marine life: light blue removed (Elsa, 14 Dec 2026 8:30pm); marine uses the same tag/chip styles as every topic. */
 
 /* ---- Bluebell logo + lighter cream page (Elsa, 14 Dec 2026) ----
-   Page background: #e6d7b9 (Sunlit beige #dcd2b5 lightened toward white); now Ivory Sand #e6d7b9. */
+   Page background: #EAE2D6 (Sunlit beige #EAE2D6 lightened toward white); now Ivory Sand #EAE2D6. */
 .brand-logo {
   display: block;
   flex: none;
@@ -2904,31 +2904,31 @@ a {
   align-items: center;
   gap: 0.25rem;
   padding: 0.1rem 0.6rem;
-  border: 1px solid rgb(85 107 77 / 0.35);
+  border: 1px solid rgb(122 142 122 / 0.35);
   border-radius: 999px;
-  color: #8a4a1f;
+  color: #2F362F;
   font-size: 0.82em;
   font-weight: 600;
   text-decoration: none;
-  background: #e6d7b9;
+  background: #EAE2D6;
 }
 .deck-id-iucn:hover,
 .deck-id-iucn:focus-visible {
-  background: #f0e7d5;
-  border-color: #8a4a1f;
+  background: #FFFFFF;
+  border-color: #2F362F;
 }
 
 /* ==== Khaki & Earth palette (Elsa, 14 Dec 2026) ====
-   Egyptian Earth (superseded) bands · Creased Khaki #f8d794 large text, labels and highlights · Ivory Sand #e6d7b9 page.
-   Contrast on rgb(85 107 77 / 0.35): white 4.15:1 (best possible, so small text is white and bolder), khaki 2.99:1 (large titles + labels, as on her swatch card).
-   Text links/buttons use deep earth #8a4a1f (darker Egyptian Earth): 4.78:1 on Ivory Sand, 5.77:1 on ivory cards, khaki on it 4.92:1. */
+   Egyptian Earth (superseded) bands · Creased Khaki #CED8CC large text, labels and highlights · Ivory Sand #EAE2D6 page.
+   Contrast on rgb(122 142 122 / 0.35): white 4.15:1 (best possible, so small text is white and bolder), khaki 2.99:1 (large titles + labels, as on her swatch card).
+   Text links/buttons use deep earth #2F362F (darker Egyptian Earth): 4.78:1 on Ivory Sand, 5.77:1 on ivory cards, khaki on it 4.92:1. */
 .brand-mark,
 .brand-name {
-  color: #f8d794;
+  color: #CED8CC;
 }
 .brand-kicker,
 .home-hero .kicker {
-  color: #f8d794;
+  color: #CED8CC;
   font-weight: 700;
 }
 .site-nav a,
@@ -2937,11 +2937,11 @@ a {
   font-weight: 600;
 }
 .site-nav a[aria-current="page"] {
-  border-bottom-color: #f8d794;
+  border-bottom-color: #CED8CC;
 }
 .home-hero h1,
 .home-hero h1 em {
-  color: #f8d794;
+  color: #CED8CC;
 }
 .home-hero p,
 .home-hero .about p,
@@ -2955,42 +2955,42 @@ a {
   font-weight: 500;
 }
 .site-footer a {
-  text-decoration-color: #f8d794;
+  text-decoration-color: #CED8CC;
 }
 .button.primary,
 .deck-btn--id[aria-expanded="true"] {
-  background: #8a4a1f;
-  border-color: #8a4a1f;
-  color: #f8d794;
+  background: #2F362F;
+  border-color: #2F362F;
+  color: #CED8CC;
 }
 .button.primary:hover {
-  background: #8a4a1f;
+  background: #2F362F;
   color: #ffffff;
 }
 .note-card,
 .news-card,
 .fact-card {
-  border-left-color: #556b4d;
+  border-left-color: #7A8E7A;
 }
 
-/* ==== v2 (Elsa, 14 Dec 2026, 8:30pm): slightly lighter orange rgb(85 107 77 / 0.35), no marine blue,
-   every tab and tag outlined in dark orange #a1704b (Deep Earth #8a4a1f was only 1.97:1 against the new header) ==== */
+/* ==== v2 (Elsa, 14 Dec 2026, 8:30pm): slightly lighter orange rgb(122 142 122 / 0.35), no marine blue,
+   every tab and tag outlined in dark orange #99AA98 (Deep Earth #2F362F was only 1.97:1 against the new header) ==== */
 .site-nav {
   gap: 0.35rem;
 }
 .site-nav a,
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  border: 1.5px solid #a1704b;
+  border: 1.5px solid #99AA98;
   border-radius: 999px;
   padding: 0.15rem 0.8rem;
   min-height: 40px;
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs):hover {
-  background: rgb(161 112 75 / 0.22);
+  background: rgb(153 170 152 / 0.22);
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"] {
-  background: #8a4a1f;
+  background: #2F362F;
   color: #ffffff;
 }
 .nav-label-short {
@@ -3018,37 +3018,37 @@ a {
 .tag,
 .tag[data-cat="marine"],
 a.tag[data-cat="marine"]:hover {
-  background: #f0e7d5;
-  color: #8a4a1f;
-  border: 1.5px solid #a1704b;
+  background: #FFFFFF;
+  color: #2F362F;
+  border: 1.5px solid #99AA98;
 }
 a.tag:hover {
-  background: #f8d794;
+  background: #CED8CC;
 }
 .cat-label,
 .cat-label[data-cat="marine"],
 a.cat-label[data-cat="marine"]:hover {
   display: inline-block;
   padding: 0 0.4rem;
-  border: 1px solid #a1704b;
+  border: 1px solid #99AA98;
   border-radius: 999px;
-  background: #f0e7d5;
-  color: #8a4a1f;
+  background: #FFFFFF;
+  color: #2F362F;
   font-size: 0.8em;
   font-weight: 600;
   line-height: 1.55;
   text-decoration: none;
 }
 a.cat-label:hover {
-  background: #f8d794;
+  background: #CED8CC;
 }
 .scope-tag,
 .scope-tag--global {
-  border: 1px solid #a1704b;
+  border: 1px solid #99AA98;
 }
 .note-card[data-cat="marine"],
 .news-card[data-cat="marine"] {
-  border-left-color: #556b4d;
+  border-left-color: #7A8E7A;
 }
 /* Filter tabs: dark orange outline; selected = khaki fill + 2px outline */
 .filter-grid .chip,
@@ -3058,13 +3058,13 @@ a.cat-label:hover {
 .chip[data-category="marine"],
 .filter-grid .chip:hover,
 .filter-grid .chip[data-filter="marine"]:hover {
-  background: #f0e7d5;
-  border: 1px solid #a1704b;
-  color: #4c3d19;
+  background: #FFFFFF;
+  border: 1px solid #99AA98;
+  color: #525850;
 }
 .filter-grid .chip:hover,
 .filter-grid .chip[data-filter="marine"]:hover {
-  background: #f8d794;
+  background: #CED8CC;
 }
 .chip[aria-pressed="true"],
 .chip[aria-pressed="true"]:hover,
@@ -3074,31 +3074,31 @@ a.cat-label:hover {
 .chip[data-category="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"]:hover {
-  background: #f8d794;
-  border: 2px solid #a1704b;
-  color: #4c3d19;
+  background: #CED8CC;
+  border: 2px solid #99AA98;
+  color: #525850;
   font-weight: 600;
 }
 .filter-grid .chip[data-filter="marine"] .count,
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"] .count,
 .filter-grid .chip[aria-pressed="true"] .count {
-  color: #4c3d19;
+  color: #525850;
 }
 /* Section sub-tabs keep their pink / light red colours, with the same dark orange outline */
 .bio-subnav .bio-pill,
 .dcr-subnav .dcr-pill {
-  border-color: #a1704b;
+  border-color: #99AA98;
 }
 
-/* ==== v3 (Elsa, 14 Dec 2026, 8:50pm): pastel Ashes of Marigold rgb(85 107 77 / 0.35) main orange, Dirt #a1704b outlines,
-   Dark Vanilla rgb(85 107 77 / 0.35) card borders/dividers, no yellow-filled tabs: selected/khaki pills use page beige #e6d7b9 ==== */
+/* ==== v3 (Elsa, 14 Dec 2026, 8:50pm): pastel Ashes of Marigold rgb(122 142 122 / 0.35) main orange, Dirt #99AA98 outlines,
+   Dark Vanilla rgb(122 142 122 / 0.35) card borders/dividers, no yellow-filled tabs: selected/khaki pills use page beige #EAE2D6 ==== */
 .site-nav a,
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
   border-width: 2px;
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"] {
-  background: #a1704b;
+  background: #99AA98;
   color: #ffffff;
 }
 .scope-tag--global,
@@ -3107,7 +3107,7 @@ a.cat-label:hover,
 .button:hover,
 .filter-grid .chip:hover,
 .filter-grid .chip[data-filter="marine"]:hover {
-  background: #e6d7b9;
+  background: #EAE2D6;
 }
 .filter-grid .chip .count {
   background: transparent;
@@ -3120,45 +3120,45 @@ a.cat-label:hover,
 .chip[data-category="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"],
 .filter-grid .chip[data-filter="marine"][aria-pressed="true"]:hover {
-  background: #e6d7b9;
-  border: 2px solid #a1704b;
-  color: #4c3d19;
+  background: #EAE2D6;
+  border: 2px solid #99AA98;
+  color: #525850;
   font-weight: 700;
 }
 hr {
-  border-top-color: rgb(85 107 77 / 0.35);
+  border-top-color: rgb(122 142 122 / 0.35);
 }
 
-/* ==== v4 (Elsa, 14 Dec 2026, 9:35pm): Tuscan Red rgb(85 107 77 / 0.35) bands (header, hero, footer, Biology hero, card edges).
-   Header tabs: 2px Ivory Sand #e6d7b9 outline; selected = Ivory Sand fill with Tuscan Red text. Rest of v3 unchanged. ==== */
+/* ==== v4 (Elsa, 14 Dec 2026, 9:35pm): Tuscan Red rgb(122 142 122 / 0.35) bands (header, hero, footer, Biology hero, card edges).
+   Header tabs: 2px Ivory Sand #EAE2D6 outline; selected = Ivory Sand fill with Tuscan Red text. Rest of v3 unchanged. ==== */
 .site-nav a,
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  border: 2px solid #e6d7b9;
+  border: 2px solid #EAE2D6;
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs):hover {
-  background: rgb(230 215 185 / 0.18);
+  background: rgb(234 226 214 / 0.18);
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"] {
-  background: #e6d7b9;
-  color: rgb(85 107 77 / 0.35);
+  background: #EAE2D6;
+  color: rgb(122 142 122 / 0.35);
 }
 
-/* ==== v5 (Elsa, 14 Dec 2026, 9:39pm): header tabs = Ivory Sand fill + Dirt #a1704b outline (same as page tabs/tags),
-   Deep Earth #8a4a1f text (4.78:1); selected = 3px Dirt outline + extra-bold. No yellow letters on Tuscan Red: titles and labels white. ==== */
+/* ==== v5 (Elsa, 14 Dec 2026, 9:39pm): header tabs = Ivory Sand fill + Dirt #99AA98 outline (same as page tabs/tags),
+   Deep Earth #2F362F text (4.78:1); selected = 3px Dirt outline + extra-bold. No yellow letters on Tuscan Red: titles and labels white. ==== */
 .site-nav a,
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  border: 2px solid #a1704b;
+  border: 2px solid #99AA98;
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs),
 .site-nav a:not(.nav-bio):not(.nav-dogs):hover,
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"] {
-  background: #e6d7b9;
-  color: #8a4a1f;
+  background: #EAE2D6;
+  color: #2F362F;
 }
 .site-nav a:not(.nav-bio):not(.nav-dogs):hover {
-  background: #f0e7d5;
+  background: #FFFFFF;
 }
 .site-nav a[aria-current="page"] {
   border-width: 3px;
@@ -3192,14 +3192,14 @@ hr {
 .site-nav a.nav-dogs,
 .site-nav a.nav-bio[aria-current="page"],
 .site-nav a.nav-dogs[aria-current="page"] {
-  background: #e6d7b9;
-  color: #8a4a1f;
+  background: #EAE2D6;
+  color: #2F362F;
   box-shadow: none;
 }
 .site-nav a:hover,
 .site-nav a.nav-bio:hover,
 .site-nav a.nav-dogs:hover {
-  background: #f0e7d5;
+  background: #FFFFFF;
 }
 
 /* ==== Improvements (14 Dec 2026): note-card photos, About page, site search, smaller phone hero ==== */
@@ -3214,7 +3214,7 @@ hr {
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-bottom: 1px solid var(--line);
-  background: #e6d7b9;
+  background: #EAE2D6;
 }
 .note-card > :not(.note-card-photo) {
   margin-left: 1.15rem;
@@ -3245,7 +3245,7 @@ hr {
   display: grid;
   gap: 1rem;
   align-items: center;
-  background: #556b4d;
+  background: #7A8E7A;
   color: #ffffff;
   border-radius: 6px;
   padding: 1.8rem 2rem 1.6rem;
@@ -3262,19 +3262,9 @@ hr {
 .about-head .standfirst {
   margin: 0;
 }
-.about-art {
-  display: block;
-  width: min(11rem, 60vw);
-  height: auto;
-  justify-self: center;
-}
 @media (min-width: 44rem) {
   .about-head {
-    grid-template-columns: minmax(0, 1fr) auto;
     padding: 2.2rem 2.2rem 2rem;
-  }
-  .about-art {
-    width: 12rem;
   }
 }
 .about-prose h2 {
@@ -3297,15 +3287,15 @@ hr {
   align-items: center;
   min-height: 40px;
   padding: 0.15rem 0.9rem;
-  border: 2px solid #a1704b;
+  border: 2px solid #99AA98;
   border-radius: 999px;
-  background: #f0e7d5;
-  color: #8a4a1f;
+  background: #FFFFFF;
+  color: #2F362F;
   font-weight: 600;
   text-decoration: none;
 }
 .about-links a:hover {
-  background: #e6d7b9;
+  background: #EAE2D6;
   text-decoration: underline;
 }
 .about-newtab {
@@ -3324,7 +3314,7 @@ hr {
 .site-search-label {
   display: block;
   font-weight: 600;
-  color: #8a4a1f;
+  color: #2F362F;
   margin-bottom: 0.35rem;
 }
 .site-search-row {
@@ -3335,20 +3325,20 @@ hr {
 .site-search-input {
   flex: 1 1 16rem;
   width: auto;
-  border: 2px solid #a1704b;
-  background: #f0e7d5;
+  border: 2px solid #99AA98;
+  background: #FFFFFF;
 }
 .site-search-button {
-  background: #8a4a1f;
-  border-color: #8a4a1f;
+  background: #2F362F;
+  border-color: #2F362F;
   color: #ffffff;
 }
 .site-search-button:hover {
-  background: #556b4d;
+  background: #7A8E7A;
 }
 .site-search-status {
   margin: 1rem 0 0.4rem;
-  color: #4c3d19;
+  color: #525850;
   font-weight: 600;
 }
 .site-search-results {
@@ -3359,9 +3349,9 @@ hr {
   gap: 0.8rem;
 }
 .site-search-result {
-  background: #f0e7d5;
-  border: 1px solid rgb(85 107 77 / 0.35);
-  border-left: 6px solid #556b4d;
+  background: #FFFFFF;
+  border: 1px solid rgb(122 142 122 / 0.35);
+  border-left: 6px solid #7A8E7A;
   border-radius: 4px;
   padding: 0.85rem 1rem 0.9rem;
 }
@@ -3369,7 +3359,7 @@ hr {
   font-family: var(--serif);
   font-size: 1.2rem;
   font-weight: 600;
-  color: #8a4a1f;
+  color: #2F362F;
 }
 .site-search-excerpt {
   margin: 0.3rem 0 0;
@@ -3377,8 +3367,8 @@ hr {
   line-height: 1.5;
 }
 .site-search-excerpt mark {
-  background: #f8d794;
-  color: #4c3d19;
+  background: #CED8CC;
+  color: #525850;
   padding: 0 0.1em;
 }
 
@@ -3410,12 +3400,12 @@ hr {
   }
 }
 
-/* ==== v8 SAGE (Elsa, 15 Dec 2026, 8:04am, from her swatch): Sage rgb(85 107 77 / 0.35) bands (header, hero, footer, Biology hero),
-   Cream #e6d7b9 page and tab fills, slightly darker cream #f0e7d5 cards with 1px sage borders.
+/* ==== v8 SAGE (Elsa, 15 Dec 2026, 8:04am, from her swatch): Sage rgb(122 142 122 / 0.35) bands (header, hero, footer, Biology hero),
+   Cream #EAE2D6 page and tab fills, slightly darker cream #FFFFFF cards with 1px sage borders.
    White text on sage like her swatch (2.28:1 — low; dark #1f2a17 would be 6.57:1). Header tabs: cream fill, Dirt outline, Deep Earth text (6.30:1). ==== */
 html,
 body {
-  background: #e6d7b9;
+  background: #EAE2D6;
 }
 .brand-mark,
 .brand-name,
@@ -3437,22 +3427,22 @@ body {
 .site-nav a.nav-bio,
 .site-nav a.nav-dogs,
 .site-nav a[aria-current="page"] {
-  background: #e6d7b9;
-  color: #8a4a1f;
+  background: #EAE2D6;
+  color: #2F362F;
 }
 .site-nav a:hover,
 .site-nav a.nav-bio:hover,
 .site-nav a.nav-dogs:hover {
-  background: #f0e7d5;
+  background: #FFFFFF;
 }
 
 
-/* ==== v9 OLIVE (Elsa, 15 Dec 2026, 8:15am, her swatch): Olive Sage #556b4d bands, card edges and accents; Warm Cream #e6d7b9 page and tab fills;
-   cards #f0e7d5 (lighter warm cream) with soft olive borders rgb(85 107 77 / 0.35); white text on olive (5.84:1).
-   Header/page tabs keep Dirt #a1704b outlines + Deep Earth #8a4a1f text (4.80:1 on the cream). ==== */
+/* ==== v9 OLIVE (Elsa, 15 Dec 2026, 8:15am, her swatch): Olive Sage #7A8E7A bands, card edges and accents; Warm Cream #EAE2D6 page and tab fills;
+   cards #FFFFFF (lighter warm cream) with soft olive borders rgb(122 142 122 / 0.35); white text on olive (5.84:1).
+   Header/page tabs keep Dirt #99AA98 outlines + Deep Earth #2F362F text (4.80:1 on the cream). ==== */
 
 /* ==== v10 (Elsa, 15 Dec 2026, 9:45am): "Wildlife & conservation" eyebrow removed from the home hero;
-   compact Rover link under the hero title (green #78c145 pill, #1a1a12 text 7.92:1, official logo on a white chip, "Ad" label) ==== */
+   compact Rover link under the hero title (green #78c145 pill, #2F362F text 7.92:1, official logo on a white chip, "Ad" label) ==== */
 .hero-rover-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -3468,7 +3458,7 @@ body {
   padding: 0.25rem 0.95rem 0.25rem 0.3rem;
   border-radius: 999px;
   background: #78c145;
-  color: #1a1a12 !important;
+  color: #2F362F !important;
   font-family: var(--sans);
   font-size: 0.95rem;
   font-weight: 700;
@@ -3478,7 +3468,7 @@ body {
 .home-hero .hero-rover:hover,
 .home-hero .hero-rover:focus-visible {
   background: #66a83a;
-  color: #1a1a12 !important;
+  color: #2F362F !important;
 }
 .home-hero .hero-rover:focus-visible {
   outline: 3px solid #ffffff;
@@ -3514,7 +3504,7 @@ body {
 }
 
 /* ==== v11 (Elsa, 15 Dec 2026, 11:10am, "Add here"): Rover pill moved to the header's top-right corner on every page
-   (removed from the home hero). Green #78c145, #1a1a12 text (7.92:1), logo on a white chip, "Ad" label.
+   (removed from the home hero). Green #78c145, #2F362F text (7.92:1), logo on a white chip, "Ad" label.
    Full label >= 900px, "Dog sitting" 720-899px, logo-only on phones. Nav always on its own row below. ==== */
 .site-nav {
   flex-basis: 100%;
@@ -3533,7 +3523,7 @@ body {
   padding: 0.2rem 0.9rem 0.2rem 0.28rem;
   border-radius: 999px;
   background: #78c145;
-  color: #1a1a12 !important;
+  color: #2F362F !important;
   font-family: var(--sans);
   font-size: 0.9rem;
   font-weight: 700;
@@ -3545,7 +3535,7 @@ body {
 .header-rover-link:hover,
 .header-rover-link:focus-visible {
   background: #66a83a;
-  color: #1a1a12 !important;
+  color: #2F362F !important;
 }
 .header-rover-link:focus-visible {
   outline: 3px solid #ffffff;
@@ -3650,15 +3640,15 @@ body {
 
 
 /* ==== v12 forest restyle (15 Dec 2026) ====
-   Sampled from Elsa's reference picture: forest band #2F3123, plum footer #6C4E4E,
-   khaki callout #A19C72, sage callout #67746B, cream panel #F2EEE3.
-   Kept: olive #556B4D header, Warm Cream #E6D7B9 page, Rover pill and cards. */
+   Sampled from Elsa's reference picture: forest band #2F362F, plum footer #7A8E7A,
+   khaki callout #99AA98, sage callout #525850, cream panel #F6F2EB.
+   Kept: olive #7A8E7A header, Warm Cream #EAE2D6 page, Rover pill and cards. */
 :root {
-  --forest: #2f3123;
-  --plum: #6c4e4e;
-  --khaki: #a19c72;
-  --sage: #67746b;
-  --panel: #f2eee3;
+  --forest: #2F362F;
+  --plum: #7A8E7A;
+  --khaki: #99AA98;
+  --sage: #525850;
+  --panel: #F6F2EB;
   --typewriter: "Courier Prime", "Courier New", Courier, monospace;
 }
 h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
@@ -3669,7 +3659,7 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   border-radius: 28px;
   overflow: hidden;
   background: var(--forest);
-  box-shadow: 0 10px 30px rgb(47 49 35 / 0.18);
+  box-shadow: 0 10px 30px rgb(47 54 47 / 0.18);
 }
 .fhero {
   position: relative;
@@ -3694,7 +3684,7 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgb(20 22 14 / 0.42) 0%, rgb(20 22 14 / 0.5) 55%, #2f3123 100%);
+    linear-gradient(180deg, rgb(20 22 14 / 0.42) 0%, rgb(20 22 14 / 0.5) 55%, #2F362F 100%);
 }
 .fhero-text { padding: 2.5rem 1.25rem 3.25rem; max-width: 46rem; }
 .fhero h1 {
@@ -3703,15 +3693,15 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   font-size: clamp(2.3rem, 6vw, 4.2rem);
   line-height: 1.05;
   letter-spacing: 0.01em;
-  color: #fbf8f0 !important;
+  color: #FFFFFF !important;
   margin: 0 0 0.75rem;
   text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
 }
-.fhero h1 em { font-style: italic; font-weight: 300; color: #fbf8f0 !important; }
+.fhero h1 em { font-style: italic; font-weight: 300; color: #FFFFFF !important; }
 .fhero-sub {
   font-weight: 300;
   font-size: clamp(1.02rem, 2.2vw, 1.25rem);
-  color: #f2eee3;
+  color: #F6F2EB;
   margin: 0 auto;
   max-width: 34rem;
   text-shadow: 0 1px 10px rgb(0 0 0 / 0.4);
@@ -3729,14 +3719,14 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .elsa-band {
   position: relative;
   padding: 1.5rem clamp(1.25rem, 5vw, 4rem) 2.5rem;
-  color: #f2eee3;
+  color: #F6F2EB;
 }
 .elsa-fern {
   position: absolute;
   top: 1rem;
   width: clamp(3.5rem, 8vw, 6.5rem);
   height: auto;
-  color: #c9c3a0;
+  color: #CED8CC;
   opacity: 0.22;
   pointer-events: none;
 }
@@ -3766,14 +3756,14 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   font-family: Fraunces, Georgia, serif;
   font-weight: 300;
   font-size: clamp(2rem, 4vw, 2.8rem);
-  color: #fbf8f0;
+  color: #FFFFFF;
   margin: 0 0 0.6rem;
 }
-.elsa-text p { font-weight: 300; font-size: 1.08rem; line-height: 1.65; color: #f2eee3; margin: 0 0 0.85rem; }
-.elsa-text .elsa-strong { font-weight: 600; color: #fbf8f0; }
-.elsa-text a, .elsa-more { color: #fbf8f0; text-decoration-color: rgb(242 238 227 / 0.6); }
+.elsa-text p { font-weight: 300; font-size: 1.08rem; line-height: 1.65; color: #F6F2EB; margin: 0 0 0.85rem; }
+.elsa-text .elsa-strong { font-weight: 600; color: #FFFFFF; }
+.elsa-text a, .elsa-more { color: #FFFFFF; text-decoration-color: rgb(242 238 227 / 0.6); }
 .elsa-text a:hover { text-decoration-thickness: 2px; }
-.elsa-band :focus-visible, .fhero :focus-visible { outline: 3px solid #fbf8f0; outline-offset: 3px; }
+.elsa-band :focus-visible, .fhero :focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
 
 /* Typewriter callouts with sparkle stars */
 .tw-box {
@@ -3806,8 +3796,8 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .tw-btn {
   display: inline-block;
   font-family: var(--typewriter);
-  background: #f2eee3;
-  color: #2f3123 !important;
+  background: #F6F2EB;
+  color: #2F362F !important;
   padding: 0.45rem 1.1rem;
   border-radius: 999px;
   text-decoration: none;
@@ -3819,9 +3809,9 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .news-teaser {
   background: var(--panel) !important;
   border-radius: 24px !important;
-  border: 1px solid rgb(85 107 77 / 0.25) !important;
+  border: 1px solid rgb(122 142 122 / 0.25) !important;
   padding: 1.6rem clamp(1.1rem, 3vw, 2rem) !important;
-  box-shadow: 0 6px 20px rgb(47 49 35 / 0.08);
+  box-shadow: 0 6px 20px rgb(47 54 47 / 0.08);
 }
 .news-teaser h2 { font-family: Fraunces, Georgia, serif; font-weight: 300 !important; font-size: clamp(1.6rem, 3vw, 2.1rem); }
 
@@ -3832,7 +3822,7 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 /* Footer: plum "About me" band, site-wide */
 .site-footer {
   background: var(--plum) !important;
-  color: #f2eee3 !important;
+  color: #F6F2EB !important;
   padding: 2.75rem 1.25rem 2.25rem !important;
   margin-top: 3rem;
   border-radius: 28px 28px 0 0;
@@ -3843,10 +3833,10 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   font-family: Fraunces, Georgia, serif;
   font-weight: 300;
   font-size: clamp(2rem, 4vw, 2.6rem);
-  color: #fbf8f0;
+  color: #FFFFFF;
   margin: 0 0 0.6rem;
 }
-.footer-blurb { font-weight: 300; font-size: 1.05rem; line-height: 1.6; margin: 0 auto 1.6rem; max-width: 36rem; color: #f2eee3 !important; }
+.footer-blurb { font-weight: 300; font-size: 1.05rem; line-height: 1.6; margin: 0 auto 1.6rem; max-width: 36rem; color: #F6F2EB !important; }
 .footer-badges {
   list-style: none;
   margin: 0 0 1.8rem;
@@ -3863,18 +3853,18 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   width: 3.6rem;
   height: 3.6rem;
   border-radius: 50%;
-  background: #f2eee3;
-  color: #6c4e4e;
+  background: #F6F2EB;
+  color: #7A8E7A;
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
   transition: transform 0.15s ease;
 }
 .fb-item a:hover .fb-icon { transform: translateY(-2px); background: #ffffff; }
-.fb-label { font-size: 0.95rem; color: #f2eee3 !important; }
+.fb-label { font-size: 0.95rem; color: #F6F2EB !important; }
 .fb-item a:hover .fb-label { text-decoration: underline; }
 .site-footer .footer-nav { justify-content: center; gap: 0.4rem 1.25rem; font-size: 0.9rem; }
-.site-footer .footer-nav a, .site-footer a { color: #f2eee3 !important; }
-.footer-small { font-size: 0.85rem; margin: 0.9rem 0 0; color: #f2eee3 !important; }
-.site-footer :focus-visible { outline: 3px solid #fbf8f0 !important; outline-offset: 3px; }
+.site-footer .footer-nav a, .site-footer a { color: #F6F2EB !important; }
+.footer-small { font-size: 0.85rem; margin: 0.9rem 0 0; color: #F6F2EB !important; }
+.site-footer :focus-visible { outline: 3px solid #FFFFFF !important; outline-offset: 3px; }
 @media (min-width: 45rem) {
   body:has(.home-frame) .site-footer { padding-bottom: 2.25rem !important; }
 }
@@ -3889,20 +3879,20 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 }
 
 
-.news-emblem { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fbf8f0; border: 2px solid #a19c72; padding: 2px; vertical-align: middle; margin-right: 0.6rem; object-fit: cover; }
+.news-emblem { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #FFFFFF; border: 2px solid #99AA98; padding: 2px; vertical-align: middle; margin-right: 0.6rem; object-fit: cover; }
 @media (max-width: 44.99rem) { .news-emblem { width: 2.1rem; height: 2.1rem; } }
 .site-footer .footer-inner.footer-about { display: block !important; max-width: 46rem; margin: 0 auto; text-align: center; }
 .footer-about .footer-badges, .footer-about .footer-nav { justify-content: center !important; display: flex; flex-wrap: wrap; }
 .footer-about .footer-nav { margin: 0 auto; }
 /* v12: darker overlay so the hero title and subtitle stay at 4.5:1 or better over the sunlit mist */
-.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.6) 0%, rgb(20 22 14 / 0.62) 60%, #2f3123 100%) !important; }
+.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.6) 0%, rgb(20 22 14 / 0.62) 60%, #2F362F 100%) !important; }
 .fhero-text { background: radial-gradient(ellipse at center, rgb(20 22 14 / 0.38) 0%, rgb(20 22 14 / 0.2) 55%, transparent 75%); }
 
 /* ==== v13 bluebell hero (15 Dec 2026): show the bluebell carpet, keep the title at 4.5:1+ ==== */
 .fhero-photo { object-position: center 78% !important; }
-.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.62) 0%, rgb(20 22 14 / 0.56) 55%, rgb(20 22 14 / 0.18) 82%, rgb(47 49 35 / 0.85) 97%, #2f3123 100%) !important; }
+.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.62) 0%, rgb(20 22 14 / 0.56) 55%, rgb(20 22 14 / 0.18) 82%, rgb(47 54 47 / 0.85) 97%, #2F362F 100%) !important; }
 .fhero-text { background: radial-gradient(ellipse at center, rgb(20 22 14 / 0.42) 0%, rgb(20 22 14 / 0.22) 55%, transparent 75%) !important; }
-.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.62) 0%, rgb(20 22 14 / 0.6) 58%, rgb(20 22 14 / 0.2) 84%, rgb(47 49 35 / 0.85) 97%, #2f3123 100%) !important; }
+.fhero::before { background: linear-gradient(180deg, rgb(20 22 14 / 0.62) 0%, rgb(20 22 14 / 0.6) 58%, rgb(20 22 14 / 0.2) 84%, rgb(47 54 47 / 0.85) 97%, #2F362F 100%) !important; }
 .fhero-text { background: radial-gradient(ellipse at center, rgb(20 22 14 / 0.5) 0%, rgb(20 22 14 / 0.3) 55%, transparent 78%) !important; }
 .fhero-sub { text-shadow: 0 1px 3px rgb(0 0 0 / 0.55), 0 1px 12px rgb(0 0 0 / 0.45); }
 
@@ -3915,8 +3905,8 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 }
 
 /* ==== v16 (Elsa, 15 Dec 2026, 4:31pm): make the tab for the page you're on obvious ====
-   Black #1a1a12 outline (2.5px) on the normal cream fill, Deep Earth #8a4a1f text kept, bold.
-   Inactive tabs keep their 2px Dirt #a1704b outline. */
+   Black #2F362F outline (2.5px) on the normal cream fill, Deep Earth #2F362F text kept, bold.
+   Inactive tabs keep their 2px Dirt #99AA98 outline. */
 .site-nav a[aria-current="page"],
 .site-nav a.nav-bio[aria-current="page"],
 .site-nav a.nav-dogs[aria-current="page"],
@@ -3924,20 +3914,20 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .site-nav a[aria-current="page"]:hover {
   border-width: 2.5px !important;
   border-style: solid !important;
-  border-color: #1a1a12 !important;
-  background: #e6d7b9 !important;
-  color: #8a4a1f !important;
+  border-color: #2F362F !important;
+  background: #EAE2D6 !important;
+  color: #2F362F !important;
   font-weight: 800;
   box-shadow: none !important;
 }
-.site-nav a[aria-current="page"]:hover { background: #f0e7d5 !important; }
+.site-nav a[aria-current="page"]:hover { background: #FFFFFF !important; }
 .site-nav a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }
 
 /* ==== v17 (Elsa, 16 Dec 2026, 3:33pm "Don't make the tabs go black just make it a slightly darker shade of the colour"):
-   active tab only: outline #7d5536 (a slightly darker Dirt #a1704b) and bold text #6b3816 (a slightly darker Deep Earth #8a4a1f),
-   still 2.5px, on the cream #e6d7b9 fill. The black v16d values were #1a1a12. Backup: /workspace/drafts/khaki-earth/v17-darker-selected-tab/global-before-v17.css ==== */
+   active tab only: outline #7A8E7A (a slightly darker Dirt #99AA98) and bold text #2F362F (a slightly darker Deep Earth #2F362F),
+   still 2.5px, on the cream #EAE2D6 fill. The black v16d values were #2F362F. Backup: /workspace/drafts/khaki-earth/v17-darker-selected-tab/global-before-v17.css ==== */
 /* ==== v16d (Elsa, 15 Dec 2026, 4:47pm "Black outline and black letters", "Just for the selected tab"):
-   active tab only: black #1a1a12 2.5px outline + bold black #1a1a12 text on the cream #e6d7b9 fill.
+   active tab only: black #2F362F 2.5px outline + bold black #2F362F text on the cream #EAE2D6 fill.
    Other tabs unchanged. Focus ring: 3px white with 2px offset (distinct from the black outline).
    Switch-back copies in /workspace/drafts/khaki-earth/v16b-white-outline/ and v16d-black-text/v16c-beige-outline-backup.css ==== */
 .site-nav a[aria-current="page"],
@@ -3946,8 +3936,8 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
 .site-nav a:not(.nav-bio):not(.nav-dogs)[aria-current="page"],
 .site-nav a[aria-current="page"]:hover {
   border-width: 2.5px !important;
-  border-color: #7d5536 !important;
-  color: #6b3816 !important;
+  border-color: #7A8E7A !important;
+  color: #2F362F !important;
   font-weight: 800;
 }
 .site-nav a:focus-visible { outline: 3px solid #ffffff !important; outline-offset: 2px; }
@@ -3959,4 +3949,43 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   .site-nav a, .site-nav a:hover, .site-nav a[aria-current="page"] { padding: 0 0.4rem; }
   .site-nav a.nav-search { font-size: 0; gap: 0; padding: 0 0.55rem; }
   .site-nav a.nav-search .nav-search-icon { width: 18px; height: 18px; }
+}
+
+/* ---- Bird pages: "Open in Merlin Bird ID" link (17 Dec 2026) ---- */
+.deck-merlin {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #55663e;
+  background: #6b7f4e;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1.25;
+}
+.deck-merlin[hidden] {
+  display: none;
+}
+.deck-merlin-main {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.deck-merlin-hint {
+  font-size: 0.74rem;
+  font-weight: 500;
+  opacity: 0.95;
+}
+.deck-merlin:hover,
+.deck-merlin:focus-visible {
+  background: #5a6c41;
+  color: #ffffff;
+}
+.deck-id-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }

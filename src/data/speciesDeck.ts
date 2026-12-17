@@ -6,6 +6,7 @@
 import credits from "./speciesPhotoCredits.json";
 import extras from "./speciesPhotoExtras.json";
 import iucnLinks from "./iucnLinks.json";
+import ebirdCodes from "./ebirdCodes.json";
 import photoAlts from "./photoAlts.json";
 
 /** Every post deck should have this many photos (Elsa, 14 Dec 2026). */
@@ -17,6 +18,8 @@ export interface FieldId {
   status?: { label: string; source: string; url: string };
   /** That species' own IUCN Red List page. verified=false means a Red List search link (ID not confirmed). */
   iucn?: { url: string; verified: boolean };
+  /** Birds only: Merlin Bird ID + eBird links, built from the eBird species code in ebirdCodes.json (keyed by scientific name). */
+  bird?: { merlinUrl: string; ebirdUrl: string; ebirdName: string };
   where: string;
   note: string;
 }
@@ -130,7 +133,32 @@ const northernLapwing: FieldId = {
   note: "UK breeding numbers are down 65 per cent from 1967 to 2024 (BTO), but Otmoor's fences and wet features help its pairs rear chicks.",
 };
 
+const greenWoodpecker: FieldId = {
+  name: "Green woodpecker",
+  sci: "Picus viridis",
+  status: { label: "Least Concern (global); Green-listed in the UK", source: "IUCN Red List and UK Birds of Conservation Concern, as listed by the BTO", url: "https://www.bto.org/learn/about-birds/birdfacts/green-woodpecker" },
+  where: "Lawns, grassy parks, woodland edges and farmland across England, Wales and parts of Scotland; not in Ireland.",
+  note: "The UK's largest woodpecker. It feeds mostly on ants, often on short turf, and its loud laughing call is nicknamed the 'yaffle'.",
+};
+const longTailedTit: FieldId = {
+  name: "Long-tailed tit",
+  sci: "Aegithalos caudatus",
+  status: { label: "Least Concern (global); Green-listed in the UK", source: "IUCN Red List and UK Birds of Conservation Concern, as listed by the BTO", url: "https://www.bto.org/learn/about-birds/birdfacts/long-tailed-tit" },
+  where: "Woods, hedgerows, parks and gardens all year round across Britain and Ireland, often in chattering family flocks.",
+  note: "Tiny (about 8 g) with a tail longer than its body. Younger birds help breeding pairs raise chicks.",
+};
+
 const META: Record<string, { caption: string; alt: string; id: FieldId }[]> = {
+  "green-woodpecker-garden-yaffle": [
+    { caption: "A green woodpecker in short grass", alt: "A green woodpecker with a red cap and yellow-green back standing in short grass", id: greenWoodpecker },
+    { caption: "A green woodpecker perched on a branch", alt: "A green woodpecker with a red cap perched on a thin branch against a blue sky", id: greenWoodpecker },
+    { caption: "A green woodpecker looking out of its tree hole, Bavarian Spessart, Germany", alt: "A green woodpecker peering out of a round hole in a tree trunk", id: greenWoodpecker },
+  ],
+  "long-tailed-tit-family-flocks": [
+    { caption: "A long-tailed tit on a rowan branch, Manchester, UK", alt: "A long-tailed tit with a long thin tail perched on a branch with red rowan berries", id: longTailedTit },
+    { caption: "Two long-tailed tits on a post, West Bromwich, UK", alt: "Two long-tailed tits with long tails side by side on a wooden post", id: longTailedTit },
+    { caption: "A long-tailed tit on a snowy branch, Shropshire, UK", alt: "A long-tailed tit with a pale pink-grey body perched on a bare branch in winter", id: longTailedTit },
+  ],
   "otmoor-lapwing-wet-grassland": [
     { caption: "A lapwing in the grass at RSPB Otmoor, Oxfordshire", alt: "A black-and-white lapwing with a long thin crest standing in short green grass", id: northernLapwing },
     { caption: "Lapwings in flight, Marken, Netherlands", alt: "Two lapwings flying with broad rounded wings, their backs showing a green and purple sheen", id: northernLapwing },
@@ -550,7 +578,18 @@ type Extra = Credit & { caption: string; alt: string; idIndex: number };
 /** Adds the species' IUCN Red List link (from iucnLinks.json, keyed by scientific name). */
 function withIucn(id: FieldId): FieldId {
   const link = id.sci ? (iucnLinks as Record<string, { url: string; verified: boolean }>)[id.sci] : undefined;
-  return link && !id.iucn ? { ...id, iucn: link } : id;
+  const withLink = link && !id.iucn ? { ...id, iucn: link } : id;
+  return withBird(withLink);
+}
+
+/** Merlin Bird ID opens any species from https://merlinbirds.org/species/<eBird species code> (Cornell Lab's own link format). */
+export const merlinSpeciesUrl = (code: string) => `https://merlinbirds.org/species/${code}`;
+export const ebirdSpeciesUrl = (code: string) => `https://ebird.org/species/${code}`;
+
+/** Adds the Merlin + eBird links for a bird (from ebirdCodes.json, keyed by scientific name). */
+function withBird(id: FieldId): FieldId {
+  const hit = id.sci ? (ebirdCodes as Record<string, { code: string; name: string }>)[id.sci] : undefined;
+  return hit && !id.bird ? { ...id, bird: { merlinUrl: merlinSpeciesUrl(hit.code), ebirdUrl: ebirdSpeciesUrl(hit.code), ebirdName: hit.name } } : id;
 }
 
 export function deckFor(slug: string): DeckPhoto[] {

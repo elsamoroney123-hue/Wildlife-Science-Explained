@@ -29,3 +29,11 @@
 - `npm run build` and `npx astro check` (0 errors).
 - `npm run check:decks` lists any post missing photos, files or IUCN links.
 - Never publish without Elsa's go-ahead.
+
+## Bird posts: Merlin Bird ID + eBird links
+- Every bird species (posts in the `birds` category) gets an **"Open in Merlin Bird ID"** button under the photo deck and a "Merlin & eBird" row on the Field ID card.
+- Add the species to `src/data/ebirdCodes.json`, keyed by scientific name: `{ "code": "<eBird species code>", "name": "<eBird common name>" }`. The links are built from the code:
+  - Merlin: `https://merlinbirds.org/species/<code>` (Cornell Lab's official link format; opens the app if installed, otherwise a browser page).
+  - eBird: `https://ebird.org/species/<code>`.
+- Find the code from Wikidata property P3444 (eBird taxon ID) or the last part of the bird's eBird species page URL. Never guess it. Open `https://merlinbirds.org/species/<code>` and check the page title names the right bird (a wrong code returns an empty title, not an error).
+- `npm run check:decks` fails if a bird-category post has a species card with no code.

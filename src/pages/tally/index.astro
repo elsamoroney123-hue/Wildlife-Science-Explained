@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const birds: [string, string, string][] = [
+  ["robin", "Robin", "Erithacus rubecula"],
+  ["blue-tit", "Blue tit", "Cyanistes caeruleus"],
+  ["great-tit", "Great tit", "Parus major"],
+  ["coal-tit", "Coal tit", "Periparus ater"],
+  ["long-tailed-tit", "Long-tailed tit", "Aegithalos caudatus"],
+  ["blackbird", "Blackbird", "Turdus merula"],
+  ["house-sparrow", "House sparrow", "Passer domesticus"],
+  ["starling", "Starling", "Sturnus vulgaris"],
+  ["woodpigeon", "Woodpigeon", "Columba palumbus"],
+  ["collared-dove", "Collared dove", "Streptopelia decaocto"],
+  ["magpie", "Magpie", "Pica pica"],
+  ["jackdaw", "Jackdaw", "Coloeus monedula"],
+  ["wren", "Wren", "Troglodytes troglodytes"],
+  ["dunnock", "Dunnock", "Prunella modularis"],
+  ["chaffinch", "Chaffinch", "Fringilla coelebs"],
+  ["goldfinch", "Goldfinch", "Carduelis carduelis"],
+  ["greenfinch", "Greenfinch", "Chloris chloris"],
+  ["great-spotted-woodpecker", "Great spotted woodpecker", "Dendrocopos major"],
+  ["green-woodpecker", "Green woodpecker", "Picus viridis"],
+  ["red-kite", "Red kite (overhead)", "Milvus milvus"],
+];
+---
+
+<BaseLayout
+  marginTheme="eco-woodland"
+  title="Garden bird tally: a free counter for the Big Garden Birdwatch"
+  description="A free, private garden bird counter for your phone: tap + and − for 20 common UK garden birds, run a one-hour timer for the RSPB Big Garden Birdwatch, and see your totals. Saved only on your device."
+>
+  <section class="gt-hero">
+    <p class="kicker">Garden bird tally</p>
+    <h1>Count your garden birds</h1>
+    <p>Tap <strong>+</strong> and <strong>−</strong> as birds land. It is saved only on this phone or computer (nothing is sent anywhere) and works offline once the page has loaded.</p>
+    <div class="gt-bgbw">
+      <p><strong>Big Garden Birdwatch 2027:</strong> the RSPB asks you to spend one hour, any time from 29 to 31 January, counting the birds that land in your patch. For each species, record the <em>highest number you see at any one time</em>, not a running total, so you don't count the same bird twice. Then send your results to the <a href="https://www.rspb.org.uk/whats-happening/big-garden-birdwatch" rel="noopener" target="_blank">RSPB</a>.</p>
+    </div>
+  </section>
+
+  <section class="gt-timer" aria-labelledby="gt-timer-h">
+    <h2 id="gt-timer-h" class="gt-h">One-hour timer</h2>
+    <p class="gt-clock" data-clock aria-live="polite">60:00</p>
+    <div class="gt-row">
+      <button type="button" class="gt-btn gt-btn--main" data-timer-start>Start hour</button>
+      <button type="button" class="gt-btn" data-timer-reset>Reset timer</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="gt-list-h">
+    <h2 id="gt-list-h" class="gt-h">Birds</h2>
+    <ul class="gt-list">
+      {birds.map(([id, name, sci]) => (
+        <li class="gt-item" data-bird={id}>
+          <span class="gt-name"><strong>{name}</strong><em>{sci}</em></span>
+          <span class="gt-ctrl">
+            <button type="button" class="gt-pm" data-minus aria-label={"One fewer " + name}>−</button>
+            <output class="gt-n" data-n aria-label={name + " count"}>0</output>
+            <button type="button" class="gt-pm gt-pm--plus" data-plus aria-label={"One more " + name}>+</button>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="gt-sum" aria-labelledby="gt-sum-h">
+    <h2 id="gt-sum-h" class="gt-h">Your summary</h2>
+    <p data-summary-line>No birds counted yet.</p>
+    <ol class="gt-top" data-summary-list></ol>
+    <div class="gt-row">
+      <button type="button" class="gt-btn" data-copy>Copy my results</button>
+      <button type="button" class="gt-btn gt-btn--quiet" data-clear>Clear all counts</button>
+    </div>
+    <p class="gt-small" data-copied aria-live="polite"></p>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .gt-bgbw { background: #f8dde3; border-radius: 14px; padding: 0.8rem 1rem; margin-top: 1rem; }
+  .gt-bgbw p { margin: 0; }
+  .gt-h { font-family: var(--serif); font-size: 1.3rem; margin: 1.6rem 0 0.6rem; }
+  .gt-timer { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 0.4rem 1rem 1rem; margin-top: 1.2rem; }
+  .gt-clock { font: 700 2.6rem/1 var(--mono); margin: 0.2rem 0 0.8rem; color: #4c3d19; }
+  .gt-clock.is-done { color: #8a4a1f; }
+  .gt-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .gt-btn { min-height: 2.9rem; padding: 0.55rem 1.1rem; border-radius: 99px; border: 1px solid #55663e; background: var(--paper-2); color: var(--ink); font: 700 1rem var(--sans); cursor: pointer; }
+  .gt-btn--main { background: #6b7f4e; color: #fff; }
+  .gt-btn--main:hover { background: #5a6c41; }
+  .gt-btn--quiet { border-color: var(--line); font-weight: 600; }
+  .gt-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); }
+  .gt-item { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.55rem 0.6rem 0.55rem 0.9rem; border-radius: 14px; background: var(--paper-2); border: 1px solid var(--line); }
+  .gt-item.has-birds { border-color: #6b7f4e; box-shadow: inset 4px 0 0 #6b7f4e; }
+  .gt-name { display: grid; line-height: 1.2; }
+  .gt-name em { font-size: 0.8rem; }
+  .gt-ctrl { display: flex; align-items: center; gap: 0.35rem; }
+  .gt-pm { width: 2.9rem; height: 2.9rem; border-radius: 50%; border: 1px solid #55663e; background: var(--paper); color: #4c3d19; font: 700 1.5rem/1 var(--sans); cursor: pointer; touch-action: manipulation; }
+  .gt-pm--plus { background: #6b7f4e; color: #fff; }
+  .gt-n { min-width: 2.2rem; text-align: center; font: 700 1.35rem var(--mono); }
+  .gt-sum { background: var(--paper-2); border: 1px solid var(--line); border-radius: 16px; padding: 0.2rem 1rem 1rem; margin: 1.6rem 0; }
+  .gt-top { margin: 0 0 0.9rem; padding-left: 1.3rem; }
+  .gt-small { font-size: 0.9rem; min-height: 1.2em; margin: 0.4rem 0 0; }
+</style>
+
+<script>
+  const KEY = "wse-garden-tally-v1";
+  const TKEY = "wse-garden-tally-timer-v1";
+  type Store = Record<string, number>;
+  const load = (): Store => { try { return JSON.parse(localStorage.getItem(KEY) ?? "{}") as Store; } catch { return {}; } };
+  const save = (s: Store) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ } };
+  let counts = load();
+  const items = [...document.querySelectorAll<HTMLElement>("[data-bird]")];
+  const nameOf = (el: HTMLElement) => el.querySelector("strong")?.textContent ?? "";
+  const line = document.querySelector<HTMLElement>("[data-summary-line]");
+  const list = document.querySelector<HTMLElement>("[data-summary-list]");
+
+  function render(): void {
+    let birds = 0, species = 0;
+    const rows: [string, number][] = [];
+    for (const el of items) {
+      const n = counts[el.dataset.bird ?? ""] ?? 0;
+      const out = el.querySelector<HTMLElement>("[data-n]");
+      if (out) out.textContent = String(n);
+      el.classList.toggle("has-birds", n > 0);
+      if (n > 0) { birds += n; species += 1; rows.push([nameOf(el), n]); }
+    }
+    rows.sort((a, b) => b[1] - a[1]);
+    if (line) line.textContent = species ? birds + " birds of " + species + (species === 1 ? " species" : " species") + " counted." : "No birds counted yet.";
+    if (list) list.innerHTML = rows.map(([n, c]) => "<li>" + n + ": <strong>" + c + "</strong></li>").join("");
+  }
+  for (const el of items) {
+    const id = el.dataset.bird ?? "";
+    el.querySelector("[data-plus]")?.addEventListener("click", () => { counts[id] = (counts[id] ?? 0) + 1; save(counts); render(); });
+    el.querySelector("[data-minus]")?.addEventListener("click", () => { counts[id] = Math.max(0, (counts[id] ?? 0) - 1); save(counts); render(); });
+  }
+  document.querySelector("[data-clear]")?.addEventListener("click", () => {
+    if (!confirm("Clear all your counts?")) return;
+    counts = {}; save(counts); render();
+  });
+  document.querySelector("[data-copy]")?.addEventListener("click", async () => {
+    const rows = items.filter((el) => (counts[el.dataset.bird ?? ""] ?? 0) > 0).map((el) => nameOf(el) + ": " + counts[el.dataset.bird ?? ""]);
+    const text = "My garden bird count\n" + (rows.length ? rows.join("\n") : "No birds counted");
+    const msg = document.querySelector<HTMLElement>("[data-copied]");
+    try { await navigator.clipboard.writeText(text); if (msg) msg.textContent = "Copied! Paste it into your notes or the RSPB form."; }
+    catch { if (msg) msg.textContent = "Could not copy on this browser."; }
+  });
+  render();
+
+  // One-hour timer that survives a page reload.
+  const clock = document.querySelector<HTMLElement>("[data-clock]");
+  const startBtn = document.querySelector<HTMLButtonElement>("[data-timer-start]");
+  const HOUR = 60 * 60 * 1000;
+  let tick: number | undefined;
+  const fmt = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+  function run(): void {
+    const end = Number(localStorage.getItem(TKEY) ?? 0);
+    clearInterval(tick);
+    if (!end) { if (clock) { clock.textContent = "60:00"; clock.classList.remove("is-done"); } if (startBtn) startBtn.textContent = "Start hour"; return; }
+    const step = () => {
+      const left = end - Date.now();
+      if (clock) clock.textContent = left > 0 ? fmt(left) : "Time's up!";
+      clock?.classList.toggle("is-done", left <= 0);
+      if (startBtn) startBtn.textContent = left > 0 ? "Timer running" : "Start hour";
+      if (left <= 0) clearInterval(tick);
+    };
+    step();
+    tick = window.setInterval(step, 1000);
+  }
+  startBtn?.addEventListener("click", () => {
+    const end = Number(localStorage.getItem(TKEY) ?? 0);
+    if (end && end > Date.now()) return;
+    localStorage.setItem(TKEY, String(Date.now() + HOUR)); run();
+  });
+  document.querySelector("[data-timer-reset]")?.addEventListener("click", () => { localStorage.removeItem(TKEY); run(); });
+  run();
+</script>

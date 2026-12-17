@@ -12,6 +12,9 @@ import { deckFor } from "../../data/speciesDeck";
 import { themeForPost } from "../../data/marginThemes";
 import { readingMinutes, sourceCount } from "../../lib/postStats";
 import { withBase } from "../../lib/url";
+import BirdAudioPlayer from "../../components/BirdAudioPlayer.astro";
+import PostFooterNav from "../../components/PostFooterNav.astro";
+import { callsForPost } from "../../data/birdAudio";
 
 export async function getStaticPaths() {
   const notes = await getCollection("posts");
@@ -35,6 +38,7 @@ const sourcesSlug = toc.find((heading) => /^sources$/i.test(heading.text.trim())
 const allNotes = await loadNotes();
 const moreNotes = allNotes.filter((other) => other.id !== note.id).slice(0, 5);
 const deck = deckFor(note.id);
+const calls = callsForPost(note.id);
 const pillTags = [...new Set([note.data.category as string, ...tags])];
 ---
 
@@ -60,7 +64,15 @@ const pillTags = [...new Set([note.data.category as string, ...tags])];
       </p>
       <p class="standfirst">{note.data.summary}</p>
     </header>
-    <FieldDeck photos={deck} uid="inline" placement="inline" />
+    <FieldDeck photos={deck} uid="inline" placement="inline" calls={calls} />
+    {
+      calls.length > 0 && (
+        <section class="birdsong" aria-labelledby="birdsong-h">
+          <h2 class="birdsong-h" id="birdsong-h">Listen: {calls.length === 1 ? "its call" : "their calls"}</h2>
+          {calls.map((c) => <BirdAudioPlayer call={c} />)}
+        </section>
+      )
+    }
     {
       note.data.cover && (
         <img
@@ -75,6 +87,7 @@ const pillTags = [...new Set([note.data.category as string, ...tags])];
     </div>
     {note.data.widget === "mantis-food-web" && <MantisFoodWeb />}
     {roverPosts.has(note.id) && <RoverCard class="rover-post" />}
+    <PostFooterNav slug={note.id} />
     <aside class="post-foot" aria-label="About this note">
       <section class="side-card">
         <h2 class="side-title">More field notes</h2>

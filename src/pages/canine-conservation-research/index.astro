@@ -6,6 +6,7 @@ import "../../components/dogs/dogs.css";
 import { dogRefs, dogPhotos as ph } from "../../data/dogResearch";
 import { makeCiter } from "../../data/biology/cite";
 import { withBase } from "../../data/biology/birds";
+import { dogArticles } from "../../data/dogArticles";
 
 const c = makeCiter(dogRefs, "canine-conservation-research");
 const h = c.html;
@@ -81,7 +82,7 @@ const T = {
 const refs = c.list();
 const pills: [string, string][] = [
   ["why", "Why dogs?"], ["history", "History"], ["targets", "What they find"], ["uk", "UK projects"],
-  ["accuracy", "How accurate?"], ["training", "Training"], ["welfare", "Welfare"], ["career", "Careers"],
+  ["accuracy", "How accurate?"], ["training", "Training"], ["welfare", "Welfare"], ["career", "Careers"], ["articles", "Deep dives"],
 ];
 ---
 
@@ -201,6 +202,17 @@ const pills: [string, string][] = [
           {T.career.steps.map((s) => <li set:html={s} />)}
         </ol>
         <div class="dcr-callout"><p>Course prices change, so check the provider's own page for the current cost in £ before you book.</p></div>
+      </section>
+
+      <section class="dcr-sec" id="articles" aria-labelledby="articles-h">
+        <p class="kicker dcr-kicker">Go deeper</p>
+        <h2 id="articles-h">Detection dogs: two deep dives</h2>
+        <hr class="dcr-rule" />
+        <ul class="dcr-articles">
+          {dogArticles.map((a) => (
+            <li><a href={withBase("/canine-conservation-research/" + a.slug + "/")}><strong>{a.title}</strong></a><br />{a.summary}</li>
+          ))}
+        </ul>
       </section>
 
       <section class="dcr-sec dcr-refs" id="sources" aria-labelledby="sources-h">

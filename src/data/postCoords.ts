@@ -1,0 +1,103 @@
+/**
+ * Map pins for the "Where in the world" map: one per post.
+ * Place posts use the place itself. Species posts use a real place named in the post, or a well-known
+ * site within the species' wild range (labelled "Example place in its range" on the map).
+ * Oxfordshire notes that are about the whole county are pinned near Oxford and labelled "Across Oxfordshire".
+ */
+export interface PostPin {
+  lat: number;
+  lng: number;
+  /** Shown in the popup under the title. */
+  place: string;
+  /** true when the pin is a representative spot rather than a place named in the post. */
+  example?: boolean;
+}
+
+export const postCoords: Record<string, PostPin> = {
+  // Oxfordshire
+  "badgers-wytham-woods-social-lives": { lat: 51.7706, lng: -1.3260, place: "Wytham Woods, Oxford" },
+  "barbel-thames-fast-water": { lat: 51.7270, lng: -1.4530, place: "River Windrush and the upper Thames" },
+  "barn-owl-silent-hunter": { lat: 51.6880, lng: -1.2760, place: "Across Oxfordshire", example: true },
+  "barred-grass-snake-wetland-hunter": { lat: 51.8160, lng: -1.1880, place: "RSPB Otmoor" },
+  "bee-orchid-chalk-grassland": { lat: 51.6620, lng: -1.0010, place: "Chiltern chalk grassland", example: true },
+  "birds-of-kennington-and-oxfordshire": { lat: 51.7200, lng: -1.2450, place: "Kennington, Oxfordshire" },
+  "brown-hairstreak-blackthorn-hedges": { lat: 51.7930, lng: -1.0930, place: "Bernwood Forest" },
+  "brown-trout-chalk-stream-gravels": { lat: 51.8020, lng: -1.5390, place: "River Windrush" },
+  "buff-tailed-bumblebee-winter-worker": { lat: 51.7590, lng: -1.2530, place: "Across Oxfordshire", example: true },
+  "bullhead-millers-thumb-riverbed": { lat: 51.6050, lng: -1.4080, place: "Letcombe Brook, Wantage" },
+  "common-frog-spawn-and-spring": { lat: 51.7450, lng: -1.2170, place: "Across Oxfordshire", example: true },
+  "common-toad-spring-migration": { lat: 51.7800, lng: -1.2900, place: "Across Oxfordshire", example: true },
+  "cothill-fen-alkaline-fen": { lat: 51.6950, lng: -1.3340, place: "Cothill Fen" },
+  "emperor-dragonfly-pond-hunter": { lat: 51.7300, lng: -1.2900, place: "Across Oxfordshire", example: true },
+  "english-bluebell-ancient-woodland": { lat: 51.7400, lng: -1.1900, place: "Across Oxfordshire", example: true },
+  "english-oak-ancient-woodland": { lat: 51.8550, lng: -1.5150, place: "Wychwood Forest" },
+  "eurasian-otter-return-oxfordshire": { lat: 51.6800, lng: -1.2350, place: "River Thames near Radley and Abingdon" },
+  "european-eel-sargasso-migration": { lat: 51.7400, lng: -1.2420, place: "River Thames, Oxford" },
+  "european-yew-churchyard-ancients": { lat: 51.7300, lng: -1.2380, place: "St Mary's churchyard, Iffley" },
+  "great-crested-newt-pond-networks": { lat: 51.6080, lng: -1.2410, place: "Didcot area" },
+  "hazel-dormouse-woods-and-hedgerows": { lat: 51.7700, lng: -1.2200, place: "Across Oxfordshire", example: true },
+  "hedgehogs-rural-decline-urban-hope": { lat: 51.7520, lng: -1.2700, place: "Across Oxfordshire", example: true },
+  "hedgerows-wildlife-corridors": { lat: 52.0600, lng: -1.3400, place: "North Oxfordshire farmland near Banbury" },
+  "northern-pike-freshwater-ambush": { lat: 51.7600, lng: -1.2700, place: "River Thames, Oxford" },
+  "otmoor-lapwing-wet-grassland": { lat: 51.8150, lng: -1.1750, place: "RSPB Otmoor" },
+  "otmoor-starling-murmuration": { lat: 51.8200, lng: -1.1680, place: "RSPB Otmoor reedbed" },
+  "oxfordshire-chalk-grassland-orchids": { lat: 51.5200, lng: -1.0800, place: "Hartslock Nature Reserve, Goring" },
+  "port-meadow-ancient-floodplain": { lat: 51.7730, lng: -1.2830, place: "Port Meadow, Oxford" },
+  "purple-emperor-canopy-butterfly": { lat: 51.7980, lng: -1.0800, place: "Bernwood Forest" },
+  "slow-worm-legless-lizard": { lat: 51.7100, lng: -1.2900, place: "Across Oxfordshire", example: true },
+  "snakes-head-fritillary-floodplain-meadows": { lat: 51.7270, lng: -1.2420, place: "Iffley Meadows, Oxford" },
+  "stag-beetle-deadwood-giant": { lat: 51.7000, lng: -1.2200, place: "Across Oxfordshire", example: true },
+  "water-vole-decline-and-recovery": { lat: 51.6700, lng: -1.2900, place: "River Ock, Abingdon" },
+  "where-to-see-birds-near-oxford-this-winter": { lat: 51.7600, lng: -1.3700, place: "Farmoor Reservoir (and Port Meadow, Otmoor, Radley Lakes)" },
+  "why-red-kites-rule-the-oxfordshire-sky": { lat: 51.6600, lng: -0.9900, place: "The Chilterns, Oxfordshire" },
+  "wild-garlic-ramsons-spring-woodland": { lat: 51.7650, lng: -1.2000, place: "Across Oxfordshire", example: true },
+  "wytham-woods-great-tits-and-climate": { lat: 51.7740, lng: -1.3350, place: "Wytham Woods, Oxford" },
+  "wytham-woods-living-laboratory": { lat: 51.7680, lng: -1.3200, place: "Wytham Woods, Oxford" },
+  "green-woodpecker-garden-yaffle": { lat: 51.7180, lng: -1.2500, place: "Gardens around Kennington, Oxfordshire" },
+  "long-tailed-tit-family-flocks": { lat: 51.7230, lng: -1.2380, place: "Gardens and hedges around Kennington" },
+  // Around the world
+  "african-wild-dogs-sneeze-voting": { lat: -19.2, lng: 23.3, place: "Northern Botswana" },
+  "archerfish-water-jet-sharpshooter": { lat: -12.4, lng: 130.9, place: "Mangrove estuaries, northern Australia", example: true },
+  "axolotl-xochimilco-regeneration": { lat: 19.26, lng: -99.10, place: "Xochimilco canals, Mexico City" },
+  "baobabs-africa-madagascar": { lat: -20.25, lng: 44.42, place: "Avenue of the Baobabs, Madagascar", example: true },
+  "basking-shark-gentle-giant": { lat: 54.15, lng: -4.85, place: "Waters off the Isle of Man" },
+  "black-footed-ferret-back-from-18": { lat: 44.16, lng: -108.87, place: "Meeteetse, Wyoming, USA" },
+  "bombardier-beetle-boiling-spray": { lat: 48.0, lng: 10.0, place: "Central Europe (Brachinus)", example: true },
+  "chambered-nautilus-living-shell": { lat: 7.5, lng: 134.5, place: "Coral reef slopes, Palau", example: true },
+  "chatham-island-black-robin-recovery": { lat: -44.35, lng: -176.17, place: "Rangatira, Chatham Islands, New Zealand" },
+  "coast-redwood-fog-forest": { lat: 41.21, lng: -124.0, place: "Redwood National Park, California" },
+  "coelacanth-living-lobe-fin": { lat: -11.7, lng: 43.3, place: "Comoros, western Indian Ocean" },
+  "coral-reefs-bleaching-symbiosis": { lat: -18.3, lng: 147.7, place: "Great Barrier Reef, Australia", example: true },
+  "corpse-flower-titan-arum": { lat: -0.6, lng: 100.4, place: "Rainforest of western Sumatra, Indonesia" },
+  "danum-valley-kinabatangan-borneo": { lat: 4.96, lng: 117.8, place: "Danum Valley, Sabah, Borneo" },
+  "electric-eel-860-volts": { lat: -3.1, lng: -60.0, place: "Amazon basin, Brazil" },
+  "galapagos-islands-marine-reserve": { lat: -0.7, lng: -90.5, place: "Galápagos Islands, Ecuador" },
+  "gharial-river-specialist": { lat: 26.6, lng: 78.6, place: "Chambal River, India" },
+  "giant-anteater-cerrado-threats": { lat: -15.8, lng: -47.9, place: "Cerrado, central Brazil" },
+  "giant-kelp-forests-trophic-cascades": { lat: 36.6, lng: -121.9, place: "Monterey Bay, California", example: true },
+  "giant-pacific-octopus-blue-blood": { lat: 48.4, lng: -123.4, place: "North Pacific coast, British Columbia", example: true },
+  "golden-poison-frog-batrachotoxin": { lat: 2.9, lng: -77.5, place: "Pacific rainforest of Cauca, Colombia" },
+  "green-sea-turtle-magnetic-homing": { lat: 28.4, lng: -80.6, place: "Florida's Atlantic nesting beaches", example: true },
+  "humpback-whale-song-culture": { lat: -17.6, lng: -149.4, place: "French Polynesia, South Pacific" },
+  "kakapo-flightless-night-parrot": { lat: -46.9, lng: 168.1, place: "Whenua Hou (Codfish Island), New Zealand" },
+  "komodo-dragon-venom-islands": { lat: -8.55, lng: 119.45, place: "Komodo National Park, Indonesia" },
+  "leafcutter-ants-fungus-farmers": { lat: 9.15, lng: -79.85, place: "Central American rainforest, Panama", example: true },
+  "mangrove-forests-blue-carbon": { lat: 21.9, lng: 89.2, place: "Sundarbans, Bangladesh and India", example: true },
+  "mekong-giant-catfish-river-giant": { lat: 13.5, lng: 105.9, place: "Mekong River, Cambodia" },
+  "mimic-octopus-master-of-disguise": { lat: 1.45, lng: 125.2, place: "Lembeh Strait, Sulawesi, Indonesia", example: true },
+  "monarch-butterfly-migration-milkweed": { lat: 19.6, lng: -100.25, place: "Overwintering forests, Michoacán, Mexico" },
+  "mudskipper-fish-out-of-water": { lat: 1.45, lng: 103.73, place: "Mangrove mudflats, Singapore", example: true },
+  "mycorrhizal-fungi-forest-networks": { lat: 50.1, lng: -122.9, place: "Temperate forest, British Columbia", example: true },
+  "orchid-mantis-flower-mimic": { lat: 4.5, lng: 101.4, place: "Rainforest, Peninsular Malaysia", example: true },
+  "peacock-mantis-shrimp-coral-reef-food-web": { lat: -16.5, lng: 145.8, place: "Indo-Pacific reefs, Queensland", example: true },
+  "peatlands-sphagnum-carbon": { lat: 58.4, lng: -3.8, place: "Flow Country, Scotland", example: true },
+  "sea-otter-kelp-keystone": { lat: 35.37, lng: -120.86, place: "Morro Bay, California" },
+  "seagrass-meadows-blue-carbon": { lat: 50.35, lng: -4.15, place: "Plymouth Sound, England", example: true },
+  "snow-leopard-mountain-ghost": { lat: 34.0, lng: 77.6, place: "Ladakh, Indian Himalaya", example: true },
+  "sunda-pangolin-trafficking-detection-dogs": { lat: 1.35, lng: 103.82, place: "Southeast Asia (Singapore)", example: true },
+  "tuatara-living-fossil": { lat: -40.67, lng: 174.0, place: "Takapourewa (Stephens Island), New Zealand", example: true },
+  "vaquita-rarest-porpoise": { lat: 31.0, lng: -114.6, place: "Upper Gulf of California, Mexico" },
+  "venus-flytrap-carolina-bogs": { lat: 34.2, lng: -77.9, place: "Wetlands around Wilmington, North Carolina" },
+  "welwitschia-namib-living-fossil": { lat: -22.7, lng: 15.0, place: "Namib Desert, Namibia" },
+  "wetapunga-giant-weta-hauturu": { lat: -36.2, lng: 175.08, place: "Hauturu (Little Barrier Island), New Zealand" },
+};
