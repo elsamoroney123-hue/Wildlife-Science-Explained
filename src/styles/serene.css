@@ -455,3 +455,40 @@ body.sr .sr-philosophy-text {
 }
 body.sr .sr-philosophy-text > p { max-width: 36rem; margin-left: auto; margin-right: auto; }
 body.sr .sr-philosophy .sr-cards { width: 100%; max-width: 33rem; text-align: left; }
+
+/* ---------- Daily News on the homepage (18 Dec 2026): 3 newest stories under the woodland hero ---------- */
+body.sr .sr-daily { width: min(74rem, calc(100% - 2.5rem)); margin: 0 auto; padding: clamp(2.4rem, 5.5vw, 4rem) 0 0; }
+body.sr .sr-daily h2 { text-align: center; margin: 0 0 1.6rem; }
+body.sr .sr-daily-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.9rem, 2vw, 1.5rem); align-items: stretch;
+}
+body.sr .sr-daily-card {
+  display: flex; flex-direction: column; margin: 0;
+  background: var(--sr-white); border-radius: 22px; box-shadow: var(--sr-shadow);
+  padding: clamp(1.2rem, 1.8vw, 1.6rem) clamp(1.2rem, 1.8vw, 1.6rem) 1.35rem;
+}
+body.sr .sr-daily-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.8rem; margin: 0 0 0.75rem; }
+body.sr .sr-daily-cat {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.85rem; border-radius: 999px;
+  background: var(--sr-clay); color: #FFFFFF; font: 700 0.9rem/1.5 "Source Sans 3", sans-serif; letter-spacing: 0.02em;
+}
+body.sr .sr-daily-meta time { font-size: 0.92rem; color: var(--sr-body); }
+body.sr .sr-daily-species { margin: 0 0 0.35rem; font-size: 0.92rem; font-style: italic; line-height: 1.4; color: #6b736b; }
+body.sr .sr-daily-headline { margin: 0 0 0.65rem; font-family: var(--sr-serif); font-size: clamp(1.35rem, 1.7vw, 1.55rem); font-weight: 600; line-height: 1.18; color: var(--sr-head); }
+body.sr .sr-daily-headline a { color: var(--sr-head); text-decoration: none; }
+body.sr .sr-daily-headline a:hover { color: var(--sr-clay-hover); text-decoration: underline; text-decoration-color: var(--sr-clay); }
+body.sr .sr-daily-summary {
+  margin: 0 0 1.1rem; font-size: 1rem; line-height: 1.55; color: var(--sr-body);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+body.sr .sr-daily-read { margin-top: auto; align-self: flex-start; font-weight: 600; }
+body.sr .sr-daily-all { margin: 1.6rem 0 0; text-align: center; font-weight: 600; }
+@media (max-width: 760px) {
+  body.sr .sr-daily-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  body.sr .sr-daily-card { border-radius: 20px; }
+}
+/* Portrait iPad: keep the category pill and date on separate lines so all three cards line up. */
+@media (min-width: 761px) and (max-width: 980px) {
+  body.sr .sr-daily-meta { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+}

@@ -8,6 +8,7 @@ import { categoryLabel } from "../data/categories";
 import { formatDate } from "../lib/dates";
 import credits from "../data/speciesPhotoCredits.json";
 import sectionPhotos from "../data/sectionPhotos.json";
+import { loadNews } from "../lib/news";
 
 const notes = await loadNotes();
 
@@ -31,6 +32,8 @@ const extraCredits = [
   { what: "Misty wood", title: "A Misty Day in Shobdon Hill Wood", artist: "Des Blenkinsopp", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:A_Misty_Day_in_Shobdon_Hill_Wood_-_geograph.org.uk_-_4731211.jpg" },
 ];
 const noteCount = notes.length;
+// The 3 newest daily news stories (newest first), shown right under the hero.
+const latestNews = loadNews().slice(0, 3);
 const rssUrl = withBase("/rss.xml");
 ---
 
@@ -45,6 +48,28 @@ const rssUrl = withBase("/rss.xml");
       <p class="sr-hero-lede">Wildlife science, field notes &amp; conservation.</p>
       <a class="sr-pill" href={withBase("/blog/")}>Explore Field Notes</a>
     </div>
+  </section>
+
+  <!-- Daily News: the 3 newest stories, updated automatically from src/data/dailyNews.json -->
+  <section class="sr-daily" aria-labelledby="sr-daily-title">
+    <h2 id="sr-daily-title">Daily News</h2>
+    <ul class="sr-daily-grid">
+      {
+        latestNews.map((item) => (
+          <li class="sr-daily-card">
+            <p class="sr-daily-meta">
+              <span class="sr-daily-cat">{categoryLabel(item.category)}</span>
+              <time datetime={item.date}>{formatDate(item.date)}</time>
+            </p>
+            <p class="sr-daily-species">{item.species}</p>
+            <h3 class="sr-daily-headline"><a href={withBase("/news/#" + item.id)}>{item.headline}</a></h3>
+            <p class="sr-daily-summary">{item.summary}</p>
+            <a class="sr-daily-read" href={withBase("/news/#" + item.id)}>Read story <span aria-hidden="true">→</span></a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="sr-daily-all"><a href={withBase("/news/")}>All daily news →</a></p>
   </section>
 
   <!-- Band 2: what you'll find here -->
