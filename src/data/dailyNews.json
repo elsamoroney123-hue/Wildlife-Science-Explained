@@ -1,5 +1,68 @@
 [
   {
+    "id": "smoothtooth-blacktip-shark-youtube-2026-12-18",
+    "date": "2026-12-18",
+    "category": "marine",
+    "species": "Smoothtooth blacktip shark (Carcharhinus leiodon)",
+    "headline": "One of the world's rarest sharks has been seen alive for the first time — in YouTube and Instagram videos",
+    "summary": "For around a century, the smoothtooth blacktip shark was known to science only from a single specimen collected in eastern Yemen in 1902, followed by a handful of dead sharks found in Kuwaiti fish markets from 2008 onwards. With no records for more than a decade and intensive shark fisheries in the region, researchers feared it might have vanished. Searching YouTube and Instagram, marine biologist Alec Moore and colleagues spotted recreational angling, cliff-top and diving videos showing live smoothtooth blacktip sharks in Oman and Kuwait, confirming the species frame by frame from its distinctive black tail band, black-tipped fins and greenish-yellow body tinge. The footage revealed groups of up to 20 sharks at a time and a strong link with shallow sandy beaches in Oman and coral reefs in Kuwait.",
+    "why": "Knowing exactly where, when and in what habitats these sharks gather gives conservationists evidence to propose targeted fishing restrictions at high-risk times and places. It also makes a strong case for adding the smoothtooth blacktip shark to global Important Shark and Ray Area (ISRA) maps, where one of the planet's rarest sharks is currently missing.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Moore et al. (2026), Conservation Science and Practice",
+        "url": "https://doi.org/10.1111/csp2.70483"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / The Conversation, 17 Dec 2026",
+        "url": "https://phys.org/news/2026-12-world-rarest-sharks-rediscovered-youtube.html"
+      }
+    ]
+  },
+  {
+    "id": "southern-cassowary-edna-air-water-2026-12-18",
+    "date": "2026-12-18",
+    "category": "birds",
+    "species": "Southern cassowary (Casuarius casuarius)",
+    "headline": "Scientists can now detect Australia's elusive, dinosaur-like cassowary from traces of DNA in air and water",
+    "summary": "The southern cassowary is the world's second-heaviest living bird — weighing up to 77 kg and standing over 1.6 metres tall — yet it is notoriously hard to survey in the dense, tangled rainforests of far north Queensland. Researchers from the University of Canberra and NatureDNA tested whether environmental DNA (eDNA) shed by the birds could reveal their presence without anyone having to spot them. Inspired by rehabilitation staff who noticed cassowaries shedding skin cells and fine particulates when they preen or fluff up, the team tried air samplers alongside water sampling. They detected cassowary DNA in water at five of six sampled sites and in the air at two of three sites.",
+    "why": "Southern cassowaries are listed as endangered in Queensland and play a vital role in rainforests by dispersing large seeds, yet their true population status remains unknown. Non-invasive air and water eDNA surveys could help conservationists pinpoint where cassowaries still live and focus habitat protection alongside traditional on-the-ground monitoring.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Hill et al. (2026), Ecology and Evolution",
+        "url": "https://doi.org/10.1002/ece3.74578"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 17 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/australian-researchers-use-environmental-dna-to-detect-the-massive-yet-hard-to-find-cassowary/"
+      }
+    ]
+  },
+  {
+    "id": "indochinese-leopard-habitat-corridors-2026-12-18",
+    "date": "2026-12-18",
+    "category": "mammals",
+    "species": "Indochinese leopard (Panthera pardus delacouri)",
+    "headline": "Huge connected forests still await Southeast Asia's critically endangered leopards — if the snaring crisis is stopped",
+    "summary": "Fewer than 1,000 Indochinese leopards are thought to survive, clinging to just 2–6% of their former range across mainland Southeast Asia. Researchers led by Luciano Atzeni and David Macdonald at the Wildlife Conservation Research Unit (WildCRU) modelled how leopards can move across 14 forest areas where they still live and 11 from which they have recently vanished across Thailand, Myanmar, Malaysia, Cambodia and Laos. They found that the Thailand–Myanmar border and Peninsular Malaysia remain the subspecies' two main strongholds, though vital corridors on the Myanmar side lack formal protection. Surprisingly, the forests of eastern Cambodia and southern Laos — where indiscriminate snaring has virtually wiped out leopards and their hoofed prey — still form the largest connected block of suitable habitat in the study, roughly the size of Ireland.",
+    "why": "The findings show that habitat loss alone has not sealed the Indochinese leopard's fate: large, connected forests still exist for future reintroductions if snaring is brought under control and prey populations recover. The authors urge neighbouring countries to coordinate anti-poaching patrols and manage transboundary parks together so remaining populations do not become fatally isolated.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Atzeni et al. (2026), Ecology and Evolution",
+        "url": "https://doi.org/10.1002/ece3.74459"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 17 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/enough-habitat-remains-for-southeast-asias-leopards-to-make-a-comeback-if-the-snaring-stops/"
+      }
+    ]
+  },
+  {
     "id": "london-foxes-problem-solving-2026-12-17",
     "date": "2026-12-17",
     "category": "mammals",
