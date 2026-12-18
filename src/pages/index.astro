@@ -28,8 +28,6 @@ const wytham = (sectionPhotos as unknown as Record<string, Credit>)["wytham-blue
 
 // Section photos added for the redesign (all Wikimedia Commons, credited at the foot of the page).
 const extraCredits = [
-  { what: "Hero (misty valley)", title: "Cloudy and foggy near Clydach, Monmouthshire", artist: "David Elliott", licence: "CC BY 2.0", licenceUrl: "https://creativecommons.org/licenses/by/2.0/", source: "https://commons.wikimedia.org/wiki/File:Cloudy_and_foggy_near_Clydach,_Monmouthshire.jpg" },
-  { what: "Woodland path", title: "Bij de Duvelsdel", artist: "Alex Hoekerd", licence: "CC0", licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/", source: "https://commons.wikimedia.org/wiki/File:Bij_de_Duvelsdel_(30880400502).jpg" },
   { what: "Misty wood", title: "A Misty Day in Shobdon Hill Wood", artist: "Des Blenkinsopp", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:A_Misty_Day_in_Shobdon_Hill_Wood_-_geograph.org.uk_-_4731211.jpg" },
 ];
 const noteCount = notes.length;
@@ -37,22 +35,12 @@ const rssUrl = withBase("/rss.xml");
 ---
 
 <BaseLayout title={site.name} current="notes" marginTheme="fox" homeStyle>
-  <!-- Band 1: atmospheric hero -->
-  <section class="sr-hero" aria-labelledby="home-title">
-    <img class="sr-hero-photo" src={withBase("/section-photos/serene-hero-clydach-mist.webp")} alt="Mist lying in a green Welsh valley beneath soft grey cloud" width="2000" height="1502" decoding="async" fetchpriority="high" />
-    <svg class="sr-wave sr-wave--tl" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 0H800C770 70 640 96 540 150C430 210 400 300 280 356C190 398 80 380 0 430Z" fill="#CED8CC" fill-opacity="0.9"/>
-      <path d="M0 0H560C520 50 430 76 340 120C250 164 220 236 140 276C90 300 40 296 0 322Z" fill="#99AA98" fill-opacity="0.78"/>
-      <path d="M0 0H300C262 34 196 52 130 82C78 106 40 140 0 176Z" fill="#7A8E7A" fill-opacity="0.85"/>
-    </svg>
-    <svg class="sr-wave sr-wave--br" viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M0 380V262C180 214 360 246 560 280C760 314 920 306 1080 262C1230 222 1350 168 1440 104V380Z" fill="#7A8E7A" fill-opacity="0.9"/>
-      <path d="M560 380C760 350 960 330 1130 262C1260 210 1370 140 1440 40V380Z" fill="#D39A7C" fill-opacity="0.78"/>
-      <path d="M900 380C1100 350 1290 300 1440 188V380Z" fill="#BD7958"/>
-      <path d="M0 380V346C260 326 520 360 820 346C1080 334 1280 350 1440 338V380Z" fill="#F6F2EB"/>
-    </svg>
+  <!-- Band 1: woodland photo hero (Elsa's own photo) -->
+  <section class="sr-hero sr-hero--woodland" aria-labelledby="home-title">
+    <img class="sr-hero-photo" src={withBase("/hero-woodland.webp")} alt="A sunlit woodland ride between tall conifers, with a mossy path, golden bracken and ferns" width="1515" height="1554" decoding="async" fetchpriority="high" />
+    <div class="sr-hero-scrim" aria-hidden="true"></div>
     <div class="sr-hero-copy">
-      <h1 id="home-title">Wildlife Science Explained</h1>
+      <h1 id="home-title"><span>Wildlife Science</span> <span>Explained</span></h1>
       <p class="sr-hero-sub">Explore. Learn. Protect.</p>
       <p class="sr-hero-lede">Wildlife science, field notes &amp; conservation.</p>
       <a class="sr-pill" href={withBase("/blog/")}>Explore Field Notes</a>
@@ -61,13 +49,6 @@ const rssUrl = withBase("/rss.xml");
 
   <!-- Band 2: what you'll find here -->
   <section class="sr-philosophy" aria-labelledby="sr-find-title">
-    <div class="sr-blob-wrap">
-      <svg class="sr-blob" viewBox="0 0 560 620" aria-hidden="true" focusable="false">
-        <path d="M60 70C150 -10 330 10 420 80C520 156 570 260 520 380C470 500 360 600 230 590C110 582 20 500 10 380C0 260 -10 150 60 70Z" fill="#CED8CC" fill-opacity="0.7"/>
-        <path d="M0 330C30 260 90 250 130 300C170 350 150 450 90 520C40 580 -30 560 -20 480C-12 420 -20 380 0 330Z" fill="#EAE2D6"/>
-      </svg>
-      <img class="sr-circle-photo" src={withBase("/section-photos/serene-forest-path-duvelsdel.webp")} alt="A sandy path running through a quiet pine wood" width="1100" height="736" loading="lazy" decoding="async" />
-    </div>
     <div class="sr-philosophy-text">
       <h2 id="sr-find-title">Wildlife Science, Made Clear</h2>
       <p>{site.description} Every note has real photographs and links to the original studies, so you can read the science for yourself.</p>

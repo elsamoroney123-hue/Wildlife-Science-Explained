@@ -397,3 +397,61 @@ body.sr .pfn-pn {
   border-radius: 18px;
   box-shadow: var(--sr-shadow);
 }
+
+/* ---------- Woodland photo hero (18 Dec 2026): Elsa's woodland photo behind a centred title ---------- */
+body.sr .sr-hero--woodland {
+  min-height: clamp(520px, 50vw, 720px);
+  align-items: center; justify-content: center;
+  background: #2E3528;
+}
+body.sr .sr-hero--woodland .sr-hero-photo { object-position: 50% 62%; z-index: -3; }
+body.sr .sr-hero--woodland .sr-hero-scrim {
+  position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  /* Soft local shade behind the centred text only, so the woodland keeps its natural light and colour. */
+  background: radial-gradient(ellipse 62% 50% at 50% 47%, rgba(10, 14, 8, 0.54) 0%, rgba(10, 14, 8, 0.47) 58%, rgba(10, 14, 8, 0.20) 82%, rgba(10, 14, 8, 0) 100%);
+}
+body.sr .sr-hero--woodland .sr-hero-copy {
+  width: min(64rem, calc(100% - 2.5rem)); margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+body.sr .sr-hero--woodland h1 {
+  max-width: none; margin: 0 0 1.1rem; text-transform: none; letter-spacing: 0.005em;
+  font-weight: 500; font-size: clamp(3rem, 6.6vw, 5.8rem); line-height: 1.04; color: #FAF8F4;
+  text-shadow: 1px 0 1px rgba(6, 10, 5, 0.75), -1px 0 1px rgba(6, 10, 5, 0.75), 0 1px 1px rgba(6, 10, 5, 0.75), 0 -1px 1px rgba(6, 10, 5, 0.75), 0 0 10px rgba(6, 10, 5, 0.85), 0 0 24px rgba(6, 10, 5, 0.6);
+}
+body.sr .sr-hero--woodland h1 span { display: inline; }
+body.sr .sr-hero--woodland .sr-hero-sub {
+  margin: 0 0 0.35rem; color: #FAF8F4; font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  text-shadow: 1px 0 1px rgba(6, 10, 5, 0.75), -1px 0 1px rgba(6, 10, 5, 0.75), 0 1px 1px rgba(6, 10, 5, 0.75), 0 -1px 1px rgba(6, 10, 5, 0.75), 0 0 10px rgba(6, 10, 5, 0.85), 0 0 24px rgba(6, 10, 5, 0.6);
+}
+body.sr .sr-hero--woodland .sr-hero-lede {
+  margin: 0 0 1.9rem; max-width: none; color: #FAF8F4; font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  text-shadow: 1px 0 1px rgba(6, 10, 5, 0.75), -1px 0 1px rgba(6, 10, 5, 0.75), 0 1px 1px rgba(6, 10, 5, 0.75), 0 -1px 1px rgba(6, 10, 5, 0.75), 0 0 10px rgba(6, 10, 5, 0.85), 0 0 24px rgba(6, 10, 5, 0.6);
+}
+body.sr .sr-hero--woodland .sr-pill {
+  background: #F3DCCB; color: #34301F; font-weight: 600; font-size: 1.1rem;
+  box-shadow: 0 6px 18px rgba(16, 22, 14, 0.28);
+}
+body.sr .sr-hero--woodland .sr-pill:hover, body.sr .sr-hero--woodland .sr-pill:focus-visible { background: #F8E9DD; color: #34301F; }
+@media (max-width: 860px) {
+  body.sr .sr-hero--woodland { min-height: 600px; }
+  body.sr .sr-hero--woodland .sr-hero-photo { object-position: 50% 42%; }
+  body.sr .sr-hero--woodland .sr-hero-copy { padding: 3rem 0; }
+  body.sr .sr-hero--woodland h1 { letter-spacing: 0.005em; max-width: none; }
+}
+@media (max-width: 640px) {
+  body.sr .sr-hero--woodland { min-height: 540px; }
+  body.sr .sr-hero--woodland .sr-hero-photo { object-position: 50% 40%; }
+  body.sr .sr-hero--woodland h1 span { display: block; }
+  body.sr .sr-hero--woodland h1 { font-size: clamp(2.9rem, 13vw, 3.8rem); }
+}
+
+/* ---------- Band 2 without the oval photo (18 Dec 2026): one centred column ---------- */
+body.sr .sr-philosophy {
+  grid-template-columns: minmax(0, 1fr); justify-items: center;
+}
+body.sr .sr-philosophy-text {
+  width: min(100%, 38rem); display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+body.sr .sr-philosophy-text > p { max-width: 36rem; margin-left: auto; margin-right: auto; }
+body.sr .sr-philosophy .sr-cards { width: 100%; max-width: 33rem; text-align: left; }
