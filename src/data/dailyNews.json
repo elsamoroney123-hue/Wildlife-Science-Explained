@@ -1,5 +1,68 @@
 [
   {
+    "id": "miipuvuchi-shrew-new-us-mammal-2026-12-19",
+    "date": "2026-12-19",
+    "category": "mammals",
+    "species": "Miipʉvʉchi shrew (Sorex miipuvuchi)",
+    "headline": "First new US land mammal in 88 years discovered in Colorado's San Juan Mountains",
+    "summary": "Scientists have described a tiny species of shrew from the remote San Juan Mountains of south-west Colorado — the first new US land mammal discovered from collected specimens since a Texas pocket mouse in 1938. Measuring just 76 mm long and weighing under 5 g, the animal was too light to trigger standard small-mammal traps until University of Colorado Boulder curator Christy McCain caught two individuals with a different trap design in 2024 and noticed their skulls were smaller than any of Colorado's 11 known shrew species. Two years of whole-genome sequencing confirmed it as a distinct species, named Sorex miipuvuchi after the Ute word for tiny (pronounced Me-poo-vooch). Researchers think it evolved around 100,000 years ago during the late Pleistocene, when ice ages isolated small shrew populations in the mountains.",
+    "why": "Finding a brand-new mammal in a heavily studied country shows how much hidden biodiversity still goes unnoticed among small, elusive species. Formally naming the Miipʉvʉchi shrew is the first step towards assessing its conservation status and seeking state and federal protection as mountain habitats warm.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "McCain et al. (2026), Journal of Mammalogy",
+        "url": "https://doi.org/10.1093/jmammal/gyag112"
+      },
+      {
+        "kind": "news",
+        "label": "The Guardian, 18 Dec 2026",
+        "url": "https://www.theguardian.com/environment/2026/dec/18/new-shrew-species-discovered"
+      }
+    ]
+  },
+  {
+    "id": "echo-parakeet-diet-dna-metabarcoding-2026-12-19",
+    "date": "2026-12-19",
+    "category": "birds",
+    "species": "Echo parakeet (Mauritius)",
+    "headline": "DNA in droppings reveals how native plants boost breeding success in Mauritius's recovering echo parakeet",
+    "summary": "Researchers from the University of Kent's Durrell Institute of Conservation and Ecology, working with the Mauritian Wildlife Foundation, used DNA metabarcoding on droppings to map the diet of the echo parakeet — a Mauritian parrot once listed as critically endangered and now vulnerable. The analysis detected 83 plant taxa in the birds' diet, more than double the 38 species previously recorded through observation, with over half being native or endemic plants. In the southern population, parakeets that ate endemic Gaertnera plants produced more fledglings, whereas eating two invasive non-native species (Homalanthus populifolius and Ligustrum robustum) was linked with lower breeding success. Birds in the northern population also showed greater overall dietary diversity, likely aided by supplemental feeding.",
+    "why": "Understanding exactly which plants help threatened birds raise chicks lets conservationists target forest restoration where it will have the biggest payoff. The study also built a plant DNA barcode database that can now be used to study the diets of other threatened Mauritian wildlife.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Louch et al. (2026), Journal of Applied Ecology",
+        "url": "https://doi.org/10.1111/1365-2664.70652"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org, 18 Dec 2026",
+        "url": "https://phys.org/news/2026-12-native-linked-success-echo-parakeet.html"
+      }
+    ]
+  },
+  {
+    "id": "costa-rica-79-new-lespesia-fly-species-2026-12-19",
+    "date": "2026-12-19",
+    "category": "insects",
+    "species": "Parasitoid flies (genus Lespesia)",
+    "headline": "Four decades of rearing wild caterpillars in Costa Rica uncover 79 new species of parasitoid fly",
+    "summary": "A study led by A.J. Fleming at the Canadian National Collection of Insects, Arachnids and Nematodes has described 79 species of Lespesia parasitoid flies new to science from a single protected area in Costa Rica — nearly doubling the 84 species previously known across the entire New World. The breakthrough grew out of a biodiversity inventory in Área de Conservación Guanacaste where local Costa Rican parataxonomists have found and reared more than 750,000 wild caterpillars since the late 1970s, carefully recording the host plant and any parasitoid flies that emerged. Because Lespesia flies are small, grey and nearly identical to the naked eye, combining DNA barcoding with caterpillar host records and museum comparisons was essential to separate 81 distinct species in the reserve. Many of the newly named flies honour the Costa Rican parataxonomists whose decades of fieldwork made the discoveries possible.",
+    "why": "Parasitoid insects help keep herbivorous caterpillar populations in check across tropical forests, yet their true diversity is hugely underestimated. Long-term inventories that pair local field expertise with DNA barcoding show how many specialised species rely on intact tropical habitats — and how much could be lost before science even names it.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Fleming et al. (2026), Biodiversity Data Journal",
+        "url": "https://doi.org/10.3897/bdj.14.e170433"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org, 18 Dec 2026",
+        "url": "https://phys.org/news/2026-12-decades-fieldwork-uncover-fly-species.html"
+      }
+    ]
+  },
+  {
     "id": "smoothtooth-blacktip-shark-youtube-2026-12-18",
     "date": "2026-12-18",
     "category": "marine",
