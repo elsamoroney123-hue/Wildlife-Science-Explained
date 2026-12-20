@@ -18,6 +18,7 @@ import "@fontsource/cormorant-garamond/latin-600.css";
 import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "../styles/global.css";
 import "../styles/serene.css";
+import "../styles/pwa.css";
 import { site } from "../data/site";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
@@ -111,15 +112,35 @@ if (ogType === "article" && datePublished) {
   });
 }
 const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
+const pathNow = Astro.url.pathname.replace(/\/$/, "") || "/";
+const tabActive = (href: string) => {
+  const full = withBase(href).replace(/\/$/, "") || "/";
+  if (href === "/") {
+    const home = withBase("/").replace(/\/$/, "") || "/";
+    return pathNow === home;
+  }
+  return pathNow === full || pathNow.startsWith(full + "/");
+};
+const appTabs = [
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/natures-hub/", label: "Nature's Hub", icon: "hub" },
+  { href: "/study/", label: "Study", icon: "study" },
+  { href: "/fungi/", label: "Fungi", icon: "fungi" },
+  { href: "/search/", label: "Search", icon: "search" },
+];
 ---
 
 <!doctype html>
 <html lang="en-GB">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#F6F2EB" />
+    <meta name="theme-color" content="#3B4A3E" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Wildlife Sci" />
+    <link rel="manifest" href={withBase("/manifest.webmanifest")} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
     <title>{fullTitle}</title>
@@ -142,7 +163,12 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
     <slot name="head" />
     <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
     <link rel="icon" href={withBase("/favicon-32.png")} type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
+    <link rel="apple-touch-icon" href={withBase("/icons/apple-touch-icon.png")} />
+    <script is:inline>
+      if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+        document.documentElement.classList.add("is-standalone");
+      }
+    </script>
   </head>
   <body class:list={["sr", homeStyle && "sr-home"]}>
     <a class="skip-link" href="#content">Skip to content</a>
@@ -187,6 +213,10 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
             </a>
             <span class="header-rover-ad">Ad</span>
           </p>
+          <div class="pwa-install" data-pwa-install hidden>
+            <button class="pwa-install-btn" type="button" data-pwa-install-btn>Install App</button>
+            <p class="pwa-install-tip" data-pwa-install-tip hidden>Tap Share → Add to Home Screen</p>
+          </div>
         </div>
       </div>
     </header>
@@ -231,6 +261,10 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
           <a href={rssUrl}>RSS feed</a>
         </nav>
         <p class="footer-small">Nothing on this site is tracked.</p>
+        <div class="pwa-install" data-pwa-install hidden>
+          <button class="pwa-install-btn" type="button" data-pwa-install-btn>Install App</button>
+          <p class="pwa-install-tip" data-pwa-install-tip hidden>Tap Share → Add to Home Screen</p>
+        </div>
       </div>
       <img
         class="footer-art"
@@ -259,6 +293,109 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
         link.append(label);
         item.replaceChildren(link);
       }
+    </script>
+    <nav class="app-tabbar" aria-label="App">
+      {
+        appTabs.map((tab) => (
+          <a class="app-tab" href={withBase(tab.href)} aria-current={tabActive(tab.href) ? "page" : undefined}>
+            {tab.icon === "home" && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 10.5 12 4l8 6.5" />
+                <path d="M6.5 9.8V20h11V9.8" />
+              </svg>
+            )}
+            {tab.icon === "hub" && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="8.2" />
+                <path d="M3.8 12h16.4" />
+                <path d="M12 3.8c2.4 2.6 3.6 5.4 3.6 8.2s-1.2 5.6-3.6 8.2c-2.4-2.6-3.6-5.4-3.6-8.2S9.6 6.4 12 3.8z" />
+              </svg>
+            )}
+            {tab.icon === "study" && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5.5h6.2A2.8 2.8 0 0 1 14 8.3V19H7.2A2.2 2.2 0 0 1 5 16.8V5.5z" />
+                <path d="M19 5.5h-6.2A2.8 2.8 0 0 0 10 8.3V19h6.8A2.2 2.2 0 0 0 19 16.8V5.5z" />
+              </svg>
+            )}
+            {tab.icon === "fungi" && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 12.2c0-4.3 3.3-7.7 7.5-7.7s7.5 3.4 7.5 7.7H4.5z" />
+                <path d="M10 12.2v5.3c0 1.4.9 2.5 2 2.5s2-1.1 2-2.5v-5.3" />
+              </svg>
+            )}
+            {tab.icon === "search" && (
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="10.5" cy="10.5" r="6.2" />
+                <path d="M15.4 15.4 20 20" />
+              </svg>
+            )}
+            <span>{tab.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <script>
+      import { withBase } from "../lib/url";
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register(withBase("/sw.js")).catch(() => {});
+        });
+      }
+
+      const standalone =
+        window.matchMedia("(display-mode: standalone)").matches ||
+        Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
+      const installBlocks = Array.from(document.querySelectorAll<HTMLElement>("[data-pwa-install]"));
+      const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+
+      let deferredPrompt: BeforeInstallPromptEvent | null = null;
+
+      interface BeforeInstallPromptEvent extends Event {
+        prompt: () => Promise<void>;
+        userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+      }
+
+      function showInstall(mode: "prompt" | "ios") {
+        if (standalone) return;
+        for (const block of installBlocks) {
+          block.hidden = false;
+          const tip = block.querySelector<HTMLElement>("[data-pwa-install-tip]");
+          const btn = block.querySelector<HTMLButtonElement>("[data-pwa-install-btn]");
+          if (mode === "ios") {
+            if (btn) btn.hidden = true;
+            if (tip) tip.hidden = false;
+          } else {
+            if (btn) btn.hidden = false;
+            if (tip) tip.hidden = true;
+          }
+        }
+      }
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event as BeforeInstallPromptEvent;
+        showInstall("prompt");
+      });
+
+      if (isIOS && !standalone) showInstall("ios");
+
+      for (const block of installBlocks) {
+        const btn = block.querySelector<HTMLButtonElement>("[data-pwa-install-btn]");
+        btn?.addEventListener("click", async () => {
+          if (!deferredPrompt) return;
+          await deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          for (const item of installBlocks) item.hidden = true;
+        });
+      }
+
+      window.addEventListener("appinstalled", () => {
+        for (const item of installBlocks) item.hidden = true;
+      });
     </script>
   </body>
 </html>

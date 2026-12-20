@@ -1,0 +1,21 @@
+---
+import { withBase } from "../lib/url";
+
+const target = withBase("/news/");
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site ?? "https://elsamoroney123-hue.github.io").href} />
+    <title>Daily news · Wildlife Science Explained</title>
+    <script is:inline define:vars={{ target }}>
+      location.replace(target);
+    </script>
+  </head>
+  <body>
+    <p><a href={target}>Daily news</a></p>
+  </body>
+</html>

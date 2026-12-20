@@ -1,0 +1,140 @@
+/* Progressive Web App chrome: mobile tab bar, install control, safe areas. */
+
+.app-tabbar {
+  display: none;
+}
+
+.pwa-install {
+  margin: 0.85rem 0 0;
+}
+
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid #E2DDD0;
+  border-radius: 999px;
+  background: rgba(249, 246, 240, 0.96);
+  color: #2C312D;
+  font: 600 0.92rem/1.2 "Source Sans 3", "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.pwa-install-btn:hover {
+  color: #3B4A3E;
+  border-color: #3B4A3E;
+}
+
+.pwa-install-tip {
+  margin: 0.45rem 0 0;
+  color: #2C312D;
+  font-size: 0.88rem;
+  line-height: 1.35;
+}
+
+.header-menu .pwa-install {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .app-tabbar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    align-items: stretch;
+    justify-content: space-around;
+    gap: 0;
+    min-height: 3.65rem;
+    padding: 0.28rem 0.2rem env(safe-area-inset-bottom);
+    background: rgba(249, 246, 240, 0.96);
+    border-top: 1px solid #E2DDD0;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  body {
+    padding-bottom: calc(4.15rem + env(safe-area-inset-bottom));
+  }
+
+  .header-menu .pwa-install {
+    display: block;
+  }
+}
+
+html.is-standalone .app-tabbar {
+  display: flex;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0;
+  min-height: 3.65rem;
+  padding: 0.28rem 0.2rem env(safe-area-inset-bottom);
+  background: rgba(249, 246, 240, 0.96);
+  border-top: 1px solid #E2DDD0;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+html.is-standalone body {
+  padding-bottom: calc(4.15rem + env(safe-area-inset-bottom));
+}
+
+.app-tab {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  min-width: 0;
+  min-height: 3.1rem;
+  padding: 0.2rem 0.1rem 0.15rem;
+  color: #2C312D;
+  text-decoration: none;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.app-tab svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.app-tab[aria-current="page"] {
+  color: #3B4A3E;
+}
+
+.app-tab:hover {
+  color: #3B4A3E;
+}
+
+.app-tab span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .app-tab {
+    font-size: 0.56rem;
+  }
+  .app-tab svg {
+    width: 20px;
+    height: 20px;
+  }
+}
