@@ -101,10 +101,22 @@ export function initFlashcards() {
     q<HTMLElement>("[data-where]").textContent = c.where;
     q<HTMLElement>("[data-info]").textContent = c.info;
     const iucn = q<HTMLAnchorElement>("[data-iucn]");
-    iucn.href = c.iucn.url;
+    const factsIucn = root!.querySelector<HTMLElement>("[data-facts-iucn]");
     iucn.dataset.code = c.iucn.code;
-    iucn.textContent = c.iucn.label + " (" + c.iucn.code + (c.iucn.year ? ", assessed " + c.iucn.year : "") + ") ↗";
-    iucn.setAttribute("aria-label", "IUCN Red List: " + c.iucn.label + (c.iucn.year ? ", assessed " + c.iucn.year : "") + ". Opens the species' Red List page in a new tab");
+    if (c.iucn.url) {
+      iucn.href = c.iucn.url;
+      iucn.target = "_blank";
+      iucn.rel = "noopener";
+      iucn.textContent = c.iucn.label + " (" + c.iucn.code + (c.iucn.year ? ", assessed " + c.iucn.year : "") + ") ↗";
+      iucn.setAttribute("aria-label", "IUCN Red List: " + c.iucn.label + (c.iucn.year ? ", assessed " + c.iucn.year : "") + ". Opens the species' Red List page in a new tab");
+      if (factsIucn) factsIucn.hidden = false;
+    } else {
+      iucn.removeAttribute("href");
+      iucn.removeAttribute("target");
+      iucn.textContent = c.iucn.label + " (" + c.iucn.code + ")";
+      iucn.setAttribute("aria-label", "IUCN Red List: " + c.iucn.label + ". This organism has not been assessed.");
+      if (factsIucn) factsIucn.hidden = true;
+    }
     const credit = q<HTMLAnchorElement>("[data-credit]");
     credit.href = c.photo.file;
     credit.textContent = c.photo.author + ", " + c.photo.licence + (c.photo.cropped ? " (cropped)" : "") + ", via Wikimedia Commons";

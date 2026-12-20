@@ -1398,5 +1398,205 @@
    "file": "https://commons.wikimedia.org/wiki/File:Acropora_palmata.jpg",
    "cropped": false
   }
+ },
+ {
+  "id": "microbes-01",
+  "cat": "microbes",
+  "common": "Paramecium",
+  "sci": "Paramecium aurelia",
+  "type": "Ciliate · single-celled protist",
+  "info": "A slipper-shaped freshwater ciliate covered in tiny beating hairs called cilia. It sweeps bacteria and other small particles into a mouth-like groove, and the clear bubbles inside are vacuoles that store food or pump out extra water.",
+  "where": "Freshwater ponds, ditches and slow streams worldwide, especially where bacteria are plentiful.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Paramecium_aurelia",
+  "photo": {
+   "src": "/study-photos/microbes-01.webp",
+   "w": 751,
+   "h": 690,
+   "author": "Barfooz",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Paramecium.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-02",
+  "cat": "microbes",
+  "common": "Amoeba",
+  "sci": "Amoeba proteus",
+  "type": "Amoebozoan · single-celled protist",
+  "info": "A shapeshifting cell that crawls by pushing out temporary 'false feet' called pseudopods. It wraps those arms around prey such as other protists, then digests the meal inside a food vacuole.",
+  "where": "Freshwater ponds, wet soil and the bottoms of streams and lakes.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Amoeba_proteus",
+  "photo": {
+   "src": "/study-photos/microbes-02.webp",
+   "w": 900,
+   "h": 672,
+   "author": "Cymothoa exigua",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Amoeba_proteus.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-03",
+  "cat": "microbes",
+  "common": "Volvox",
+  "sci": "Volvox aureus",
+  "type": "Green alga · colonial protist",
+  "info": "A hollow green ball made of hundreds or thousands of tiny flagellated cells working together. Daughter colonies grow inside the parent sphere and are released when the parent breaks open.",
+  "where": "Still or slow freshwater such as ponds, ditches and lake margins.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Volvox_aureus",
+  "photo": {
+   "src": "/study-photos/microbes-03.webp",
+   "w": 900,
+   "h": 900,
+   "author": "Matthew Herron",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Volvox_aureus.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-04",
+  "cat": "microbes",
+  "common": "Euglena",
+  "sci": "Euglena gracilis",
+  "type": "Euglenid · photosynthetic protist",
+  "info": "A spindle-shaped cell that swims with a whip-like flagellum and can make food from sunlight using chloroplasts. In the dark it can also absorb dissolved food, so it lives partly like a plant and partly like an animal.",
+  "where": "Freshwater ponds, puddles and ditches, often colouring still water green.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Euglena_gracilis",
+  "photo": {
+   "src": "/study-photos/microbes-04.webp",
+   "w": 900,
+   "h": 676,
+   "author": "Ellis O'Neill",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:FieldofEuglena.gracilis.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-05",
+  "cat": "microbes",
+  "common": "Diatom",
+  "sci": "Pinnularia major",
+  "type": "Diatom · photosynthetic protist",
+  "info": "A single-celled alga living inside a glass-like silica shell called a frustule, often compared to a tiny pillbox. Diatoms produce a large share of the oxygen in Earth's air and water.",
+  "where": "Freshwater, soils and the sea worldwide; this species is typical of freshwater.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Pinnularia",
+  "photo": {
+   "src": "/study-photos/microbes-05.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Anatoly Mikhaltsov",
+   "licence": "CC BY-SA 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Pinnularia_major.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-06",
+  "cat": "microbes",
+  "common": "E. coli",
+  "sci": "Escherichia coli",
+  "type": "Bacterium · rod-shaped prokaryote",
+  "info": "A rod-shaped bacterium that lives in the intestines of people and other animals, where most strains help digest food. A few strains can cause illness, which is why drinking-water checks look for it.",
+  "where": "Intestines of warm-blooded animals; also soil, water and food when contamination occurs.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Escherichia_coli",
+  "photo": {
+   "src": "/study-photos/microbes-06.webp",
+   "w": 900,
+   "h": 654,
+   "author": "Eric Erbe; digital colorization by Christopher Pooley, USDA ARS EMU",
+   "licence": "Public domain",
+   "file": "https://commons.wikimedia.org/wiki/File:E_coli_at_10000x,_original.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-07",
+  "cat": "microbes",
+  "common": "Baker's yeast",
+  "sci": "Saccharomyces cerevisiae",
+  "type": "Fungus · single-celled yeast",
+  "info": "A microscopic fungus that reproduces by budding: a small daughter cell pinches off the parent. It ferments sugars into carbon dioxide and alcohol, which is why it makes bread rise and is used in brewing.",
+  "where": "Fruit skins, tree sap, soil and bakeries or breweries worldwide.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Saccharomyces_cerevisiae",
+  "photo": {
+   "src": "/study-photos/microbes-07.webp",
+   "w": 900,
+   "h": 904,
+   "author": "Pilarbini",
+   "licence": "CC BY 4.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Saccharomyces_cerevisiae_100x_phase-contrast_microscopy.jpg",
+   "cropped": false
+  }
+ },
+ {
+  "id": "microbes-08",
+  "cat": "microbes",
+  "common": "Stentor",
+  "sci": "Stentor coeruleus",
+  "type": "Ciliate · single-celled protist",
+  "info": "A trumpet-shaped blue-green ciliate that can stretch out or contract into a blob. A ring of cilia around the wide mouth sweeps bacteria and small protists inward, and it often anchors to pond weed or sediment.",
+  "where": "Freshwater ponds and lakes, especially among plants and bottom sediment.",
+  "iucn": {
+   "code": "NE",
+   "label": "Not evaluated",
+   "year": null,
+   "url": ""
+  },
+  "wiki": "https://en.wikipedia.org/wiki/Stentor_coeruleus",
+  "photo": {
+   "src": "/study-photos/microbes-08.webp",
+   "w": 900,
+   "h": 600,
+   "author": "Micropix",
+   "licence": "CC BY-SA 3.0",
+   "file": "https://commons.wikimedia.org/wiki/File:Stentor_coeruleus_3.JPG",
+   "cropped": false
+  }
  }
 ]

@@ -15,6 +15,7 @@ const groups = [
   { id: "reptiles", label: "Reptiles", icon: "🦎", type: "Reptile" },
   { id: "insects", label: "Insects", icon: "🦋", type: "Insect" },
   { id: "invertebrates", label: "Other invertebrates", icon: "🐚", type: "Crabs, snails, octopus, coral and more" },
+  { id: "microbes", label: "Microbes", icon: "🦠", type: "Microbes & protists" },
 ];
 const cards = cardsRaw.map((c) => ({ ...c, photo: { ...c.photo, src: withBase(c.photo.src) } }));
 const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c.cat === g.id).length]));
@@ -22,10 +23,10 @@ const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c
 
 <section class="study-sec" id="flashcards" aria-labelledby="fc-h" data-flashcards>
   <p class="kicker">Flashcards</p>
-  <h2 id="fc-h">Which animal is this?</h2>
+  <h2 id="fc-h">Can you identify the correct answer?</h2>
   <p class="study-lead">Choose a group. Each card shows a photo with no name. Pick a name (or just think of one), then tap the card to spin it round and check.</p>
 
-  <div class="fc-groups" role="group" aria-label="Choose a group of animals">
+  <div class="fc-groups" role="group" aria-label="Choose a group of wildlife or microbes">
     {
       groups.map((g) => (
         <button class="fc-group" type="button" data-group={g.id} data-type={g.id} aria-pressed="false">
@@ -48,9 +49,9 @@ const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c
         <div class="fc-face fc-front" data-front>
           <p class="fc-type-chip" data-front-chip></p>
           <button class="fc-photo-btn" type="button" data-flip aria-label="Flip the card to see the answer">
-            <img class="fc-photo" data-photo alt="Photo of the mystery animal" width="900" height="600" decoding="async" />
+            <img class="fc-photo" data-photo alt="Photo of the mystery organism" width="900" height="600" decoding="async" />
           </button>
-          <p class="fc-q">Which animal is this?</p>
+          <p class="fc-q">Can you identify the correct answer?</p>
           <div class="fc-choices" role="group" aria-label="Pick a name" data-choices></div>
           <button class="fc-flip-btn" type="button" data-flip>Just flip it ↻</button>
         </div>
@@ -65,7 +66,7 @@ const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c
             <div><dt>IUCN Red List</dt><dd><a class="fc-iucn" data-iucn target="_blank" rel="noopener"></a></dd></div>
           </dl>
           <p class="fc-info" data-info></p>
-          <p class="fc-credit">Photo: <a data-credit target="_blank" rel="noopener"></a>. Facts: <a data-wiki target="_blank" rel="noopener">Wikipedia</a> and the IUCN Red List.</p>
+          <p class="fc-credit">Photo: <a data-credit target="_blank" rel="noopener"></a>. Facts: <a data-wiki target="_blank" rel="noopener">Wikipedia</a><span data-facts-iucn> and the IUCN Red List</span>.</p>
         </div>
       </div>
     </div>
@@ -85,7 +86,7 @@ const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c
       <button class="fc-btn" type="button" data-choose>Choose another group</button>
     </div>
   </div>
-  <p class="study-note">IUCN Red List statuses are from each species' latest assessment that we could check (the year is shown on the card), with a link to its own Red List page. Photos are from Wikimedia Commons; the photographer and licence are on the back of each card.</p>
+  <p class="study-note">IUCN Red List statuses are from each species' latest assessment that we could check (the year is shown on the card), with a link to its own Red List page. Microbes are generally not assessed on the Red List, so those cards say Not evaluated. Photos are from Wikimedia Commons; the photographer and licence are on the back of each card.</p>
   <script type="application/json" data-fc-json set:html={JSON.stringify(cards)} />
 </section>
 
