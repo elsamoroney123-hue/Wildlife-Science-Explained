@@ -1,5 +1,47 @@
 [
   {
+    "id": "molossops-olrogi-dog-faced-bat-2026-12-20",
+    "date": "2026-12-20",
+    "category": "mammals",
+    "species": "Southern rufous dog-faced bat (Molossops olrogi)",
+    "headline": "Atlantic Forest's 'dog-faced' bat turns out to be a species of its own",
+    "summary": "Researchers from the Federal University of Lavras and colleagues compared 54 specimens of rufous dog-faced bats from the Amazon and the Atlantic Forest and found the southern population is a distinct, newly described species, Molossops olrogi. It has lighter, cinnamon-coloured fur, a different skull and teeth, and clearly diverged mitochondrial DNA from its Amazonian relative, which had previously been lumped in with it as Molossops neglectus. The new bat lives in the Atlantic Forest of Brazil and north-east Argentina and is named after the zoologist Claes Christian Olrog. It is probably not threatened with extinction, because its range is large and it seems to tolerate human-modified areas.",
+    "why": "Only about 12% of the Atlantic Forest remains, yet careful study of museum and field specimens is still revealing new species there. Correctly splitting look-alike populations matters because a species can only be assessed and protected once it has been formally recognised.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Gregorin et al. (2026), Zoosystematics and Evolution",
+        "url": "https://doi.org/10.3897/zse.102.212011"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 15 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/new-dog-faced-bat-species-adds-to-atlantic-forests-remarkable-biodiversity/"
+      }
+    ]
+  },
+  {
+    "id": "mahakam-irrawaddy-dolphin-decline-2026-12-20",
+    "date": "2026-12-20",
+    "category": "marine",
+    "species": "Irrawaddy dolphin (Mahakam River population, Borneo)",
+    "headline": "Two decades of monitoring show Borneo's river dolphins slipping towards extinction",
+    "summary": "Marine biologist Danielle Kreb and colleagues analysed photo-identification surveys of the Critically Endangered Irrawaddy dolphins of Indonesia's Mahakam River. They estimate the population fell from 84 individuals in 2005 to 63 in 2023, while the river range shrank by 180 km (34%) since 2010. Of deaths with a known cause between 2017 and 2023, 71% were due to gillnet entanglement, and acoustic deterrents introduced in 2020 have reduced bycatch, although losses still exceed sustainable levels. The team calls for dolphin-safe fishing gear, community patrols and protection of river-bank habitat.",
+    "why": "With so few animals left, losing even a handful each year could push this population over the edge. The study shows that practical measures such as acoustic deterrents can help, but also that much more is needed, alongside wider threats like pollution and a proposed upstream dam.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Kreb et al. (2026), Endangered Species Research",
+        "url": "https://doi.org/10.3354/esr01532"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 7 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/indonesias-river-dolphins-face-steep-decline-but-conservation-actions-may-show-promise-study/"
+      }
+    ]
+  },
+  {
     "id": "miipuvuchi-shrew-new-us-mammal-2026-12-19",
     "date": "2026-12-19",
     "category": "mammals",
