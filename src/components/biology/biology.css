@@ -108,9 +108,9 @@
 .bio-diagram-hint { margin: 0; font-size: 0.9rem; color: #525850; }
 .bio-diagram-body { display: grid; gap: 1rem; grid-template-columns: 1fr; align-items: start; }
 @media (min-width: 900px) { .bio-diagram-body { grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr); } }
-.bio-diagram-art { position: relative; background: #EAE2D6; border-radius: 6px; overflow: hidden; }
+.bio-diagram-art { position: relative; background: #EAE2D6; border-radius: 6px; overflow: hidden; touch-action: none; }
 /* 3D models (bio-3d.ts): the canvas sits over the drawing; the watercolour wash stays visible behind it */
-.bio-3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; }
+.bio-3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; }
 .bio-3d-canvas.is-dragging { cursor: grabbing; }
 .bio-3d-canvas:focus-visible { box-shadow: inset 0 0 0 3px #2F362F; border-radius: 6px; }
 .bio-diagram.is-3d .bio-svg > :not(.wash):not(defs) { visibility: hidden; }

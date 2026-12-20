@@ -7,11 +7,12 @@
  * of the body. The SVG stays in the page (hidden) and remains the source of truth: selecting a part, the egg
  * stages and the breathing animation all change the SVG, and the 3D copy follows those changes.
  *
- * Turning: drag with a mouse, or swipe sideways with a finger (the canvas uses touch-action: pan-y, so an up/down
- * swipe still scrolls the page). Arrow keys turn it too. A short tap or click selects a part as before.
+ * Turning: drag with a mouse, or swipe sideways with a finger. Arrow keys turn it too. A short tap or click selects
+ * a part as before. The canvas uses touch-action: none so a pinch stays on the diagram instead of zooming the page.
  *
- * Zooming (Dec 2026): pinch with two fingers, press the Zoom in / Zoom out buttons, press + / - on the keyboard, or
- * hold Ctrl (or Cmd) and scroll the wheel over the diagram (plain scrolling is left alone so the page still scrolls).
+ * Zooming (Dec 2026): pinch with two fingers, press the Zoom in / Zoom out buttons, press + / - on the keyboard,
+ * pinch on a trackpad, or hold Ctrl (or Cmd) and scroll the wheel over the diagram (plain scrolling is left alone
+ * so the page still scrolls).
  * Zoom runs from ZOOM_MIN to ZOOM_MAX and "Reset view" puts the zoom back to 1 as well as the angle. When zoomed in,
  * two fingers (or Shift + drag with a mouse) slide the view around.
  */
@@ -746,6 +747,7 @@ export function init3d(fig: HTMLElement): boolean {
   // two fingers = pinch to zoom (and slide the view when zoomed in)
   const touches = new Map<number, { x: number; y: number }>();
   let pinch: { d0: number; z0: number; mx: number; my: number } | null = null;
+  let gesturing = false;
   const panBy = (dx: number, dy: number) => {
     if (zoom <= 1.001) return;
     const wpp = (2 * camera.position.z * tanY) / zoom / Math.max(1, canvas.clientHeight);
@@ -781,7 +783,7 @@ export function init3d(fig: HTMLElement): boolean {
   canvas.addEventListener("pointermove", (e) => {
     if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch) {
-      if (touches.size >= 2) {
+      if (touches.size >= 2 && !gesturing) {
         const s = pinchState();
         zoom = clampZoom(pinch.z0 * (s.d / pinch.d0));
         panBy(s.mx - pinch.mx, s.my - pinch.my);
@@ -863,8 +865,11 @@ export function init3d(fig: HTMLElement): boolean {
   });
 
   // a two-finger gesture on the diagram belongs to the diagram (pinch), not to the page
-  canvas.addEventListener("touchstart", (e) => { if (e.touches.length >= 2 && e.cancelable) e.preventDefault(); }, { passive: false });
-  canvas.addEventListener("touchmove", (e) => { if (e.touches.length >= 2 && e.cancelable) e.preventDefault(); }, { passive: false });
+  const blockPagePinch = (e: TouchEvent) => { if (e.touches.length >= 2 && e.cancelable) e.preventDefault(); };
+  canvas.addEventListener("touchstart", blockPagePinch, { passive: false });
+  canvas.addEventListener("touchmove", blockPagePinch, { passive: false });
+  art.addEventListener("touchstart", blockPagePinch, { passive: false });
+  art.addEventListener("touchmove", blockPagePinch, { passive: false });
 
   const goTo = (to: number[], ms: number) => {
     vel = 0;
@@ -891,14 +896,43 @@ export function init3d(fig: HTMLElement): boolean {
   const reset = () => goTo([Math.round(yaw / (Math.PI * 2)) * Math.PI * 2, 0, 1, 0, 0], 650);
   fig.querySelector("[data-3d-zoom-in]")?.addEventListener("click", () => zoomBy(ZOOM_STEP));
   fig.querySelector("[data-3d-zoom-out]")?.addEventListener("click", () => zoomBy(1 / ZOOM_STEP));
-  // Ctrl/Cmd + wheel (also a laptop trackpad pinch) zooms; a plain wheel is left alone so the page scrolls
-  canvas.addEventListener("wheel", (e) => {
+  // Trackpad pinch arrives as Ctrl/Cmd + wheel, or as Safari gesture events. Either way, zoom the diagram only.
+  type GestureLike = Event & { scale?: number };
+  let gestureZoom0 = 1;
+  const onPinchWheel = (e: WheelEvent) => {
     if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
+    e.stopPropagation();
     anim = null;
     zoom = clampZoom(zoom * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01));
     requestRender();
-  }, { passive: false });
+  };
+  const onGestureStart = (e: Event) => {
+    e.preventDefault();
+    e.stopPropagation();
+    gesturing = true;
+    gestureZoom0 = zoom;
+    anim = null;
+  };
+  const onGestureChange = (e: Event) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const scale = (e as GestureLike).scale;
+    if (!scale || !Number.isFinite(scale)) return;
+    zoom = clampZoom(gestureZoom0 * scale);
+    requestRender();
+  };
+  const onGestureEnd = (e: Event) => {
+    e.preventDefault();
+    e.stopPropagation();
+    gesturing = false;
+  };
+  for (const el of [art, canvas]) {
+    el.addEventListener("wheel", onPinchWheel, { passive: false });
+    el.addEventListener("gesturestart", onGestureStart, { passive: false });
+    el.addEventListener("gesturechange", onGestureChange, { passive: false });
+    el.addEventListener("gestureend", onGestureEnd, { passive: false });
+  }
   canvas.addEventListener("keydown", (e) => {
     const step = Math.PI / 12;
     if (e.key === "ArrowLeft") turnTo(yaw - step, pitch);
