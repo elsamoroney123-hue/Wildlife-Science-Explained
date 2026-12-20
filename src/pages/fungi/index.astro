@@ -1,0 +1,343 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const types = [
+ {
+  "group": "agarics",
+  "groupLabel": "Gilled mushrooms (Agarics)",
+  "common": "Fly agaric",
+  "sci": "Amanita muscaria",
+  "id": "Spores form on blade-like gills under the cap. Scarlet cap flecked with white veil remnants, white gills, ring on the stem and a bulbous base.",
+  "eco": "Mycorrhizal, mainly with birch and pine.",
+  "where": "Common across UK heaths and woods; native through the cool Northern Hemisphere, introduced to Australia, New Zealand and South Africa with plantation pines.",
+  "fact": "Highly toxic. Its ibotenic acid and muscimol act on the brain's GABA and glutamate systems — and those white spots wash off in heavy rain.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Amanita_muscaria_tyndrum.jpg/960px-Amanita_muscaria_tyndrum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Tim Bekaert",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Amanita_muscaria_tyndrum.jpg"
+  }
+ },
+ {
+  "group": "agarics",
+  "groupLabel": "Gilled mushrooms (Agarics)",
+  "common": "Shaggy inkcap",
+  "sci": "Coprinus comatus",
+  "id": "Tall, white, shaggy-scaled cap over crowded gills that turn pink then black.",
+  "eco": "Saprotroph of disturbed, grassy and nitrogen-rich ground — verges, lawns, tips.",
+  "where": "Widespread in the UK and across temperate regions worldwide.",
+  "fact": "It digests itself: the gills deliquesce into black 'ink', releasing spores from the bottom up. Its hyphae also trap and kill nematode worms for extra nitrogen.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Shaggy_inkcaps_%28Coprinus_comatus%29.JPG/960px-Shaggy_inkcaps_%28Coprinus_comatus%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "The High Fin Sperm Whale",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shaggy_inkcaps_(Coprinus_comatus).JPG"
+  }
+ },
+ {
+  "group": "boletes",
+  "groupLabel": "Boletes (Pored mushrooms)",
+  "common": "Penny bun / Cep",
+  "sci": "Boletus edulis",
+  "id": "Instead of gills, a spongy layer of tubes that open as pores — white at first, then yellowish-olive. Brown 'bread-bun' cap, swollen stem with a fine white net pattern.",
+  "eco": "Mycorrhizal with oak, beech, birch, pine and spruce.",
+  "where": "UK broadleaf and conifer woods; native across the Northern Hemisphere.",
+  "fact": "It has resisted almost every attempt at cultivation because it depends on living tree partners — every cep sold is wild-gathered.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%28Gemeine_Steinpilz%29_Boletus_edulis.jpg/960px-%28Gemeine_Steinpilz%29_Boletus_edulis.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Holger Krisp",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:(Gemeine_Steinpilz)_Boletus_edulis.jpg"
+  }
+ },
+ {
+  "group": "brackets",
+  "groupLabel": "Bracket & Polypore fungi",
+  "common": "Turkey tail",
+  "sci": "Trametes versicolor",
+  "id": "Thin, leathery, fan-shaped brackets with concentric coloured bands; the underside is a white surface of tiny pores.",
+  "eco": "Saprotroph — a white-rot fungus breaking down lignin in dead hardwood.",
+  "where": "One of the most common fungi in the UK, found on every continent except Antarctica.",
+  "fact": "White-rot fungi are among the few organisms that can break down lignin, so they are key to the global carbon cycle.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Trametes_versicolor_2025_G1.jpg/960px-Trametes_versicolor_2025_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "George Chernilevsky",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Trametes_versicolor_2025_G1.jpg"
+  }
+ },
+ {
+  "group": "brackets",
+  "groupLabel": "Bracket & Polypore fungi",
+  "common": "Chicken of the woods",
+  "sci": "Laetiporus sulphureus",
+  "id": "Overlapping sulphur-yellow and orange brackets; underside covered in fine yellow pores.",
+  "eco": "Parasite and saprotroph — a brown-rot of living oak, willow, yew and cherry heartwood.",
+  "where": "UK woods, parks and old trees; Europe and North America (several lookalike Laetiporus species elsewhere).",
+  "fact": "Brown rot removes cellulose but leaves lignin, so infected trees become hollow — creating vital roost and nest cavities for bats and birds.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Laetiporus_sulphureus_2010_G1.jpg/960px-Laetiporus_sulphureus_2010_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "George Chernilevsky",
+   "licence": "Public domain",
+   "page": "https://commons.wikimedia.org/wiki/File:Laetiporus_sulphureus_2010_G1.jpg"
+  }
+ },
+ {
+  "group": "chanterelles",
+  "groupLabel": "Chanterelles & Funnel fungi",
+  "common": "Golden chanterelle",
+  "sci": "Cantharellus cibarius",
+  "id": "Egg-yolk yellow, funnel-shaped; underneath are blunt, forked false gills (ridges) running down the stem rather than true blade gills.",
+  "eco": "Mycorrhizal with beech, oak, birch and conifers.",
+  "where": "UK woods, especially on acidic soils; widely across Europe (other Cantharellus species in N. America, Africa and Asia).",
+  "fact": "DNA studies show 'chanterelles' are a species complex — many North American 'C. cibarius' records are actually separate species.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/2007-07-14_Cantharellus_cibarius.jpg/960px-2007-07-14_Cantharellus_cibarius.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Andreas Kunze",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:2007-07-14_Cantharellus_cibarius.jpg"
+  }
+ },
+ {
+  "group": "puffballs",
+  "groupLabel": "Puffballs & Earthstars",
+  "common": "Giant puffball",
+  "sci": "Calvatia gigantea",
+  "id": "No gills or pores: spores ripen inside a closed ball (the gleba) and escape when the skin breaks. Can exceed 50 cm across.",
+  "eco": "Saprotroph of nutrient-rich grassland, field edges and hedgerows.",
+  "where": "Scattered in the UK; temperate Europe, Asia and North America.",
+  "fact": "A large specimen can hold an estimated several trillion spores — yet very few ever become new fungi.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Riesenbovist_Calvatia_gigantea.JPG/960px-Riesenbovist_Calvatia_gigantea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Holger Krisp",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Riesenbovist_Calvatia_gigantea.JPG"
+  }
+ },
+ {
+  "group": "puffballs",
+  "groupLabel": "Puffballs & Earthstars",
+  "common": "Collared earthstar",
+  "sci": "Geastrum triplex",
+  "id": "The outer skin splits into 4–8 star-like rays that peel back, often leaving a 'collar' around the central spore sac, which puffs spores out through a pore when raindrops hit it.",
+  "eco": "Saprotroph of leaf litter, especially under beech.",
+  "where": "Frequent in UK woods; found worldwide in temperate and tropical forests.",
+  "fact": "Earthstars use the kinetic energy of falling raindrops as a natural bellows for spore dispersal.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Geastrum_triplex_-_Bola_Creek.jpg/960px-Geastrum_triplex_-_Bola_Creek.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "JJ Harrison (https://www.jjharrison.com.au/)",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Geastrum_triplex_-_Bola_Creek.jpg"
+  }
+ },
+ {
+  "group": "cups",
+  "groupLabel": "Cup, Morel & Truffle fungi (Ascomycetes)",
+  "common": "Scarlet elfcup",
+  "sci": "Sarcoscypha austriaca",
+  "id": "An ascomycete: spores form in microscopic sacs (asci) lining the inside of the vivid red cup and are shot out in visible puffs.",
+  "eco": "Saprotroph on moss-covered fallen twigs in damp woods.",
+  "where": "A late winter–spring fungus in the UK, commoner in the west; Europe and North America.",
+  "fact": "Sarcoscypha species need clean, humid air, so they are used as an informal indicator of low air pollution.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Sarcoscypha_austriaca_2.jpg/960px-Sarcoscypha_austriaca_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Holger Krisp",
+   "licence": "CC BY 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sarcoscypha_austriaca_2.jpg"
+  }
+ },
+ {
+  "group": "cups",
+  "groupLabel": "Cup, Morel & Truffle fungi (Ascomycetes)",
+  "common": "Black (Périgord) truffle",
+  "sci": "Tuber melanosporum",
+  "id": "An underground ascomycete: spores develop in asci inside a black, marbled fruitbody that never surfaces.",
+  "eco": "Mycorrhizal with oak and hazel on chalky soils.",
+  "where": "Native to Mediterranean Europe (France, Spain, Italy); now cultivated in Australia, New Zealand, the USA and even the UK.",
+  "fact": "Truffles rely on animals that smell them to dig them up and spread spores. Trained detection dogs find them by scent — the same principle conservation scent dogs use to locate rare fungi, scat and plants.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Tuber_melanosporum_-_trufa_negra%2C_%C3%81greda%2C_Espa%C3%B1a.jpg/960px-Tuber_melanosporum_-_trufa_negra%2C_%C3%81greda%2C_Espa%C3%B1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Diego Delso",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Tuber_melanosporum_-_trufa_negra,_%C3%81greda,_Espa%C3%B1a.jpg"
+  }
+ },
+ {
+  "group": "corals",
+  "groupLabel": "Coral & Club fungi",
+  "common": "Yellow stagshorn",
+  "sci": "Calocera viscosa",
+  "id": "Branched, sticky, egg-yolk yellow 'antlers' growing from rotting conifer wood; spores form on the surface of the branches.",
+  "eco": "Saprotroph — a brown-rot decomposer of conifer stumps and roots.",
+  "where": "Common in UK conifer woods; widespread in the Northern Hemisphere.",
+  "fact": "Despite looking like a coral fungus, DNA shows it is a jelly fungus (Dacrymycetes) — a classic case of convergent evolution in form.",
+  "img": {
+   "src": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Calocera_viscosa_NV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "credit": "Nomeda Vėlavičienė",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Calocera_viscosa_NV.jpg"
+  }
+ },
+ {
+  "group": "jelly",
+  "groupLabel": "Jelly fungi",
+  "common": "Jelly ear",
+  "sci": "Auricularia auricula-judae",
+  "id": "Rubbery, ear-shaped, translucent brown fruitbodies; spores form on the smoother inner surface from distinctive partitioned basidia.",
+  "eco": "Saprotroph and weak parasite, mostly on elder.",
+  "where": "Very common in UK hedgerows and woods all year round; Europe, with close relatives worldwide.",
+  "fact": "It can dry to a crisp in a drought and fully revive when it rains — a survival trick shared by many jelly fungi.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Jelly_Ear%2C_Auricularia_auricula-judae%2C_UK_2.jpg/960px-Jelly_Ear%2C_Auricularia_auricula-judae%2C_UK_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Stu's Images",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Jelly_Ear,_Auricularia_auricula-judae,_UK_2.jpg"
+  }
+ },
+ {
+  "group": "teeth",
+  "groupLabel": "Tooth (Spine) fungi",
+  "common": "Lion's mane",
+  "sci": "Hericium erinaceus",
+  "id": "Spores form on cascades of long hanging white spines (teeth) instead of gills or pores.",
+  "eco": "Saprotroph and weak parasite in wounds of old beech and oak.",
+  "where": "Rare in the UK and legally protected under Schedule 8 of the Wildlife and Countryside Act 1981; also N. America, Europe and Asia.",
+  "fact": "Old, dead-wood-rich beech woods are its stronghold — it is a flagship species for conserving veteran trees.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Hericium_erinaceus_116231078.jpg/960px-Hericium_erinaceus_116231078.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "rappman",
+   "licence": "CC BY 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hericium_erinaceus_116231078.jpg"
+  }
+ },
+ {
+  "group": "stinkhorns",
+  "groupLabel": "Stinkhorns",
+  "common": "Common stinkhorn",
+  "sci": "Phallus impudicus",
+  "id": "Hatches from a buried 'witch's egg'; a white stem rises with a cap coated in olive-green spore slime (gleba) that smells of carrion.",
+  "eco": "Saprotroph of woody debris in woodland soils.",
+  "where": "Common across UK woods; Europe and North America.",
+  "fact": "Instead of wind, it uses flies: they eat the foul-smelling slime and carry spores away. You usually smell it before you see it.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Phallus_impudicus_by_Danny_S._-_001.jpg/960px-Phallus_impudicus_by_Danny_S._-_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Danny Steven S.",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Phallus_impudicus_by_Danny_S._-_001.jpg"
+  }
+ },
+ {
+  "group": "lichens",
+  "groupLabel": "Lichens (fungal symbioses)",
+  "common": "Sunburst lichen",
+  "sci": "Xanthoria parietina",
+  "id": "A fungus (here an ascomycete) farming green algae inside its tissues; makes orange cup-shaped apothecia that release ascospores.",
+  "eco": "Symbiotic — the alga photosynthesises, the fungus provides structure and protection.",
+  "where": "Extremely common on UK bark, walls and coastal rocks; worldwide.",
+  "fact": "It thrives with nitrogen pollution, so lots of it on twigs is a sign of ammonia from farming or traffic. Its orange pigment, parietin, acts as a sunscreen.",
+  "img": {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Xanthoria_parietina_02.JPG/960px-Xanthoria_parietina_02.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "Uoaei1",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Xanthoria_parietina_02.JPG"
+  }
+ }
+];
+const groups = [["agarics","Gilled mushrooms (Agarics)"],["boletes","Boletes (Pored mushrooms)"],["brackets","Bracket & Polypore fungi"],["chanterelles","Chanterelles & Funnel fungi"],["puffballs","Puffballs & Earthstars"],["cups","Cup, Morel & Truffle fungi (Ascomycetes)"],["corals","Coral & Club fungi"],["jelly","Jelly fungi"],["teeth","Tooth (Spine) fungi"],["stinkhorns","Stinkhorns"],["lichens","Lichens (fungal symbioses)"]];
+const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", chanterelles: "Chanterelles", puffballs: "Puffballs", cups: "Cups & truffles", corals: "Corals", jelly: "Jelly", teeth: "Tooth", stinkhorns: "Stinkhorns", lichens: "Lichens" };
+---
+<BaseLayout title="Fungi" description="The kingdom of fungi explained: ecology, the main types of fungi, and how to recognise them, with UK and worldwide examples." current="fungi">
+<div class="fg-bg" aria-hidden="true">
+  <img class="fg-bg-tr" src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/fungi-bg-topright.webp`} alt="" width="900" height="900" decoding="async" />
+  <img class="fg-bg-left" src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/fungi-bg-left.webp`} alt="" width="675" height="900" decoding="async" />
+</div>
+<div class="fg">
+  <p class="fg-kicker">Kingdom Fungi</p>
+  <h1 class="fg-title">The hidden kingdom: a guide to fungi</h1>
+  <p class="fg-lede">Fungi hold forests together, recycle almost everything that dies, and shape which plants and animals thrive. Here is how they work, and the main types you can find in the UK and around the world.</p>
+
+  <section class="fg-eco">
+    <div class="fg-card fg-why">
+      <h2>Why fungi are their own kingdom</h2>
+      <p>Fungi are not plants. Their cell walls are made of <strong>chitin</strong> (the same material as insect exoskeletons), not cellulose, and they cannot photosynthesise. They are <strong>heterotrophs</strong> that release enzymes into their surroundings and absorb the digested food. DNA evidence places them in the Opisthokonts, making fungi more closely related to animals than to plants. Most of a fungus is hidden as a network of fine threads (hyphae) called a mycelium; a mushroom is just its spore-producing fruitbody.</p>
+    </div>
+    <div class="fg-roles">
+      <div class="fg-card"><p class="fg-label">01 · Partners</p><h3>Mycorrhizal fungi</h3><p>Around 90% of land plants form partnerships with fungi. The fungus gathers water, phosphorus and nitrogen for the roots and receives sugars in return. These networks link trees underground, the so-called "wood wide web", though how much trees actually share through them is still debated.</p></div>
+      <div class="fg-card"><p class="fg-label">02 · Recyclers</p><h3>Saprotrophs</h3><p>Saprotrophs break down dead wood, leaf litter and dung, returning carbon and nutrients to the soil. White-rot fungi are among the few organisms on Earth able to break down lignin, the tough polymer in wood.</p></div>
+      <div class="fg-card"><p class="fg-label">03 · Shapers</p><h3>Parasites &amp; pathogens</h3><p>Some fungi attack living hosts: honey fungus kills trees, ash dieback is reshaping British woodland, and chytrid fungus has driven the declines of more than 500 amphibian species. By killing hosts they also open gaps and create dead wood that other wildlife needs.</p></div>
+    </div>
+    <p class="fg-safety"><strong>Safety note:</strong> this is an educational and ecological guide, not a foraging guide. Many deadly fungi look like edible ones. Never eat a wild fungus because of something you read on a website or an app.</p>
+  </section>
+
+  <section class="fg-types" data-fg>
+    <h2 class="fg-h2">The main types of fungi</h2>
+    <div class="fg-tabs" role="tablist" aria-label="Filter fungi by type">
+      <button type="button" class="fg-tab" aria-pressed="true" data-g="all">All types</button>
+      {groups.map(([g]) => <button type="button" class="fg-tab" aria-pressed="false" data-g={g}>{short[g as keyof typeof short]}</button>)}
+    </div>
+    <div class="fg-grid">
+      {types.map((t) => (
+        <article class="fg-item" data-group={t.group}>
+          <img src={t.img.src} alt={t.common + " (" + t.sci + ")"} loading="lazy" width="800" height="600" />
+          <div class="fg-body">
+            <p class="fg-label">{t.groupLabel}</p>
+            <h3>{t.common}</h3>
+            <p class="fg-sci"><em>{t.sci}</em></p>
+            <dl>
+              <dt>How to recognise it</dt><dd>{t.id}</dd>
+              <dt>Ecological role</dt><dd>{t.eco}</dd>
+              <dt>Where it is found</dt><dd>{t.where}</dd>
+            </dl>
+            <p class="fg-fact"><span>Science fact</span>{t.fact}</p>
+            <p class="fg-credit">Photo: <a href={t.img.page} target="_blank" rel="noopener">{t.img.credit}</a>, {t.img.licence}, via Wikimedia Commons</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</div>
+<script>
+  const root = document.querySelector("[data-fg]");
+  root?.querySelectorAll<HTMLButtonElement>(".fg-tab").forEach((b) => b.addEventListener("click", () => {
+    root.querySelectorAll(".fg-tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    root.querySelectorAll<HTMLElement>(".fg-item").forEach((i) => { i.hidden = b.dataset.g !== "all" && i.dataset.group !== b.dataset.g; });
+  }));
+</script>
+<style>
+  /* Fungi-only: warm alabaster page behind the vintage botanical edge art. */
+  :global(body.sr:has(.fg)) { background: #F7F5F0; }
+  .fg-bg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .fg-bg img { position:absolute; height:auto; max-width:none; mix-blend-mode:multiply; user-select:none; }
+  .fg-bg-tr { top:56px; right:0; width:clamp(220px, 28vw, 420px); opacity:.48; }
+  .fg-bg-left { bottom:0; left:0; width:clamp(220px, 26vw, 400px); opacity:.50; }
+  @media (max-width: 768px) {
+    .fg-bg-tr, .fg-bg-left { width:190px; opacity:.28; }
+  }
+  .fg { --bg:#F7F5F0; --card:#FFFFFF; --line:#E5E0D8; --sage:#4E6158; --ink:#2F3532; color:var(--ink); background:transparent; padding:clamp(1rem,3vw,2rem); border-radius:6px; position:relative; z-index:1; }
+  .fg-kicker,.fg-label,.fg-tab,.fg-fact span,dt { text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:var(--sage); }
+  .fg-title { margin:.3rem 0 .6rem; color:var(--ink); }
+  .fg-lede { max-width:46rem; font-size:1.1rem; }
+  .fg-card,.fg-item { background:var(--card); border:1px solid var(--line); border-radius:4px; }
+  /* Minimal left-side accent on the intro + ecology boxes only (species cards unchanged). */
+  .fg-eco .fg-card { border-left:3px solid #D4845A; background:rgba(255, 255, 255, 0.94); }
+  .fg-card { padding:1.2rem 1.4rem; }
+  .fg-card h2,.fg-card h3,.fg-item h3 { margin:.2rem 0 .5rem; color:var(--ink); }
+  .fg-eco { display:grid; gap:1rem; margin:1.5rem 0 2.5rem; }
+  .fg-roles { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); }
+  .fg-safety { border-left:3px solid #D4845A; padding:.6rem 1rem; background:rgba(255, 255, 255, 0.94); margin:0; }
+  .fg-h2 { color:var(--ink); }
+  .fg-tabs { display:flex; gap:1.4rem; overflow-x:auto; border-bottom:1px solid var(--line); margin:0 0 1.5rem; scrollbar-width:none; }
+  .fg-tab { background:none; border:0; border-bottom:2px solid transparent; padding:.7rem 0; cursor:pointer; white-space:nowrap; color:#7a807c; border-radius:0; }
+  .fg-tab[aria-pressed="true"] { color:var(--ink); border-bottom-color:var(--sage); }
+  .fg-grid { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill,minmax(17rem,1fr)); }
+  .fg-item { overflow:hidden; display:flex; flex-direction:column; }
+  .fg-item[hidden] { display:none; }
+  .fg-item img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  .fg-body { padding:1rem 1.2rem 1.2rem; }
+  .fg-sci { margin:-.3rem 0 .8rem; color:var(--sage); }
+  dl { margin:0; } dt { margin-top:.6rem; } dd { margin:.15rem 0 0; font-size:.95rem; }
+  .fg-fact { margin:.9rem 0 .6rem; padding:.7rem .9rem; background:var(--bg); border-radius:3px; font-size:.95rem; }
+  .fg-fact span { display:block; margin-bottom:.2rem; }
+  .fg-credit { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
+  .fg-credit a { color:inherit; }
+</style>
+</BaseLayout>
