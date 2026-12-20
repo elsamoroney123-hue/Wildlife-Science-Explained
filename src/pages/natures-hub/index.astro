@@ -2,8 +2,12 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../../lib/url";
-import bootstrap from "../../data/naturesHubBootstrap.json";
-import searchIndex from "../../data/naturesHubIndex.json";
+import bootstrapJson from "../../data/naturesHubBootstrap.json";
+import searchIndexJson from "../../data/naturesHubIndex.json";
+type HubPhotoRow = { id: number; name: string; common?: string; photo: string; photoFallback?: string; credit?: string; groups?: string[] };
+const localizePhoto = <T extends HubPhotoRow>(row: T): T => ({ ...row, photo: withBase(row.photo) });
+const bootstrap = Object.fromEntries(Object.entries(bootstrapJson as Record<string, HubPhotoRow[]>).map(([key, rows]) => [key, rows.map(localizePhoto)]));
+const searchIndex = (searchIndexJson as HubPhotoRow[]).map(localizePhoto);
 // "Read on Wildlife Science Explained": index of Elsa's blog posts, built at build time.
 // binomials = Latin binomials written in the post (mostly in italics); commons = English species names
 // from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
@@ -155,7 +159,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const MAX_OFFSET = 100000;
     const PHOTO_CONCURRENCY = 7;
     const PHOTO_TIMEOUT = 3500;
-    const PHOTO_STORE = "wse_nh_photos_v3";
+    const PHOTO_STORE = "wse_nh_photos_v4";
     const PHOTO_CAP = 1000;
     const MISS_TTL = 30 * 60 * 1000;
 
@@ -169,7 +173,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const moreBtn = sec.querySelector<HTMLButtonElement>("[data-ws-loadmore]")!;
     const body = dlg.querySelector<HTMLElement>(".ws-modal-content")!;
     const nf = new Intl.NumberFormat("en-GB");
-    type BootItem = { id: number; name: string; common?: string; photo: string; credit?: string };
+    type BootItem = { id: number; name: string; common?: string; photo: string; photoFallback?: string; credit?: string };
     let BOOT: Record<string, BootItem[]> = {};
     try { BOOT = JSON.parse(document.querySelector("[data-ws-boot]")?.textContent || "{}") as Record<string, BootItem[]>; } catch { BOOT = {}; }
     type IndexItem = BootItem & { groups: string[] };
@@ -217,7 +221,9 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       vernacularNames?: Vern[];
       source?: "inat" | "gbif"; inatId?: number; gbifKey?: number;
     };
-    type Photo = { url: string; credit: string } | null;
+    type Photo = { url: string; credit: string; fallback?: string; upgrade?: string } | null;
+    const LOCAL_PHOTOS = new Map<number, BootItem>();
+    INDEX.forEach((row) => LOCAL_PHOTOS.set(row.id, row));
 
     let keys: number[] = [];   // GBIF highertaxonKey list for the active tab / pill (empty = all life)
     let scope = "All Life";
@@ -271,7 +277,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         if (!k || !v) continue;
         if (v.miss && now - v.miss < MISS_TTL) photoCache.set(k, null);
         else if (v.u) {
-          const sharp = upgradePhotoUrl(v.u);
+          const sharp = v.u.includes("/images/natures-hub/") ? v.u : upgradePhotoUrl(v.u);
           if (sharp) photoCache.set(k, { url: sharp, credit: v.c || "" });
         }
       }
@@ -279,7 +285,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     hydratePhotoCache();
     const rememberPhoto = (s: Sp, ph: Photo) => {
       const key = photoId(s);
-      const sharp = ph ? { url: upgradePhotoUrl(ph.url) || ph.url, credit: ph.credit } : null;
+      const sharp = ph ? {
+        url: ph.url.includes("/images/natures-hub/") || ph.upgrade ? ph.url : (upgradePhotoUrl(ph.url) || ph.url),
+        credit: ph.credit,
+        fallback: ph.fallback,
+        upgrade: ph.upgrade,
+      } : null;
       photoCache.set(key, sharp);
       if (sharp) photoStore[key] = { u: sharp.url, c: sharp.credit };
       else photoStore[key] = { miss: Date.now() };
@@ -322,15 +333,41 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       p.appendChild(inner);
       return p;
     };
+    const isLocalPhoto = (u: string) => u.includes("/images/natures-hub/");
+    const upgradeVisiblePhoto = (img: HTMLImageElement, url?: string) => {
+      if (!url || img.src === url) return;
+      const hi = new Image();
+      hi.decoding = "async";
+      hi.referrerPolicy = "no-referrer";
+      const swap = () => { if (img.isConnected && img.src !== url) img.src = url; };
+      hi.onload = () => { if (hi.decode) hi.decode().then(swap).catch(swap); else swap(); };
+      hi.src = url;
+    };
     const makeImg = (s: Sp, ph: NonNullable<Photo>, index = 99) => {
       const img = el("img");
-      img.src = upgradePhotoUrl(ph.url) || ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
-      img.width = 240; img.height = 240;
+      const local = isLocalPhoto(ph.url);
+      img.src = local || ph.upgrade ? ph.url : (upgradePhotoUrl(ph.url) || ph.url);
+      img.alt = displayName(s) + " (" + sciName(s) + ")";
+      img.width = 360; img.height = 360;
       img.decoding = "async";
       img.loading = index < 12 ? "eager" : "lazy";
-      if (index < 12) img.fetchPriority = "high";
+      if (index < 8) img.fetchPriority = "high";
       img.referrerPolicy = "no-referrer";
+      if (ph.fallback) img.dataset.fallback = ph.fallback;
+      if (ph.upgrade && ph.upgrade !== img.src) upgradeVisiblePhoto(img, ph.upgrade);
       return img;
+    };
+    const bindPhotoError = (s: Sp, img: HTMLImageElement) => {
+      img.addEventListener("error", () => {
+        const fallback = img.dataset.fallback;
+        if (fallback && img.src !== fallback) {
+          img.src = fallback;
+          delete img.dataset.fallback;
+          return;
+        }
+        rememberPhoto(s, null);
+        img.replaceWith(placeholder(s));
+      });
     };
 
     const card = (s: Sp, index = 99) => {
@@ -339,7 +376,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const cached = photoCache.get(photoId(s)) || null;
       if (cached) {
         const media = makeImg(s, cached, index);
-        media.addEventListener("error", () => { rememberPhoto(s, null); media.replaceWith(placeholder(s)); }, { once: true });
+        bindPhotoError(s, media);
         b.appendChild(media);
       } else b.appendChild(placeholder(s));
       const bd = el("span", "ws-card-body");
@@ -422,9 +459,23 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         kingdom: r.iconic_taxon_name,
         vernacularNames: r.preferred_common_name ? [{ vernacularName: r.preferred_common_name, language: "eng" }] : [],
       };
+      const local = LOCAL_PHOTOS.get(r.id);
+      const credit = ((local?.credit || r.default_photo?.attribution || "iNaturalist") + ", via iNaturalist");
+      if (local?.photo) {
+        rememberPhoto(s, { url: local.photo, fallback: local.photoFallback, credit });
+        return s;
+      }
       const ph = r.default_photo;
-      const src = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
-      if (src) rememberPhoto(s, { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" });
+      const medium = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
+      const small = safeUrl(ph?.small_url || ph?.square_url);
+      if (medium || small) {
+        rememberPhoto(s, {
+          url: small || medium!,
+          upgrade: medium && small && medium !== small ? medium : undefined,
+          fallback: medium || undefined,
+          credit,
+        });
+      }
       return s;
     };
     const fromIndex = (row: IndexItem): Sp => fromBoot(row);
@@ -446,7 +497,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const autocompleteUrl = (q: string) => {
       const u = new URL("https://api.inaturalist.org/v1/taxa/autocomplete");
       u.searchParams.set("q", q);
-      u.searchParams.set("per_page", "16");
+      u.searchParams.set("per_page", "12");
       u.searchParams.set("is_active", "true");
       u.searchParams.set("rank", "species");
       const tid = INAT_TAXON[scope] || "";
@@ -462,8 +513,15 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       list.slice(0, shown).forEach((s, i) => {
         const id = photoId(s);
         const keep = existing.get(id);
-        if (keep) { existing.delete(id); frag.appendChild(keep); }
-        else frag.appendChild(card(s, i));
+        if (keep) {
+          existing.delete(id);
+          const img = keep.querySelector("img");
+          if (img) {
+            img.loading = i < 12 ? "eager" : "lazy";
+            img.fetchPriority = i < 8 ? "high" : "auto";
+          }
+          frag.appendChild(keep);
+        } else frag.appendChild(card(s, i));
       });
       grid.replaceChildren(frag);
       queuePhotos(list.slice(0, shown));
@@ -504,8 +562,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         vernacularNames: row.common ? [{ vernacularName: row.common, language: "eng" }] : [],
       };
       if (row.photo) {
-        const src = upgradePhotoUrl(row.photo);
-        if (src) rememberPhoto(s, { url: src, credit: (row.credit || "iNaturalist") + ", via iNaturalist" });
+        const src = isLocalPhoto(row.photo) ? row.photo : upgradePhotoUrl(row.photo);
+        if (src) rememberPhoto(s, { url: src, fallback: row.photoFallback, credit: (row.credit || "iNaturalist") + ", via iNaturalist" });
       }
       return s;
     };
@@ -633,7 +691,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         searchCache.set(key, live);
         mergeLiveRows(live);
         apiCount = d.total_results || pool.length;
-        exhausted = live.length < 16;
+        exhausted = live.length < 12;
         if (!pool.length) {
           exhausted = false;
           await loadGbifRecords(my, PER);
@@ -780,7 +838,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const phEl = c?.querySelector(".ws-ph");
       if (!c || !phEl) return;
       const img = makeImg(s, ph, index);
-      img.addEventListener("error", () => { rememberPhoto(s, null); img.replaceWith(placeholder(s)); }, { once: true });
+      bindPhotoError(s, img);
       phEl.replaceWith(img);
     };
     let photoQueue: Sp[] = [];
@@ -1157,7 +1215,11 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       holder.replaceChildren();
       if (ph) {
         const img = makeImg(s, ph, 0);
-        img.addEventListener("error", () => { rememberPhoto(s, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
+        img.addEventListener("error", () => {
+          const fallback = img.dataset.fallback;
+          if (fallback && img.src !== fallback) { img.src = fallback; delete img.dataset.fallback; return; }
+          rememberPhoto(s, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = "";
+        });
         holder.appendChild(img);
       } else holder.appendChild(placeholder(s, true));
     };

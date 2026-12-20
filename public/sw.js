@@ -2,9 +2,16 @@
    HTML pages: network-first. Static assets and icons: cache-first.
    Cross-origin APIs (GBIF, IUCN, Wikimedia, and similar): network-only. */
 
-const VERSION = "wse-v4";
+const VERSION = "wse-v5";
 const PAGE_CACHE = VERSION + "-pages";
 const ASSET_CACHE = VERSION + "-assets";
+const IMG_CACHE = "wse-img-v1";
+const IMG_CAP = 400;
+const PHOTO_HOSTS = new Set([
+  "inaturalist-open-data.s3.amazonaws.com",
+  "static.inaturalist.org",
+  "upload.wikimedia.org",
+]);
 const PRECACHE = [
   "./",
   "./manifest.webmanifest",
@@ -24,7 +31,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== PAGE_CACHE && key !== ASSET_CACHE).map((key) => caches.delete(key))),
+      Promise.all(keys.filter((key) => key !== PAGE_CACHE && key !== ASSET_CACHE && key !== IMG_CACHE).map((key) => caches.delete(key))),
     ).then(() => self.clients.claim()),
   );
 });
@@ -66,11 +73,39 @@ async function cacheFirst(request) {
   return fresh;
 }
 
+function isSpeciesImage(url) {
+  if (url.origin === self.location.origin && url.pathname.includes("/images/natures-hub/")) return true;
+  return PHOTO_HOSTS.has(url.hostname);
+}
+
+async function trimImageCache(cache) {
+  const keys = await cache.keys();
+  const extra = keys.length - IMG_CAP;
+  if (extra <= 0) return;
+  await Promise.all(keys.slice(0, extra).map((key) => cache.delete(key)));
+}
+
+async function cacheFirstImage(request) {
+  const cache = await caches.open(IMG_CACHE);
+  const cached = await cache.match(request);
+  if (cached) return cached;
+  const fresh = await fetch(request);
+  if (fresh && (fresh.ok || fresh.type === "opaque")) {
+    await cache.put(request, fresh.clone());
+    await trimImageCache(cache);
+  }
+  return fresh;
+}
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
+  if (isSpeciesImage(url)) {
+    event.respondWith(cacheFirstImage(request));
+    return;
+  }
   // Live species data and other third-party APIs must never be served stale.
   if (url.origin !== self.location.origin) return;
 
