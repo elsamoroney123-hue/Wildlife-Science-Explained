@@ -972,14 +972,14 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(body.sr:has(.nh-page)) { background: #F5F1E8; }
   :global(body.sr .page:has(.nh-page)) { padding-top: 0; }
   .nh-page { position: relative; }
-  .nh-hero { position: relative; left: 50%; width: 100vw; margin-left: -50vw; height: 230px; overflow: hidden; background: #3a3a33; }
-  .nh-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 56%; }
+  .nh-hero { position: relative; left: 50%; width: 100vw; margin-left: -50vw; height: 158px; overflow: hidden; background: #3a3a33; }
+  .nh-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 52%; }
   .nh-hero-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38, 40, 35, 0.42) 0%, rgba(38, 40, 35, 0.58) 100%); }
-  .nh-hero-text { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 1.25rem 22px; }
-  .nh-eyebrow { margin: 0 0 .45rem; text-transform: uppercase; letter-spacing: .22em; font-size: .68rem; font-weight: 600; color: #DDD8C8; opacity: .85; }
-  .nh-hero-h1 { margin: 0; color: #F7F4EC; font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: .005em; }
-  .nh-hero-tag { margin: .55rem 0 0; font-family: var(--sr-serif, Georgia, serif); font-style: italic; font-size: clamp(1rem, 1.8vw, 1.25rem); line-height: 1.35; color: #E8E3D5; }
-  .fg.nh-sheet { position: relative; z-index: 2; margin-top: -28px; left: 50%; width: 100vw; margin-left: -50vw; background: #F5F1E8; border-radius: 26px 26px 0 0; overflow: hidden; padding: clamp(1.6rem, 3.5vw, 2.6rem) max(1rem, calc((100vw - 1184px) / 2 + 2rem)) 1rem; --bg:#F5F1E8; --card:#FFFFFF; --line:#E4DFD5; --sage:#3B4A3E; --ink:#2C312D; }
+  .nh-hero-text { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0.35rem 1.25rem 16px; }
+  .nh-eyebrow { margin: 0 0 .18rem; text-transform: uppercase; letter-spacing: .2em; font-size: .64rem; font-weight: 600; color: #DDD8C8; opacity: .85; }
+  .nh-hero-h1 { margin: 0; color: #F7F4EC; font-weight: 500; font-size: clamp(1.85rem, 3.2vw, 2.35rem); line-height: 1.02; letter-spacing: .005em; }
+  .nh-hero-tag { margin: .22rem 0 0; font-family: var(--sr-serif, Georgia, serif); font-style: italic; font-size: clamp(0.92rem, 1.4vw, 1.08rem); line-height: 1.25; color: #E8E3D5; }
+  .fg.nh-sheet { position: relative; z-index: 2; margin-top: -18px; left: 50%; width: 100vw; margin-left: -50vw; background: #F5F1E8; border-radius: 26px 26px 0 0; overflow: hidden; padding: clamp(1.6rem, 3.5vw, 2.6rem) max(1rem, calc((100vw - 1184px) / 2 + 2rem)) 1rem; --bg:#F5F1E8; --card:#FFFFFF; --line:#E4DFD5; --sage:#3B4A3E; --ink:#2C312D; }
   .nh-sheet > .ws { position: relative; z-index: 1; margin: 0; }
   :global(.nh-sheet .ws-sub) { max-width: 44rem; color: #4A4F49; }
   :global(.nh-sheet .ws-sub a), :global(.nh-sheet .ws-credit a) { color: #3B4A3E; }
@@ -1005,10 +1005,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.nh-sheet .ws-btn-primary) { background: #3B4A3E; border-color: #3B4A3E; color: #F7F4EC; }
   :global(.nh-sheet .ws-btn-primary):hover { background: #2E3B2E; border-color: #2E3B2E; }
   @media (max-width: 768px) {
-    .nh-hero { height: 190px; }
-    .nh-hero-text { padding: 0 1rem 20px; }
-    .nh-eyebrow { font-size: .62rem; letter-spacing: .2em; }
-    .fg.nh-sheet { border-radius: 22px 22px 0 0; padding: 1.4rem 1rem .8rem; }
+    .nh-hero { height: 130px; }
+    .nh-hero-text { padding: 0.2rem 0.9rem 12px; }
+    .nh-eyebrow { margin-bottom: .12rem; font-size: .58rem; letter-spacing: .18em; }
+    .nh-hero-h1 { font-size: 1.72rem; }
+    .nh-hero-tag { margin-top: .14rem; font-size: .86rem; line-height: 1.22; max-width: 22rem; }
+    .fg.nh-sheet { margin-top: -14px; border-radius: 22px 22px 0 0; padding: 1.4rem 1rem .8rem; }
   }
 
   /* Nature's Hub: Elsa's own woodland photo banner, Microbes tab, quiet credit. */
