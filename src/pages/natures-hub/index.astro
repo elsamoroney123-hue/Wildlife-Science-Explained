@@ -155,7 +155,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const MAX_OFFSET = 100000;
     const PHOTO_CONCURRENCY = 7;
     const PHOTO_TIMEOUT = 3500;
-    const PHOTO_STORE = "wse_nh_photos_v2";
+    const PHOTO_STORE = "wse_nh_photos_v3";
     const PHOTO_CAP = 1000;
     const MISS_TTL = 30 * 60 * 1000;
 
@@ -243,27 +243,6 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       } catch { return {}; }
     };
     let photoStore = readPhotoStore();
-    const hydratePhotoCache = () => {
-      const now = Date.now();
-      for (const [k, v] of Object.entries(photoStore)) {
-        if (!k || !v) continue;
-        if (v.miss && now - v.miss < MISS_TTL) photoCache.set(k, null);
-        else if (v.u) photoCache.set(k, { url: v.u, credit: v.c || "" });
-      }
-    };
-    hydratePhotoCache();
-    const rememberPhoto = (s: Sp, ph: Photo) => {
-      const key = photoId(s);
-      photoCache.set(key, ph);
-      if (ph) photoStore[key] = { u: ph.url, c: ph.credit };
-      else photoStore[key] = { miss: Date.now() };
-      const keys = Object.keys(photoStore);
-      if (keys.length > PHOTO_CAP) {
-        for (const extra of keys.slice(0, keys.length - PHOTO_CAP)) delete photoStore[extra];
-      }
-      try { localStorage.setItem(PHOTO_STORE, JSON.stringify(photoStore)); } catch { /* storage unavailable */ }
-    };
-
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
       const n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -277,6 +256,38 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         if (x.protocol === "http:") x.protocol = "https:";
         return x.protocol === "https:" ? x.href : null;
       } catch { return null; }
+    };
+    // iNaturalist square (75px) and small (~240px) look blurry on Retina cards; medium is 500px.
+    const upgradePhotoUrl = (u?: string | null) => {
+      const src = safeUrl(u);
+      if (!src) return null;
+      let out = src.replace(/\/(square|small)\./i, "/medium.");
+      out = out.replace(/\/(\d+)px-/i, (all, n) => Number(n) > 0 && Number(n) < 500 ? "/500px-" : all);
+      return out;
+    };
+    const hydratePhotoCache = () => {
+      const now = Date.now();
+      for (const [k, v] of Object.entries(photoStore)) {
+        if (!k || !v) continue;
+        if (v.miss && now - v.miss < MISS_TTL) photoCache.set(k, null);
+        else if (v.u) {
+          const sharp = upgradePhotoUrl(v.u);
+          if (sharp) photoCache.set(k, { url: sharp, credit: v.c || "" });
+        }
+      }
+    };
+    hydratePhotoCache();
+    const rememberPhoto = (s: Sp, ph: Photo) => {
+      const key = photoId(s);
+      const sharp = ph ? { url: upgradePhotoUrl(ph.url) || ph.url, credit: ph.credit } : null;
+      photoCache.set(key, sharp);
+      if (sharp) photoStore[key] = { u: sharp.url, c: sharp.credit };
+      else photoStore[key] = { miss: Date.now() };
+      const keys = Object.keys(photoStore);
+      if (keys.length > PHOTO_CAP) {
+        for (const extra of keys.slice(0, keys.length - PHOTO_CAP)) delete photoStore[extra];
+      }
+      try { localStorage.setItem(PHOTO_STORE, JSON.stringify(photoStore)); } catch { /* storage unavailable */ }
     };
     const sciName = (s: Sp) => (s.canonicalName || s.scientificName || "").trim();
     const englishName = (s: Sp) => {
@@ -313,7 +324,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
     const makeImg = (s: Sp, ph: NonNullable<Photo>, index = 99) => {
       const img = el("img");
-      img.src = ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
+      img.src = upgradePhotoUrl(ph.url) || ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
       img.width = 240; img.height = 240;
       img.decoding = "async";
       img.loading = index < 12 ? "eager" : "lazy";
@@ -412,7 +423,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         vernacularNames: r.preferred_common_name ? [{ vernacularName: r.preferred_common_name, language: "eng" }] : [],
       };
       const ph = r.default_photo;
-      const src = safeUrl(ph?.square_url || ph?.small_url || ph?.medium_url);
+      const src = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
       if (src) rememberPhoto(s, { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" });
       return s;
     };
@@ -492,7 +503,10 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         canonicalName: row.name, scientificName: row.name,
         vernacularNames: row.common ? [{ vernacularName: row.common, language: "eng" }] : [],
       };
-      if (row.photo) rememberPhoto(s, { url: row.photo, credit: (row.credit || "iNaturalist") + ", via iNaturalist" });
+      if (row.photo) {
+        const src = upgradePhotoUrl(row.photo);
+        if (src) rememberPhoto(s, { url: src, credit: (row.credit || "iNaturalist") + ", via iNaturalist" });
+      }
       return s;
     };
     const headerCount = () => {
@@ -693,15 +707,15 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const toThumb = (url: string) => {
       let u = url;
       if (/\.gif(\?|$)/i.test(u)) u = u.replace(/\/(original|large|medium)\.gif/i, "/small.gif");
-      else u = u.replace(/\/(original|large)\.(jpe?g|png|webp)/i, "/medium.$2");
-      return u.replace(/\/full\/![0-9]+,[0-9]+\//, "/full/!240,240/");
+      else u = u.replace(/\/(original|large|square|small)\.(jpe?g|png|webp)/i, "/medium.$2");
+      u = u.replace(/\/(original|large|square|small)\.$/i, "/medium.");
+      return u.replace(/\/full\/![0-9]+,[0-9]+\//, "/full/!500,500/");
     };
     const lookupInat = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
       const d = await fetchPhotoJson("https://api.inaturalist.org/v1/taxa?q=" + encodeURIComponent(sciName(s)) + "&rank=species&per_page=1", signal) as { results?: { name?: string; default_photo?: { medium_url?: string; small_url?: string; square_url?: string; attribution?: string } }[] };
       const hit = (d.results || []).find((r) => (r.name || "").toLowerCase() === sciName(s).toLowerCase()) || d.results?.[0];
       const ph = hit?.default_photo;
-      const raw = ph?.square_url || ph?.small_url || ph?.medium_url;
-      const src = safeUrl(raw);
+      const src = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
       if (!src) return null;
       return { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" };
     };
@@ -713,7 +727,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         const who = m.creator || m.rightsHolder || "";
         const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
         const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
-        return { url: toThumb(safeUrl(m.identifier)!), credit };
+        return { url: upgradePhotoUrl(toThumb(safeUrl(m.identifier)!)) || toThumb(safeUrl(m.identifier)!), credit };
       }
       return null;
     };
@@ -742,7 +756,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       for (let i = 0; i < need.length; i += 50) {
         const chunk = need.slice(i, i + 50);
         const titles = chunk.map((s) => encodeURIComponent(sciName(s))).join("|");
-        const api = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=240&titles=" + titles;
+        const api = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&titles=" + titles;
         const d = await fetchPhotoJson(api, signal) as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages?: Record<string, { title?: string; missing?: string; thumbnail?: { source?: string } }> } };
         const q = d.query || {};
         const pages = Object.values(q.pages || {});
@@ -755,7 +769,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         };
         for (const s of chunk) {
           const page = byTitle.get(resolve(sciName(s)));
-          const src = safeUrl(page?.thumbnail?.source);
+          const src = upgradePhotoUrl(page?.thumbnail?.source);
           if (src) rememberPhoto(s, { url: src, credit: "Wikipedia" });
         }
       }
@@ -1005,7 +1019,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       l.slice().sort((a, b) => cmp(a.name || a.scientificName, b.name || b.scientificName)).forEach((x) => {
         const li = el("li", "ws-field-item");
         const open = el("button", "ws-field-open"); open.type = "button"; open.setAttribute("aria-haspopup", "dialog");
-        const ph: Photo = x.photoUrl && safeUrl(x.photoUrl) ? { url: safeUrl(x.photoUrl)!, credit: "" } : null;
+        const sharp = upgradePhotoUrl(x.photoUrl);
+        const ph: Photo = sharp ? { url: sharp, credit: "" } : null;
         const stub: Sp = { key: x.key, canonicalName: x.scientificName, family: x.family, kingdom: x.kingdom, source: x.source || "gbif", inatId: x.source === "inat" ? x.key : undefined };
         if (ph) {
           const img = el("img", "ws-field-thumb"); img.src = ph.url; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
