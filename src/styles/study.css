@@ -11,7 +11,11 @@
 .study-note { font-size: 0.88rem; margin: 1rem 0 0; color: #525850; }
 
 /* group chooser: like collecting card types */
-.fc-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.6rem; }
+.fc-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.6rem; container-type: inline-size; }
+/* Two-column chooser: the leftover odd card fills the last row. */
+@container (min-width: 21.6rem) and (max-width: 32.69rem) {
+  .fc-group:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 .fc-group { --t: #7A8E7A; position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.6rem; align-items: center; text-align: left; min-height: 64px; padding: 0.55rem 0.75rem; border-radius: 14px; border: 2px solid var(--t); background: #EAE2D6; color: #525850; font: inherit; cursor: pointer; box-shadow: inset 0 0 0 3px #CED8CC; }
 .fc-group:hover { background: #CED8CC; }
 .fc-group[aria-pressed="true"] { background: #CED8CC; box-shadow: inset 0 0 0 3px #FFFFFF, 0 0 0 2px var(--t); }
