@@ -253,7 +253,19 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       status.classList.toggle("ws-error", isError);
     };
 
-    const currentList = () => pool.slice().sort(byName);
+    const prefixMatch = (s: Sp, q: string) => {
+      const needle = q.toLocaleLowerCase();
+      return englishName(s).toLocaleLowerCase().startsWith(needle) || sciName(s).toLocaleLowerCase().startsWith(needle);
+    };
+    const currentList = () => {
+      const list = pool.slice();
+      if (!query) return list.sort(byName);
+      return list.sort((a, b) => {
+        const ap = prefixMatch(a, query) ? 0 : 1;
+        const bp = prefixMatch(b, query) ? 0 : 1;
+        return ap - bp || byName(a, b);
+      });
+    };
 
     const render = () => {
       const list = currentList();
@@ -424,11 +436,62 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
 
     // Controls
-    form.addEventListener("submit", (e) => { e.preventDefault(); query = input.value.trim(); load(); });
+    const SEARCH_DEBOUNCE = 250;
+    let searchTimer: number | undefined;
+    const cancelPendingSearch = () => {
+      if (searchTimer !== undefined) {
+        window.clearTimeout(searchTimer);
+        searchTimer = undefined;
+      }
+    };
+    const dismissKeyboard = () => {
+      if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 899px)").matches) input.blur();
+    };
+    const runSearch = (next: string, blur = false) => {
+      const pending = searchTimer !== undefined;
+      cancelPendingSearch();
+      const failed = status.classList.contains("ws-error");
+      const empty = !busy && !pool.length && !!next;
+      // Live search may already be fetching or showing this query; do not wipe those results.
+      if (pending || next !== query || failed || empty) {
+        query = next;
+        load();
+      }
+      if (blur) dismissKeyboard();
+    };
     const syncClear = () => { clearBtn.hidden = !(input.value.trim() || query); };
-    input.addEventListener("input", syncClear);
+    const onLiveInput = () => {
+      const typed = input.value.trim();
+      syncClear();
+      if (!typed) {
+        cancelPendingSearch();
+        listCtrl?.abort();
+        reqId++;
+        query = "";
+        load();
+        return;
+      }
+      // Show the new query at once so a previous result count cannot linger.
+      setStatus("Searching for \u201c" + typed + "\u201d...");
+      listCtrl?.abort();
+      reqId++;
+      cancelPendingSearch();
+      searchTimer = window.setTimeout(() => {
+        searchTimer = undefined;
+        const latest = input.value.trim();
+        if (!latest) {
+          query = "";
+          load();
+          return;
+        }
+        query = latest;
+        load();
+      }, SEARCH_DEBOUNCE);
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); runSearch(input.value.trim(), true); });
+    input.addEventListener("input", onLiveInput);
     form.addEventListener("submit", () => syncClear());
-    clearBtn.addEventListener("click", () => { input.value = ""; query = ""; syncClear(); load(); input.focus(); });
+    clearBtn.addEventListener("click", () => { input.value = ""; cancelPendingSearch(); query = ""; syncClear(); load(); input.focus(); });
     syncClear();
     moreBtn.addEventListener("click", async () => {
       // render() caps "shown" at the loaded pool size, so decide about fetching from the uncapped target.
