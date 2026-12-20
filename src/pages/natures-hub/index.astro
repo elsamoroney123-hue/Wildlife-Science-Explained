@@ -1,0 +1,1021 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { withBase } from "../../lib/url";
+// "Read on Wildlife Science Explained": index of Elsa's blog posts, built at build time.
+// binomials = Latin binomials written in the post (mostly in italics); commons = English species names
+// from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
+const GENERIC_WORDS = new Set(["bird", "birds", "animal", "animals", "wildlife", "forest", "forests", "nature", "study", "studies", "species", "dog", "dogs", "life", "world", "plant", "plants", "tree", "trees", "fish", "insect", "insects", "mammal", "mammals", "fungi", "fungus", "flower", "flowers", "wood", "woods", "woodland", "garden", "gardens", "river", "rivers", "sea", "ocean", "reef", "reefs", "oxford", "oxfordshire", "britain", "british", "england", "science", "research", "conservation", "kennington", "coral", "corals", "habitat", "habitats"]);
+const LEADING = /^(the|a|an|why|what|how|where|who)\s+/i;
+const cleanCommon = (c: string) => c.replace(/\s+/g, " ").replace(/^(the|a|an)\s+/i, "").replace(/['\u2019]s$/i, "").trim();
+const usefulCommon = (c: string) => {
+  const words = c.toLowerCase().split(/[^a-z\u00c0-\u024f]+/).filter(Boolean);
+  return c.length >= 4 && words.length > 0 && words.length <= 5 && !words.every((w) => GENERIC_WORDS.has(w)) && !(words.length === 1 && GENERIC_WORDS.has(words[0]));
+};
+const NOT_BINOMIALS = new Set(["Specialized morphology", "Solid lines", "Moray eels", "Day octopus"]);
+// Posts that name their species without italics.
+const EXTRA_BINOMIALS: Record<string, string[]> = {
+  "green-woodpecker-garden-yaffle": ["Picus viridis"],
+  "long-tailed-tit-family-flocks": ["Aegithalos caudatus"],
+  "why-red-kites-rule-the-oxfordshire-sky": ["Milvus milvus"],
+  "wytham-woods-great-tits-and-climate": ["Parus major"],
+  "english-bluebell-ancient-woodland": ["Hyacinthoides non-scripta"],
+};
+const EXTRA_COMMONS: Record<string, string[]> = {
+  "long-tailed-tit-family-flocks": ["long-tailed tit"],
+  "why-red-kites-rule-the-oxfordshire-sky": ["red kite"],
+  "wytham-woods-great-tits-and-climate": ["great tit"],
+  "otmoor-starling-murmuration": ["starling", "common starling"],
+  "kakapo-flightless-night-parrot": ["kakapo"],
+  "wetapunga-giant-weta-hauturu": ["giant weta"],
+};
+const stripLead = (c: string) => c.replace(/^(?:.*\b(?:of|that|with|and|fed|caught|eats|is|a|an|the)\s+)/i, "").trim();
+const BAD_COMMON = /\b(decades|see|fen|valley|meadow|woods|islands?|hedgerows|peatlands|birds?|forests?|grasslands?)\b/i;
+const allPosts = await getCollection("posts");
+const allText = allPosts.map((p) => (p.body ?? "") as string).join("\n");
+const articles = allPosts.map((post) => {
+  const text = (post.body ?? "") as string;
+  const fmText = [post.data.title, post.data.summary, ...(post.data.tags ?? [])].join("\n");
+  const binomials = new Set<string>();
+  for (const m of (text + "\n" + fmText).matchAll(/(?<![*\w])\*?([A-Z][a-z]{2,})\s([a-z]{3,}(?:-[a-z]+)?)(?:\s(?:subsp\.|var\.)\s[a-z]+)?\*?(?![\w-])/g)) {
+      if (!m[0].includes("*") && !allText.includes("*" + m[1] + " " + m[2] + "*")) continue;
+    const pair = m[1] + " " + m[2];
+    // Italic binomials are trusted; plain-text pairs only count if the same binomial is italicised somewhere on the site.
+    binomials.add(pair);
+  }
+  const commons = new Set<string>();
+  let subject = post.data.title.split(/[:?!]/)[0].trim();
+  subject = subject.replace(LEADING, "").replace(LEADING, "");
+  subject = subject.replace(/^(return|lapwings|starling murmurations) of the /i, "");
+  subject = subject.split(/ at | of | and | in | near | on /i)[0].trim();
+  if (subject) commons.add(cleanCommon(subject));
+  for (const m of text.matchAll(/(?:\*|^|[\s(,;"])([A-Za-z][A-Za-z'\u2019\- ]{2,40}?)\s*\(\*[A-Z][a-z]+ [a-z]+\*\)/gm)) {
+    const words = m[1].trim().split(/\s+/);
+    // keep the trailing noun phrase (drop leading verbs/articles such as "It is a")
+    const tail = words.slice(-4).join(" ").replace(/^.*\b(?:is|are|was|were|the|a|an|of|called)\s+/i, "");
+    if (tail) commons.add(cleanCommon(tail));
+  }
+  return { slug: post.id, title: post.data.title, binomials, commons };
+});
+const articleIndex = articles.map((a) => ({
+  title: a.title,
+  url: withBase("/blog/" + a.slug + "/"),
+  binomials: [...new Set([...a.binomials, ...(EXTRA_BINOMIALS[a.slug] ?? [])])].filter((b) => !NOT_BINOMIALS.has(b)),
+  commons: [...new Set([...a.commons, ...(EXTRA_COMMONS[a.slug] ?? [])])].map(stripLead).filter(usefulCommon).filter((c) => !BAD_COMMON.test(c)),
+})).sort((a, b) => a.title.localeCompare(b.title));
+// GBIF Backbone Taxonomy keys (dataset d7dddbf4-2cf0-4f39-9b2a-bb099caae36c), verified live.
+// GBIF's backbone has no single "Reptilia" or "Actinopterygii" class any more, so Reptiles and Fish
+// combine the accepted classes/orders GBIF now uses (repeated highertaxonKey parameters).
+const tabs = [{"id": "all", "label": "All Life", "keys": [], "groups": []}, {"id": "animals", "label": "Animals", "keys": [1], "groups": [{"label": "All Animals", "keys": [1]}, {"label": "Mammals", "keys": [359]}, {"label": "Birds", "keys": [212]}, {"label": "Reptiles", "keys": [11592253, 11418114, 11493978, 11569602]}, {"label": "Amphibians", "keys": [131]}, {"label": "Fish", "keys": [121, 120, 11500725, 11733052, 119, 11881065, 494, 495, 496, 497, 498, 499, 537, 538, 547, 548, 549, 550, 587, 588, 589, 590, 708, 772, 773, 774, 888, 889, 890, 1067, 1068, 1069, 1103, 1104, 1105, 1106, 1107, 1153, 1162, 1163, 1164, 1165, 1166, 1167, 1305, 1306, 1307, 1308, 1310, 1311, 1312, 1313]}, {"label": "Insects", "keys": [216]}, {"label": "Arachnids", "keys": [367]}, {"label": "Molluscs", "keys": [52]}]}, {"id": "plants", "label": "Plants", "keys": [6], "groups": [{"label": "All Plants", "keys": [6]}, {"label": "Flowering Plants", "keys": [220]}, {"label": "Grasses, Orchids & Lilies", "keys": [196]}, {"label": "Conifers", "keys": [194]}, {"label": "Ferns", "keys": [7228684]}, {"label": "Mosses", "keys": [35]}]}, {"id": "trees", "label": "Trees", "keys": [194, 1354, 933, 552, 1414, 690, 1370], "groups": [{"label": "All Trees", "keys": [194, 1354, 933, 552, 1414, 690, 1370]}, {"label": "Conifers", "keys": [194]}, {"label": "Oaks, Beeches & Birches", "keys": [1354]}, {"label": "Maples, Citrus & Mahogany", "keys": [933]}, {"label": "Palms", "keys": [552]}, {"label": "Willows, Poplars & Spurges", "keys": [1414]}, {"label": "Eucalyptus & Myrtles", "keys": [690]}, {"label": "Legume Trees", "keys": [1370]}]}, {"id": "fungi", "label": "Fungi", "keys": [5], "groups": [{"label": "All Fungi", "keys": [5]}, {"label": "Mushrooms & Toadstools (Basidiomycota)", "keys": [34]}, {"label": "Sac Fungi & Lichens (Ascomycota)", "keys": [95]}, {"label": "Pin Moulds & Allies (Mucoromycota)", "keys": [12238325]}, {"label": "Chytrids (Chytridiomycota)", "keys": [94]}]}, {"id": "microbes", "label": "Microbes", "keys": [3, 2, 8, 7, 4], "groups": [{"label": "All Microbes", "keys": [3, 2, 8, 7, 4]}, {"label": "Bacteria", "keys": [3]}, {"label": "Archaea", "keys": [2]}, {"label": "Viruses", "keys": [8]}, {"label": "Protozoa", "keys": [7]}, {"label": "Chromista", "keys": [4]}]}];
+const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,234", "plants": "446,842", "trees": "80,648", "fungi": "172,327", "microbes": "172,204"};
+---
+<BaseLayout title="Nature's Hub" description="Nature's Hub: from woodland birds to deep-sea microbes, search and browse every named species on Earth, live from the GBIF Backbone Taxonomy, in alphabetical order." current="world">
+<div class="nh-page">
+<header class="nh-hero">
+  <img class="nh-hero-img" src={withBase("/hero-woodland.webp")} alt="" width="1515" height="1554" decoding="async" fetchpriority="high" />
+  <div class="nh-hero-veil" aria-hidden="true"></div>
+  <div class="nh-hero-text">
+    <p class="nh-eyebrow">Wildlife Science Explained</p>
+    <h1 class="nh-hero-h1" id="ws-title">Nature’s Hub</h1>
+    <p class="nh-hero-tag">From woodland birds to deep-sea microbes — every named species on Earth.</p>
+  </div>
+</header>
+<div class="fg nh-sheet">
+  <section class="ws" data-ws data-tabs={JSON.stringify(tabs)} aria-labelledby="ws-title">
+    <p class="ws-sub">Browse every named animal, plant, tree, fungus, and microbe on Earth in alphabetical order, or search any species below.</p>
+    <ul class="ws-counts" aria-label="Accepted species in GBIF">
+      {tabs.map((t) => <li>{t.label}: <strong data-ws-live={t.id}>{fallback[t.id]}</strong></li>)}
+    </ul>
+
+    <div class="ws-tabs" role="tablist" aria-label="Choose a kingdom" data-ws-tabs></div>
+
+    <form class="ws-search" data-ws-form role="search" autocomplete="off">
+      <label class="ws-sr" for="ws-q">Search any species worldwide</label>
+      <input id="ws-q" class="ws-input" data-ws-q type="search" inputmode="search" enterkeyhint="search" autocomplete="off" name="q" maxlength="80" placeholder="Search any species worldwide..." />
+      <button type="button" class="ws-clear" data-ws-clear aria-label="Clear search" hidden>Clear</button>
+      <button type="submit" class="ws-go">Search</button>
+    </form>
+
+    <div class="ws-pills ws-subs" role="group" aria-label="Filter by group" data-ws-subs hidden></div>
+
+    <div class="ws-utility">
+      <p class="ws-status" data-ws-status role="status" aria-live="polite">Loading species...</p>
+      <button type="button" class="ws-field-pill" data-ws-field aria-haspopup="dialog">My Field List (<span data-ws-field-n>0</span>)</button>
+    </div>
+    <div class="ws-grid" data-ws-grid></div>
+    <div class="ws-more" data-ws-more hidden>
+      <p class="ws-more-text" data-ws-count></p>
+      <button type="button" class="ws-btn ws-btn-primary" data-ws-loadmore>Load more species</button>
+    </div>
+    <p class="ws-note">Trees are not a formal biological group, so the Trees tab browses the major plant orders that are dominated by trees and shrubs (conifers, oaks and birches, maples, palms, willows, myrtles and legumes). Some smaller herbs and shrubs in those orders appear too.</p>
+    <p class="ws-credit ws-credit-min">Species data from <a href="https://www.gbif.org/" target="_blank" rel="noopener noreferrer">GBIF</a> &amp; <a href="https://www.iucnredlist.org/" target="_blank" rel="noopener noreferrer">IUCN</a>.</p>
+  </section>
+</div>
+<dialog class="ws-field" aria-labelledby="ws-field-title">
+  <button type="button" class="ws-modal-close ws-field-close" aria-label="Close My Field List">&times;</button>
+  <div class="ws-field-content">
+    <p class="ws-modal-label">Personal wildlife checklist</p>
+    <h2 class="ws-field-title" id="ws-field-title">My Field List</h2>
+    <p class="ws-field-intro">Species you save are kept in this browser only, so your list is here next time you visit. No account needed.</p>
+    <p class="ws-field-empty" data-ws-field-empty>Your Field List is empty. Open any species and tap "Save to Field List" to add it.</p>
+    <ul class="ws-field-list" data-ws-field-list></ul>
+  </div>
+</dialog>
+<script type="application/json" data-ws-articles set:html={JSON.stringify(articleIndex).replace(/</g, "\\u003c")}></script>
+<dialog class="ws-modal" aria-labelledby="ws-modal-title">
+  <button type="button" class="ws-modal-close" aria-label="Close details">&times;</button>
+  <div class="ws-modal-content"></div>
+</dialog>
+</div>
+
+<script>
+  // World Species: live GBIF Backbone Taxonomy, every accepted species of animal, plant, fungus and other life.
+  // All API-driven DOM is built with createElement / textContent only, never innerHTML.
+  (() => {
+    const sec = document.querySelector<HTMLElement>("[data-ws]");
+    const dlg = document.querySelector<HTMLDialogElement>(".ws-modal");
+    if (!sec || !dlg) return;
+    const GBIF = "https://api.gbif.org/v1";
+    const DATASET = "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c";
+    const PER = 24;
+    const PAGE = 300;
+    const MAX_OFFSET = 100000;
+    const PHOTO_CONCURRENCY = 1;
+
+    const grid = sec.querySelector<HTMLElement>("[data-ws-grid]")!;
+    const status = sec.querySelector<HTMLElement>("[data-ws-status]")!;
+    const form = sec.querySelector<HTMLFormElement>("[data-ws-form]")!;
+    const input = sec.querySelector<HTMLInputElement>("[data-ws-q]")!;
+    const clearBtn = sec.querySelector<HTMLButtonElement>("[data-ws-clear]")!;
+    const moreWrap = sec.querySelector<HTMLElement>("[data-ws-more]")!;
+    const countEl = sec.querySelector<HTMLElement>("[data-ws-count]")!;
+    const moreBtn = sec.querySelector<HTMLButtonElement>("[data-ws-loadmore]")!;
+    const body = dlg.querySelector<HTMLElement>(".ws-modal-content")!;
+    const nf = new Intl.NumberFormat("en-GB");
+
+    type Vern = { vernacularName?: string; language?: string };
+    type Sp = {
+      key: number; canonicalName?: string; scientificName?: string; authorship?: string;
+      kingdom?: string; phylum?: string; class?: string; order?: string; family?: string; genus?: string;
+      vernacularNames?: Vern[];
+    };
+    type Photo = { url: string; credit: string } | null;
+
+    let keys: number[] = [];   // GBIF highertaxonKey list for the active tab / pill (empty = all life)
+    let scope = "All Life";
+    let query = "";
+    let pool: Sp[] = [];
+    let apiCount = 0;
+    let nextOffset = 0;
+    let busy = false;     // true only while a GBIF list request is in flight
+    let exhausted = true;
+    let shown = 0;
+    let reqId = 0;
+    let listCtrl: AbortController | null = null;
+    const photoCache = new Map<number, Photo>();
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+    const safeUrl = (u?: string | null) => {
+      if (!u) return null;
+      try {
+        const x = new URL(u.startsWith("//") ? "https:" + u : u, location.href);
+        if (x.protocol === "http:") x.protocol = "https:";
+        return x.protocol === "https:" ? x.href : null;
+      } catch { return null; }
+    };
+    const sciName = (s: Sp) => (s.canonicalName || s.scientificName || "").trim();
+    const englishName = (s: Sp) => {
+      const counts = new Map<string, { name: string; n: number; first: number }>();
+      let i = 0;
+      for (const x of s.vernacularNames || []) {
+        i++;
+        if (x.language !== "eng" || !x.vernacularName) continue;
+        for (const part of x.vernacularName.split(/[,;\/]/)) {
+          const raw = part.trim();
+          if (!raw) continue;
+          const k = raw.toLowerCase();
+          const e = counts.get(k);
+          if (e) e.n++; else counts.set(k, { name: raw, n: 1, first: i });
+        }
+      }
+      if (!counts.size) return "";
+      const best = [...counts.values()].sort((a, b) => b.n - a.n || a.first - b.first)[0].name;
+      return best.charAt(0).toUpperCase() + best.slice(1);
+    };
+    const displayName = (s: Sp) => englishName(s) || sciName(s);
+    const cmp = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: "base" });
+    const byName = (a: Sp, b: Sp) => cmp(displayName(a), displayName(b)) || cmp(sciName(a), sciName(b)) || a.key - b.key;
+    const taxonLabel = (s: Sp) => s.family || s.order || s.class || s.phylum || s.kingdom || "Life";
+
+    const placeholder = (s: Sp, big = false) => {
+      const p = el("span", "ws-ph" + (big ? " ws-ph-lg" : ""));
+      p.setAttribute("aria-hidden", "true");
+      const inner = el("span", "ws-ph-in");
+      inner.appendChild(el("span", "ws-ph-rank", s.family ? "Family" : s.order ? "Order" : s.class ? "Class" : s.phylum ? "Phylum" : "Kingdom"));
+      inner.appendChild(el("span", "ws-ph-name", taxonLabel(s)));
+      p.appendChild(inner);
+      return p;
+    };
+    const makeImg = (s: Sp, ph: NonNullable<Photo>, eager = false) => {
+      const img = el("img");
+      img.src = ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
+      img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+      return img;
+    };
+
+    const card = (s: Sp) => {
+      const b = el("button", "ws-card");
+      b.type = "button"; b.dataset.key = String(s.key); b.setAttribute("aria-haspopup", "dialog");
+      const cached = photoCache.get(s.key) || null;
+      if (cached) {
+        const media = makeImg(s, cached);
+        media.addEventListener("error", () => { photoCache.set(s.key, null); media.replaceWith(placeholder(s)); }, { once: true });
+        b.appendChild(media);
+      } else b.appendChild(placeholder(s));
+      const bd = el("span", "ws-card-body");
+      const common = englishName(s);
+      bd.appendChild(el("span", "ws-card-name", displayName(s)));
+      if (common) { const sc = el("span", "ws-card-sci"); sc.appendChild(el("em", undefined, sciName(s))); bd.appendChild(sc); }
+      else if (s.family) bd.appendChild(el("span", "ws-card-sci", s.family));
+      b.appendChild(bd);
+      b.addEventListener("click", () => openDetail(s, b));
+      return b;
+    };
+
+    const setStatus = (msg: string, isError = false) => {
+      status.textContent = msg; status.hidden = !msg;
+      status.classList.toggle("ws-error", isError);
+    };
+
+    const currentList = () => pool.slice().sort(byName);
+
+    const render = () => {
+      const list = currentList();
+      shown = Math.min(Math.max(shown, PER), list.length);
+      const frag = document.createDocumentFragment();
+      list.slice(0, shown).forEach((s) => frag.appendChild(card(s)));
+      grid.replaceChildren(frag);
+      queuePhotos(list.slice(0, shown));
+
+      if (!list.length && exhausted) {
+        setStatus("No species found" + (query ? " for \u201c" + query + "\u201d" : "") + ". Try another name, or clear the search to browse all species.");
+      } else if (query) {
+        setStatus(nf.format(apiCount) + (apiCount === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, shown A to Z" + (busy ? " (loading...)" : "."));
+      } else {
+        setStatus("Showing " + nf.format(apiCount) + " species (" + scope + "), A to Z" + (busy ? " (loading...)" : "."));
+      }
+
+      if (!shown) { moreWrap.hidden = true; return; }
+      moreWrap.hidden = false;
+      moreBtn.hidden = !(shown < list.length || !exhausted);
+      let txt = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + (query ? " matching species loaded" : " species loaded") + ", A to Z";
+      if (!query && apiCount > pool.length && exhausted) txt += ". This list shows the first " + nf.format(MAX_OFFSET) + " species, so use the search box to find others.";
+      countEl.textContent = txt;
+    };
+
+    const searchUrl = (q: string, limit: number, offset: number) => {
+      const u = new URL(GBIF + "/species/search");
+      u.searchParams.set("datasetKey", DATASET);
+      keys.forEach((k) => u.searchParams.append("highertaxonKey", String(k)));
+      u.searchParams.set("rank", "SPECIES");
+      u.searchParams.set("status", "ACCEPTED");
+      u.searchParams.set("limit", String(limit));
+      u.searchParams.set("offset", String(offset));
+      if (q) u.searchParams.set("q", q);
+      return u.href;
+    };
+    const getJson = async (url: string, signal?: AbortSignal) => {
+      const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
+      if (res.status === 429) throw new Error("rate");
+      if (!res.ok) throw new Error("http " + res.status);
+      return await res.json();
+    };
+    const addRows = (rows: Sp[]) => {
+      const seen = new Set(pool.map((s) => s.key));
+      (rows || []).forEach((s) => { if (s && s.key && sciName(s) && !seen.has(s.key)) { seen.add(s.key); pool.push(s); } });
+    };
+
+    const fail = (e: unknown, my: number) => {
+      if (my !== reqId || (e as Error)?.name === "AbortError") return;
+      const rate = (e as Error)?.message === "rate";
+      setStatus(rate ? "The species database is receiving a lot of requests right now. Please wait a moment and try again." : "Sorry, the live species database could not be reached" + (pool.length ? ", so this list may be incomplete" : "") + ". Please check your connection and try again.", true);
+      if (!pool.length) {
+        const retry = el("button", "ws-btn ws-retry", "Try again"); retry.type = "button";
+        retry.addEventListener("click", () => load());
+        status.appendChild(document.createTextNode(" ")); status.appendChild(retry);
+      }
+    };
+
+    const loadMoreRecords = async (my: number, want: number) => {
+      while (!exhausted && currentList().length < want) {
+        if (nextOffset >= MAX_OFFSET) { exhausted = true; break; }
+        const limit = Math.min(PAGE, MAX_OFFSET - nextOffset);
+        const d = await getJson(searchUrl(query, limit, nextOffset), listCtrl?.signal) as { count: number; endOfRecords: boolean; results: Sp[] };
+        if (my !== reqId) return;
+        apiCount = d.count || 0;
+        addRows(d.results);
+        nextOffset += limit;
+        if (d.endOfRecords || !(d.results || []).length) exhausted = true;
+        render();
+      }
+    };
+
+    const load = async () => {
+      const my = ++reqId;
+      listCtrl?.abort(); 
+      listCtrl = new AbortController();
+      pool = []; shown = 0; apiCount = 0; nextOffset = 0; exhausted = false;
+      grid.replaceChildren(); moreWrap.hidden = true;
+      moreBtn.disabled = true;
+      busy = true;
+      setStatus(query ? "Searching for \u201c" + query + "\u201d..." : "Loading species...");
+      try {
+        await loadMoreRecords(my, PER);
+        if (my !== reqId) return;
+        render();
+      } catch (e) { fail(e, my); }
+      finally { if (my === reqId) { busy = false; moreBtn.disabled = false; if (!status.classList.contains("ws-error")) render(); } }
+    };
+
+    // Photos: polite background queue, max 4 at once, aborted when the view changes.
+    type Media = { type?: string; identifier?: string; creator?: string; rightsHolder?: string; publisher?: string; license?: string };
+    const lookupPhoto = async (key: number, signal?: AbortSignal): Promise<Photo> => {
+      if (photoCache.has(key)) return photoCache.get(key)!;
+      try {
+        const d = await getJson(GBIF + "/occurrence/search?taxonKey=" + encodeURIComponent(String(key)) + "&mediaType=StillImage&limit=3", signal) as { results?: { media?: Media[] }[] };
+        let found: Photo = null;
+        for (const r of d.results || []) {
+          const m = (r.media || []).find((x) => x.type === "StillImage" && safeUrl(x.identifier));
+          if (m) {
+            const who = m.creator || m.rightsHolder || "";
+            const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
+            const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
+            found = { url: safeUrl(m.identifier)!, credit };
+            break;
+          }
+        }
+        photoCache.set(key, found);
+        return found;
+      } catch (e) {
+        if ((e as Error)?.message === "rate") throw e;
+        return null;
+      }
+    };
+    const applyPhoto = (s: Sp, ph: Photo) => {
+      if (!ph) return;
+      const c = grid.querySelector<HTMLElement>('.ws-card[data-key="' + s.key + '"]');
+      const phEl = c?.querySelector(".ws-ph");
+      if (!c || !phEl) return;
+      const img = makeImg(s, ph);
+      img.addEventListener("error", () => { photoCache.set(s.key, null); img.replaceWith(placeholder(s)); }, { once: true });
+      phEl.replaceWith(img);
+    };
+    // One persistent queue: re-rendering never restarts or duplicates requests.
+    let photoQueue: Sp[] = [];
+    let photoActive = 0;
+    let photoGen = 0;
+    let photoPausedUntil = 0;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    const pumpPhotos = () => {
+      while (photoActive < PHOTO_CONCURRENCY && photoQueue.length) {
+        const s = photoQueue.shift()!;
+        const gen = photoGen;
+        photoActive++;
+        (async () => {
+          try {
+            for (let attempt = 0; attempt < 4 && gen === photoGen; attempt++) {
+              const wait = photoPausedUntil - Date.now();
+              if (wait > 0) await sleep(wait);
+              if (gen !== photoGen) return;
+              try {
+                await sleep(650);
+                const ph = photoCache.has(s.key) ? photoCache.get(s.key)! : await lookupPhoto(s.key);
+                if (gen === photoGen) applyPhoto(s, ph);
+                return;
+              } catch (e) {
+                if ((e as Error)?.message !== "rate") return;
+                photoPausedUntil = Date.now() + 4000 * (attempt + 1);
+              }
+            }
+          } finally {
+            photoActive--;
+            
+            pumpPhotos();
+          }
+        })();
+      }
+    };
+    const queuePhotos = (list: Sp[]) => {
+      photoGen++;            // drop pending lookups for cards no longer shown
+      
+      const queued = new Set<number>();
+      photoQueue = list.filter((s) => {
+        if (queued.has(s.key)) return false;
+        queued.add(s.key);
+        return !photoCache.has(s.key) || !!photoCache.get(s.key);
+      });
+      pumpPhotos();
+    };
+
+    // Controls
+    form.addEventListener("submit", (e) => { e.preventDefault(); query = input.value.trim(); load(); });
+    const syncClear = () => { clearBtn.hidden = !(input.value.trim() || query); };
+    input.addEventListener("input", syncClear);
+    form.addEventListener("submit", () => syncClear());
+    clearBtn.addEventListener("click", () => { input.value = ""; query = ""; syncClear(); load(); input.focus(); });
+    syncClear();
+    moreBtn.addEventListener("click", async () => {
+      // render() caps "shown" at the loaded pool size, so decide about fetching from the uncapped target.
+      const want = shown + PER;
+      shown = want;
+      render();
+      if (!exhausted && currentList().length < want) {
+        const my = reqId; moreBtn.disabled = true; busy = true; render();
+        try { await loadMoreRecords(my, want); if (my === reqId) { shown = Math.max(shown, Math.min(want, currentList().length)); render(); } } catch (e) { fail(e, my); }
+        finally { if (my === reqId) { busy = false; moreBtn.disabled = false; if (!status.classList.contains("ws-error")) render(); } }
+      }
+    });
+    // Kingdom tabs and contextual sub-group pills
+    type Group = { label: string; keys: number[] };
+    type Tab = { id: string; label: string; keys: number[]; groups: Group[] };
+    const TABS: Tab[] = JSON.parse(sec.dataset.tabs || "[]") as Tab[];
+    const tabsEl = sec.querySelector<HTMLElement>("[data-ws-tabs]")!;
+    const subsEl = sec.querySelector<HTMLElement>("[data-ws-subs]")!;
+    let activeTab = TABS[0];
+    const tabButtons = new Map<string, HTMLButtonElement>();
+
+    TABS.forEach((t) => {
+      const b = el("button", "ws-tab");
+      b.type = "button"; b.dataset.tab = t.id; b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", String(t === activeTab));
+      b.setAttribute("aria-pressed", String(t === activeTab));
+      b.appendChild(el("span", "ws-tab-label", t.label));
+      b.addEventListener("click", () => selectTab(t));
+      tabButtons.set(t.id, b);
+      tabsEl.appendChild(b);
+    });
+
+    const countUrl = (ks: number[]) => {
+      const u = new URL(GBIF + "/species/search");
+      u.searchParams.set("datasetKey", DATASET);
+      ks.forEach((k) => u.searchParams.append("highertaxonKey", String(k)));
+      u.searchParams.set("rank", "SPECIES"); u.searchParams.set("status", "ACCEPTED"); u.searchParams.set("limit", "0");
+      return u.href;
+    };
+    TABS.forEach(async (t) => {
+      try {
+        const d = await getJson(countUrl(t.keys)) as { count: number };
+        const lt = sec.querySelector<HTMLElement>('[data-ws-live="' + t.id + '"]');
+        if (lt) lt.textContent = nf.format(d.count);
+      } catch { /* keep the static fallback text */ }
+    });
+
+    const renderSubs = (t: Tab) => {
+      subsEl.replaceChildren();
+      subsEl.hidden = !t.groups.length;
+      if (!t.groups.length) return;
+      t.groups.forEach((g, i) => {
+        const p = el("button", "ws-pill", g.label);
+        p.type = "button"; p.setAttribute("aria-pressed", String(i === 0));
+        p.addEventListener("click", () => {
+          subsEl.querySelectorAll(".ws-pill").forEach((x) => x.setAttribute("aria-pressed", String(x === p)));
+          keys = g.keys.slice(); scope = g.label; load();
+        });
+        subsEl.appendChild(p);
+      });
+    };
+    function selectTab(t: Tab) {
+      activeTab = t;
+      tabButtons.forEach((b, id) => { b.setAttribute("aria-pressed", String(id === t.id)); b.setAttribute("aria-selected", String(id === t.id)); });
+      keys = t.keys.slice(); scope = t.label;
+      renderSubs(t);
+      load();
+    }
+    renderSubs(activeTab);
+    keys = activeTab.keys.slice(); scope = activeTab.label;
+
+
+    // ---------- Unique features: IUCN + Where on Earth, My Field List ----------
+    const fieldBtn = sec.querySelector<HTMLButtonElement>("[data-ws-field]")!;
+    const fieldN = sec.querySelector<HTMLElement>("[data-ws-field-n]")!;
+    const fieldDlg = document.querySelector<HTMLDialogElement>(".ws-field")!;
+    const fieldList = fieldDlg.querySelector<HTMLElement>("[data-ws-field-list]")!;
+    const fieldEmpty = fieldDlg.querySelector<HTMLElement>("[data-ws-field-empty]")!;
+    const STORE = "wse_field_list_v1";
+    type Saved = { key: number; name: string; scientificName: string; kingdom?: string; family?: string; photoUrl?: string };
+    const readList = (): Saved[] => {
+      try { const v = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(v) ? v.filter((x) => x && typeof x.key === "number") : []; }
+      catch { return []; }
+    };
+    const writeList = (l: Saved[]) => { try { localStorage.setItem(STORE, JSON.stringify(l)); } catch { /* storage unavailable */ } };
+    const isSaved = (key: number) => readList().some((x) => x.key === key);
+    const updateFieldCount = () => { fieldN.textContent = nf.format(readList().length); };
+    const savedFrom = (s: Sp): Saved => ({
+      key: s.key, name: displayName(s), scientificName: sciName(s), kingdom: s.kingdom, family: s.family,
+      photoUrl: (photoCache.get(s.key) || null)?.url,
+    });
+    const toggleSaved = (s: Sp) => {
+      const l = readList();
+      const i = l.findIndex((x) => x.key === s.key);
+      if (i >= 0) l.splice(i, 1); else l.unshift(savedFrom(s));
+      writeList(l); updateFieldCount();
+      return i < 0;
+    };
+
+    const renderFieldList = () => {
+      const l = readList();
+      fieldList.replaceChildren();
+      fieldEmpty.hidden = l.length > 0;
+      l.slice().sort((a, b) => cmp(a.name || a.scientificName, b.name || b.scientificName)).forEach((x) => {
+        const li = el("li", "ws-field-item");
+        const open = el("button", "ws-field-open"); open.type = "button"; open.setAttribute("aria-haspopup", "dialog");
+        const ph: Photo = x.photoUrl && safeUrl(x.photoUrl) ? { url: safeUrl(x.photoUrl)!, credit: "" } : null;
+        const stub: Sp = { key: x.key, canonicalName: x.scientificName, family: x.family, kingdom: x.kingdom };
+        if (ph) {
+          const img = el("img", "ws-field-thumb"); img.src = ph.url; img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+          img.addEventListener("error", () => img.replaceWith(placeholder(stub)), { once: true });
+          open.appendChild(img);
+        } else open.appendChild(placeholder(stub));
+        const txt = el("span", "ws-field-text");
+        txt.appendChild(el("span", "ws-card-name", x.name || x.scientificName));
+        if (x.name && x.name !== x.scientificName) { const sc = el("span", "ws-card-sci"); sc.appendChild(el("em", undefined, x.scientificName)); txt.appendChild(sc); }
+        if (x.kingdom || x.family) txt.appendChild(el("span", "ws-field-meta", [x.kingdom, x.family].filter(Boolean).join(" \u00b7 ")));
+        open.appendChild(txt);
+        open.addEventListener("click", async () => {
+          fieldDlg.close();
+          let full: Sp = stub;
+          try {
+            const d = await getJson(GBIF + "/species/" + encodeURIComponent(String(x.key))) as Sp & { rank?: string };
+            if (d && d.key) full = d;
+          } catch { /* use the saved details */ }
+          if (!englishName(full) && x.name && x.name !== x.scientificName) full = { ...full, vernacularNames: [{ vernacularName: x.name, language: "eng" }, ...(full.vernacularNames || [])] };
+          openDetail(full, fieldBtn);
+        });
+        const rm = el("button", "ws-btn ws-field-remove", "Remove"); rm.type = "button";
+        rm.setAttribute("aria-label", "Remove " + (x.name || x.scientificName) + " from My Field List");
+        rm.addEventListener("click", () => { writeList(readList().filter((y) => y.key !== x.key)); updateFieldCount(); renderFieldList(); });
+        li.append(open, rm);
+        fieldList.appendChild(li);
+      });
+    };
+    fieldBtn.addEventListener("click", () => { renderFieldList(); fieldDlg.showModal(); fieldDlg.scrollTop = 0; });
+    fieldDlg.querySelector(".ws-field-close")?.addEventListener("click", () => fieldDlg.close());
+    fieldDlg.addEventListener("click", (e) => { if (e.target === fieldDlg) fieldDlg.close(); });
+    window.addEventListener("storage", (e) => { if (e.key === STORE) { updateFieldCount(); if (fieldDlg.open) renderFieldList(); } });
+    updateFieldCount();
+
+
+    // Live IUCN Red List status, global sightings and "Where on Earth" countries for the open species.
+    const IUCN: Record<string, string> = { EX: "Extinct", EW: "Extinct in the Wild", CR: "Critically Endangered", EN: "Endangered", VU: "Vulnerable", NT: "Near Threatened", LC: "Least Concern", DD: "Data Deficient" };
+    let regionNames: Intl.DisplayNames | null = null;
+    try { regionNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch { regionNames = null; }
+    const countryName = (code: string) => {
+      if (!/^[A-Z]{2}$/.test(code)) return code === "ZZ" ? "Unknown country" : code;
+      try { return regionNames?.of(code) || code; } catch { return code; }
+    };
+    const loadLiveFacts = async (s: Sp, my: number, meta: HTMLElement, where: HTMLElement) => {
+      const k = encodeURIComponent(String(s.key));
+      const [iucn, occ] = await Promise.allSettled([
+        fetch(GBIF + "/species/" + k + "/iucnRedListCategory", { headers: { Accept: "application/json" } }).then((r) => r.ok ? r.json() : null),
+        fetch(GBIF + "/occurrence/search?taxonKey=" + k + "&facet=country&facetLimit=6&limit=0", { headers: { Accept: "application/json" } }).then((r) => r.ok ? r.json() : null),
+      ]);
+      if (my !== modalReq || !dlg.open) return;
+      meta.replaceChildren();
+      if (iucn.status === "fulfilled" && iucn.value) {
+        const code = String((iucn.value as { code?: string }).code || "").toUpperCase();
+        if (IUCN[code]) {
+          const b = el("span", "ws-iucn ws-iucn-" + code.toLowerCase(), "IUCN: " + IUCN[code] + " (" + code + ")");
+          b.title = "IUCN Red List category, via GBIF";
+          meta.appendChild(b);
+        }
+      }
+      where.replaceChildren();
+      if (occ.status === "fulfilled" && occ.value) {
+        const d = occ.value as { count?: number; facets?: { field?: string; counts?: { name: string; count: number }[] }[] };
+        const total = d.count || 0;
+        if (total > 0) {
+          where.appendChild(el("p", "ws-modal-h", "Where on Earth"));
+          where.appendChild(el("p", "ws-sightings", nf.format(total) + (total === 1 ? " recorded sighting" : " recorded sightings") + " worldwide"));
+          const counts = (d.facets || []).find((f) => (f.field || "").toUpperCase() === "COUNTRY")?.counts || [];
+          if (counts.length) {
+            const row = el("div", "ws-countries");
+            counts.forEach((c) => row.appendChild(el("span", "ws-country", countryName(c.name) + " (" + nf.format(c.count) + ")")));
+            where.appendChild(row);
+          }
+          where.appendChild(el("p", "ws-where-note", "Countries with the most GBIF occurrence records for this species."));
+        } else {
+          where.appendChild(el("p", "ws-modal-h", "Where on Earth"));
+          where.appendChild(el("p", "ws-sightings", "No sightings of this species have been recorded in GBIF yet."));
+        }
+      }
+      meta.hidden = !meta.childNodes.length;
+      where.hidden = !where.childNodes.length;
+    };
+
+    // Match the open species to Elsa's blog articles: exact binomial first, then whole-word common-name match.
+    type Article = { title: string; url: string; binomials: string[]; commons: string[] };
+    let ARTICLES: Article[] = [];
+    try { ARTICLES = JSON.parse(document.querySelector("[data-ws-articles]")?.textContent || "[]") as Article[]; } catch { ARTICLES = []; }
+    const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+    const singular = (w: string) => w.length > 4 && w.endsWith("ies") ? w.slice(0, -3) + "y" : (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+    const normPhrase = (t: string) => norm(t).split(" ").filter(Boolean).map(singular).join(" ");
+    const binomialOf = (name: string) => norm(name).split(" ").slice(0, 2).join(" ");
+    const matchArticles = (s: Sp): Article[] => {
+      const bin = binomialOf(sciName(s));
+      const exact = ARTICLES.filter((a) => bin.split(" ").length === 2 && a.binomials.some((b) => binomialOf(b) === bin));
+      if (exact.length) return exact.slice(0, 3);
+      const verns = (s.vernacularNames || []).filter((v) => v.language === "eng" && v.vernacularName).flatMap((v) => (v.vernacularName || "").split(/[,;\/]/)).map(normPhrase).filter(Boolean);
+      const names = new Set<string>([normPhrase(englishName(s)), ...verns].filter(Boolean));
+      const loose = ARTICLES.filter((a) => a.commons.some((c) => {
+        const t = normPhrase(c);
+        if (t.length < 4) return false;
+        return [...names].some((n) => (" " + n + " ").includes(" " + t + " "));
+      }));
+      return loose.slice(0, 3);
+    };
+
+    // Detail modal (mobile and desktop)
+    let lastTrigger: HTMLElement | null = null;
+    let modalReq = 0;
+    const wikiCache = new Map<string, { extract: string; url: string } | null>();
+    const link = (href: string, text: string) => { const a = el("a", "ws-link", text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
+
+    const renderModalPhoto = (holder: HTMLElement, s: Sp, ph: Photo, credit: HTMLElement | null) => {
+      holder.replaceChildren();
+      if (ph) {
+        const img = makeImg(s, ph, true);
+        img.addEventListener("error", () => { photoCache.set(s.key, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
+        holder.appendChild(img);
+      } else holder.appendChild(placeholder(s, true));
+    };
+
+    const openDetail = async (s: Sp, trigger: HTMLElement) => {
+      lastTrigger = trigger; const my = ++modalReq;
+      body.replaceChildren();
+      const photoHolder = el("div", "ws-modal-photo");
+      const known = photoCache.get(s.key) || null;
+      body.appendChild(photoHolder);
+      const wrap = el("div", "ws-modal-body");
+      const tax = [s.kingdom, s.phylum, s.class, s.order, s.family].filter(Boolean) as string[];
+      wrap.appendChild(el("p", "ws-modal-label", tax.length ? tax.join(" \u203a ") : "Life"));
+      const common = englishName(s);
+      const h = el("h3", undefined, common || sciName(s)); h.id = "ws-modal-title"; wrap.appendChild(h);
+      const scip = el("p", "ws-modal-sci");
+      scip.appendChild(el("em", undefined, sciName(s)));
+      if (s.authorship) scip.appendChild(document.createTextNode(" " + s.authorship));
+      wrap.appendChild(scip);
+      const meta = el("div", "ws-modal-meta"); meta.hidden = true; wrap.appendChild(meta);
+      const saveBtn = el("button", "ws-btn ws-save"); saveBtn.type = "button";
+      const paintSave = () => {
+        const on = isSaved(s.key);
+        saveBtn.textContent = on ? "Saved in Field List" : "Save to Field List";
+        saveBtn.setAttribute("aria-pressed", String(on));
+        saveBtn.classList.toggle("ws-saved", on);
+      };
+      paintSave();
+      saveBtn.addEventListener("click", () => {
+        toggleSaved(s);
+        // keep the saved photo up to date
+        const ph = photoCache.get(s.key);
+        if (ph) { const l = readList(); const it = l.find((x) => x.key === s.key); if (it && !it.photoUrl) { it.photoUrl = ph.url; writeList(l); } }
+        paintSave();
+        if (fieldDlg.open) renderFieldList();
+      });
+      const saveRow = el("p", "ws-save-row"); saveRow.appendChild(saveBtn); wrap.appendChild(saveRow);
+      const where = el("div", "ws-where"); where.hidden = true; wrap.appendChild(where);
+      const reads = matchArticles(s);
+      if (reads.length) {
+        const box = el("div", "ws-reads");
+        box.appendChild(el("p", "ws-reads-title", "Read on Wildlife Science Explained"));
+        const ul = el("ul", "ws-reads-list");
+        reads.forEach((a) => {
+          const li = el("li");
+          const link2 = el("a", "ws-reads-link", a.title);
+          link2.href = a.url;
+          li.appendChild(link2);
+          ul.appendChild(li);
+        });
+        box.appendChild(ul);
+        wrap.appendChild(box);
+      }
+      wrap.appendChild(el("p", "ws-modal-h", "Species overview"));
+      const ov = el("p", "ws-modal-summary", "Checking Wikipedia for an overview...");
+      wrap.appendChild(ov);
+      const links = el("p", "ws-modal-links");
+      links.appendChild(link("https://www.gbif.org/species/" + encodeURIComponent(String(s.key)), "View on GBIF"));
+      wrap.appendChild(links);
+      const credit = el("p", "ws-modal-credit", known ? "Photo: " + known.credit : "");
+      wrap.appendChild(credit);
+      body.appendChild(wrap);
+      renderModalPhoto(photoHolder, s, known, credit);
+      if (!dlg.open) dlg.showModal();
+      dlg.scrollTop = 0;
+      document.documentElement.classList.add("ws-modal-open");
+      loadLiveFacts(s, my, meta, where);
+
+      if (!known) {
+        lookupPhoto(s.key).then((ph) => {
+          if (my !== modalReq || !dlg.open || !ph) return;
+          renderModalPhoto(photoHolder, s, ph, credit); credit.textContent = "Photo: " + ph.credit; applyPhoto(s, ph);
+          const l = readList(); const it = l.find((x) => x.key === s.key); if (it && !it.photoUrl) { it.photoUrl = ph.url; writeList(l); }
+        }).catch(() => {});
+      }
+      const name = sciName(s);
+      const title = name.replace(/ /g, "_");
+      try {
+        let w = wikiCache.get(name);
+        if (w === undefined) {
+          // Ask the MediaWiki API first (always HTTP 200) so species without an article do not cause a 404.
+          const api = "https://en.wikipedia.org/w/api.php?origin=*&format=json&redirects=1&action=query&titles=" + encodeURIComponent(title);
+          const chk = await fetch(api);
+          let exists = false;
+          if (chk.ok) {
+            const cd = await chk.json() as { query?: { pages?: Record<string, { missing?: unknown; title?: string }> } };
+            const pages = Object.values(cd.query?.pages || {});
+            exists = pages.length > 0 && pages.every((pg) => !("missing" in pg));
+          }
+          w = null;
+          if (exists) {
+            const res = await fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title), { headers: { Accept: "application/json" } });
+            if (res.ok) {
+              const d = await res.json() as { extract?: string; type?: string; content_urls?: { desktop?: { page?: string } } };
+              if (d.extract && d.type !== "disambiguation") w = { extract: d.extract, url: safeUrl(d.content_urls?.desktop?.page) || "https://en.wikipedia.org/wiki/" + encodeURIComponent(title) };
+            }
+          }
+          wikiCache.set(name, w);
+        }
+        if (my !== modalReq || !dlg.open) return;
+        if (w) { ov.textContent = w.extract; links.appendChild(link(w.url, "Wikipedia")); }
+        else ov.textContent = "No Wikipedia overview is available for this species yet. Use the GBIF link for taxonomy and records.";
+      } catch {
+        if (my === modalReq && dlg.open) ov.textContent = "The overview could not be loaded right now. You can still read more on GBIF.";
+      }
+    };
+    dlg.querySelector(".ws-modal-close")?.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", () => { document.documentElement.classList.remove("ws-modal-open"); lastTrigger?.focus({ preventScroll: true }); });
+
+    load();
+  })();
+</script>
+<style>
+  /* World Species: warm alabaster page behind the vintage botanical edge art (same as Fungi). */
+  :global(body.sr:has(.fg)) { background: #F7F5F0; }
+  .fg-bg { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .fg-bg img { position:absolute; height:auto; max-width:none; mix-blend-mode:multiply; user-select:none; }
+  .fg-bg-tr { top:56px; right:0; width:clamp(220px, 28vw, 420px); opacity:.48; }
+  .fg-bg-left { bottom:0; left:0; width:clamp(220px, 26vw, 400px); opacity:.50; }
+  @media (max-width: 768px) {
+    .fg-bg-tr, .fg-bg-left { width:190px; opacity:.28; }
+  }
+  .fg { --bg:#F7F5F0; --card:#FFFFFF; --line:#E5E0D8; --sage:#4E6158; --ink:#2F3532; color:var(--ink); background:transparent; padding:clamp(1rem,3vw,2rem); border-radius:6px; position:relative; z-index:1; }
+  .ws { margin:.5rem 0; }
+  :global(.ws-kicker) { text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:var(--sage); margin:0; }
+  :global(.ws-h1) { color:var(--ink); margin:.3rem 0 .6rem; }
+</style>
+<style>
+  /* World Species explorer */
+  .fw { margin:3rem 0 .5rem; padding-top:2rem; border-top:1px solid var(--line); }
+  :global(.ws-kicker), :global(.ws-modal-label), :global(.ws-modal-h) { text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:var(--sage); }
+  :global(.ws-kicker) { margin:0; }
+  :global(.ws-h2) { color:var(--ink); margin:.3rem 0 .5rem; }
+  :global(.ws-sub) { max-width:46rem; margin:0 0 1.2rem; }
+  :global(.ws-sub) a, :global(.ws-credit) a { color:var(--sage); }
+  :global(.ws-sr) { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  :global(.ws-search) { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1rem; }
+  :global(.ws-input) { flex:1 1 18rem; min-width:0; padding:.65rem .85rem; border:1px solid var(--line); border-radius:4px; background:#FFFFFF; color:var(--ink); font:inherit; font-size:1rem; }
+  :global(.ws-input):focus { outline:2px solid #D4845A; outline-offset:1px; border-color:#D4845A; }
+  :global(.ws-btn) { padding:.6rem 1rem; border:1px solid var(--line); border-radius:4px; background:#FFFFFF; color:var(--ink); font:inherit; font-size:.95rem; cursor:pointer; }
+  :global(.ws-btn):hover { border-color:#D4845A; }
+  :global(.ws-btn-primary) { background:var(--sage); border-color:var(--sage); color:#FFFFFF; }
+  :global(.ws-btn-primary):hover { background:#3f5048; border-color:#3f5048; }
+  :global(.ws-btn):disabled { opacity:.6; cursor:progress; }
+  :global(.ws-pills) { display:flex; flex-wrap:wrap; gap:.45rem; margin:0 0 1rem; }
+  :global(.ws-pill) { padding:.4rem .8rem; border:1px solid var(--line); border-left:3px solid var(--line); border-radius:999px; background:#FFFFFF; color:var(--sage); font:inherit; font-size:.85rem; cursor:pointer; }
+  :global(.ws-pill)[aria-pressed="true"] { border-left-color:#D4845A; border-color:#D4845A; color:var(--ink); background:#FFFFFF; font-weight:600; }
+  :global(.ws-pill):focus-visible, :global(.ws-btn):focus-visible, :global(.ws-card):focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
+  :global(.ws-status) { margin:.2rem 0 .9rem; color:var(--sage); font-size:.95rem; }
+  :global(.ws-status)[hidden] { display:none; }
+  :global(.ws-status):global(.ws-error) { color:#8a4b2f; border-left:3px solid #D4845A; padding:.5rem .8rem; background:rgba(255,255,255,.94); }
+  :global(.ws-grid) { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); }
+  :global(.ws-card) { min-width:0; max-width:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
+  :global(.ws-card):hover { border-color:#D4845A; }
+  :global(.ws-card) img, :global(.ws-card) :global(.ws-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  :global(.ws-nophoto) { display:flex; align-items:center; justify-content:center; background:#F1EEE8; color:#7a807c; font-size:.85rem; }
+  :global(.ws-card-body) { display:flex; flex-direction:column; padding:.8rem 1rem 1rem; min-width:0; max-width:100%; }
+  :global(.ws-card-sci), :global(.ws-card-sci) em { overflow-wrap:anywhere; word-break:break-word; }
+  :global(.ws-card-name) { font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
+  :global(.ws-card-sci) { color:var(--sage); font-size:.92rem; margin-top:.15rem; overflow-wrap:anywhere; }
+  :global(.ws-card-obs) { color:#7a807c; font-size:.8rem; margin-top:.45rem; }
+  :global(.ws-more) { display:flex; flex-direction:column; align-items:center; gap:.6rem; margin:1.6rem 0 .6rem; text-align:center; }
+  :global(.ws-more)[hidden] { display:none; }
+  :global(.ws-more-text) { margin:0; color:var(--sage); }
+  :global(.ws-credit) { font-size:.78rem; color:#7a807c; margin:1.2rem 0 0; }
+  /* World fungi detail modal: works on mobile and desktop. */
+  :global(.ws-modal) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 36rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
+  :global(.ws-modal)::backdrop { background:rgba(47,53,50,.55); }
+  :global(.ws-modal-close) { position:sticky; top:.5rem; float:right; margin:.5rem .5rem -2.9rem 0; z-index:2; width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid #E5E0D8; background:rgba(255,255,255,.94); color:#2F3532; font-size:1.6rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0 0 .15rem; }
+  :global(.ws-modal-content) > img, :global(.ws-modal-content) > :global(.ws-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-body) { padding:1rem 1.2rem 1.3rem; }
+  :global(.ws-modal-label) { display:block; margin:0; }
+  :global(.ws-modal-body) h3 { margin:.2rem 0 .3rem; color:#2F3532; padding-right:2.4rem; }
+  :global(.ws-modal-sci) { margin:0 0 .7rem; color:#4E6158; }
+  :global(.ws-modal-meta) { display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .4rem; }
+  :global(.ws-obs-badge), :global(.ws-cons-badge) { display:inline-block; padding:.25rem .6rem; border-radius:999px; font-size:.8rem; border:1px solid #E5E0D8; background:#F7F5F0; color:#2F3532; }
+  :global(.ws-cons-badge) { border-left:3px solid #D4845A; }
+  :global(.ws-modal-h) { margin:.9rem 0 .25rem; }
+  :global(.ws-modal-summary) { margin:0; font-size:.95rem; line-height:1.55; }
+  :global(.ws-modal-links) { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0 .6rem; }
+  :global(.ws-link) { display:inline-block; padding:.45rem .85rem; border:1px solid #4E6158; border-radius:4px; color:#4E6158; text-decoration:none; font-size:.9rem; }
+  :global(.ws-link):hover { background:#4E6158; color:#FFFFFF; }
+  :global(.ws-modal-credit) { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
+  :global(html:global(.ws-modal-open)) { overflow:hidden; }
+  @media (max-width: 768px) {
+    .fw { margin-top:2.2rem; padding-top:1.5rem; }
+    :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    :global(.ws-card-body) { padding:.3rem .28rem .38rem; }
+    :global(.ws-card-name) { font-size:.68rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
+    :global(.ws-card-sci) { font-size:.58rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
+    :global(.ws-card-obs) { display:none; }
+    :global(.ws-nophoto) { font-size:.7rem; }
+    :global(.ws-search) :global(.ws-input) { flex-basis:100%; }
+    :global(.ws-search) :global(.ws-btn) { flex:1 1 0; }
+    :global(.ws-pill) { font-size:.78rem; padding:.35rem .65rem; }
+  }
+  /* Botanical placeholder frame while a real photo is looked up (or when none exists). */
+  :global(.ws-card) :global(.ws-ph) { width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#F7F5F0; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
+  :global(.ws-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
+  :global(.ws-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
+  :global(.ws-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
+  :global(.ws-modal-photo) > img, :global(.ws-modal-photo) > :global(.ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-photo) > img { display:block; }
+  :global(.ws-modal-photo) > :global(.ws-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; padding:1rem; box-sizing:border-box; }
+  @media (max-width: 768px) {
+    :global(.ws-ph-rank) { font-size:.5rem; letter-spacing:.08em; }
+    :global(.ws-ph-name) { font-size:.6rem; line-height:1.15; }
+  }
+
+  /* World Species: kingdom tabs, 4-column grids on mobile and desktop. */
+  :global(.ws-tabs) { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.5rem; margin:0 0 1rem; }
+  :global(.ws-tab) { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; padding:.6rem .4rem; border:1px solid var(--line); border-bottom:3px solid var(--line); border-radius:4px; background:#FFFFFF; color:var(--sage); font:inherit; cursor:pointer; }
+  :global(.ws-tab-label) { font-weight:600; font-size:.95rem; }
+  :global(.ws-tab-count) { font-size:.78rem; color:#7a807c; font-variant-numeric:tabular-nums; }
+  :global(.ws-tab)[aria-pressed="true"] { border-bottom-color:#D4845A; border-color:#D4845A; color:var(--ink); }
+  :global(.ws-tab)[aria-pressed="true"] :global(.ws-tab-count) { color:#8a4b2f; }
+  :global(.ws-tab):focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
+  :global(.ws-subs) { margin-top:-.3rem; }
+  :global(.ws-subs)[hidden] { display:none; }
+  :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  :global(.ws-counts) { display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:0 0 1.1rem; padding:0; list-style:none; font-size:.9rem; color:var(--sage); }
+  :global(.ws-counts) strong { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
+  :global(.ws-note) { font-size:.85rem; color:#6b7570; max-width:46rem; margin:-.4rem 0 1rem; }
+  @media (max-width: 768px) {
+    :global(.ws-tabs) { gap:4px; }
+    :global(.ws-tab) { padding:.45rem .15rem; }
+    :global(.ws-tab-label) { font-size:.74rem; }
+    :global(.ws-tab-count) { font-size:.6rem; }
+    :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+  }
+
+  /* Unique features: My Field List, IUCN + Where on Earth. */
+  :global(.ws-btn-field) { border-left:3px solid #4E6158; color:#4E6158; font-weight:600; }
+  :global(.ws-save-row) { margin:.2rem 0 .4rem; }
+  :global(.ws-save) { border-left:3px solid #D4845A; color:#4E6158; font-weight:600; }
+  :global(.ws-save):global(.ws-saved) { background:#4E6158; border-color:#4E6158; color:#FFFFFF; }
+  :global(.ws-modal-meta)[hidden], :global(.ws-where)[hidden] { display:none; }
+  :global(.ws-iucn) { display:inline-block; padding:.25rem .65rem; border-radius:999px; font-size:.8rem; font-weight:600; border:1px solid #E5E0D8; background:#F7F5F0; color:#2F3532; }
+  :global(.ws-iucn-lc) { background:#E6EFE8; border-color:#9DB8A5; color:#2F5A3C; }
+  :global(.ws-iucn-nt) { background:#F3EFD9; border-color:#CFC38A; color:#6B5E1E; }
+  :global(.ws-iucn-vu) { background:#FBEBD3; border-color:#E2B77A; color:#8A5416; }
+  :global(.ws-iucn-en) { background:#F8DFD0; border-color:#D4845A; color:#8a4b2f; }
+  :global(.ws-iucn-cr) { background:#F3D6D2; border-color:#C4746A; color:#8A2E24; }
+  :global(.ws-iucn-ew), :global(.ws-iucn-ex) { background:#E4E1DC; border-color:#8C8680; color:#3A3733; }
+  :global(.ws-iucn-dd) { background:#ECEAE6; border-color:#C9C3BA; color:#5C5852; }
+  :global(.ws-sightings) { margin:0 0 .45rem; font-weight:600; color:#2F3532; }
+  :global(.ws-countries) { display:flex; flex-wrap:wrap; gap:.35rem; }
+  :global(.ws-country) { display:inline-block; padding:.22rem .6rem; border-radius:999px; font-size:.8rem; border:1px solid #E5E0D8; border-left:3px solid #4E6158; background:#FFFFFF; color:#2F3532; }
+  :global(.ws-where-note) { margin:.4rem 0 0; font-size:.75rem; color:#7a807c; }
+  :global(.ws-field) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 34rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
+  :global(.ws-field)::backdrop { background:rgba(47,53,50,.55); }
+  :global(.ws-field-content) { padding:1.1rem 1.2rem 1.3rem; }
+  :global(.ws-field-title) { margin:.2rem 0 .4rem; padding-right:2.4rem; font-size:1.6rem; }
+  :global(.ws-field-intro), :global(.ws-field-empty) { color:#4E6158; font-size:.92rem; margin:.2rem 0 .8rem; }
+  :global(.ws-field-list) { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.5rem; }
+  :global(.ws-field-item) { display:flex; align-items:stretch; gap:.5rem; border:1px solid #E5E0D8; border-radius:4px; overflow:hidden; background:#FFFFFF; }
+  :global(.ws-field-open) { flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:.7rem; padding:0; border:0; background:transparent; text-align:left; font:inherit; color:inherit; cursor:pointer; }
+  :global(.ws-field-open) > img, :global(.ws-field-open) > :global(.ws-ph) { flex:0 0 84px; width:84px; height:64px; aspect-ratio:auto; object-fit:cover; border-bottom:0; border-right:1px solid #E5E0D8; }
+  :global(.ws-field-text) { display:flex; flex-direction:column; min-width:0; padding:.3rem .2rem; }
+  :global(.ws-field-meta) { font-size:.75rem; color:#7a807c; }
+  :global(.ws-field-remove) { align-self:center; margin-right:.5rem; padding:.35rem .7rem; font-size:.82rem; }
+  @media (max-width: 768px) {
+    :global(.ws-search) :global(.ws-btn-field) { flex:1 1 0; font-size:.88rem; padding:.55rem .5rem; }
+  }
+
+  /* Read on Wildlife Science Explained */
+  :global(.ws-reads) { margin:.9rem 0 .4rem; padding:.7rem .9rem; border:1px solid #E5E0D8; border-left:3px solid #D4845A; border-radius:4px; background:#F7F5F0; }
+  :global(.ws-reads-title) { margin:0 0 .3rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
+  :global(.ws-reads-list) { margin:0; padding:0 0 0 1.1rem; }
+  :global(.ws-reads-list) li { margin:.15rem 0; }
+  :global(.ws-reads-link) { color:#4E6158; text-decoration:underline; text-decoration-color:#D4845A; text-underline-offset:2px; }
+
+  /* Minimal editorial controls: underline tabs, single-row search, scrolling filter strip. */
+  :global(.ws-tabs) { display:flex; flex-wrap:nowrap; gap:0; margin:0 0 1rem; border-bottom:1px solid #E5E0D8; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  :global(.ws-tabs)::-webkit-scrollbar, :global(.ws-subs)::-webkit-scrollbar { display:none; }
+  :global(.ws-tab) { flex:0 0 auto; display:inline-flex; align-items:center; margin:0; padding:.55rem .9rem .6rem; border:0; border-bottom:2px solid transparent; border-radius:0; background:transparent; color:#6b7570; font:inherit; font-size:.95rem; font-weight:500; letter-spacing:.01em; white-space:nowrap; cursor:pointer; margin-bottom:-1px; transition:color .15s, border-color .15s; }
+  :global(.ws-tab):first-child { padding-left:.15rem; }
+  :global(.ws-tab):hover { color:#2F3532; }
+  :global(.ws-tab)[aria-pressed="true"], :global(.ws-tab)[aria-selected="true"] { color:#2F3532; border-bottom-color:#D4845A; font-weight:600; background:transparent; }
+  :global(.ws-tab):focus-visible { outline:2px solid #D4845A; outline-offset:-2px; }
+  :global(.ws-search) { display:flex; flex-wrap:nowrap; align-items:center; gap:.25rem; margin:0 0 .9rem; padding:.25rem .25rem .25rem .35rem; background:#FFFFFF; border:1px solid #E5E0D8; border-radius:999px; transition:border-color .15s, box-shadow .15s; }
+  :global(.ws-search):focus-within { border-color:#D4845A; box-shadow:0 0 0 3px rgba(212,132,90,.18); }
+  :global(.ws-search) :global(.ws-input) { flex:1 1 auto; min-width:0; border:0; background:transparent; padding:.55rem .6rem; font-size:1rem; color:var(--ink); border-radius:999px; }
+  :global(.ws-search) :global(.ws-input):focus { outline:none; border:0; box-shadow:none; }
+  :global(.ws-search) :global(.ws-input)::-webkit-search-cancel-button { -webkit-appearance:none; appearance:none; }
+  :global(.ws-clear) { flex:0 0 auto; border:0; background:transparent; color:#6b7570; font:inherit; font-size:.85rem; padding:.35rem .5rem; cursor:pointer; border-radius:999px; }
+  :global(.ws-clear):hover { color:#8a4b2f; }
+  :global(.ws-clear)[hidden] { display:none; }
+  :global(.ws-go) { flex:0 0 auto; border:0; border-radius:999px; background:#4E6158; color:#FFFFFF; font:inherit; font-size:.88rem; font-weight:600; padding:.5rem 1rem; cursor:pointer; }
+  :global(.ws-go):hover { background:#3f5048; }
+  :global(.ws-go):focus-visible, :global(.ws-clear):focus-visible, :global(.ws-field-pill):focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
+  :global(.ws-subs) { display:flex; flex-wrap:nowrap; gap:6px; margin:-.1rem 0 .9rem; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:2px 1px 4px; }
+  :global(.ws-subs)[hidden] { display:none; }
+  :global(.ws-subs) :global(.ws-pill) { flex:0 0 auto; white-space:nowrap; padding:.3rem .72rem; font-size:.82rem; border:1px solid #E5E0D8; border-radius:999px; background:rgba(255,255,255,.7); color:#4E6158; font-weight:500; }
+  :global(.ws-subs) :global(.ws-pill):hover { border-color:#4E6158; }
+  :global(.ws-subs) :global(.ws-pill)[aria-pressed="true"] { background:#4E6158; border-color:#4E6158; color:#FFFFFF; font-weight:600; }
+  :global(.ws-utility) { display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin:.1rem 0 .9rem; }
+  :global(.ws-utility) :global(.ws-status) { flex:1 1 auto; min-width:0; margin:0; font-size:.88rem; }
+  :global(.ws-field-pill) { flex:0 0 auto; white-space:nowrap; padding:.32rem .75rem; border:1px solid #E5E0D8; border-left:2px solid #4E6158; border-radius:999px; background:#FFFFFF; color:#4E6158; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
+  :global(.ws-field-pill):hover { border-color:#D4845A; }
+  @media (max-width: 768px) {
+    .fg { padding-top:1.6rem; }
+    :global(.ws-tab) { padding:.5rem .7rem .55rem; font-size:.9rem; }
+    :global(.ws-search) :global(.ws-input) { padding:.5rem .45rem; }
+    :global(.ws-go) { padding:.46rem .85rem; }
+    :global(.ws-utility) { align-items:flex-start; gap:.6rem; }
+    :global(.ws-utility) :global(.ws-status) { font-size:.82rem; line-height:1.35; padding-top:.2rem; }
+  }
+
+  /* Nature's Hub tagline */
+  :global(.ws-tagline) { margin:.1rem 0 .7rem; font-family: var(--sr-serif, Georgia, serif); font-size:clamp(1.15rem, 2.4vw, 1.45rem); font-style:italic; line-height:1.3; color:#4E6158; max-width:46rem; }
+  :global(.ws-h1) { margin-bottom:.35rem; }
+
+
+  /* Nature's Hub only: 8 subtle species illustrations alternating down the left and right margins. */
+
+  /* Nature's Hub: minimal earthy redesign — slender forest hero + rounded cream sheet. */
+  :global(body.sr:has(.nh-page)) { background: #F5F1E8; }
+  :global(body.sr .page:has(.nh-page)) { padding-top: 0; }
+  .nh-page { position: relative; }
+  .nh-hero { position: relative; left: 50%; width: 100vw; margin-left: -50vw; height: 230px; overflow: hidden; background: #3a3a33; }
+  .nh-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 56%; }
+  .nh-hero-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38, 40, 35, 0.42) 0%, rgba(38, 40, 35, 0.58) 100%); }
+  .nh-hero-text { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 1.25rem 22px; }
+  .nh-eyebrow { margin: 0 0 .45rem; text-transform: uppercase; letter-spacing: .22em; font-size: .68rem; font-weight: 600; color: #DDD8C8; opacity: .85; }
+  .nh-hero-h1 { margin: 0; color: #F7F4EC; font-weight: 500; font-size: clamp(2.2rem, 4.6vw, 3.2rem); line-height: 1.05; letter-spacing: .005em; }
+  .nh-hero-tag { margin: .55rem 0 0; font-family: var(--sr-serif, Georgia, serif); font-style: italic; font-size: clamp(1rem, 1.8vw, 1.25rem); line-height: 1.35; color: #E8E3D5; }
+  .fg.nh-sheet { position: relative; z-index: 2; margin-top: -28px; left: 50%; width: 100vw; margin-left: -50vw; background: #F5F1E8; border-radius: 26px 26px 0 0; overflow: hidden; padding: clamp(1.6rem, 3.5vw, 2.6rem) max(1rem, calc((100vw - 1184px) / 2 + 2rem)) 1rem; --bg:#F5F1E8; --card:#FFFFFF; --line:#E4DFD5; --sage:#3B4A3E; --ink:#2C312D; }
+  .nh-sheet > .ws { position: relative; z-index: 1; margin: 0; }
+  :global(.nh-sheet .ws-sub) { max-width: 44rem; color: #4A4F49; }
+  :global(.nh-sheet .ws-sub a), :global(.nh-sheet .ws-credit a) { color: #3B4A3E; }
+  :global(.nh-sheet .ws-counts) { color: #5C615A; margin-top: .2rem; }
+  :global(.nh-sheet .ws-counts strong) { color: #2C312D; }
+  :global(.nh-sheet .ws-tabs) { border-bottom-color: #DDD7C9; }
+  :global(.nh-sheet .ws-tab) { color: #5C615A; }
+  :global(.nh-sheet .ws-tab):hover { color: #2C312D; }
+  :global(.nh-sheet .ws-tab)[aria-pressed="true"], :global(.nh-sheet .ws-tab)[aria-selected="true"] { color: #2C312D; border-bottom-color: #3B4A3E; }
+  :global(.nh-sheet .ws-tab):focus-visible { outline-color: #3B4A3E; }
+  :global(.nh-sheet .ws-search) { background: #FFFFFF; border-color: #DDD7C9; }
+  :global(.nh-sheet .ws-search):focus-within { border-color: #9C9A7A; box-shadow: 0 0 0 3px rgba(156, 154, 122, .2); }
+  :global(.nh-sheet .ws-go) { background: #3B4A3E; color: #F7F4EC; }
+  :global(.nh-sheet .ws-go):hover { background: #2E3B2E; }
+  :global(.nh-sheet .ws-go):focus-visible, :global(.nh-sheet .ws-clear):focus-visible, :global(.nh-sheet .ws-field-pill):focus-visible { outline-color: #3B4A3E; }
+  :global(.nh-sheet .ws-subs .ws-pill) { border-color: #DDD7C9; background: #FFFFFF; color: #4A4F49; }
+  :global(.nh-sheet .ws-subs .ws-pill):hover { border-color: #9C9A7A; }
+  :global(.nh-sheet .ws-subs .ws-pill)[aria-pressed="true"] { background: #3B4A3E; border-color: #3B4A3E; color: #F7F4EC; }
+  :global(.nh-sheet .ws-field-pill) { background: #FFFFFF; border-color: #DDD7C9; border-left-color: #DDD7C9; color: #2C312D; }
+  :global(.nh-sheet .ws-field-pill):hover { border-color: #9C9A7A; }
+  :global(.nh-sheet .ws-card) { background: #FFFFFF; border-color: #E2DDD0; }
+  :global(.nh-sheet .ws-card):hover { border-color: #9C9A7A; }
+  :global(.nh-sheet .ws-btn-primary) { background: #3B4A3E; border-color: #3B4A3E; color: #F7F4EC; }
+  :global(.nh-sheet .ws-btn-primary):hover { background: #2E3B2E; border-color: #2E3B2E; }
+  @media (max-width: 768px) {
+    .nh-hero { height: 190px; }
+    .nh-hero-text { padding: 0 1rem 20px; }
+    .nh-eyebrow { font-size: .62rem; letter-spacing: .2em; }
+    .fg.nh-sheet { border-radius: 22px 22px 0 0; padding: 1.4rem 1rem .8rem; }
+  }
+
+  /* Nature's Hub: Elsa's own woodland photo banner, Microbes tab, quiet credit. */
+  :global(.nh-sheet .ws-credit-min) { font-size: .72rem; color: #8A8A80; text-align: center; margin: 1.6rem 0 .4rem; letter-spacing: .01em; }
+  :global(.nh-sheet .ws-credit-min a) { color: #7A7F76; text-decoration: underline; text-underline-offset: 2px; }
+  @media (max-width: 480px) {
+    :global(.nh-sheet .ws-tab) { padding-left: .5rem; padding-right: .5rem; font-size: .88rem; }
+  }
+</style>
+</BaseLayout>

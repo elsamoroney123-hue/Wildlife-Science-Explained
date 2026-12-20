@@ -27,7 +27,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "dogs" | "about" | "search";
+  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -73,6 +73,7 @@ const nav = [
   { href: "/biology", id: "biology", label: "Biology" },
   { href: "/study", id: "study", label: "Study" },
   { href: "/fungi", id: "fungi", label: "Fungi" },
+  { href: "/natures-hub", id: "world", label: "Nature's Hub" },
   { href: "/canine-conservation-research", id: "dogs", label: "Canine Conservation Research", short: "Canine Research" },
   { href: "/about", id: "about", label: "About" },
   { href: "/search", id: "search", label: "Search" },
@@ -261,3 +262,16 @@ const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\
     </script>
   </body>
 </html>
+<style>
+  /* Desktop header: the new World Species link made the nav overlap the site name, so tighten nav spacing on wide screens. */
+  @media (min-width: 1321px) {
+    :global(body.sr) .header-inner { gap: 0.8rem; }
+    :global(body.sr) .header-menu { gap: 0.5rem; }
+    :global(body.sr) .site-nav a,
+    :global(body.sr) .site-nav a:hover,
+    :global(body.sr) .site-nav a[aria-current="page"],
+    :global(body.sr) .site-nav a.nav-bio,
+    :global(body.sr) .site-nav a.nav-dogs,
+    :global(body.sr) .site-nav a:not(.nav-bio):not(.nav-dogs) { padding-inline: 0.28rem; font-size: 0.92rem; }
+  }
+</style>
