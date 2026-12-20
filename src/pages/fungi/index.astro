@@ -295,12 +295,52 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     </div>
   </section>
 </div>
+<dialog class="fg-modal" aria-labelledby="fg-modal-title">
+  <button type="button" class="fg-modal-close" aria-label="Close details">&times;</button>
+  <div class="fg-modal-content"></div>
+</dialog>
 <script>
   const root = document.querySelector("[data-fg]");
   root?.querySelectorAll<HTMLButtonElement>(".fg-tab").forEach((b) => b.addEventListener("click", () => {
     root.querySelectorAll(".fg-tab").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     root.querySelectorAll<HTMLElement>(".fg-item").forEach((i) => { i.hidden = b.dataset.g !== "all" && i.dataset.group !== b.dataset.g; });
   }));
+
+  // Mobile only: tap a compact species card to open its full details in a sheet.
+  const mq = window.matchMedia("(max-width: 768px)");
+  const modal = document.querySelector<HTMLDialogElement>(".fg-modal");
+  const modalBody = modal?.querySelector<HTMLElement>(".fg-modal-content");
+  const items = root ? Array.from(root.querySelectorAll<HTMLElement>(".fg-item")) : [];
+  const syncRoles = () => items.forEach((i) => {
+    if (mq.matches) { i.setAttribute("role", "button"); i.setAttribute("tabindex", "0"); i.setAttribute("aria-haspopup", "dialog"); }
+    else { i.removeAttribute("role"); i.removeAttribute("tabindex"); i.removeAttribute("aria-haspopup"); }
+  });
+  syncRoles();
+  mq.addEventListener("change", () => { syncRoles(); if (!mq.matches && modal?.open) modal.close(); });
+  let lastTrigger: HTMLElement | null = null;
+  const openDetails = (item: HTMLElement) => {
+    if (!mq.matches || !modal || !modalBody) return;
+    modalBody.replaceChildren();
+    const img = item.querySelector("img");
+    if (img) { const c = img.cloneNode(true) as HTMLImageElement; c.loading = "eager"; c.removeAttribute("width"); c.removeAttribute("height"); modalBody.appendChild(c); }
+    const body = item.querySelector(".fg-body");
+    if (body) {
+      const c = body.cloneNode(true) as HTMLElement;
+      c.querySelector("h3")?.setAttribute("id", "fg-modal-title");
+      modalBody.appendChild(c);
+    }
+    lastTrigger = item;
+    modal.showModal();
+    modal.scrollTop = 0;
+    document.documentElement.classList.add("fg-modal-open");
+  };
+  items.forEach((item) => {
+    item.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) return; openDetails(item); });
+    item.addEventListener("keydown", (e) => { if (mq.matches && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openDetails(item); } });
+  });
+  modal?.querySelector(".fg-modal-close")?.addEventListener("click", () => modal.close());
+  modal?.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
+  modal?.addEventListener("close", () => { document.documentElement.classList.remove("fg-modal-open"); lastTrigger?.focus({ preventScroll: true }); });
 </script>
 <style>
   /* Fungi-only: warm alabaster page behind the vintage botanical edge art. */
@@ -339,5 +379,32 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   .fg-fact span { display:block; margin-bottom:.2rem; }
   .fg-credit { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
   .fg-credit a { color:inherit; }
+  /* Detail sheet: only used on mobile. */
+  .fg-modal { border:0; padding:0; background:#FFFFFF; color:var(--ink, #2F3532); width:min(94vw, 34rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
+  .fg-modal::backdrop { background:rgba(47,53,50,.55); }
+  .fg-modal-close { position:sticky; top:.5rem; float:right; margin:.5rem .5rem -2.9rem 0; z-index:2; width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid #E5E0D8; background:rgba(255,255,255,.94); color:#2F3532; font-size:1.6rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0 0 .15rem; }
+  .fg-modal-content img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
+  .fg-modal-content .fg-body { padding:1rem 1.2rem 1.3rem; }
+  .fg-modal-content .fg-label { display:block; margin:0; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
+  .fg-modal-content h3 { margin:.2rem 0 .5rem; color:#2F3532; padding-right:2.4rem; }
+  .fg-modal-content .fg-sci { margin:-.3rem 0 .8rem; color:#4E6158; }
+  .fg-modal-content dl { margin:0; }
+  .fg-modal-content dt { margin-top:.6rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
+  .fg-modal-content dd { margin:.15rem 0 0; font-size:.95rem; }
+  .fg-modal-content .fg-fact { margin:.9rem 0 .6rem; padding:.7rem .9rem; background:#F7F5F0; border-radius:3px; font-size:.95rem; }
+  .fg-modal-content .fg-fact span { display:block; margin-bottom:.2rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
+  .fg-modal-content .fg-credit { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
+  .fg-modal-content .fg-credit a { color:inherit; }
+  :global(html.fg-modal-open) { overflow:hidden; }
+  @media (min-width: 769px) { .fg-modal { display:none !important; } }
+  @media (max-width: 768px) {
+    .fg-types .fg-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+    .fg-grid .fg-item { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .fg-grid .fg-item:focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
+    .fg-grid .fg-body { padding:.45rem .45rem .55rem; }
+    .fg-grid .fg-item .fg-label, .fg-grid .fg-item dl, .fg-grid .fg-item .fg-fact, .fg-grid .fg-item .fg-credit { display:none; }
+    .fg-grid .fg-item h3 { font-size:.78rem; line-height:1.2; margin:.1rem 0 .15rem; overflow-wrap:anywhere; hyphens:auto; }
+    .fg-grid .fg-item .fg-sci { font-size:.68rem; line-height:1.2; margin:0; color:#6b7570; }
+  }
 </style>
 </BaseLayout>
