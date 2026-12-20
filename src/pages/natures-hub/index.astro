@@ -70,6 +70,12 @@ const tabs = [{"id": "all", "label": "All Life", "keys": [], "groups": []}, {"id
 const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,234", "plants": "446,842", "trees": "80,648", "fungi": "172,327", "microbes": "172,204"};
 ---
 <BaseLayout title="Nature's Hub" description="Nature's Hub: from woodland birds to deep-sea microbes, search and browse every named species on Earth, live from the GBIF Backbone Taxonomy, in alphabetical order." current="world">
+  <link slot="head" rel="preconnect" href="https://api.gbif.org" crossorigin />
+  <link slot="head" rel="preconnect" href="https://en.wikipedia.org" crossorigin />
+  <link slot="head" rel="preconnect" href="https://api.inaturalist.org" crossorigin />
+  <link slot="head" rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com" crossorigin />
+  <link slot="head" rel="preconnect" href="https://static.inaturalist.org" crossorigin />
+  <link slot="head" rel="preconnect" href="https://upload.wikimedia.org" crossorigin />
 <div class="nh-page">
 <header class="nh-hero">
   <img class="nh-hero-img" src={withBase("/hero-woodland.webp")} alt="" width="1515" height="1554" decoding="async" fetchpriority="high" />
@@ -140,7 +146,11 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const PER = 24;
     const PAGE = 300;
     const MAX_OFFSET = 100000;
-    const PHOTO_CONCURRENCY = 1;
+    const PHOTO_CONCURRENCY = 7;
+    const PHOTO_TIMEOUT = 3500;
+    const PHOTO_STORE = "wse_nh_photos_v1";
+    const PHOTO_CAP = 1000;
+    const MISS_TTL = 30 * 60 * 1000;
 
     const grid = sec.querySelector<HTMLElement>("[data-ws-grid]")!;
     const status = sec.querySelector<HTMLElement>("[data-ws-status]")!;
@@ -173,6 +183,34 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     let reqId = 0;
     let listCtrl: AbortController | null = null;
     const photoCache = new Map<number, Photo>();
+    type StoredPhoto = { u?: string; c?: string; miss?: number };
+    const readPhotoStore = (): Record<string, StoredPhoto> => {
+      try {
+        const v = JSON.parse(localStorage.getItem(PHOTO_STORE) || "{}");
+        return v && typeof v === "object" ? v as Record<string, StoredPhoto> : {};
+      } catch { return {}; }
+    };
+    let photoStore = readPhotoStore();
+    const hydratePhotoCache = () => {
+      const now = Date.now();
+      for (const [k, v] of Object.entries(photoStore)) {
+        const key = Number(k);
+        if (!key || !v) continue;
+        if (v.miss && now - v.miss < MISS_TTL) photoCache.set(key, null);
+        else if (v.u) photoCache.set(key, { url: v.u, credit: v.c || "" });
+      }
+    };
+    hydratePhotoCache();
+    const rememberPhoto = (key: number, ph: Photo) => {
+      photoCache.set(key, ph);
+      if (ph) photoStore[String(key)] = { u: ph.url, c: ph.credit };
+      else photoStore[String(key)] = { miss: Date.now() };
+      const keys = Object.keys(photoStore);
+      if (keys.length > PHOTO_CAP) {
+        for (const extra of keys.slice(0, keys.length - PHOTO_CAP)) delete photoStore[extra];
+      }
+      try { localStorage.setItem(PHOTO_STORE, JSON.stringify(photoStore)); } catch { /* storage unavailable */ }
+    };
 
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
       const n = document.createElement(tag);
@@ -221,21 +259,24 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       p.appendChild(inner);
       return p;
     };
-    const makeImg = (s: Sp, ph: NonNullable<Photo>, eager = false) => {
+    const makeImg = (s: Sp, ph: NonNullable<Photo>, index = 99) => {
       const img = el("img");
       img.src = ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
-      img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
+      img.width = 240; img.height = 240;
+      img.decoding = "async";
+      img.loading = index < 8 ? "eager" : "lazy";
+      if (index < 8) img.fetchPriority = "high";
       img.referrerPolicy = "no-referrer";
       return img;
     };
 
-    const card = (s: Sp) => {
+    const card = (s: Sp, index = 99) => {
       const b = el("button", "ws-card");
       b.type = "button"; b.dataset.key = String(s.key); b.setAttribute("aria-haspopup", "dialog");
       const cached = photoCache.get(s.key) || null;
       if (cached) {
-        const media = makeImg(s, cached);
-        media.addEventListener("error", () => { photoCache.set(s.key, null); media.replaceWith(placeholder(s)); }, { once: true });
+        const media = makeImg(s, cached, index);
+        media.addEventListener("error", () => { rememberPhoto(s.key, null); media.replaceWith(placeholder(s)); }, { once: true });
         b.appendChild(media);
       } else b.appendChild(placeholder(s));
       const bd = el("span", "ws-card-body");
@@ -271,7 +312,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const list = currentList();
       shown = Math.min(Math.max(shown, PER), list.length);
       const frag = document.createDocumentFragment();
-      list.slice(0, shown).forEach((s) => frag.appendChild(card(s)));
+      list.slice(0, shown).forEach((s, i) => frag.appendChild(card(s, i)));
       grid.replaceChildren(frag);
       queuePhotos(list.slice(0, shown));
 
@@ -355,84 +396,163 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       finally { if (my === reqId) { busy = false; moreBtn.disabled = false; if (!status.classList.contains("ws-error")) render(); } }
     };
 
-    // Photos: polite background queue, max 4 at once, aborted when the view changes.
+    // Photos: one Wikipedia batch for the visible cards, then iNaturalist/GBIF only for misses.
     type Media = { type?: string; identifier?: string; creator?: string; rightsHolder?: string; publisher?: string; license?: string };
-    const lookupPhoto = async (key: number, signal?: AbortSignal): Promise<Photo> => {
-      if (photoCache.has(key)) return photoCache.get(key)!;
+    const withTimeout = (signal?: AbortSignal) => {
+      const ctrl = new AbortController();
+      const timer = window.setTimeout(() => ctrl.abort(), PHOTO_TIMEOUT);
+      const onAbort = () => ctrl.abort();
+      signal?.addEventListener("abort", onAbort);
+      return {
+        signal: ctrl.signal,
+        done: () => { window.clearTimeout(timer); signal?.removeEventListener("abort", onAbort); },
+      };
+    };
+    const fetchPhotoJson = async (url: string, signal?: AbortSignal) => {
+      const t = withTimeout(signal);
       try {
-        const d = await getJson(GBIF + "/occurrence/search?taxonKey=" + encodeURIComponent(String(key)) + "&mediaType=StillImage&limit=3", signal) as { results?: { media?: Media[] }[] };
-        let found: Photo = null;
-        for (const r of d.results || []) {
-          const m = (r.media || []).find((x) => x.type === "StillImage" && safeUrl(x.identifier));
-          if (m) {
-            const who = m.creator || m.rightsHolder || "";
-            const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
-            const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
-            found = { url: safeUrl(m.identifier)!, credit };
-            break;
-          }
-        }
-        photoCache.set(key, found);
-        return found;
+        const res = await fetch(url, { signal: t.signal, headers: { Accept: "application/json" } });
+        if (res.status === 429) throw new Error("rate");
+        if (!res.ok) throw new Error("http " + res.status);
+        return await res.json();
+      } finally { t.done(); }
+    };
+    const toThumb = (url: string) => {
+      let u = url;
+      if (/\.gif(\?|$)/i.test(u)) u = u.replace(/\/(original|large|medium)\.gif/i, "/small.gif");
+      else u = u.replace(/\/(original|large)\.(jpe?g|png|webp)/i, "/medium.$2");
+      return u.replace(/\/full\/![0-9]+,[0-9]+\//, "/full/!240,240/");
+    };
+    const lookupInat = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
+      const d = await fetchPhotoJson("https://api.inaturalist.org/v1/taxa?q=" + encodeURIComponent(sciName(s)) + "&rank=species&per_page=1", signal) as { results?: { name?: string; default_photo?: { medium_url?: string; small_url?: string; square_url?: string; attribution?: string } }[] };
+      const hit = (d.results || []).find((r) => (r.name || "").toLowerCase() === sciName(s).toLowerCase()) || d.results?.[0];
+      const ph = hit?.default_photo;
+      const raw = ph?.small_url || ph?.medium_url || ph?.square_url;
+      const src = safeUrl(raw ? toThumb(raw) : null);
+      if (!src) return null;
+      return { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" };
+    };
+    const lookupGbif = async (key: number, signal?: AbortSignal): Promise<Photo> => {
+      const d = await fetchPhotoJson(GBIF + "/occurrence/search?taxonKey=" + encodeURIComponent(String(key)) + "&mediaType=StillImage&limit=3", signal) as { results?: { media?: Media[] }[] };
+      for (const r of d.results || []) {
+        const m = (r.media || []).find((x) => x.type === "StillImage" && safeUrl(x.identifier));
+        if (!m) continue;
+        const who = m.creator || m.rightsHolder || "";
+        const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
+        const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
+        return { url: toThumb(safeUrl(m.identifier)!), credit };
+      }
+      return null;
+    };
+    const lookupPhoto = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
+      if (photoCache.has(s.key)) return photoCache.get(s.key)!;
+      try {
+        const inat = await lookupInat(s, signal);
+        if (inat) { rememberPhoto(s.key, inat); return inat; }
+      } catch (e) {
+        if ((e as Error)?.message === "rate") throw e;
+      }
+      try {
+        const gbif = await lookupGbif(s.key, signal);
+        rememberPhoto(s.key, gbif);
+        return gbif;
       } catch (e) {
         if ((e as Error)?.message === "rate") throw e;
         return null;
       }
     };
-    const applyPhoto = (s: Sp, ph: Photo) => {
+    const wikiBatch = async (list: Sp[], signal?: AbortSignal) => {
+      const need = list.filter((s) => !photoCache.has(s.key) && sciName(s));
+      for (let i = 0; i < need.length; i += 50) {
+        const chunk = need.slice(i, i + 50);
+        const titles = chunk.map((s) => encodeURIComponent(sciName(s))).join("|");
+        const api = "https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=240&titles=" + titles;
+        const d = await fetchPhotoJson(api, signal) as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages?: Record<string, { title?: string; missing?: string; thumbnail?: { source?: string } }> } };
+        const q = d.query || {};
+        const pages = Object.values(q.pages || {});
+        const byTitle = new Map(pages.filter((p) => p.title).map((p) => [p.title!, p]));
+        const resolve = (title: string) => {
+          let t = title;
+          const n = (q.normalized || []).find((x) => x.from === t); if (n) t = n.to;
+          const r = (q.redirects || []).find((x) => x.from === t); if (r) t = r.to;
+          return t;
+        };
+        for (const s of chunk) {
+          const page = byTitle.get(resolve(sciName(s)));
+          const src = safeUrl(page?.thumbnail?.source);
+          if (src) rememberPhoto(s.key, { url: src, credit: "Wikipedia" });
+        }
+      }
+    };
+    const applyPhoto = (s: Sp, ph: Photo, index = 99) => {
       if (!ph) return;
       const c = grid.querySelector<HTMLElement>('.ws-card[data-key="' + s.key + '"]');
       const phEl = c?.querySelector(".ws-ph");
       if (!c || !phEl) return;
-      const img = makeImg(s, ph);
-      img.addEventListener("error", () => { photoCache.set(s.key, null); img.replaceWith(placeholder(s)); }, { once: true });
+      const img = makeImg(s, ph, index);
+      img.addEventListener("error", () => { rememberPhoto(s.key, null); img.replaceWith(placeholder(s)); }, { once: true });
       phEl.replaceWith(img);
     };
-    // One persistent queue: re-rendering never restarts or duplicates requests.
     let photoQueue: Sp[] = [];
     let photoActive = 0;
     let photoGen = 0;
-    let photoPausedUntil = 0;
-    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-    const pumpPhotos = () => {
+    let photoCtrl: AbortController | null = null;
+    let photoKeys = "";
+    const pumpPhotos = (signal: AbortSignal) => {
       while (photoActive < PHOTO_CONCURRENCY && photoQueue.length) {
         const s = photoQueue.shift()!;
         const gen = photoGen;
         photoActive++;
         (async () => {
           try {
-            for (let attempt = 0; attempt < 4 && gen === photoGen; attempt++) {
-              const wait = photoPausedUntil - Date.now();
-              if (wait > 0) await sleep(wait);
-              if (gen !== photoGen) return;
+            for (let attempt = 0; attempt < 4; attempt++) {
+              if (signal.aborted || gen !== photoGen) return;
               try {
-                await sleep(650);
-                const ph = photoCache.has(s.key) ? photoCache.get(s.key)! : await lookupPhoto(s.key);
-                if (gen === photoGen) applyPhoto(s, ph);
+                const ph = photoCache.has(s.key) ? photoCache.get(s.key)! : await lookupPhoto(s, signal);
+                if (!signal.aborted && gen === photoGen) applyPhoto(s, ph);
                 return;
               } catch (e) {
-                if ((e as Error)?.message !== "rate") return;
-                photoPausedUntil = Date.now() + 4000 * (attempt + 1);
+                if ((e as Error)?.message !== "rate" || attempt === 3) return;
+                await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
               }
             }
           } finally {
-            photoActive--;
-            
-            pumpPhotos();
+            photoActive = Math.max(0, photoActive - 1);
+            if (photoCtrl && photoQueue.length) pumpPhotos(photoCtrl.signal);
           }
         })();
       }
     };
     const queuePhotos = (list: Sp[]) => {
-      photoGen++;            // drop pending lookups for cards no longer shown
-      
+      const keys = list.map((s) => s.key).join(",");
+      if (keys && keys === photoKeys && photoCtrl && !photoCtrl.signal.aborted) return;
+      photoKeys = keys;
+      photoCtrl?.abort();
+      photoCtrl = new AbortController();
+      const signal = photoCtrl.signal;
+      photoGen++;
+      photoActive = 0;
+      photoQueue = [];
       const queued = new Set<number>();
-      photoQueue = list.filter((s) => {
+      const visible = list.filter((s) => {
         if (queued.has(s.key)) return false;
         queued.add(s.key);
-        return !photoCache.has(s.key) || !!photoCache.get(s.key);
+        return true;
       });
-      pumpPhotos();
+      for (const [i, s] of visible.entries()) {
+        const cached = photoCache.get(s.key);
+        if (cached) applyPhoto(s, cached, i);
+      }
+      void (async () => {
+        try { await wikiBatch(visible, signal); } catch { /* fall through to iNaturalist/GBIF */ }
+        if (signal.aborted) return;
+        for (const [i, s] of visible.entries()) {
+          const ph = photoCache.get(s.key);
+          if (ph) applyPhoto(s, ph, i);
+        }
+        photoQueue = visible.filter((s) => !photoCache.has(s.key));
+        pumpPhotos(signal);
+      })();
     };
 
     // Controls
@@ -712,8 +832,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const renderModalPhoto = (holder: HTMLElement, s: Sp, ph: Photo, credit: HTMLElement | null) => {
       holder.replaceChildren();
       if (ph) {
-        const img = makeImg(s, ph, true);
-        img.addEventListener("error", () => { photoCache.set(s.key, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
+        const img = makeImg(s, ph, 0);
+        img.addEventListener("error", () => { rememberPhoto(s.key, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
         holder.appendChild(img);
       } else holder.appendChild(placeholder(s, true));
     };
@@ -783,7 +903,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       loadLiveFacts(s, my, meta, where);
 
       if (!known) {
-        lookupPhoto(s.key).then((ph) => {
+        lookupPhoto(s).then((ph) => {
           if (my !== modalReq || !dlg.open || !ph) return;
           renderModalPhoto(photoHolder, s, ph, credit); credit.textContent = "Photo: " + ph.credit; applyPhoto(s, ph);
           const l = readList(); const it = l.find((x) => x.key === s.key); if (it && !it.photoUrl) { it.photoUrl = ph.url; writeList(l); }
@@ -869,7 +989,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-grid) { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); }
   :global(.ws-card) { min-width:0; max-width:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
   :global(.ws-card):hover { border-color:#D4845A; }
-  :global(.ws-card) img, :global(.ws-card) :global(.ws-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  :global(.ws-card img), :global(.ws-card) :global(.ws-nophoto) { width:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   :global(.ws-nophoto) { display:flex; align-items:center; justify-content:center; background:#F1EEE8; color:#7a807c; font-size:.85rem; }
   :global(.ws-card-body) { display:flex; flex-direction:column; padding:.8rem 1rem 1rem; min-width:0; max-width:100%; }
   :global(.ws-card-sci), :global(.ws-card-sci) em { overflow-wrap:anywhere; word-break:break-word; }
@@ -912,7 +1032,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     :global(.ws-pill) { font-size:.78rem; padding:.35rem .65rem; }
   }
   /* Botanical placeholder frame while a real photo is looked up (or when none exists). */
-  :global(.ws-card) :global(.ws-ph) { width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#F7F5F0; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
+  :global(.ws-card) :global(.ws-ph) { width:100%; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; background:linear-gradient(90deg, #F7F5F0 0%, #EFEAE2 50%, #F7F5F0 100%); background-size:200% 100%; animation:ws-shimmer 1.2s linear infinite; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
+  @keyframes ws-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
   :global(.ws-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
   :global(.ws-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
   :global(.ws-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
