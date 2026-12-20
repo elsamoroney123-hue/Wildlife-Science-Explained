@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../../lib/url";
 import bootstrap from "../../data/naturesHubBootstrap.json";
+import searchIndex from "../../data/naturesHubIndex.json";
 // "Read on Wildlife Science Explained": index of Elsa's blog posts, built at build time.
 // binomials = Latin binomials written in the post (mostly in italics); commons = English species names
 // from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
@@ -133,6 +134,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
 </dialog>
 <script type="application/json" data-ws-articles set:html={JSON.stringify(articleIndex).replace(/</g, "\\u003c")}></script>
 <script type="application/json" data-ws-boot set:html={JSON.stringify(bootstrap).replace(/</g, "\\u003c")}></script>
+<script type="application/json" data-ws-index set:html={JSON.stringify(searchIndex).replace(/</g, "\\u003c")}></script>
 <dialog class="ws-modal" aria-labelledby="ws-modal-title">
   <button type="button" class="ws-modal-close" aria-label="Close details">&times;</button>
   <div class="ws-modal-content"></div>
@@ -170,6 +172,23 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     type BootItem = { id: number; name: string; common?: string; photo: string; credit?: string };
     let BOOT: Record<string, BootItem[]> = {};
     try { BOOT = JSON.parse(document.querySelector("[data-ws-boot]")?.textContent || "{}") as Record<string, BootItem[]>; } catch { BOOT = {}; }
+    type IndexItem = BootItem & { groups: string[] };
+    let INDEX: IndexItem[] = [];
+    try { INDEX = JSON.parse(document.querySelector("[data-ws-index]")?.textContent || "[]") as IndexItem[]; } catch { INDEX = []; }
+    const SCOPE_GROUP: Record<string, string> = {
+      "All Life": "all", "Animals": "animals", "All Animals": "animals", "Mammals": "mammals", "Birds": "birds",
+      "Reptiles": "reptiles", "Amphibians": "amphibians", "Fish": "fish", "Insects": "insects", "Arachnids": "arachnids",
+      "Molluscs": "molluscs", "Plants": "plants", "All Plants": "plants", "Flowering Plants": "plants",
+      "Grasses, Orchids & Lilies": "plants", "Conifers": "trees", "Ferns": "plants", "Mosses": "plants",
+      "Trees": "trees", "All Trees": "trees", "Oaks, Beeches & Birches": "trees", "Maples, Citrus & Mahogany": "trees",
+      "Palms": "trees", "Willows, Poplars & Spurges": "trees", "Eucalyptus & Myrtles": "trees", "Legume Trees": "trees",
+      "Fungi": "fungi", "All Fungi": "fungi", "Mushrooms & Toadstools (Basidiomycota)": "fungi",
+      "Sac Fungi & Lichens (Ascomycota)": "fungi", "Pin Moulds & Allies (Mucoromycota)": "fungi",
+      "Chytrids (Chytridiomycota)": "fungi", "Microbes": "microbes", "All Microbes": "microbes",
+      "Bacteria": "microbes", "Archaea": "microbes", "Viruses": "microbes", "Protozoa": "microbes", "Chromista": "microbes",
+    };
+    const searchCache = new Map<string, Sp[]>();
+    const cacheKey = (q: string) => scope + "|" + q.toLocaleLowerCase();
     const INAT_TAXON: Record<string, string> = {
       "All Life": "", "Animals": "1", "All Animals": "1", "Mammals": "40151", "Birds": "3", "Reptiles": "26036",
       "Amphibians": "20978", "Fish": "47178,196614", "Insects": "47158", "Arachnids": "47119", "Molluscs": "47115",
@@ -397,6 +416,76 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       if (src) rememberPhoto(s, { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" });
       return s;
     };
+    const fromIndex = (row: IndexItem): Sp => fromBoot(row);
+    const localMatches = (q: string) => {
+      const needle = q.toLocaleLowerCase();
+      const group = SCOPE_GROUP[scope] || "all";
+      const prefix: IndexItem[] = [];
+      const sub: IndexItem[] = [];
+      for (const row of INDEX) {
+        if (group !== "all" && !(row.groups || []).includes(group)) continue;
+        const common = (row.common || "").toLocaleLowerCase();
+        const sci = (row.name || "").toLocaleLowerCase();
+        if (common.startsWith(needle) || sci.startsWith(needle)) prefix.push(row);
+        else if (common.includes(needle) || sci.includes(needle)) sub.push(row);
+      }
+      const byLabel = (a: IndexItem, b: IndexItem) => (a.common || a.name).localeCompare(b.common || b.name, undefined, { sensitivity: "base" });
+      return [...prefix.sort(byLabel), ...sub.sort(byLabel)];
+    };
+    const autocompleteUrl = (q: string) => {
+      const u = new URL("https://api.inaturalist.org/v1/taxa/autocomplete");
+      u.searchParams.set("q", q);
+      u.searchParams.set("per_page", "16");
+      u.searchParams.set("is_active", "true");
+      u.searchParams.set("rank", "species");
+      const tid = INAT_TAXON[scope] || "";
+      if (tid) u.searchParams.set("taxon_id", tid);
+      return u.href;
+    };
+    const renderSearch = () => {
+      const list = currentList();
+      shown = Math.min(Math.max(shown, PER), list.length);
+      const existing = new Map<string, HTMLElement>();
+      grid.querySelectorAll<HTMLElement>(".ws-card").forEach((c) => { if (c.dataset.key) existing.set(c.dataset.key, c); });
+      const frag = document.createDocumentFragment();
+      list.slice(0, shown).forEach((s, i) => {
+        const id = photoId(s);
+        const keep = existing.get(id);
+        if (keep) { existing.delete(id); frag.appendChild(keep); }
+        else frag.appendChild(card(s, i));
+      });
+      grid.replaceChildren(frag);
+      queuePhotos(list.slice(0, shown));
+      if (!list.length && exhausted) {
+        setStatus("No species found for \u201c" + query + "\u201d. Try another name, or clear the search to browse all species.");
+      } else if (query) {
+        setStatus(nf.format(Math.max(apiCount, list.length)) + (Math.max(apiCount, list.length) === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, shown A to Z" + (busy ? " (loading...)" : "."));
+      }
+      if (!shown) { moreWrap.hidden = true; return; }
+      moreWrap.hidden = false;
+      moreBtn.hidden = !(shown < list.length || !exhausted);
+      countEl.textContent = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + " matching species loaded, A to Z";
+    };
+    const applyLocalSearch = (q: string) => {
+      query = q;
+      const rows = localMatches(q);
+      pool = rows.map(fromIndex);
+      shown = Math.min(PER, Math.max(pool.length, 0));
+      apiCount = pool.length;
+      exhausted = false;
+      listSource = "inat";
+      nextPage = 1;
+      renderSearch();
+    };
+    const mergeLiveRows = (rows: Sp[]) => {
+      const seen = new Set(pool.map((s) => photoId(s)));
+      for (const s of rows) {
+        const id = photoId(s);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        pool.push(s);
+      }
+    };
     const fromBoot = (row: BootItem): Sp => {
       const s: Sp = {
         key: row.id, inatId: row.id, source: "inat",
@@ -510,21 +599,61 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       await loadGbifRecords(my, want);
     };
 
+    const liveSearch = async (q: string, my: number) => {
+      const key = cacheKey(q);
+      const cached = searchCache.get(key);
+      if (cached) {
+        if (my !== reqId) return;
+        mergeLiveRows(cached);
+        apiCount = Math.max(apiCount, pool.length);
+        exhausted = true;
+        busy = false;
+        renderSearch();
+        return;
+      }
+      busy = true;
+      try {
+        const d = await getJson(autocompleteUrl(q), listCtrl?.signal) as { total_results?: number; results?: InatTaxon[] };
+        if (my !== reqId) return;
+        const live = (d.results || []).map(fromInat).filter((s): s is Sp => !!s);
+        searchCache.set(key, live);
+        mergeLiveRows(live);
+        apiCount = d.total_results || pool.length;
+        exhausted = live.length < 16;
+        if (!pool.length) {
+          exhausted = false;
+          await loadGbifRecords(my, PER);
+        }
+        if (my !== reqId) return;
+        renderSearch();
+      } catch (e) {
+        if (my !== reqId || (e as Error)?.name === "AbortError") return;
+        if (!pool.length) fail(e, my);
+      } finally {
+        if (my === reqId) { busy = false; moreBtn.disabled = false; if (!status.classList.contains("ws-error") && query) renderSearch(); }
+      }
+    };
+
     const load = async () => {
       const my = ++reqId;
       listCtrl?.abort();
       listCtrl = new AbortController();
-      pool = []; shown = 0; apiCount = 0; nextOffset = 0; nextPage = 1; exhausted = false;
       moreWrap.hidden = true;
       moreBtn.disabled = true;
-      if (!query && paintBootstrap()) {
+      if (query) {
+        applyLocalSearch(query);
+        await liveSearch(query, my);
+        return;
+      }
+      pool = []; shown = 0; apiCount = 0; nextOffset = 0; nextPage = 1; exhausted = false;
+      if (paintBootstrap()) {
         busy = false;
         moreBtn.disabled = false;
         return;
       }
       grid.replaceChildren();
       busy = true;
-      setStatus(query ? "Searching for \u201c" + query + "\u201d..." : "Loading species...");
+      setStatus("Loading species...");
       try {
         try { await loadInatRecords(my, PER); } catch (e) {
           if ((e as Error)?.name === "AbortError") throw e;
@@ -705,7 +834,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
 
     // Controls
-    const SEARCH_DEBOUNCE = 250;
+    const SEARCH_DEBOUNCE = 100;
     let searchTimer: number | undefined;
     const cancelPendingSearch = () => {
       if (searchTimer !== undefined) {
@@ -717,14 +846,16 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(max-width: 899px)").matches) input.blur();
     };
     const runSearch = (next: string, blur = false) => {
-      const pending = searchTimer !== undefined;
       cancelPendingSearch();
-      const failed = status.classList.contains("ws-error");
-      const empty = !busy && !pool.length && !!next;
-      // Live search may already be fetching or showing this query; do not wipe those results.
-      if (pending || next !== query || failed || empty) {
-        query = next;
+      if (!next) {
+        query = "";
         load();
+      } else {
+        applyLocalSearch(next);
+        const my = ++reqId;
+        listCtrl?.abort();
+        listCtrl = new AbortController();
+        void liveSearch(next, my);
       }
       if (blur) dismissKeyboard();
     };
@@ -740,11 +871,19 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         load();
         return;
       }
-      // Show the new query at once so a previous result count cannot linger.
-      setStatus("Searching for \u201c" + typed + "\u201d...");
+      // Instant local matches on the same frame; live autocomplete follows after 100ms.
+      applyLocalSearch(typed);
       listCtrl?.abort();
-      reqId++;
+      const my = ++reqId;
+      listCtrl = new AbortController();
       cancelPendingSearch();
+      const cached = searchCache.get(cacheKey(typed));
+      if (cached) {
+        mergeLiveRows(cached);
+        apiCount = Math.max(apiCount, pool.length);
+        renderSearch();
+        return;
+      }
       searchTimer = window.setTimeout(() => {
         searchTimer = undefined;
         const latest = input.value.trim();
@@ -753,8 +892,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
           load();
           return;
         }
-        query = latest;
-        load();
+        void liveSearch(latest, my);
       }, SEARCH_DEBOUNCE);
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); runSearch(input.value.trim(), true); });
