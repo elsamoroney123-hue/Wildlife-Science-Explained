@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { fieldTools } from "../../data/nav";
+import { withBase } from "../../lib/url";
+import "../../styles/field-tools.css";
+---
+<BaseLayout title="Field Tools" description="Interactive field tools for Wild Nature Guide: scent lab, species compare, wildlife sounds, ID keys, gaits, Tree of Life and an activity planner." current="field">
+  <div class="ft-page">
+    <p class="kicker">Field Tools</p>
+    <h1>Learn by looking, listening and comparing</h1>
+    <p class="ft-lede">These tools run in your browser. They use live GBIF, iNaturalist and Open-Meteo data where a species or a place is involved, and they keep the same warm field-guide look as the rest of Wild Nature Guide.</p>
+    <div class="ft-grid">
+      {fieldTools.map((tool) => (
+        <a class="ft-card" href={withBase(tool.href)}>
+          <h2>{tool.title}</h2>
+          <p>{tool.blurb}</p>
+        </a>
+      ))}
+    </div>
+    <p>Seasonality charts and Tree of Life paths also appear on every Nature's Hub species card. The Detection Dog Scent Lab is linked from Canine Research as well.</p>
+  </div>
+</BaseLayout>

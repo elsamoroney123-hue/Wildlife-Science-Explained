@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Dawn, Dusk & Night Activity Planner" description="Plan wildlife watching around today's dawn chorus, daytime, dusk and night, with moon phase and local weather." current="field">
+  <div class="ft-page" data-planner>
+    <p class="kicker">Field Tools</p>
+    <h1>Dawn, Dusk &amp; Night Activity Planner</h1>
+    <p class="ft-lede">Sunrise, sunset and cloud cover come from Open-Meteo. Moon phase and illumination are calculated in your browser. The planner starts at Oxford / Kennington.</p>
+    <div class="ft-controls">
+      <label>Town or city
+        <select data-place>
+          <option value="oxford">Oxford / Kennington, UK</option>
+          <option value="london">London, UK</option>
+          <option value="edinburgh">Edinburgh, UK</option>
+          <option value="cardiff">Cardiff, UK</option>
+          <option value="belfast">Belfast, UK</option>
+        </select>
+      </label>
+      <button class="ft-btn" type="button" data-geo>Use my location</button>
+    </div>
+    <p class="ft-status" data-plan-status>Loading today's windows…</p>
+    <p data-plan-weather></p>
+    <div class="ft-panel" data-plan-moon></div>
+    <div class="plan-windows" data-plan-windows></div>
+  </div>
+  <script>
+    import "../../../scripts/activity-planner";
+  </script>
+</BaseLayout>

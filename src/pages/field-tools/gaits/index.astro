@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Tracker Trails — Reading Gaits" description="Learn to read a whole trail of tracks: walk, trot, bound, gallop and waddle, with a short practice." current="field">
+  <div class="ft-page" data-gaits>
+    <p class="kicker">Field Tools</p>
+    <h1>Tracker Trails — Reading Gaits</h1>
+    <p class="ft-lede">A single print can mislead. The pattern of a whole trail — stride length, straddle, and which feet land ahead — tells you how the animal was moving.</p>
+    <div class="ft-controls">
+      <button class="ft-chip" type="button" data-gait="walk" aria-pressed="true">Direct-register walk</button>
+      <button class="ft-chip" type="button" data-gait="trot" aria-pressed="false">Trot</button>
+      <button class="ft-chip" type="button" data-gait="bound" aria-pressed="false">Bound</button>
+      <button class="ft-chip" type="button" data-gait="gallop" aria-pressed="false">Gallop / Lope</button>
+      <button class="ft-chip" type="button" data-gait="waddle" aria-pressed="false">Waddle / Pace</button>
+    </div>
+    <svg class="gait-svg" data-gait-svg viewBox="0 0 640 180" role="img" aria-label="Animated trail of tracks"></svg>
+    <div class="ft-panel" data-gait-info></div>
+    <div class="ft-panel">
+      <h2>Stride and straddle</h2>
+      <p>Stride is the distance from one print to the next print of the same foot. Straddle is how far left and right prints sit from the midline. A fox walk is long-striding and narrow; a badger waddle is short-striding and wide.</p>
+    </div>
+    <div class="ft-panel">
+      <h2>Identify this trail</h2>
+      <div data-gait-practice></div>
+    </div>
+  </div>
+  <script>
+    import "../../../scripts/gaits-lab";
+  </script>
+</BaseLayout>

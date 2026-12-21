@@ -1,0 +1,182 @@
+/* Grouped header navigation: six top-level items, accessible dropdowns, Rover badge kept clear of the brand. */
+
+body.sr .site-header,
+body.sr .header-inner,
+body.sr .header-menu,
+body.sr .site-nav {
+  overflow: visible;
+}
+
+body.sr .site-nav {
+  align-items: center;
+  gap: 0.15rem 0.2rem;
+}
+
+body.sr .nav-drop {
+  position: relative;
+}
+
+body.sr .nav-drop-btn,
+body.sr .site-nav > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+body.sr .nav-drop-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--sr-head);
+  cursor: pointer;
+  font-family: "Source Sans 3", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 44px;
+  padding: 0.2rem 0.5rem;
+  white-space: nowrap;
+}
+
+body.sr .nav-drop-btn:hover,
+body.sr .nav-drop.is-open .nav-drop-btn {
+  color: var(--sr-clay-hover);
+  border-bottom-color: var(--sr-clay-soft);
+}
+
+body.sr .nav-drop-btn[aria-current="true"],
+body.sr .nav-drop.is-current .nav-drop-btn {
+  border-bottom-color: var(--sr-clay);
+  font-weight: 700;
+}
+
+body.sr .nav-chevron {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.18s ease;
+}
+
+body.sr .nav-drop.is-open .nav-chevron {
+  transform: rotate(225deg) translateY(-1px);
+}
+
+body.sr .nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 30;
+  min-width: 15.5rem;
+  padding: 0.45rem;
+  background: var(--sr-white);
+  border: 1px solid rgba(122, 142, 122, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 14px 34px rgba(47, 54, 47, 0.12);
+}
+
+body.sr .nav-drop-menu[hidden] {
+  display: none !important;
+}
+
+body.sr .nav-drop-menu a {
+  display: flex;
+  width: 100%;
+  border: 0 !important;
+  border-radius: 10px !important;
+  border-bottom: 0 !important;
+  padding: 0.55rem 0.75rem !important;
+  min-height: 42px;
+  font-weight: 500;
+}
+
+body.sr .nav-drop-menu a:hover,
+body.sr .nav-drop-menu a:focus-visible {
+  background: var(--sr-sand);
+  color: var(--sr-head);
+}
+
+body.sr .nav-drop-menu a[aria-current="page"] {
+  background: var(--sr-sage-1);
+  font-weight: 700;
+}
+
+body.sr .header-inner {
+  gap: 1.6rem;
+}
+
+body.sr .header-menu {
+  gap: 1.15rem;
+}
+
+body.sr .nav-group-label {
+  display: none;
+}
+
+body.sr .nav-tool-link {
+  display: none !important;
+}
+
+@media (min-width: 1321px) {
+  body.sr .site-nav {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 1320px) {
+  body.sr .nav-drop {
+    width: 100%;
+  }
+
+  body.sr .nav-drop-btn {
+    width: 100%;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(122, 142, 122, 0.18);
+    border-radius: 0;
+    padding: 0.5rem 0.9rem;
+    font-size: 1.05rem;
+    min-height: 46px;
+  }
+
+  body.sr .nav-drop-menu {
+    position: static;
+    min-width: 0;
+    margin: 0 0 0.35rem;
+    padding: 0.15rem 0 0.35rem 0.6rem;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.sr .nav-drop-menu a {
+    border-bottom: 1px solid rgba(122, 142, 122, 0.12) !important;
+    border-radius: 0 !important;
+    padding: 0.45rem 0.9rem !important;
+  }
+
+  body.sr .nav-tool-link {
+    display: flex !important;
+    padding-left: 1.5rem !important;
+    font-size: 0.95rem;
+    color: var(--sr-body);
+  }
+
+  body.sr .nav-group-label {
+    display: block;
+    margin: 0.55rem 0.9rem 0.15rem;
+    color: var(--sr-clay-hover);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.sr .nav-chevron {
+    transition: none;
+  }
+}

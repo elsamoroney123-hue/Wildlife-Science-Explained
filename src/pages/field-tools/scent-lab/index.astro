@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { withBase } from "../../../lib/url";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Detection Dog Scent Lab" description="An interactive scent-plume lab for conservation detection dogs: wind, terrain, search patterns and a short double-blind trial." current="field">
+  <div class="ft-page">
+    <p class="kicker">Field Tools</p>
+    <h1>Detection Dog Scent Lab</h1>
+    <p class="ft-lede">Odour does not sit in a neat ball around a hidden target. Wind pulls it into a drifting plume that widens downwind. A trained dog cuts that plume, then works towards the stronger scent. Change the weather, pick a target, and watch the search.</p>
+    <div class="ft-panel">
+      <div class="ft-controls">
+        <label>Wind direction <input data-wind-dir type="range" min="0" max="359" value="250" /> <span data-wind-dir-out>250°</span></label>
+        <label>Wind speed <input data-wind-spd type="range" min="1" max="28" value="10" /> <span data-wind-spd-out>10 km/h</span></label>
+        <label>Terrain
+          <select data-terrain>
+            <option value="meadow">Open meadow</option>
+            <option value="woodland">Woodland</option>
+            <option value="scrub">Scrub</option>
+          </select>
+        </label>
+        <label>Hidden target
+          <select data-target>
+            <option>Otter spraint</option>
+            <option>Great crested newt</option>
+            <option>Invasive mink</option>
+          </select>
+        </label>
+      </div>
+      <div class="ft-controls">
+        <button class="ft-chip" type="button" data-pattern="quarter" aria-pressed="true">Quartering cross-wind</button>
+        <button class="ft-chip" type="button" data-pattern="downwind" aria-pressed="false">Downwind approach</button>
+        <button class="ft-btn ft-btn-primary" type="button" data-play-search>Play the search</button>
+      </div>
+      <canvas class="ft-canvas" data-scent-canvas width="720" height="420" aria-label="Scent plume visualiser"></canvas>
+      <p class="ft-status" data-scent-status>Woodland and scrub make the plume more turbulent. Open meadow lets it stream more cleanly downwind.</p>
+    </div>
+    <div class="ft-panel" data-trial>
+      <h2>Alert and blank validation trial</h2>
+      <p>Real detection-dog studies hide target odour among blank controls and keep the handler unaware of which plot is which. That double-blind design stops expectation from creating extra alerts.</p>
+      <div class="ft-controls">
+        <button class="ft-btn ft-btn-primary" type="button" data-trial-start>Start a double-blind trial</button>
+        <button class="ft-btn" type="button" data-trial-score hidden>Score the trial</button>
+      </div>
+      <div class="ft-controls" data-trial-board></div>
+      <p class="ft-status" data-trial-result>Start a trial to practise true positives, false alerts, sensitivity and specificity.</p>
+    </div>
+    <div class="ft-cite">
+      <h2>Why the trial matters</h2>
+      <p>Sensitivity is the share of real targets the dog finds. Specificity is the share of blank controls it correctly leaves. Published conservation-dog results vary widely with odour, habitat, handler and training, which is why teams are tested rather than assumed to be perfect.</p>
+      <ol>
+        <li>Cristescu RH, Foley E, Markula A, et al. (2015). Accuracy and efficiency of detection dogs: a powerful new tool for koala conservation and management. <em>Scientific Reports</em> 5: 8349. <a href="https://doi.org/10.1038/srep08349">doi.org/10.1038/srep08349</a></li>
+        <li>Orkin JD, Yang Y, Yang C, Yu DW, Jiang X (2016). Cost-effective scat-detection dogs: unleashing a powerful new tool for international mammalian conservation biology. <em>Scientific Reports</em> 6: 34758. <a href="https://doi.org/10.1038/srep34758">doi.org/10.1038/srep34758</a></li>
+        <li>Beebe SC, Howell TJ, Bennett PC (2016). Using scent detection dogs in conservation settings: a review of scientific literature regarding their selection. <em>Frontiers in Veterinary Science</em> 3: 96. <a href="https://doi.org/10.3389/fvets.2016.00096">doi.org/10.3389/fvets.2016.00096</a></li>
+        <li>Lit L, Schweitzer JB, Oberbauer AM (2011). Handler beliefs affect scent detection dog outcomes. <em>Animal Cognition</em> 14: 387–394. <a href="https://doi.org/10.1007/s10071-010-0373-2">doi.org/10.1007/s10071-010-0373-2</a></li>
+        <li>McKeague B, Finlay C, Rooney N (2024). Conservation detection dogs: a critical review of efficacy and methodology. <em>Ecology and Evolution</em> 14: e10866. <a href="https://doi.org/10.1002/ece3.10866">doi.org/10.1002/ece3.10866</a></li>
+        <li>Glover NJ, Wilson LE, Leedale AE, Jehle R (2023). An experimental assessment of detection dog ability to locate great crested newts at distance and through soil. <em>PLoS ONE</em> 18: e0285084. <a href="https://doi.org/10.1371/journal.pone.0285084">doi.org/10.1371/journal.pone.0285084</a></li>
+      </ol>
+      <p><a href={withBase("/canine-conservation-research/")}>Read the Canine Conservation Research pages</a></p>
+    </div>
+  </div>
+  <script>
+    import "../../../scripts/scent-lab";
+  </script>
+</BaseLayout>

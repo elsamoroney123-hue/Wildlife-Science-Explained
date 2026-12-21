@@ -1,0 +1,112 @@
+import { searchSpeciesNames } from "../lib/speciesLookup";
+
+const root = document.querySelector<HTMLElement>("[data-sounds]");
+if (root) {
+  const grid = root.querySelector<HTMLElement>("[data-sounds-grid]")!;
+  const status = root.querySelector<HTMLElement>("[data-sounds-status]")!;
+  const retry = root.querySelector<HTMLButtonElement>("[data-sounds-retry]")!;
+  const input = root.querySelector<HTMLInputElement>("[data-sounds-q]")!;
+  const hub = root.dataset.hub || "/natures-hub/";
+  const tabs: Record<string, string> = { amphibians: "20978", insects: "47158", mammals: "40151", birds: "3" };
+  let group = "birds";
+  let taxonId = "";
+
+  const card = (obs: {
+    taxon?: { name?: string; preferred_common_name?: string; default_photo?: { medium_url?: string } };
+    place_guess?: string;
+    user?: { login?: string; name?: string };
+    sounds?: { file_url?: string }[];
+    uri?: string;
+  }) => {
+    const art = document.createElement("article");
+    art.className = "sound-card";
+    const img = document.createElement("img");
+    img.alt = obs.taxon?.preferred_common_name || obs.taxon?.name || "Species photograph";
+    img.src = obs.taxon?.default_photo?.medium_url || "";
+    img.loading = "lazy";
+    const body = document.createElement("div");
+    body.className = "sound-body";
+    const h = document.createElement("h2");
+    h.textContent = obs.taxon?.preferred_common_name || obs.taxon?.name || "Unknown species";
+    const sci = document.createElement("p");
+    sci.textContent = obs.taxon?.name || "";
+    sci.style.fontStyle = "italic";
+    const place = document.createElement("p");
+    place.textContent = obs.place_guess || "Location not given";
+    const who = document.createElement("p");
+    who.textContent = "Recorded by " + (obs.user?.name || obs.user?.login || "an iNaturalist observer");
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    audio.src = obs.sounds?.[0]?.file_url || "";
+    const link = document.createElement("p");
+    const a = document.createElement("a");
+    a.href = hub + "?q=" + encodeURIComponent(obs.taxon?.name || "");
+    a.textContent = "View in Nature's Hub";
+    link.appendChild(a);
+    body.append(h, sci, place, who, audio, link);
+    art.append(img, body);
+    return art;
+  };
+
+  const load = async () => {
+    status.classList.remove("is-error");
+    status.textContent = "Loading research-grade recordings…";
+    retry.hidden = true;
+    grid.replaceChildren();
+    const u = new URL("https://api.inaturalist.org/v1/observations");
+    u.searchParams.set("sounds", "true");
+    u.searchParams.set("quality_grade", "research");
+    u.searchParams.set("per_page", "12");
+    u.searchParams.set("order", "desc");
+    u.searchParams.set("order_by", "created_at");
+    u.searchParams.set("taxon_id", taxonId || tabs[group]);
+    try {
+      const data = await fetch(u.href).then((r) => {
+        if (!r.ok) throw new Error("bad");
+        return r.json();
+      }) as { results?: Parameters<typeof card>[0][] };
+      const rows = (data.results || []).filter((r) => r.sounds?.[0]?.file_url);
+      if (!rows.length) {
+        status.textContent = "No research-grade recordings turned up for this filter. Try another group or species.";
+        return;
+      }
+      rows.forEach((row) => grid.appendChild(card(row)));
+      status.textContent = rows.length + " recordings from iNaturalist research-grade observations.";
+    } catch {
+      status.classList.add("is-error");
+      status.textContent = "The sound library could not be loaded. Check the connection and try again.";
+      retry.hidden = false;
+    }
+  };
+
+  root.querySelectorAll<HTMLButtonElement>("[data-sound-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      group = btn.dataset.soundTab || "birds";
+      taxonId = "";
+      root.querySelectorAll("[data-sound-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      void load();
+    });
+  });
+  retry.addEventListener("click", () => { void load(); });
+  input.addEventListener("change", async () => {
+    const q = input.value.trim();
+    if (!q) { taxonId = ""; void load(); return; }
+    status.textContent = "Searching species names…";
+    try {
+      const hits = await searchSpeciesNames(q);
+      if (!hits[0]?.inatId) {
+        status.textContent = "No species name matched that search.";
+        return;
+      }
+      taxonId = String(hits[0].inatId);
+      input.value = hits[0].commonName || hits[0].canonicalName || q;
+      void load();
+    } catch {
+      status.classList.add("is-error");
+      status.textContent = "Species search failed. Try again.";
+      retry.hidden = false;
+    }
+  });
+  void load();
+}

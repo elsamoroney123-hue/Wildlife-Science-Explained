@@ -1,0 +1,192 @@
+/* Shared Field Tools look: cream cards, sage rules, forest-green headings. */
+
+.ft-page { max-width: 72rem; }
+.ft-page h1 { margin-bottom: 0.4rem; }
+.ft-lede { max-width: 46rem; margin: 0 0 1.4rem; }
+.ft-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  margin: 1.2rem 0 2rem;
+}
+.ft-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  background: #fff;
+  border: 1px solid rgba(122, 142, 122, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(47, 54, 47, 0.06);
+  text-decoration: none;
+  color: inherit;
+}
+.ft-card:hover { border-color: #BD7958; }
+.ft-card h2 { font-size: 1.35rem; margin: 0; }
+.ft-card p { margin: 0; color: #525850; }
+.ft-panel {
+  background: #fff;
+  border: 1px solid rgba(122, 142, 122, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(47, 54, 47, 0.06);
+  padding: 1.1rem 1.15rem 1.25rem;
+  margin: 0 0 1.2rem;
+}
+.ft-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.1rem;
+  margin: 0 0 1rem;
+}
+.ft-controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.92rem; font-weight: 600; color: #2F362F; }
+.ft-controls input[type="range"] { width: 11rem; }
+.ft-controls select, .ft-search input, .ft-loc input {
+  min-height: 42px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid rgba(122, 142, 122, 0.4);
+  border-radius: 10px;
+  background: #F6F2EB;
+  font: inherit;
+}
+.ft-btn, .ft-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 142, 122, 0.45);
+  background: #fff;
+  color: #2F362F;
+  font: 600 0.95rem "Source Sans 3", sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+}
+.ft-btn:hover, .ft-chip:hover, .ft-chip[aria-pressed="true"] { background: #EAE2D6; }
+.ft-btn-primary { background: #2F362F; color: #F6F2EB; border-color: #2F362F; }
+.ft-btn-primary:hover { background: #3d463d; color: #fff; }
+.ft-status { min-height: 1.4rem; color: #525850; }
+.ft-status.is-error { color: #8a4b2f; }
+.ft-canvas {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  background: #EAE2D6;
+  border-radius: 14px;
+  display: block;
+}
+.ft-cite { font-size: 0.92rem; }
+.ft-cite ol { padding-left: 1.2rem; }
+.ft-search { position: relative; }
+.ft-search input, .cmp-grid input[type="search"] { width: 100%; }
+.ft-suggest {
+  position: absolute;
+  z-index: 5;
+  left: 0; right: 0; top: calc(100% + 0.2rem);
+  background: #fff;
+  border: 1px solid rgba(122, 142, 122, 0.35);
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(47, 54, 47, 0.1);
+  max-height: 16rem;
+  overflow: auto;
+}
+.ft-suggest button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+.ft-suggest button:hover, .ft-suggest button:focus-visible { background: #EAE2D6; }
+.cmp-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+.cmp-card { background: #fff; border: 1px solid rgba(122, 142, 122, 0.28); border-radius: 18px; overflow: hidden; }
+.cmp-card img, .cmp-ph { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #EAE2D6; }
+.cmp-body { padding: 0.9rem 1rem 1.1rem; }
+.cmp-sci { font-style: italic; color: #525850; }
+.iucn-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #CED8CC;
+  color: #2F362F;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.sound-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.sound-card { background: #fff; border: 1px solid rgba(122, 142, 122, 0.28); border-radius: 16px; overflow: hidden; }
+.sound-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+.sound-card .sound-body { padding: 0.8rem 0.9rem 1rem; }
+.sound-card audio { width: 100%; margin-top: 0.45rem; }
+.key-trail { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.8rem; }
+.key-trail span { background: #EAE2D6; border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.85rem; }
+.key-q { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.7rem; color: #2F362F; }
+.gait-svg { width: 100%; max-width: 640px; height: auto; background: #F6F2EB; border-radius: 14px; }
+.plan-windows { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.plan-win { background: #F6F2EB; border-radius: 14px; padding: 0.85rem 0.95rem; }
+.plan-win h3 { margin: 0 0 0.3rem; font-size: 1.2rem; }
+.moon-disc {
+  width: 4.2rem; height: 4.2rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4efe4, #c9c1b0 55%, #8d8778);
+  box-shadow: inset -10px 0 0 rgba(47, 54, 47, 0.18);
+}
+
+.season-chart { margin: 0.9rem 0 0.4rem; }
+.season-chart-title, .tree-path-title {
+  margin: 0 0 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7A8E7A;
+}
+.season-bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.22rem;
+  align-items: end;
+  height: 7.2rem;
+}
+.season-chart--compact .season-bars { height: 5.2rem; }
+.season-bar { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 0.2rem; }
+.season-bar-fill {
+  display: block;
+  width: 100%;
+  background: #99AA98;
+  border-radius: 4px 4px 0 0;
+  min-height: 4px;
+}
+.season-bar.is-peak .season-bar-fill { background: #BD7958; }
+.season-bar-label { font-size: 0.62rem; color: #525850; }
+.season-chart-meta { margin: 0.45rem 0 0.15rem; font-size: 0.92rem; }
+.season-chart-note { margin: 0; font-size: 0.82rem; color: #525850; }
+
+.tree-path { margin: 0.9rem 0 0.4rem; }
+.tree-path-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.tree-path-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(122, 142, 122, 0.35);
+  border-radius: 12px;
+  background: #F6F2EB;
+  color: #2F362F;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.tree-path-step.is-current { background: #2F362F; color: #F6F2EB; }
+.tree-path-rank { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+.tree-path-name { font-weight: 600; }
+.tree-path-sub { margin: 0.7rem 0 0.25rem; font-weight: 700; color: #2F362F; }
+.tree-path-cousins, .tree-path-notes { margin: 0; padding-left: 1.1rem; }
+
+.nh-compare-link { margin-left: 0.4rem; }
+
+@media (max-width: 720px) {
+  .cmp-grid { grid-template-columns: 1fr; }
+}
