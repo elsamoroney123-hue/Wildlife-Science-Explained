@@ -149,6 +149,13 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
 
 <script>
   import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
+  import {
+    gbifHumanObservationPhotoSearch,
+    inatFieldPhoto,
+    isHerbariumMedia,
+    pickGbifFieldPhoto,
+    type GbifOccurrence,
+  } from "../../lib/livingPhoto";
   // World Species: live GBIF Backbone Taxonomy, every accepted species of animal, plant, fungus and other life.
   // All API-driven DOM is built with createElement / textContent only, never innerHTML.
   (() => {
@@ -162,7 +169,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const MAX_OFFSET = 100000;
     const PHOTO_CONCURRENCY = 7;
     const PHOTO_TIMEOUT = 3500;
-    const PHOTO_STORE = "wse_nh_photos_v4";
+    const PHOTO_STORE = "wse_nh_photos_v5";
     const PHOTO_CAP = 1000;
     const MISS_TTL = 30 * 60 * 1000;
 
@@ -283,7 +290,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         if (v.miss && now - v.miss < MISS_TTL) photoCache.set(k, null);
         else if (v.u) {
           const sharp = v.u.includes("/images/natures-hub/") ? v.u : upgradePhotoUrl(v.u);
-          if (sharp) photoCache.set(k, { url: sharp, credit: v.c || "" });
+          if (sharp && !isHerbariumMedia(sharp, v.c)) photoCache.set(k, { url: sharp, credit: v.c || "" });
         }
       }
     };
@@ -327,15 +334,20 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const displayName = (s: Sp) => englishName(s) || sciName(s);
     const cmp = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: "base" });
     const byName = (a: Sp, b: Sp) => cmp(displayName(a), displayName(b)) || cmp(sciName(a), sciName(b)) || a.key - b.key;
-    const taxonLabel = (s: Sp) => s.family || s.order || s.class || s.phylum || s.kingdom || "Life";
-
-    const placeholder = (s: Sp, big = false) => {
+    const placeholder = (_s: Sp, big = false) => {
       const p = el("span", "ws-ph" + (big ? " ws-ph-lg" : ""));
       p.setAttribute("aria-hidden", "true");
-      const inner = el("span", "ws-ph-in");
-      inner.appendChild(el("span", "ws-ph-rank", s.family ? "Family" : s.order ? "Order" : s.class ? "Class" : s.phylum ? "Phylum" : "Kingdom"));
-      inner.appendChild(el("span", "ws-ph-name", taxonLabel(s)));
-      p.appendChild(inner);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.setAttribute("class", "ws-ph-icon");
+      svg.setAttribute("focusable", "false");
+      const leaf = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      leaf.setAttribute("d", "M32 54c0-16 10-28 22-32-2 14-10 24-22 32zm0 0C32 38 22 26 10 22c2 14 10 24 22 32z");
+      leaf.setAttribute("fill", "none");
+      leaf.setAttribute("stroke", "currentColor");
+      leaf.setAttribute("stroke-width", "2.2");
+      svg.appendChild(leaf);
+      p.appendChild(svg);
       return p;
     };
     const isLocalPhoto = (u: string) => u.includes("/images/natures-hub/");
@@ -478,9 +490,10 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         return s;
       }
       const ph = r.default_photo;
-      const medium = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
+      const living = inatFieldPhoto(ph);
+      const medium = living?.url || upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
       const small = safeUrl(ph?.small_url || ph?.square_url);
-      if (medium || small) {
+      if ((medium || small) && !isHerbariumMedia(medium, small, ph?.attribution)) {
         rememberPhoto(s, {
           url: small || medium!,
           upgrade: medium && small && medium !== small ? medium : undefined,
@@ -618,6 +631,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         const s = fromInat(r);
         if (!s) continue;
         if (query && !matchesSpeciesQuery(s, query)) { droppedNameMisses = true; continue; }
+        if (!query && !photoCache.get(photoId(s))) continue;
         const id = photoId(s);
         if (seen.has(id)) continue;
         seen.add(id);
@@ -763,7 +777,6 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
 
     // Photos: one Wikipedia batch for the visible cards, then iNaturalist/GBIF only for misses.
-    type Media = { type?: string; identifier?: string; creator?: string; rightsHolder?: string; publisher?: string; license?: string };
     const withTimeout = (signal?: AbortSignal) => {
       const ctrl = new AbortController();
       const timer = window.setTimeout(() => ctrl.abort(), PHOTO_TIMEOUT);
@@ -793,22 +806,15 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     const lookupInat = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
       const d = await fetchPhotoJson("https://api.inaturalist.org/v1/taxa?q=" + encodeURIComponent(sciName(s)) + "&rank=species&per_page=1", signal) as { results?: { name?: string; default_photo?: { medium_url?: string; small_url?: string; square_url?: string; attribution?: string } }[] };
       const hit = (d.results || []).find((r) => (r.name || "").toLowerCase() === sciName(s).toLowerCase()) || d.results?.[0];
-      const ph = hit?.default_photo;
-      const src = upgradePhotoUrl(ph?.medium_url || ph?.small_url || ph?.square_url);
-      if (!src) return null;
-      return { url: src, credit: (ph?.attribution || "iNaturalist") + ", via iNaturalist" };
+      const living = inatFieldPhoto(hit?.default_photo);
+      if (!living) return null;
+      return { url: living.url, credit: living.credit };
     };
     const lookupGbif = async (key: number, signal?: AbortSignal): Promise<Photo> => {
-      const d = await fetchPhotoJson(GBIF + "/occurrence/search?taxonKey=" + encodeURIComponent(String(key)) + "&mediaType=StillImage&limit=3", signal) as { results?: { media?: Media[] }[] };
-      for (const r of d.results || []) {
-        const m = (r.media || []).find((x) => x.type === "StillImage" && safeUrl(x.identifier));
-        if (!m) continue;
-        const who = m.creator || m.rightsHolder || "";
-        const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
-        const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
-        return { url: upgradePhotoUrl(toThumb(safeUrl(m.identifier)!)) || toThumb(safeUrl(m.identifier)!), credit };
-      }
-      return null;
+      const d = await fetchPhotoJson(gbifHumanObservationPhotoSearch(key), signal) as { results?: GbifOccurrence[] };
+      const photo = pickGbifFieldPhoto(d.results);
+      if (!photo) return null;
+      return { url: upgradePhotoUrl(toThumb(photo.url)) || photo.url, credit: photo.credit };
     };
     const lookupPhoto = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
       if (photoCache.has(photoId(s))) return photoCache.get(photoId(s))!;
@@ -849,7 +855,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         for (const s of chunk) {
           const page = byTitle.get(resolve(sciName(s)));
           const src = upgradePhotoUrl(page?.thumbnail?.source);
-          if (src) rememberPhoto(s, { url: src, credit: "Wikipedia" });
+          if (src && !isHerbariumMedia(src)) rememberPhoto(s, { url: src, credit: "Wikipedia" });
         }
       }
     };
@@ -1421,15 +1427,16 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-status) { margin:.2rem 0 .9rem; color:var(--sage); font-size:.95rem; }
   :global(.ws-status)[hidden] { display:none; }
   :global(.ws-status):global(.ws-error) { color:#8a4b2f; border-left:3px solid #D4845A; padding:.5rem .8rem; background:rgba(255,255,255,.94); }
-  :global(.ws-grid) { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); }
-  :global(.ws-card) { min-width:0; max-width:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
+  :global(.ws-grid) { display:grid; gap:.85rem; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:stretch; }
+  :global(.ws-card) { min-width:0; max-width:100%; height:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
   :global(.ws-card):hover { border-color:#D4845A; }
-  :global(.ws-card img), :global(.ws-card) :global(.ws-nophoto) { width:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  :global(.ws-card img), :global(.ws-card .ws-nophoto) { width:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   :global(.ws-nophoto) { display:flex; align-items:center; justify-content:center; background:#F1EEE8; color:#7a807c; font-size:.85rem; }
   :global(.ws-card-body) { display:flex; flex-direction:column; padding:.8rem 1rem 1rem; min-width:0; max-width:100%; }
-  :global(.ws-card-sci), :global(.ws-card-sci) em { overflow-wrap:anywhere; word-break:break-word; }
-  :global(.ws-card-name) { font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
-  :global(.ws-card-sci) { color:var(--sage); font-size:.92rem; margin-top:.15rem; overflow-wrap:anywhere; }
+  :global(.ws-card-sci), :global(.ws-card-sci em) { overflow-wrap:break-word; word-break:normal; hyphens:manual; }
+  :global(.ws-card-name) { font-weight:600; line-height:1.3; overflow-wrap:break-word; hyphens:manual; }
+  :global(.ws-card-sci) { color:var(--sage); font-size:.92rem; margin-top:.15rem; overflow-wrap:break-word; hyphens:manual; }
+  :global(.ws-card-body) { flex:1 1 auto; }
   :global(.ws-card-obs) { color:#7a807c; font-size:.8rem; margin-top:.45rem; }
   :global(.ws-more) { display:flex; flex-direction:column; align-items:center; gap:.6rem; margin:1.6rem 0 .6rem; text-align:center; }
   :global(.ws-more)[hidden] { display:none; }
@@ -1454,31 +1461,24 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-link):hover { background:#4E6158; color:#FFFFFF; }
   :global(.ws-modal-credit) { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
   :global(html:global(.ws-modal-open)) { overflow:hidden; }
-  @media (max-width: 768px) {
+  @media (max-width: 639px) {
     .fw { margin-top:2.2rem; padding-top:1.5rem; }
-    :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
-    :global(.ws-card-body) { padding:.3rem .28rem .38rem; }
-    :global(.ws-card-name) { font-size:.68rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
-    :global(.ws-card-sci) { font-size:.58rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
+    :global(.ws-card-body) { padding:.55rem .6rem .7rem; }
+    :global(.ws-card-name) { font-size:.92rem; line-height:1.28; }
+    :global(.ws-card-sci) { font-size:.78rem; line-height:1.28; }
     :global(.ws-card-obs) { display:none; }
     :global(.ws-nophoto) { font-size:.7rem; }
-    :global(.ws-search) :global(.ws-input) { flex-basis:100%; }
-    :global(.ws-search) :global(.ws-btn) { flex:1 1 0; }
+    :global(.ws-search .ws-input) { flex-basis:100%; }
+    :global(.ws-search .ws-btn) { flex:1 1 0; }
     :global(.ws-pill) { font-size:.78rem; padding:.35rem .65rem; }
   }
-  /* Botanical placeholder frame while a real photo is looked up (or when none exists). */
-  :global(.ws-card) :global(.ws-ph) { width:100%; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; background:linear-gradient(90deg, #F7F5F0 0%, #EFEAE2 50%, #F7F5F0 100%); background-size:200% 100%; animation:ws-shimmer 1.2s linear infinite; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
+  /* Botanical placeholder while a real photo is looked up (or when none exists). */
+  :global(.ws-card .ws-ph) { width:100%; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; background:linear-gradient(90deg, #F7F5F0 0%, #EFEAE2 50%, #F7F5F0 100%); background-size:200% 100%; animation:ws-shimmer 1.2s linear infinite; color:#4E6158; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
   @keyframes ws-shimmer { from { background-position:100% 0; } to { background-position:-100% 0; } }
-  :global(.ws-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
-  :global(.ws-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
-  :global(.ws-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
+  :global(.ws-ph-icon) { width:42%; height:42%; display:block; }
   :global(.ws-modal-photo > img), :global(.ws-modal-photo > .ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
   :global(.ws-modal-photo > img) { display:block; }
-  :global(.ws-modal-photo) > :global(.ws-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; padding:1rem; box-sizing:border-box; }
-  @media (max-width: 768px) {
-    :global(.ws-ph-rank) { font-size:.5rem; letter-spacing:.08em; }
-    :global(.ws-ph-name) { font-size:.6rem; line-height:1.15; }
-  }
+  :global(.ws-modal-photo > .ws-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; color:#4E6158; padding:1rem; box-sizing:border-box; }
 
   /* World Species: kingdom tabs, 4-column grids on mobile and desktop. */
   :global(.ws-tabs) { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.5rem; margin:0 0 1rem; }
@@ -1490,7 +1490,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-tab):focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
   :global(.ws-subs) { margin-top:-.3rem; }
   :global(.ws-subs)[hidden] { display:none; }
-  :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  :global(.ws-grid) { grid-template-columns:repeat(2, minmax(0, 1fr)); }
   :global(.ws-counts) { display:flex; flex-wrap:wrap; gap:.4rem .9rem; margin:0 0 1.1rem; padding:0; list-style:none; font-size:.9rem; color:var(--sage); }
   :global(.ws-counts) strong { color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums; }
   :global(.ws-note) { font-size:.85rem; color:#6b7570; max-width:46rem; margin:-.4rem 0 1rem; }
@@ -1499,7 +1499,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     :global(.ws-tab) { padding:.45rem .15rem; }
     :global(.ws-tab-label) { font-size:.74rem; }
     :global(.ws-tab-count) { font-size:.6rem; }
-    :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    :global(.ws-grid) { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.7rem; }
   }
 
   /* Unique features: My Field List, IUCN + Where on Earth. */
@@ -1637,6 +1637,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.nh-sheet .ws-credit-min a) { color: #7A7F76; text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 480px) {
     :global(.nh-sheet .ws-tab) { padding-left: .5rem; padding-right: .5rem; font-size: .88rem; }
+  }
+  @media (min-width: 640px) {
+    :global(.ws-grid) { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; }
+  }
+  @media (min-width: 1024px) {
+    :global(.ws-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.2rem; }
   }
 </style>
 </BaseLayout>

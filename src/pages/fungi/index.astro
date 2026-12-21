@@ -246,6 +246,9 @@ const groups = [["agarics","Gilled mushrooms (Agarics)"],["boletes","Boletes (Po
 const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", chanterelles: "Chanterelles", puffballs: "Puffballs", cups: "Cups & truffles", corals: "Corals", jelly: "Jelly", teeth: "Tooth", stinkhorns: "Stinkhorns", lichens: "Lichens" };
 ---
 <BaseLayout title="Fungi" description="The kingdom of fungi explained: ecology, the main types of fungi, and how to recognise them, with UK and worldwide examples." current="fungi">
+  <link slot="head" rel="preconnect" href="https://api.inaturalist.org" crossorigin />
+  <link slot="head" rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com" crossorigin />
+  <link slot="head" rel="preconnect" href="https://api.gbif.org" crossorigin />
 <div class="fg-bg" aria-hidden="true">
   <img class="fg-bg-tr" src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/fungi-bg-topright.webp`} alt="" width="900" height="900" decoding="async" />
   <img class="fg-bg-left" src={`${import.meta.env.BASE_URL.replace(/\/$/, "")}/images/fungi-bg-left.webp`} alt="" width="675" height="900" decoding="async" />
@@ -298,7 +301,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   <section class="fw" data-fw aria-labelledby="fw-title">
     <p class="fw-kicker">Explore All World Fungi</p>
     <h2 class="fw-h2" id="fw-title">Explore every known fungus in the world</h2>
-    <p class="fw-sub" data-fw-sub>Browse or search the live global <a href="https://www.gbif.org/species/5" target="_blank" rel="noopener noreferrer">GBIF Backbone Taxonomy</a>, which lists <span data-fw-total>172,327</span> scientifically accepted fungi species worldwide. Results are shown in alphabetical order. Tap or click any species to read its details.</p>
+    <p class="fw-sub" data-fw-sub>Browsing most-observed species with field photos · Search all <span data-fw-total>172,327</span> accepted species in the <a href="https://www.gbif.org/species/5" target="_blank" rel="noopener noreferrer">GBIF Backbone Taxonomy</a>. Tap or click any species to read its details.</p>
 
     <form class="fw-search" data-fw-form role="search" autocomplete="off">
       <label class="fw-sr" for="fw-q">Search any fungus worldwide</label>
@@ -316,13 +319,13 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       <button type="button" class="fw-pill" data-taxon="94" aria-pressed="false">Chytrids (Chytridiomycota)</button>
     </div>
 
-    <p class="fw-status" data-fw-status role="status" aria-live="polite">Loading species from GBIF...</p>
+    <p class="fw-status" data-fw-status role="status" aria-live="polite">Loading most-observed fungi with field photos...</p>
     <div class="fw-grid" data-fw-grid></div>
     <div class="fw-more" data-fw-more hidden>
       <p class="fw-more-text" data-fw-count></p>
       <button type="button" class="fw-btn fw-btn-primary" data-fw-loadmore>Load more species</button>
     </div>
-    <p class="fw-credit">Species data from the <a href="https://www.gbif.org/species/5" target="_blank" rel="noopener noreferrer">GBIF Backbone Taxonomy</a> (Catalogue of Life and Index Fungorum). Photos come from GBIF occurrence records; credits are shown on each species.</p>
+    <p class="fw-credit">Species data from the <a href="https://www.gbif.org/species/5" target="_blank" rel="noopener noreferrer">GBIF Backbone Taxonomy</a> (Catalogue of Life and Index Fungorum) and <a href="https://www.inaturalist.org/" target="_blank" rel="noopener noreferrer">iNaturalist</a>. Browse photos are living field observations; credits are shown on each species.</p>
   </section>
 </div>
 <dialog class="fg-modal" aria-labelledby="fg-modal-title">
@@ -378,19 +381,28 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
 </script>
 <script>
   import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
-  // Explore All World Fungi: live GBIF Backbone Taxonomy, all accepted fungi species.
+  import {
+    GBIF_TO_INAT_FUNGI,
+    gbifHumanObservationPhotoSearch,
+    inatFieldPhoto,
+    inatTaxonPhotoSearch,
+    pickGbifFieldPhoto,
+    type GbifOccurrence,
+    type InatPhoto,
+  } from "../../lib/livingPhoto";
+  // Explore All World Fungi: most-observed living species with field photos, plus GBIF name search.
   // All API-driven DOM is built with createElement / textContent only, never innerHTML.
   (() => {
     const sec = document.querySelector<HTMLElement>("[data-fw]");
     const dlg = document.querySelector<HTMLDialogElement>(".fw-modal");
     if (!sec || !dlg) return;
     const GBIF = "https://api.gbif.org/v1";
+    const INAT = "https://api.inaturalist.org/v1";
     const DATASET = "d7dddbf4-2cf0-4f39-9b2a-bb099caae36c";
     const PER = 24;
     const PAGE = 300;
-    const BIG = 1000;
     const MAX_OFFSET = 100000;
-    const PHOTO_CONCURRENCY = 1;
+    const PHOTO_CONCURRENCY = 2;
 
     const grid = sec.querySelector<HTMLElement>("[data-fw-grid]")!;
     const status = sec.querySelector<HTMLElement>("[data-fw-status]")!;
@@ -407,24 +419,32 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
 
     type Vern = { vernacularName?: string; language?: string };
     type Sp = {
-      key: number; canonicalName?: string; scientificName?: string; authorship?: string;
+      key: number; cardId: string; canonicalName?: string; scientificName?: string; authorship?: string;
       phylum?: string; class?: string; order?: string; family?: string; genus?: string;
-      vernacularNames?: Vern[];
+      vernacularNames?: Vern[]; commonName?: string; matchedTerm?: string;
+      source: "inat" | "gbif"; inatId?: number; gbifKey?: number;
     };
     type Photo = { url: string; credit: string } | null;
+    type InatTaxon = {
+      id?: number; name?: string; preferred_common_name?: string; matched_term?: string;
+      rank?: string; observations_count?: number; default_photo?: InatPhoto;
+      ancestors?: { rank?: string; name?: string }[];
+    };
 
     let group = 5;
     let query = "";
     let pool: Sp[] = [];
     let apiCount = 0;
     let nextOffset = 0;
-    let busy = false;     // true only while a GBIF list request is in flight
+    let nextPage = 1;
+    let busy = false;
     let exhausted = true;
     let droppedNameMisses = false;
     let shown = 0;
     let reqId = 0;
     let listCtrl: AbortController | null = null;
-    const photoCache = new Map<number, Photo>();
+    const photoCache = new Map<string, Photo>();
+    const gbifKeyCache = new Map<string, number>();
 
     const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
       const n = document.createElement(tag);
@@ -442,6 +462,10 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     };
     const sciName = (s: Sp) => canonicalScientificName(s);
     const englishName = (s: Sp) => {
+      if (s.commonName && s.commonName.trim()) {
+        const n = s.commonName.trim();
+        return n.charAt(0).toUpperCase() + n.slice(1);
+      }
       const v = (s.vernacularNames || []).find((x) => x.language === "eng" && x.vernacularName && x.vernacularName.trim());
       if (!v || !v.vernacularName) return "";
       const n = v.vernacularName.trim();
@@ -450,15 +474,28 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     const displayName = (s: Sp) => englishName(s) || sciName(s);
     const cmp = (a: string, b: string) => a.localeCompare(b, undefined, { sensitivity: "base" });
     const byName = (a: Sp, b: Sp) => cmp(displayName(a), displayName(b)) || cmp(sciName(a), sciName(b)) || a.key - b.key;
-    const taxonLabel = (s: Sp) => s.family || s.order || s.class || s.phylum || "Fungi";
+    const photoId = (s: Sp) => s.cardId;
 
-    const placeholder = (s: Sp, big = false) => {
+    const placeholder = (_s: Sp, big = false) => {
       const p = el("span", "fw-ph" + (big ? " fw-ph-lg" : ""));
       p.setAttribute("aria-hidden", "true");
-      const inner = el("span", "fw-ph-in");
-      inner.appendChild(el("span", "fw-ph-rank", s.family ? "Family" : s.order ? "Order" : s.class ? "Class" : "Phylum"));
-      inner.appendChild(el("span", "fw-ph-name", taxonLabel(s)));
-      p.appendChild(inner);
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.setAttribute("class", "fw-ph-icon");
+      svg.setAttribute("focusable", "false");
+      const cap = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      cap.setAttribute("d", "M12 30c0-11 9-20 20-20s20 9 20 20H12z");
+      cap.setAttribute("fill", "none");
+      cap.setAttribute("stroke", "currentColor");
+      cap.setAttribute("stroke-width", "2.2");
+      const stem = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      stem.setAttribute("d", "M27 30v16c0 3 2.2 5 5 5s5-2 5-5V30");
+      stem.setAttribute("fill", "none");
+      stem.setAttribute("stroke", "currentColor");
+      stem.setAttribute("stroke-width", "2.2");
+      svg.appendChild(cap);
+      svg.appendChild(stem);
+      p.appendChild(svg);
       return p;
     };
     const makeImg = (s: Sp, ph: NonNullable<Photo>, eager = false) => {
@@ -466,16 +503,17 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       img.src = ph.url; img.alt = displayName(s) + " (" + sciName(s) + ")";
       img.loading = eager ? "eager" : "lazy"; img.decoding = "async";
       img.referrerPolicy = "no-referrer";
+      img.width = 500; img.height = 500;
       return img;
     };
 
     const card = (s: Sp) => {
       const b = el("button", "fw-card");
-      b.type = "button"; b.dataset.key = String(s.key); b.setAttribute("aria-haspopup", "dialog");
-      const cached = photoCache.get(s.key) || null;
+      b.type = "button"; b.dataset.key = photoId(s); b.setAttribute("aria-haspopup", "dialog");
+      const cached = photoCache.get(photoId(s)) || null;
       if (cached) {
         const media = makeImg(s, cached);
-        media.addEventListener("error", () => { photoCache.set(s.key, null); media.replaceWith(placeholder(s)); }, { once: true });
+        media.addEventListener("error", () => { photoCache.set(photoId(s), null); media.replaceWith(placeholder(s)); }, { once: true });
         b.appendChild(media);
       } else b.appendChild(placeholder(s));
       const bd = el("span", "fw-card-body");
@@ -493,7 +531,14 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       status.classList.toggle("fw-error", isError);
     };
 
-    const currentList = () => pool.filter((s) => !query || matchesSpeciesQuery(s, query)).sort(byName);
+    const currentList = () => {
+      const list = pool.filter((s) => {
+        if (query && !matchesSpeciesQuery(s, query)) return false;
+        if (!query && !photoCache.get(photoId(s))) return false;
+        return true;
+      });
+      return query ? list.sort(byName) : list;
+    };
 
     const render = () => {
       const list = currentList();
@@ -503,19 +548,20 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       grid.replaceChildren(frag);
       queuePhotos(list.slice(0, shown));
 
+      const totalLabel = totalEl.textContent || "172,327";
       if (!list.length && exhausted) {
-        setStatus("No fungi found" + (query ? " for \u201c" + query + "\u201d" : "") + ". Try another name, or clear the search to browse all species.");
+        setStatus("No fungi found" + (query ? " for \u201c" + query + "\u201d" : "") + ". Try another name, or clear the search to browse photographed species.");
       } else if (query) {
         setStatus(nf.format(apiCount) + (apiCount === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, shown A to Z" + (busy ? " (loading...)" : "."));
       } else {
-        setStatus("Browsing " + nf.format(apiCount) + " accepted species in the GBIF Backbone Taxonomy, shown A to Z" + (busy ? " (loading...)" : "."));
+        setStatus("Browsing most-observed species with field photos · Search all " + totalLabel + " accepted species in the GBIF Backbone Taxonomy" + (busy ? " (loading...)" : "."));
       }
 
       if (!shown) { moreWrap.hidden = true; return; }
       moreWrap.hidden = false;
       moreBtn.hidden = !(shown < list.length || !exhausted);
-      let txt = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + (query ? " matching species loaded" : " species loaded") + ", A to Z";
-      if (!query && apiCount > pool.length && exhausted) txt += ". GBIF lets this page read the first " + nf.format(MAX_OFFSET) + " records of a list, so use the search box to find others.";
+      let txt = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + (query ? " matching species loaded, A to Z" : " photographed species");
+      if (!query && !exhausted) txt += ". Load more to see further well-observed fungi.";
       countEl.textContent = txt;
     };
 
@@ -530,18 +576,55 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       if (q) u.searchParams.set("q", q);
       return u.href;
     };
+    const inatBrowseUrl = (page: number) => {
+      const u = new URL(INAT + "/taxa");
+      u.searchParams.set("rank", "species");
+      u.searchParams.set("per_page", String(PER));
+      u.searchParams.set("is_active", "true");
+      u.searchParams.set("page", String(page));
+      u.searchParams.set("order_by", "observations_count");
+      u.searchParams.set("taxon_id", GBIF_TO_INAT_FUNGI[group] || "47170");
+      return u.href;
+    };
     const getJson = async (url: string, signal?: AbortSignal) => {
       const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
       if (res.status === 429) throw new Error("rate");
       if (!res.ok) throw new Error("http " + res.status);
       return await res.json();
     };
+    const fromInat = (r: InatTaxon): Sp | null => {
+      if (!r?.id || !r.name) return null;
+      const vernacularNames: Vern[] = [];
+      if (r.preferred_common_name) vernacularNames.push({ vernacularName: r.preferred_common_name, language: "eng" });
+      const s: Sp = {
+        key: r.id, cardId: "inat:" + r.id, source: "inat", inatId: r.id,
+        canonicalName: r.name, scientificName: r.name,
+        commonName: r.preferred_common_name, matchedTerm: r.matched_term,
+        vernacularNames,
+      };
+      const photo = inatFieldPhoto(r.default_photo);
+      if (photo) photoCache.set(s.cardId, photo);
+      return s;
+    };
+    const addInatRows = (rows: InatTaxon[]) => {
+      const seen = new Set(pool.map((s) => photoId(s)));
+      for (const r of rows || []) {
+        const s = fromInat(r);
+        if (!s) continue;
+        if (!photoCache.get(s.cardId)) continue;
+        if (seen.has(s.cardId)) continue;
+        seen.add(s.cardId);
+        pool.push(s);
+      }
+    };
     const addRows = (rows: Sp[]) => {
-      const seen = new Set(pool.map((s) => s.key));
-      (rows || []).forEach((s) => {
-        if (!s || !s.key || !sciName(s) || seen.has(s.key)) return;
+      const seen = new Set(pool.map((s) => photoId(s)));
+      (rows || []).forEach((raw) => {
+        if (!raw || !raw.key || !sciName(raw)) return;
+        const s: Sp = { ...raw, source: "gbif", gbifKey: raw.key, cardId: "gbif:" + raw.key };
         if (query && !matchesSpeciesQuery(s, query)) { droppedNameMisses = true; return; }
-        seen.add(s.key);
+        if (seen.has(s.cardId)) return;
+        seen.add(s.cardId);
         pool.push(s);
       });
     };
@@ -549,7 +632,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     const fail = (e: unknown, my: number) => {
       if (my !== reqId || (e as Error)?.name === "AbortError") return;
       const rate = (e as Error)?.message === "rate";
-      setStatus(rate ? "GBIF is receiving a lot of requests right now. Please wait a moment and try again." : "Sorry, the live GBIF database could not be reached" + (pool.length ? ", so this list may be incomplete" : "") + ". Please check your connection and try again.", true);
+      setStatus(rate ? "The species databases are receiving a lot of requests right now. Please wait a moment and try again." : "Sorry, the live species database could not be reached" + (pool.length ? ", so this list may be incomplete" : "") + ". Please check your connection and try again.", true);
       if (!pool.length) {
         const retry = el("button", "fw-btn fw-retry", "Try again"); retry.type = "button";
         retry.addEventListener("click", () => load());
@@ -557,7 +640,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       }
     };
 
-    const loadMoreRecords = async (my: number, want: number) => {
+    const loadGbifRecords = async (my: number, want: number) => {
       while (!exhausted && currentList().length < want) {
         if (nextOffset >= MAX_OFFSET) { exhausted = true; break; }
         const limit = Math.min(PAGE, MAX_OFFSET - nextOffset);
@@ -566,22 +649,38 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
         addRows(d.results);
         nextOffset += limit;
         if (d.endOfRecords || !(d.results || []).length) exhausted = true;
-        if (!query) apiCount = d.count || 0;
-        else if (exhausted || droppedNameMisses) apiCount = currentList().length;
+        if (exhausted || droppedNameMisses) apiCount = currentList().length;
         else apiCount = d.count || currentList().length;
         render();
       }
     };
+    const loadInatRecords = async (my: number, want: number) => {
+      while (!exhausted && currentList().length < want) {
+        const d = await getJson(inatBrowseUrl(nextPage), listCtrl?.signal) as { total_results?: number; results?: InatTaxon[] };
+        if (my !== reqId) return;
+        const rows = d.results || [];
+        addInatRows(rows);
+        nextPage++;
+        if (rows.length < PER) exhausted = true;
+        apiCount = d.total_results || currentList().length;
+        render();
+      }
+    };
+    const loadMoreRecords = async (my: number, want: number) => {
+      if (!query) await loadInatRecords(my, want);
+      else await loadGbifRecords(my, want);
+    };
 
     const load = async () => {
       const my = ++reqId;
-      listCtrl?.abort(); 
+      listCtrl?.abort();
       listCtrl = new AbortController();
-      pool = []; shown = 0; apiCount = 0; nextOffset = 0; exhausted = false; droppedNameMisses = false;
+      pool = []; shown = 0; apiCount = 0; nextOffset = 0; nextPage = 1; exhausted = false; droppedNameMisses = false;
+      photoKeys = ""; photoGen++;
       grid.replaceChildren(); moreWrap.hidden = true;
       moreBtn.disabled = true;
       busy = true;
-      setStatus(query ? "Searching GBIF for \u201c" + query + "\u201d..." : "Loading species from GBIF...");
+      setStatus(query ? "Searching GBIF for \u201c" + query + "\u201d..." : "Loading most-observed fungi with field photos...");
       try {
         await loadMoreRecords(my, PER);
         if (my !== reqId) return;
@@ -590,40 +689,76 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       finally { if (my === reqId) { busy = false; moreBtn.disabled = false; if (!status.classList.contains("fw-error")) render(); } }
     };
 
-    // Photos: polite background queue, max 4 at once, aborted when the view changes.
-    type Media = { type?: string; identifier?: string; creator?: string; rightsHolder?: string; publisher?: string; license?: string };
-    const lookupPhoto = async (key: number, signal?: AbortSignal): Promise<Photo> => {
-      if (photoCache.has(key)) return photoCache.get(key)!;
+    const lookupInatPhoto = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
+      const d = await getJson(inatTaxonPhotoSearch(sciName(s)), signal) as { results?: InatTaxon[] };
+      const hit = (d.results || []).find((r) => (r.name || "").toLowerCase() === sciName(s).toLowerCase());
+      if (hit?.id) s.inatId = hit.id;
+      return inatFieldPhoto(hit?.default_photo);
+    };
+    const prefetchInatPhotos = async (list: Sp[], signal?: AbortSignal) => {
+      if (!query) return;
+      const u = new URL(INAT + "/taxa");
+      u.searchParams.set("q", query);
+      u.searchParams.set("rank", "species");
+      u.searchParams.set("per_page", "30");
+      u.searchParams.set("is_active", "true");
+      const d = await getJson(u.href, signal) as { results?: InatTaxon[] };
+      const byNameKey = new Map((d.results || []).map((r) => [(r.name || "").toLowerCase(), r]));
+      for (const s of list) {
+        if (photoCache.has(photoId(s))) continue;
+        const hit = byNameKey.get(sciName(s).toLowerCase());
+        const photo = inatFieldPhoto(hit?.default_photo);
+        if (!photo) continue;
+        if (hit?.id) s.inatId = hit.id;
+        photoCache.set(photoId(s), photo);
+      }
+    };
+    const resolveGbifKey = async (s: Sp, signal?: AbortSignal) => {
+      if (s.gbifKey) return s.gbifKey;
+      const cached = gbifKeyCache.get(sciName(s).toLowerCase());
+      if (cached) { s.gbifKey = cached; return cached; }
+      const u = new URL(GBIF + "/species/match");
+      u.searchParams.set("name", sciName(s));
+      u.searchParams.set("kingdom", "Fungi");
+      u.searchParams.set("strict", "true");
+      const d = await getJson(u.href, signal) as { usageKey?: number; speciesKey?: number; matchType?: string };
+      const key = d.usageKey || d.speciesKey;
+      if (key) { s.gbifKey = key; gbifKeyCache.set(sciName(s).toLowerCase(), key); }
+      return key || 0;
+    };
+    const lookupGbifPhoto = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
+      const key = await resolveGbifKey(s, signal);
+      if (!key) return null;
+      const d = await getJson(gbifHumanObservationPhotoSearch(key), signal) as { results?: GbifOccurrence[] };
+      return pickGbifFieldPhoto(d.results);
+    };
+    const lookupPhoto = async (s: Sp, signal?: AbortSignal): Promise<Photo> => {
+      if (photoCache.has(photoId(s))) return photoCache.get(photoId(s))!;
       try {
-        const d = await getJson(GBIF + "/occurrence/search?taxonKey=" + encodeURIComponent(String(key)) + "&mediaType=StillImage&limit=5", signal) as { results?: { media?: Media[] }[] };
-        let found: Photo = null;
-        for (const r of d.results || []) {
-          const m = (r.media || []).find((x) => x.type === "StillImage" && safeUrl(x.identifier));
-          if (m) {
-            const who = m.creator || m.rightsHolder || "";
-            const lic = (m.license || "").replace(/^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/([^/]+)\/([^/]*).*$/, (_all, kind, a, b) => kind === "publicdomain" ? String(a).toUpperCase() + (b ? " " + b : "") : "CC " + String(a).toUpperCase() + (b ? " " + b : ""));
-            const credit = [who, lic && lic !== m.license ? lic : (m.license || ""), m.publisher ? "via " + m.publisher : "via GBIF"].filter(Boolean).join(", ");
-            found = { url: safeUrl(m.identifier)!, credit };
-            break;
-          }
-        }
-        photoCache.set(key, found);
-        return found;
+        const inat = await lookupInatPhoto(s, signal);
+        if (inat) { photoCache.set(photoId(s), inat); return inat; }
       } catch (e) {
         if ((e as Error)?.message === "rate") throw e;
-        return null;
       }
+      try {
+        const gbif = await lookupGbifPhoto(s, signal);
+        photoCache.set(photoId(s), gbif);
+        return gbif;
+      } catch (e) {
+        if ((e as Error)?.message === "rate") throw e;
+      }
+      photoCache.set(photoId(s), null);
+      return null;
     };
     const applyPhoto = (s: Sp, ph: Photo) => {
       if (!ph) return;
-      const c = grid.querySelector<HTMLElement>('.fw-card[data-key="' + s.key + '"]');
+      const c = grid.querySelector<HTMLElement>('.fw-card[data-key="' + photoId(s) + '"]');
       const phEl = c?.querySelector(".fw-ph");
       if (!c || !phEl) return;
       const img = makeImg(s, ph);
-      img.addEventListener("error", () => { photoCache.set(s.key, null); img.replaceWith(placeholder(s)); }, { once: true });
+      img.addEventListener("error", () => { photoCache.set(photoId(s), null); img.replaceWith(placeholder(s)); }, { once: true });
       phEl.replaceWith(img);
     };
-    // One persistent queue: re-rendering never restarts or duplicates requests.
     let photoQueue: Sp[] = [];
     let photoActive = 0;
     let photoGen = 0;
@@ -636,41 +771,66 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
         photoActive++;
         (async () => {
           try {
-            for (let attempt = 0; attempt < 4 && gen === photoGen; attempt++) {
+            for (let attempt = 0; attempt < 6 && gen === photoGen; attempt++) {
               const wait = photoPausedUntil - Date.now();
               if (wait > 0) await sleep(wait);
               if (gen !== photoGen) return;
               try {
-                await sleep(650);
-                const ph = photoCache.has(s.key) ? photoCache.get(s.key)! : await lookupPhoto(s.key);
+                await sleep(180);
+                const ph = photoCache.has(photoId(s)) ? photoCache.get(photoId(s))! : await lookupPhoto(s);
                 if (gen === photoGen) applyPhoto(s, ph);
                 return;
               } catch (e) {
                 if ((e as Error)?.message !== "rate") return;
-                photoPausedUntil = Date.now() + 4000 * (attempt + 1);
+                photoPausedUntil = Date.now() + 2500 * (attempt + 1);
               }
             }
           } finally {
             photoActive--;
-            
             pumpPhotos();
           }
         })();
       }
     };
+    let photoKeys = "";
     const queuePhotos = (list: Sp[]) => {
-      photoGen++;            // drop pending lookups for cards no longer shown
-      
-      const queued = new Set<number>();
-      photoQueue = list.filter((s) => {
-        if (queued.has(s.key)) return false;
-        queued.add(s.key);
-        return !photoCache.has(s.key) || !!photoCache.get(s.key);
+      const keys = list.map((s) => photoId(s)).join(",");
+      if (keys && keys === photoKeys) {
+        for (const s of list) {
+          const cached = photoCache.get(photoId(s));
+          if (cached) applyPhoto(s, cached);
+        }
+        return;
+      }
+      photoKeys = keys;
+      photoGen++;
+      const queued = new Set<string>();
+      const visible = list.filter((s) => {
+        if (queued.has(photoId(s))) return false;
+        queued.add(photoId(s));
+        return true;
       });
-      pumpPhotos();
+      for (const s of visible) {
+        const cached = photoCache.get(photoId(s));
+        if (cached) applyPhoto(s, cached);
+      }
+      photoQueue = visible.filter((s) => !photoCache.has(photoId(s)));
+      if (!photoQueue.length) return;
+      const gen = photoGen;
+      void prefetchInatPhotos(visible, listCtrl?.signal).then(() => {
+        if (gen !== photoGen) return;
+        for (const s of visible) {
+          const cached = photoCache.get(photoId(s));
+          if (cached) applyPhoto(s, cached);
+        }
+        photoQueue = visible.filter((s) => !photoCache.has(photoId(s)));
+        pumpPhotos();
+      }).catch(() => {
+        if (gen !== photoGen) return;
+        pumpPhotos();
+      });
     };
 
-    // Controls
     form.addEventListener("submit", (e) => { e.preventDefault(); query = input.value.trim(); load(); });
     clearBtn.addEventListener("click", () => { input.value = ""; query = ""; load(); input.focus(); });
     moreBtn.addEventListener("click", async () => {
@@ -698,30 +858,58 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       } catch { /* keep the static text */ }
     });
 
-    // Detail modal (mobile and desktop)
     let lastTrigger: HTMLElement | null = null;
     let modalReq = 0;
     const wikiCache = new Map<string, { extract: string; url: string } | null>();
+    const taxonCache = new Map<number, InatTaxon>();
     const link = (href: string, text: string) => { const a = el("a", "fw-link", text); a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer"; return a; };
 
     const renderModalPhoto = (holder: HTMLElement, s: Sp, ph: Photo, credit: HTMLElement | null) => {
       holder.replaceChildren();
       if (ph) {
         const img = makeImg(s, ph, true);
-        img.addEventListener("error", () => { photoCache.set(s.key, null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
+        img.addEventListener("error", () => { photoCache.set(photoId(s), null); holder.replaceChildren(placeholder(s, true)); if (credit) credit.textContent = ""; }, { once: true });
         holder.appendChild(img);
       } else holder.appendChild(placeholder(s, true));
+    };
+
+    const fillTaxonomy = async (s: Sp, label: HTMLElement, my: number) => {
+      if (s.family || s.order || s.class || s.phylum) {
+        const tax = [s.phylum, s.class, s.order, s.family].filter(Boolean) as string[];
+        label.textContent = tax.length ? tax.join(" \u203a ") : "Fungi";
+        return;
+      }
+      if (!s.inatId) return;
+      try {
+        let taxon = taxonCache.get(s.inatId);
+        if (!taxon) {
+          const d = await getJson(INAT + "/taxa/" + encodeURIComponent(String(s.inatId))) as { results?: InatTaxon[] };
+          taxon = d.results?.[0];
+          if (taxon) taxonCache.set(s.inatId, taxon);
+        }
+        if (my !== modalReq || !taxon) return;
+        const ranks = ["phylum", "class", "order", "family"];
+        const tax = ranks.map((rank) => taxon!.ancestors?.find((a) => a.rank === rank)?.name).filter(Boolean) as string[];
+        if (taxon.ancestors) {
+          s.phylum = taxon.ancestors.find((a) => a.rank === "phylum")?.name;
+          s.class = taxon.ancestors.find((a) => a.rank === "class")?.name;
+          s.order = taxon.ancestors.find((a) => a.rank === "order")?.name;
+          s.family = taxon.ancestors.find((a) => a.rank === "family")?.name;
+        }
+        label.textContent = tax.length ? tax.join(" \u203a ") : "Fungi";
+      } catch { /* keep the default label */ }
     };
 
     const openDetail = async (s: Sp, trigger: HTMLElement) => {
       lastTrigger = trigger; const my = ++modalReq;
       body.replaceChildren();
       const photoHolder = el("div", "fw-modal-photo");
-      const known = photoCache.get(s.key) || null;
+      const known = photoCache.get(photoId(s)) || null;
       body.appendChild(photoHolder);
       const wrap = el("div", "fw-modal-body");
       const tax = [s.phylum, s.class, s.order, s.family].filter(Boolean) as string[];
-      wrap.appendChild(el("p", "fw-modal-label", tax.length ? tax.join(" \u203a ") : "Fungi"));
+      const taxLabel = el("p", "fw-modal-label", tax.length ? tax.join(" \u203a ") : "Fungi");
+      wrap.appendChild(taxLabel);
       const common = englishName(s);
       const h = el("h3", undefined, common || sciName(s)); h.id = "fw-modal-title"; wrap.appendChild(h);
       const scip = el("p", "fw-modal-sci");
@@ -732,7 +920,6 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       const ov = el("p", "fw-modal-summary", "Checking Wikipedia for an overview...");
       wrap.appendChild(ov);
       const links = el("p", "fw-modal-links");
-      links.appendChild(link("https://www.gbif.org/species/" + encodeURIComponent(String(s.key)), "View on GBIF"));
       wrap.appendChild(links);
       const credit = el("p", "fw-modal-credit", known ? "Photo: " + known.credit : "");
       wrap.appendChild(credit);
@@ -742,8 +929,17 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       dlg.scrollTop = 0;
       document.documentElement.classList.add("fw-modal-open");
 
+      void fillTaxonomy(s, taxLabel, my);
+      void resolveGbifKey(s).then((key) => {
+        if (my !== modalReq || !dlg.open || !key) return;
+        if (![...links.querySelectorAll("a")].some((a) => a.textContent === "View on GBIF")) {
+          links.appendChild(link("https://www.gbif.org/species/" + encodeURIComponent(String(key)), "View on GBIF"));
+        }
+      }).catch(() => {});
+      if (s.inatId) links.appendChild(link("https://www.inaturalist.org/taxa/" + encodeURIComponent(String(s.inatId)), "View on iNaturalist"));
+
       if (!known) {
-        lookupPhoto(s.key).then((ph) => {
+        lookupPhoto(s).then((ph) => {
           if (my !== modalReq || !dlg.open || !ph) return;
           renderModalPhoto(photoHolder, s, ph, credit); credit.textContent = "Photo: " + ph.credit; applyPhoto(s, ph);
         }).catch(() => {});
@@ -753,7 +949,6 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       try {
         let w = wikiCache.get(name);
         if (w === undefined) {
-          // Ask the MediaWiki API first (always HTTP 200) so species without an article do not cause a 404.
           const api = "https://en.wikipedia.org/w/api.php?origin=*&format=json&redirects=1&action=query&titles=" + encodeURIComponent(title);
           const chk = await fetch(api);
           let exists = false;
@@ -786,6 +981,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     load();
   })();
 </script>
+
 
 <style>
   /* Fungi-only: warm alabaster page behind the vintage botanical edge art. */
@@ -842,17 +1038,20 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   .fg-modal-content .fg-credit a { color:inherit; }
   :global(html.fg-modal-open) { overflow:hidden; }
   @media (min-width: 769px) { .fg-modal { display:none !important; } }
-  @media (max-width: 768px) {
-    .fg-types .fg-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
-    .fg-grid .fg-body { padding:.3rem .28rem .38rem; }
-    .fg-grid .fg-item h3 { font-size:.68rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
-    .fg-grid .fg-item .fg-sci { font-size:.58rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
+  @media (max-width: 639px) {
+    .fg-types .fg-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:.7rem; }
     .fg-grid .fg-item { cursor:pointer; -webkit-tap-highlight-color:transparent; }
     .fg-grid .fg-item:focus-visible { outline:2px solid #D4845A; outline-offset:2px; }
-    .fg-grid .fg-body { padding:.45rem .45rem .55rem; }
+    .fg-grid .fg-body { padding:.55rem .6rem .7rem; }
     .fg-grid .fg-item .fg-label, .fg-grid .fg-item dl, .fg-grid .fg-item .fg-fact, .fg-grid .fg-item .fg-credit { display:none; }
-    .fg-grid .fg-item h3 { font-size:.78rem; line-height:1.2; margin:.1rem 0 .15rem; overflow-wrap:anywhere; hyphens:auto; }
-    .fg-grid .fg-item .fg-sci { font-size:.68rem; line-height:1.2; margin:0; color:#6b7570; }
+    .fg-grid .fg-item h3 { font-size:.92rem; line-height:1.25; margin:.1rem 0 .15rem; overflow-wrap:break-word; hyphens:manual; }
+    .fg-grid .fg-item .fg-sci { font-size:.78rem; line-height:1.25; margin:0; color:#6b7570; overflow-wrap:break-word; hyphens:manual; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .fg-types .fg-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .fg-types .fg-grid { grid-template-columns:repeat(4, minmax(0, 1fr)); }
   }
 </style>
 <style>
@@ -879,15 +1078,15 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   :global(.fw-status) { margin:.2rem 0 .9rem; color:var(--sage); font-size:.95rem; }
   :global(.fw-status)[hidden] { display:none; }
   :global(.fw-status):global(.fw-error) { color:#8a4b2f; border-left:3px solid #D4845A; padding:.5rem .8rem; background:rgba(255,255,255,.94); }
-  :global(.fw-grid) { display:grid; gap:1.2rem; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); }
-  :global(.fw-card) { min-width:0; max-width:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
+  :global(.fw-grid) { display:grid; gap:.85rem; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:stretch; }
+  :global(.fw-card) { min-width:0; max-width:100%; height:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
   :global(.fw-card):hover { border-color:#D4845A; }
-  :global(.fw-card) img, :global(.fw-card) :global(.fw-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
+  :global(.fw-card img), :global(.fw-card .fw-nophoto) { width:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   :global(.fw-nophoto) { display:flex; align-items:center; justify-content:center; background:#F1EEE8; color:#7a807c; font-size:.85rem; }
-  :global(.fw-card-body) { display:flex; flex-direction:column; padding:.8rem 1rem 1rem; min-width:0; max-width:100%; }
-  :global(.fw-card-sci), :global(.fw-card-sci) em { overflow-wrap:anywhere; word-break:break-word; }
-  :global(.fw-card-name) { font-weight:600; line-height:1.25; overflow-wrap:anywhere; }
-  :global(.fw-card-sci) { color:var(--sage); font-size:.92rem; margin-top:.15rem; overflow-wrap:anywhere; }
+  :global(.fw-card-body) { display:flex; flex-direction:column; flex:1 1 auto; padding:.7rem .8rem .85rem; min-width:0; max-width:100%; }
+  :global(.fw-card-sci), :global(.fw-card-sci em) { overflow-wrap:break-word; word-break:normal; hyphens:manual; }
+  :global(.fw-card-name) { font-weight:600; line-height:1.3; overflow-wrap:break-word; hyphens:manual; }
+  :global(.fw-card-sci) { color:var(--sage); font-size:.92rem; margin-top:.15rem; overflow-wrap:break-word; hyphens:manual; }
   :global(.fw-card-obs) { color:#7a807c; font-size:.8rem; margin-top:.45rem; }
   :global(.fw-more) { display:flex; flex-direction:column; align-items:center; gap:.6rem; margin:1.6rem 0 .6rem; text-align:center; }
   :global(.fw-more)[hidden] { display:none; }
@@ -912,29 +1111,28 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   :global(.fw-link):hover { background:#4E6158; color:#FFFFFF; }
   :global(.fw-modal-credit) { font-size:.75rem; color:#7a807c; margin:0; overflow-wrap:anywhere; }
   :global(html:global(.fw-modal-open)) { overflow:hidden; }
-  @media (max-width: 768px) {
+  @media (min-width: 640px) {
+    :global(.fw-grid) { grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; }
+  }
+  @media (min-width: 1024px) {
+    :global(.fw-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:1.2rem; }
+    :global(.fw-card-body) { padding:.8rem 1rem 1rem; }
+  }
+  @media (max-width: 639px) {
     .fw { margin-top:2.2rem; padding-top:1.5rem; }
-    :global(.fw-grid) { grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
-    :global(.fw-card-body) { padding:.3rem .28rem .38rem; }
-    :global(.fw-card-name) { font-size:.68rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
-    :global(.fw-card-sci) { font-size:.58rem; line-height:1.18; overflow-wrap:anywhere; hyphens:auto; }
+    :global(.fw-card-name) { font-size:.92rem; line-height:1.28; }
+    :global(.fw-card-sci) { font-size:.78rem; line-height:1.28; }
     :global(.fw-card-obs) { display:none; }
     :global(.fw-nophoto) { font-size:.7rem; }
-    :global(.fw-search) :global(.fw-input) { flex-basis:100%; }
-    :global(.fw-search) :global(.fw-btn) { flex:1 1 0; }
+    :global(.fw-search .fw-input) { flex-basis:100%; }
+    :global(.fw-search .fw-btn) { flex:1 1 0; }
     :global(.fw-pill) { font-size:.78rem; padding:.35rem .65rem; }
   }
-  /* Botanical placeholder frame while a real photo is looked up (or when none exists). */
-  :global(.fw-card) :global(.fw-ph) { width:100%; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; background:#F7F5F0; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
-  :global(.fw-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
-  :global(.fw-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
-  :global(.fw-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
-  :global(.fw-modal-photo) > img, :global(.fw-modal-photo) > :global(.fw-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
-  :global(.fw-modal-photo) > img { display:block; }
-  :global(.fw-modal-photo) > :global(.fw-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; padding:1rem; box-sizing:border-box; }
-  @media (max-width: 768px) {
-    :global(.fw-ph-rank) { font-size:.5rem; letter-spacing:.08em; }
-    :global(.fw-ph-name) { font-size:.6rem; line-height:1.15; }
-  }
+  /* Botanical placeholder while a search hit has no living field photo. */
+  :global(.fw-card .fw-ph) { width:100%; aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; background:#F7F5F0; color:#4E6158; border-bottom:1px solid #E5E0D8; padding:.3rem; box-sizing:border-box; }
+  :global(.fw-ph-icon) { width:42%; height:42%; display:block; }
+  :global(.fw-modal-photo > img), :global(.fw-modal-photo > .fw-ph) { width:100%; aspect-ratio:1 / 1; object-fit:cover; border-bottom:1px solid #E5E0D8; }
+  :global(.fw-modal-photo > img) { display:block; }
+  :global(.fw-modal-photo > .fw-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; color:#4E6158; padding:1rem; box-sizing:border-box; }
 </style>
 </BaseLayout>
