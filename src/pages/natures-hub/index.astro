@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../../lib/url";
+import "../../styles/field-tools.css";
 import bootstrapJson from "../../data/naturesHubBootstrap.json";
 import searchIndexJson from "../../data/naturesHubIndex.json";
 type HubPhotoRow = { id: number; name: string; common?: string; photo: string; photoFallback?: string; credit?: string; groups?: string[] };
@@ -96,7 +97,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   </div>
 </header>
 <div class="fg nh-sheet">
-  <section class="ws" data-ws data-tabs={JSON.stringify(tabs)} aria-labelledby="ws-title">
+  <section class="ws" data-ws data-tabs={JSON.stringify(tabs)} data-hub={withBase("/natures-hub/")} aria-labelledby="ws-title">
     <p class="ws-sub">Browse every named animal, plant, tree, fungus, and microbe on Earth in alphabetical order, or search any species below.</p>
     <ul class="ws-counts" aria-label="Accepted species in GBIF">
       {tabs.map((t) => <li>{t.label}: <strong data-ws-live={t.id}>{fallback[t.id]}</strong></li>)}
@@ -116,6 +117,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     <div class="ws-utility">
       <p class="ws-status" data-ws-status role="status" aria-live="polite">Loading species...</p>
       <button type="button" class="ws-field-pill" data-ws-field aria-haspopup="dialog">My Field List (<span data-ws-field-n>0</span>)</button>
+      <a class="ws-field-pill nh-compare-link" href={withBase("/field-tools/compare/")}>Compare species</a>
     </div>
     <div class="ws-grid" data-ws-grid></div>
     <div class="ws-more" data-ws-more hidden>
@@ -1300,6 +1302,16 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       links.appendChild(gbifLink);
       void resolveGbifKey(s).then((k) => { if (k && my === modalReq) gbifLink.href = "https://www.gbif.org/species/" + encodeURIComponent(String(k)); });
       wrap.appendChild(links);
+      document.dispatchEvent(new CustomEvent("wng:species-detail", {
+        detail: {
+          scientific: sciName(s),
+          common: common,
+          gbifKey: resolveGbifKey(s),
+          wrap,
+          notes: reads.map((a) => ({ title: a.title, url: a.url })),
+          stillOpen: () => my === modalReq && dlg.open,
+        },
+      }));
       const credit = el("p", "ws-modal-credit", known ? "Photo: " + known.credit : "");
       wrap.appendChild(credit);
       body.appendChild(wrap);
@@ -1352,6 +1364,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     dlg.addEventListener("close", () => { document.documentElement.classList.remove("ws-modal-open"); lastTrigger?.focus({ preventScroll: true }); });
 
     load();
+    const startQ = new URLSearchParams(location.search).get("q");
+    if (startQ) {
+      input.value = startQ;
+      syncClear();
+      runSearch(startQ, false);
+    }
     const hero = document.querySelector<HTMLImageElement>(".nh-hero-img");
     const revealHero = () => {
       if (!hero) return;
@@ -1360,6 +1378,9 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
     window.setTimeout(revealHero, 350);
   })();
+</script>
+<script>
+  import "../../scripts/hub-extras";
 </script>
 <style>
   /* World Species: warm alabaster page behind the vintage botanical edge art (same as Fungi). */
@@ -1415,10 +1436,10 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-more-text) { margin:0; color:var(--sage); }
   :global(.ws-credit) { font-size:.78rem; color:#7a807c; margin:1.2rem 0 0; }
   /* World fungi detail modal: works on mobile and desktop. */
-  :global(.ws-modal) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 36rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
+  :global(.ws-modal) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 42rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
   :global(.ws-modal)::backdrop { background:rgba(47,53,50,.55); }
   :global(.ws-modal-close) { position:sticky; top:.5rem; float:right; margin:.5rem .5rem -2.9rem 0; z-index:2; width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid #E5E0D8; background:rgba(255,255,255,.94); color:#2F3532; font-size:1.6rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0 0 .15rem; }
-  :global(.ws-modal-content) > img, :global(.ws-modal-content) > :global(.ws-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-content) > img, :global(.ws-modal-content) > :global(.ws-nophoto), :global(.ws-modal-photo img), :global(.ws-modal-photo .ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
   :global(.ws-modal-body) { padding:1rem 1.2rem 1.3rem; }
   :global(.ws-modal-label) { display:block; margin:0; }
   :global(.ws-modal-body) h3 { margin:.2rem 0 .3rem; color:#2F3532; padding-right:2.4rem; }
@@ -1451,8 +1472,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
   :global(.ws-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
   :global(.ws-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
-  :global(.ws-modal-photo) > img, :global(.ws-modal-photo) > :global(.ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
-  :global(.ws-modal-photo) > img { display:block; }
+  :global(.ws-modal-photo > img), :global(.ws-modal-photo > .ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-photo > img) { display:block; }
   :global(.ws-modal-photo) > :global(.ws-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; padding:1rem; box-sizing:border-box; }
   @media (max-width: 768px) {
     :global(.ws-ph-rank) { font-size:.5rem; letter-spacing:.08em; }

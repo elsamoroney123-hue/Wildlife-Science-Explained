@@ -1,0 +1,28 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { withBase } from "../../../lib/url";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Sounds of All Life" description="Listen to research-grade iNaturalist recordings of amphibians, insects, mammals, bats and birds." current="field">
+  <div class="ft-page" data-sounds data-hub={withBase("/natures-hub/")}>
+    <p class="kicker">Field Tools</p>
+    <h1>Sounds of All Life Listening Lab</h1>
+    <p class="ft-lede">A multi-kingdom listening library built from free, research-grade iNaturalist sound observations. No extra API key is needed.</p>
+    <div class="ft-controls">
+      <button class="ft-chip" type="button" data-sound-tab="amphibians" aria-pressed="false">Amphibians (Frogs &amp; Toads)</button>
+      <button class="ft-chip" type="button" data-sound-tab="insects" aria-pressed="false">Insects (Crickets, Cicadas &amp; Bees)</button>
+      <button class="ft-chip" type="button" data-sound-tab="mammals" aria-pressed="false">Mammals &amp; Bats</button>
+      <button class="ft-chip" type="button" data-sound-tab="birds" aria-pressed="true">Birds</button>
+    </div>
+    <p class="ft-search">
+      <label for="sounds-q">Search a species name</label>
+      <input id="sounds-q" data-sounds-q type="search" placeholder="e.g. common frog or Tawny owl" />
+    </p>
+    <p class="ft-status" data-sounds-status>Loading research-grade recordings…</p>
+    <button class="ft-btn" type="button" data-sounds-retry hidden>Retry</button>
+    <div class="sound-grid" data-sounds-grid></div>
+  </div>
+  <script>
+    import "../../../scripts/sounds-lab";
+  </script>
+</BaseLayout>
