@@ -8,7 +8,7 @@ type HubPhotoRow = { id: number; name: string; common?: string; photo: string; p
 const localizePhoto = <T extends HubPhotoRow>(row: T): T => ({ ...row, photo: withBase(row.photo) });
 const bootstrap = Object.fromEntries(Object.entries(bootstrapJson as Record<string, HubPhotoRow[]>).map(([key, rows]) => [key, rows.map(localizePhoto)]));
 const searchIndex = (searchIndexJson as HubPhotoRow[]).map(localizePhoto);
-// "Read on Wildlife Science Explained": index of Elsa's blog posts, built at build time.
+// "Read on Wild Nature Guide": index of Elsa's blog posts, built at build time.
 // binomials = Latin binomials written in the post (mostly in italics); commons = English species names
 // from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
 const GENERIC_WORDS = new Set(["bird", "birds", "animal", "animals", "wildlife", "forest", "forests", "nature", "study", "studies", "species", "dog", "dogs", "life", "world", "plant", "plants", "tree", "trees", "fish", "insect", "insects", "mammal", "mammals", "fungi", "fungus", "flower", "flowers", "wood", "woods", "woodland", "garden", "gardens", "river", "rivers", "sea", "ocean", "reef", "reefs", "oxford", "oxfordshire", "britain", "british", "england", "science", "research", "conservation", "kennington", "coral", "corals", "habitat", "habitats"]);
@@ -90,7 +90,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   <img class="nh-hero-img" data-hero-src={withBase("/hero-woodland.webp")} alt="" width="1515" height="1554" decoding="async" fetchpriority="low" />
   <div class="nh-hero-veil" aria-hidden="true"></div>
   <div class="nh-hero-text">
-    <p class="nh-eyebrow">Wildlife Science Explained</p>
+    <p class="nh-eyebrow">Wild Nature Guide</p>
     <h1 class="nh-hero-h1" id="ws-title">Nature’s Hub</h1>
     <p class="nh-hero-tag">From woodland birds to deep-sea microbes — every named species on Earth.</p>
   </div>
@@ -1261,7 +1261,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const reads = matchArticles(s);
       if (reads.length) {
         const box = el("div", "ws-reads");
-        box.appendChild(el("p", "ws-reads-title", "Read on Wildlife Science Explained"));
+        box.appendChild(el("p", "ws-reads-title", "Read on Wild Nature Guide"));
         const ul = el("ul", "ws-reads-list");
         reads.forEach((a) => {
           const li = el("li");
@@ -1496,7 +1496,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     :global(.ws-search) :global(.ws-btn-field) { flex:1 1 0; font-size:.88rem; padding:.55rem .5rem; }
   }
 
-  /* Read on Wildlife Science Explained */
+  /* Read on Wild Nature Guide */
   :global(.ws-reads) { margin:.9rem 0 .4rem; padding:.7rem .9rem; border:1px solid #E5E0D8; border-left:3px solid #D4845A; border-radius:4px; background:#F7F5F0; }
   :global(.ws-reads-title) { margin:0 0 .3rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
   :global(.ws-reads-list) { margin:0; padding:0 0 0 1.1rem; }

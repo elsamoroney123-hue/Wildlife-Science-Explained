@@ -80,7 +80,7 @@ const nav = [
   { href: "/search", id: "search", label: "Search" },
 ];
 
-const siteUrl = Astro.site ?? new URL("https://oxon-wildlife-blog.netlify.app");
+const siteUrl = Astro.site ?? new URL("https://wildnatureguide.com");
 // Canonical URLs use the folder form with a trailing slash, matching the sitemap (the home page included).
 const canonicalPath = /\.[A-Za-z0-9]+$/.test(Astro.url.pathname) || Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 const canonical = new URL(canonicalPath, siteUrl).href;
@@ -139,7 +139,7 @@ const appTabs = [
     <meta name="theme-color" content="#3B4A3E" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Wildlife Sci" />
+    <meta name="apple-mobile-web-app-title" content="Wild Nature" />
     <link rel="manifest" href={withBase("/manifest.webmanifest")} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}

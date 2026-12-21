@@ -1,6 +1,6 @@
 /**
  * Prefix an internal path or asset with the site base.
- * Base is "/" on Netlify and in staging, and "/Wildlife-Science-Explained/" on GitHub Pages,
+ * Base is "/" on the custom domain, Netlify, and in staging,
  * so every internal link and asset should go through this helper.
  */
 export function withBase(path: string): string {

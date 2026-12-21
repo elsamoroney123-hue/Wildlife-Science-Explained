@@ -31,7 +31,7 @@ const related = notes
   .slice(0, 3)
   .map(({ other }) => ({ other, photo: deckFor(other.id)[0] }));
 
-const pageUrl = new URL(withBase("/blog/" + slug + "/"), import.meta.env.SITE ?? "https://elsamoroney123-hue.github.io").href;
+const pageUrl = new URL(withBase("/blog/" + slug + "/"), import.meta.env.SITE ?? "https://wildnatureguide.com").href;
 const shareText = note.data.title + " · " + site.name;
 const wa = "https://wa.me/?text=" + encodeURIComponent(shareText + " " + pageUrl);
 const x = "https://x.com/intent/post?text=" + encodeURIComponent(shareText) + "&url=" + encodeURIComponent(pageUrl);

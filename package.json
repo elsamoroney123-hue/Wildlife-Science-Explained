@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Wildlife Science Explained by Elsa. A static site for field notes, a research library, and an in-browser writing desk.",
+  "description": "Wild Nature Guide by Elsa. A static site for field notes, a research library, and an in-browser writing desk.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist --force-language en",
