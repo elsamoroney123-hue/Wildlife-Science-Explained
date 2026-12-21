@@ -69,7 +69,13 @@ export function initFlashcards() {
     back.setAttribute("aria-hidden", "true");
     front.removeAttribute("aria-hidden");
     card.dataset.type = c.cat;
-    photo.src = c.photo.src;
+    if (c.photo.src) {
+      photo.src = c.photo.src;
+      photo.hidden = false;
+    } else {
+      photo.removeAttribute("src");
+      photo.hidden = true;
+    }
     photo.width = c.photo.w;
     photo.height = c.photo.h;
     const chip = label(c.cat);
