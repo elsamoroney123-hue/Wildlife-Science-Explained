@@ -377,6 +377,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
   modal?.addEventListener("close", () => { document.documentElement.classList.remove("fg-modal-open"); lastTrigger?.focus({ preventScroll: true }); });
 </script>
 <script>
+  import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
   // Explore All World Fungi: live GBIF Backbone Taxonomy, all accepted fungi species.
   // All API-driven DOM is built with createElement / textContent only, never innerHTML.
   (() => {
@@ -419,6 +420,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     let nextOffset = 0;
     let busy = false;     // true only while a GBIF list request is in flight
     let exhausted = true;
+    let droppedNameMisses = false;
     let shown = 0;
     let reqId = 0;
     let listCtrl: AbortController | null = null;
@@ -438,7 +440,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
         return x.protocol === "https:" ? x.href : null;
       } catch { return null; }
     };
-    const sciName = (s: Sp) => (s.canonicalName || s.scientificName || "").trim();
+    const sciName = (s: Sp) => canonicalScientificName(s);
     const englishName = (s: Sp) => {
       const v = (s.vernacularNames || []).find((x) => x.language === "eng" && x.vernacularName && x.vernacularName.trim());
       if (!v || !v.vernacularName) return "";
@@ -491,7 +493,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       status.classList.toggle("fw-error", isError);
     };
 
-    const currentList = () => pool.slice().sort(byName);
+    const currentList = () => pool.filter((s) => !query || matchesSpeciesQuery(s, query)).sort(byName);
 
     const render = () => {
       const list = currentList();
@@ -536,7 +538,12 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
     };
     const addRows = (rows: Sp[]) => {
       const seen = new Set(pool.map((s) => s.key));
-      (rows || []).forEach((s) => { if (s && s.key && sciName(s) && !seen.has(s.key)) { seen.add(s.key); pool.push(s); } });
+      (rows || []).forEach((s) => {
+        if (!s || !s.key || !sciName(s) || seen.has(s.key)) return;
+        if (query && !matchesSpeciesQuery(s, query)) { droppedNameMisses = true; return; }
+        seen.add(s.key);
+        pool.push(s);
+      });
     };
 
     const fail = (e: unknown, my: number) => {
@@ -556,10 +563,12 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
         const limit = Math.min(PAGE, MAX_OFFSET - nextOffset);
         const d = await getJson(searchUrl(query, limit, nextOffset), listCtrl?.signal) as { count: number; endOfRecords: boolean; results: Sp[] };
         if (my !== reqId) return;
-        apiCount = d.count || 0;
         addRows(d.results);
         nextOffset += limit;
         if (d.endOfRecords || !(d.results || []).length) exhausted = true;
+        if (!query) apiCount = d.count || 0;
+        else if (exhausted || droppedNameMisses) apiCount = currentList().length;
+        else apiCount = d.count || currentList().length;
         render();
       }
     };
@@ -568,7 +577,7 @@ const short = { agarics: "Gilled", boletes: "Boletes", brackets: "Brackets", cha
       const my = ++reqId;
       listCtrl?.abort(); 
       listCtrl = new AbortController();
-      pool = []; shown = 0; apiCount = 0; nextOffset = 0; exhausted = false;
+      pool = []; shown = 0; apiCount = 0; nextOffset = 0; exhausted = false; droppedNameMisses = false;
       grid.replaceChildren(); moreWrap.hidden = true;
       moreBtn.disabled = true;
       busy = true;
