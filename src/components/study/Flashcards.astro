@@ -49,7 +49,7 @@ const counts = Object.fromEntries(groups.map((g) => [g.id, cards.filter((c) => c
         <div class="fc-face fc-front" data-front>
           <p class="fc-type-chip" data-front-chip></p>
           <button class="fc-photo-btn" type="button" data-flip aria-label="Flip the card to see the answer">
-            <img class="fc-photo" data-photo alt="Photo of the mystery organism" width="900" height="600" decoding="async" />
+            <img class="fc-photo" data-photo alt="Photo of the mystery organism" width="900" height="600" decoding="async" hidden />
           </button>
           <p class="fc-q">Can you identify the correct answer?</p>
           <div class="fc-choices" role="group" aria-label="Pick a name" data-choices></div>

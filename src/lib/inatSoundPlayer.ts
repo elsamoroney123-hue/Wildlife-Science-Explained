@@ -61,25 +61,23 @@ export function mountSoundPlayer(host: HTMLElement, options: SoundPlayerOptions)
     renderSoundFallback(host, observationUri);
   };
 
-  const loadCandidate = (next: number) => {
+  const loadCandidate = (next: number, forceLoad = false) => {
     const candidate = candidates[next];
     if (!candidate) {
       failAll();
       return;
     }
     index = next;
+    // One URL only: setting both <source> and audio.src makes WebKit fetch twice.
     audio.replaceChildren();
-    const source = document.createElement("source");
-    source.src = candidate.url;
-    source.type = candidate.mime;
-    audio.appendChild(source);
     audio.src = candidate.url;
-    audio.load();
+    // preload="none" must not call load() on mount; the browser fetches on play.
+    if (forceLoad || audio.preload !== "none") audio.load();
   };
 
   audio.addEventListener("error", () => {
     if (settled) return;
-    if (index + 1 < candidates.length) loadCandidate(index + 1);
+    if (index + 1 < candidates.length) loadCandidate(index + 1, true);
     else failAll();
   });
 

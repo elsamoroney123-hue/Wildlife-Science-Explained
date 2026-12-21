@@ -1,19 +1,20 @@
 ---
 /**
- * "Guess the call": play a real bird recording, pick the bird. Uses the same verified Wikimedia Commons
- * recordings as the birdsong player (src/data/birdAudio.ts), saved locally in public/audio/birds.
+ * "Guess the call": play a real UK bird recording, pick the bird. Uses verified recordings
+ * from src/data/birdAudio.ts, saved locally in public/audio/birds. The kākāpō is kept for
+ * its blog post and is not part of this UK quiz.
  * Styled with Elsa's Study choices: white quiz card and the moss green #6B7F4E .fc-btn--next button.
  */
-import { birdCalls, postCalls } from "../../data/birdAudio";
+import { ukBirdCalls, postCalls } from "../../data/birdAudio";
 import { withBase } from "../../lib/url";
 const postFor = (sci: string) => Object.entries(postCalls).find(([slug, list]) => list[0] === sci && !slug.startsWith("where-") && !slug.startsWith("birds-of"))?.[0] ?? Object.entries(postCalls).find(([, list]) => list.includes(sci))?.[0];
-const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src), post: postFor(c.sci) ? withBase("/blog/" + postFor(c.sci) + "/") : "" }));
+const calls = ukBirdCalls.map((c) => ({ ...c, src: withBase(c.src), post: postFor(c.sci) ? withBase("/blog/" + postFor(c.sci) + "/") : "", via: c.via || "Wikimedia Commons" }));
 ---
 
 <section class="study-sec" id="guess-the-call" aria-labelledby="gc-h" data-gcall data-calls={JSON.stringify(calls)}>
   <p class="kicker">Guess the call</p>
   <h2 id="gc-h">Whose song is this?</h2>
-  <p class="study-lead">Press play, listen to a real wild bird, then pick who you think it is. There are {calls.length} birds from the blog, all recorded by wildlife sound recordists and shared on Wikimedia Commons.</p>
+  <p class="study-lead">Press play, listen to a real wild bird, then pick who you think it is. Each round uses 10 different UK species from a pool of {calls.length} birds, recorded by wildlife sound recordists.</p>
 
   <div class="gc-card" data-type="birds">
     <div class="fc-bar gc-bar">
@@ -50,7 +51,7 @@ const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src),
     <button type="button" class="fc-btn fc-btn--next" data-gc-again>Play again</button>
   </div>
   <audio preload="none" data-gc-audio></audio>
-  <p class="study-note">Recordings are re-encoded short clips (30 seconds at most) of Wikimedia Commons files under CC BY or CC BY-SA licences, credited after each answer. Some were recorded outside the UK, so the background sounds may be unfamiliar.</p>
+  <p class="study-note">Recordings are re-encoded short clips (30 seconds at most) under CC BY, CC BY-SA or CC0 licences, credited after each answer. Most come from Wikimedia Commons; the common buzzard clip is a CC0 iNaturalist recording from Scotland. Some were recorded outside the UK, so the background sounds may be unfamiliar.</p>
 </section>
 
 <style is:global>
@@ -75,7 +76,9 @@ const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src),
 </style>
 
 <script>
-  interface Call { id: string; name: string; sci: string; type: string; where: string; src: string; artist: string; licence: string; licenceUrl: string; source: string; post: string }
+  interface Call { id: string; name: string; sci: string; type: string; where: string; src: string; artist: string; licence: string; licenceUrl: string; source: string; post: string; via: string }
+  const ROUND = 10;
+  const RECENT_KEY = "wng-guess-call-recent";
   const root = document.querySelector<HTMLElement>("[data-gcall]");
   if (root) {
     const all: Call[] = JSON.parse(root.dataset.calls ?? "[]");
@@ -94,18 +97,56 @@ const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src),
     const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
     let order: Call[] = [], i = 0, score = 0, answered = false;
 
-    function start(): void { order = shuffle(all); i = 0; score = 0; end.hidden = true; card.hidden = false; show(); }
+    const loadRecent = (): string[] => {
+      try {
+        const parsed = JSON.parse(sessionStorage.getItem(RECENT_KEY) || "[]");
+        return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+      } catch {
+        return [];
+      }
+    };
+    const saveRecent = (ids: string[]) => {
+      try { sessionStorage.setItem(RECENT_KEY, JSON.stringify(ids)); } catch { /* private mode */ }
+    };
+    const rememberRound = (ids: string[]) => {
+      const known = new Set(all.map((c) => c.id));
+      const recent = loadRecent().filter((id) => known.has(id));
+      const nextRecent: string[] = [];
+      for (const id of [...recent, ...ids]) if (!nextRecent.includes(id)) nextRecent.push(id);
+      saveRecent(nextRecent.length >= all.length ? ids : nextRecent);
+    };
+    const pickRound = (): Call[] => {
+      const recent = new Set(loadRecent());
+      const unseen = shuffle(all.filter((c) => !recent.has(c.id)));
+      const seen = shuffle(all.filter((c) => recent.has(c.id)));
+      const picked = [...unseen, ...seen].slice(0, Math.min(ROUND, all.length));
+      rememberRound(picked.map((c) => c.id));
+      return picked;
+    };
+    const resetPlayer = (src?: string) => {
+      audio.pause();
+      audio.removeAttribute("src");
+      audio.load();
+      if (src) audio.src = src;
+      try { audio.currentTime = 0; } catch { /* not yet loaded */ }
+      play.classList.remove("is-playing");
+      play.setAttribute("aria-pressed", "false");
+      play.setAttribute("aria-label", "Play the mystery bird call");
+      if (playLabel) playLabel.textContent = "Play the call";
+      if (fill) fill.style.width = "0";
+    };
+
+    function start(): void { order = pickRound(); i = 0; score = 0; end.hidden = true; card.hidden = false; show(); }
     function show(): void {
       const c = order[i];
       answered = false;
-      audio.pause(); audio.src = c.src; audio.currentTime = 0;
-      if (fill) fill.style.width = "0";
-      if (playLabel) playLabel.textContent = "Play the call";
+      resetPlayer(c.src);
       verdict.textContent = ""; verdict.className = "fc-verdict";
       reveal.hidden = true; next.hidden = true;
       $("[data-gc-progress]")!.textContent = "Call " + (i + 1) + " of " + order.length;
       $("[data-gc-score]")!.textContent = "Score " + score;
-      const opts = shuffle([c, ...shuffle(all.filter((o) => o.id !== c.id)).slice(0, 3)]);
+      const distractors = shuffle(all.filter((o) => o.id !== c.id)).slice(0, 3);
+      const opts = shuffle([c, ...distractors]);
       choices.innerHTML = "";
       for (const o of opts) {
         const b = document.createElement("button");
@@ -130,7 +171,7 @@ const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src),
       $("[data-gc-name]")!.textContent = c.name;
       $("[data-gc-sci]")!.textContent = c.sci;
       $("[data-gc-type]")!.textContent = c.type + ", recorded in " + c.where + ".";
-      $("[data-gc-credit]")!.innerHTML = 'Recording: <a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + esc(c.artist) + '</a>, <a href="' + esc(c.licenceUrl) + '" target="_blank" rel="noopener license">' + esc(c.licence) + "</a>, Wikimedia Commons";
+      $("[data-gc-credit]")!.innerHTML = 'Recording: <a href="' + esc(c.source) + '" target="_blank" rel="noopener">' + esc(c.artist) + '</a>, <a href="' + esc(c.licenceUrl) + '" target="_blank" rel="noopener license">' + esc(c.licence) + "</a>, " + esc(c.via);
       $("[data-gc-more]")!.innerHTML = c.post ? '<a href="' + esc(c.post) + '">Read the note about this bird →</a>' : "";
       reveal.hidden = false;
       $("[data-gc-score]")!.textContent = "Score " + score;
@@ -141,11 +182,12 @@ const calls = Object.values(birdCalls).map((c) => ({ ...c, src: withBase(c.src),
       if (audio.paused) { document.querySelectorAll<HTMLAudioElement>("audio").forEach((a) => { if (a !== audio) a.pause(); }); void audio.play(); }
       else audio.pause();
     });
-    audio.addEventListener("play", () => { play.classList.add("is-playing"); play.setAttribute("aria-pressed", "true"); if (playLabel) playLabel.textContent = "Pause"; });
-    audio.addEventListener("pause", () => { play.classList.remove("is-playing"); play.setAttribute("aria-pressed", "false"); if (playLabel) playLabel.textContent = "Play again"; });
+    audio.addEventListener("play", () => { play.classList.add("is-playing"); play.setAttribute("aria-pressed", "true"); play.setAttribute("aria-label", "Pause the mystery bird call"); if (playLabel) playLabel.textContent = "Pause"; });
+    audio.addEventListener("pause", () => { play.classList.remove("is-playing"); play.setAttribute("aria-pressed", "false"); play.setAttribute("aria-label", "Play the mystery bird call"); if (playLabel) playLabel.textContent = answered ? "Play again" : "Play the call"; });
+    audio.addEventListener("ended", () => { play.classList.remove("is-playing"); play.setAttribute("aria-pressed", "false"); if (playLabel) playLabel.textContent = "Play again"; if (fill) fill.style.width = "0"; });
     audio.addEventListener("timeupdate", () => { if (fill && audio.duration) fill.style.width = (audio.currentTime / audio.duration) * 100 + "%"; });
     next.addEventListener("click", () => {
-      audio.pause();
+      resetPlayer();
       if (i + 1 < order.length) { i += 1; show(); return; }
       card.hidden = true; end.hidden = false;
       $("[data-gc-final]")!.textContent = "You got " + score + " out of " + order.length + " birds right." + (score === order.length ? " A perfect ear!" : "");
