@@ -1,0 +1,65 @@
+/* New field tools: seasonal calendar, sightings log, detection dog map, species of the week. */
+.feat-hero { max-width: 46rem; margin: 0 auto 1.4rem; }
+.feat-hero h1 { margin: 0.2rem 0 0.6rem; }
+.month-tabs, .chip-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.8rem; }
+.month-tab, .chip, .seen-btn, .dog-list-btn, .sight-item-btns button {
+  min-height: 44px; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1.5px solid #99AA98;
+  background: #EAE2D6; color: #2F362F; font: inherit; font-weight: 600; cursor: pointer;
+}
+.month-tab[aria-selected="true"], .chip.is-on, .seen-btn[aria-pressed="true"] {
+  background: #CED8CC; border-color: #7A8E7A; box-shadow: 0 0 0 1.5px #7A8E7A;
+}
+.seen-progress { font-weight: 700; margin: 0 0 1rem; }
+.month-panel h2 { margin-top: 0; }
+.season-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.season-card { background: #fff; border: 1px solid rgb(122 142 122 / 0.35); border-radius: 16px; padding: 0.9rem 1rem 1rem; min-width: 0; }
+.season-card h3 { margin: 0.15rem 0 0.35rem; font-size: 1.25rem; }
+.season-card p { margin: 0 0 0.7rem; }
+.season-group { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A56444; }
+.fs-photo { display: block; width: 100%; height: 16rem; object-fit: contain; background: #EAE2D6; border-radius: 12px; border: 3px solid #525850; }
+.fs-tip { margin: 0.3rem 0; }
+.skull-stage { position: relative; min-height: 340px; background: #EAE2D6; border-radius: 12px; overflow: hidden; touch-action: none; }
+.skull-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.skull-ui { margin-top: 0.5rem; }
+.skull-compare { margin-top: 1rem; background: #fff; border: 1px solid rgb(122 142 122 / 0.35); border-radius: 14px; padding: 0.7rem 0.9rem; }
+.skull-compare summary { cursor: pointer; font-weight: 700; }
+.skull-compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin-top: 0.7rem; }
+.skull-compare-grid h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.skull-compare-grid p { margin: 0; }
+.dog-card { margin: 1rem 0 1.4rem; padding: 1rem 1.1rem; background: #fff; border-radius: 16px; border: 1px solid rgb(122 142 122 / 0.35); }
+.dog-card h2 { margin: 0.2rem 0 0.4rem; }
+.dog-list ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.dog-list-btn { width: 100%; text-align: left; border-radius: 12px; }
+.sight-form, .sight-tools { background: #fff; border: 1px solid rgb(122 142 122 / 0.35); border-radius: 16px; padding: 1rem; margin: 0 0 1.2rem; }
+.sight-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 0.9rem; }
+.sight-form label, .sight-filters label { display: grid; gap: 0.25rem; font-weight: 600; min-width: 0; }
+.sight-form input, .sight-form select, .sight-form textarea, .sight-filters input {
+  min-height: 44px; width: 100%; max-width: 100%; box-sizing: border-box; border: 1.5px solid #99AA98; border-radius: 10px;
+  padding: 0.4rem 0.6rem; font: inherit; background: #F6F2EB; color: #2F362F;
+}
+.sight-notes, .sight-actions, .sight-status { grid-column: 1 / -1; }
+.sight-actions, .sight-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; }
+.sight-stats { font-weight: 700; margin: 0 0 0.7rem; }
+.sight-list { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.sight-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.7rem; align-items: start; padding: 0.7rem; border: 1px solid rgb(122 142 122 / 0.28); border-radius: 12px; background: #F6F2EB; }
+.sight-item img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; }
+.sight-item strong, .sight-meta, .sight-note { overflow-wrap: anywhere; }
+.sight-meta, .sight-note { margin: 0.15rem 0 0; }
+.sight-item-btns { display: grid; gap: 0.35rem; }
+.sow-card { width: min(74rem, calc(100% - 2.5rem)); margin: 0 auto; padding: 0 0 clamp(1.6rem, 4vw, 2.6rem); }
+.sow-inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 1.1rem; background: #fff; border-radius: 22px; box-shadow: 0 8px 24px rgba(47, 54, 47, 0.06); overflow: hidden; }
+.sow-inner img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; display: block; background: #EAE2D6; }
+.sow-copy { padding: 1.1rem 1.2rem 1.2rem; min-width: 0; }
+.sow-copy h2 { margin: 0.15rem 0 0.2rem; }
+.sow-sci { margin: 0 0 0.6rem; font-style: italic; }
+.sow-copy ul { margin: 0 0 0.9rem; padding-left: 1.1rem; }
+.sow-copy li { margin: 0.25rem 0; }
+.sow-credit { margin: 0.6rem 0 0; font-size: 0.82rem; }
+.home-extra { width: min(74rem, calc(100% - 2.5rem)); margin: 0 auto 1.4rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; }
+.home-extra a { display: grid; gap: 0.15rem; padding: 0.9rem 1rem; background: #fff; border-radius: 16px; text-decoration: none; box-shadow: 0 8px 24px rgba(47, 54, 47, 0.06); min-width: 0; }
+.home-extra strong { font-family: var(--sr-serif, Georgia, serif); font-size: 1.25rem; color: #2F362F; }
+.dcr-map-link { margin: 0.8rem 0 0; }
+@media (max-width: 860px) {
+  .season-grid, .skull-compare-grid, .sow-inner, .home-extra, .sight-form { grid-template-columns: minmax(0, 1fr); }
+  .sight-item { grid-template-columns: minmax(0, 1fr); }
+}

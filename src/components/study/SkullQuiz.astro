@@ -1,0 +1,58 @@
+---
+const kinds = [
+  { id: "fox", label: "Red fox · carnivore" },
+  { id: "badger", label: "European badger · omnivore" },
+  { id: "deer", label: "Roe deer · herbivore" },
+] as const;
+---
+
+<section class="study-sec" id="skull-quiz" aria-labelledby="sq-h" data-skull-quiz>
+  <p class="kicker">3D skull quiz</p>
+  <h2 id="sq-h">Teeth and skull landmarks</h2>
+  <p class="study-lead">Choose a skull, turn and zoom the 3D model, then tap the tooth or bone the quiz names. Pinching zooms only the skull, never the page. Use Compare dentition to see how a carnivore, an omnivore and a herbivore are built for different food.</p>
+  <div class="bq-tabs" role="group" aria-label="Choose a skull">
+    {kinds.map((k, i) => (<button class="bq-tab" type="button" data-skull={k.id} aria-pressed={i === 0 ? "true" : "false"}>{k.label}</button>))}
+  </div>
+  <div class="bq-panel">
+    <p class="bq-prompt">Find the <strong data-sq-target>…</strong></p>
+    <p class="bq-feedback" data-sq-feedback aria-live="polite">Tap a tooth or skull landmark on the model.</p>
+    <div class="bq-row">
+      <p class="bq-score" data-sq-score aria-live="polite"></p>
+      <button class="fc-btn fc-btn--next" type="button" data-sq-next hidden>Next part →</button>
+      <button class="fc-btn bq-skip" type="button" data-sq-skip>Show me</button>
+    </div>
+  </div>
+  <div class="skull-stage bio-diagram-art" data-skull-stage></div>
+  <div class="bio-3d-ui skull-ui">
+    <span class="bio-3d-hint">Drag or swipe to turn the skull. Pinch, or use Ctrl and the wheel, to zoom only the model.</span>
+    <div class="bio-3d-btns" role="group" aria-label="Zoom and reset the 3D skull">
+      <button class="bio-3d-zoom" type="button" data-sq-zoom-out>− Zoom out</button>
+      <button class="bio-3d-zoom" type="button" data-sq-zoom-in>+ Zoom in</button>
+      <button class="bio-3d-reset" type="button" data-sq-reset>↺ Reset view</button>
+    </div>
+  </div>
+  <div class="bio-parts" data-sq-parts role="group" aria-label="Skull parts"></div>
+  <details class="skull-compare">
+    <summary>Compare dentition</summary>
+    <div class="skull-compare-grid">
+      <article>
+        <h3>Red fox · carnivore</h3>
+        <p>Long canines and blade-like carnassials slice meat. The sagittal crest anchors strong jaw muscles. Molars are smaller, because shearing matters more than grinding.</p>
+      </article>
+      <article>
+        <h3>European badger · omnivore</h3>
+        <p>Badgers keep canines and carnassials, but the molars are broader and better at crushing. That mixed toolkit suits worms, insects, fruit and small prey.</p>
+      </article>
+      <article>
+        <h3>Roe deer · herbivore</h3>
+        <p>Deer have lower incisors and an upper dental pad, a long diastema, and ridged molars that grind plants from side to side. They do not need fox-like canines for hunting.</p>
+      </article>
+    </div>
+  </details>
+  <p class="study-note">These are original stylised models drawn for this site, showing the signature teeth and landmarks of each skull type. They are teaching models, not museum scans.</p>
+</section>
+
+<script>
+  import { initSkullQuiz } from "../../scripts/study-skull-quiz";
+  initSkullQuiz();
+</script>

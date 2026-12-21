@@ -5,6 +5,9 @@ import "../styles/study.css";
 import Flashcards from "../components/study/Flashcards.astro";
 import BoneQuiz from "../components/study/BoneQuiz.astro";
 import GuessTheCall from "../components/study/GuessTheCall.astro";
+import FieldSigns from "../components/study/FieldSigns.astro";
+import SkullQuiz from "../components/study/SkullQuiz.astro";
+import "../styles/features.css";
 import { withBase } from "../lib/url";
 ---
 
@@ -14,22 +17,26 @@ import { withBase } from "../lib/url";
   marginTheme="eco-woodland"
   image="/study-photos/mammals-07.webp"
   imageAlt="A red panda resting on a branch"
-  description="Study wildlife with flip flashcards (birds, mammals, aquatic life, amphibians, reptiles, insects, other invertebrates and microbes) a Guess the call bird song quiz with real recordings, and a 3D bone quiz on bird, mammal, fish, frog and lizard skeletons."
+  description="Study wildlife with flip flashcards, a Guess the call bird song quiz, a field signs quiz, a 3D bone quiz and a 3D skull and teeth quiz."
 >
   <section class="study-hero">
     <p class="kicker">Study</p>
     <h1>Quizzes and flashcards</h1>
-    <p>A place to test yourself and learn. Collect the wildlife and microbe groups like a set of cards: guess each organism from its photo, then flip the card to see its name, what kind of organism it is, where it lives and its conservation status. Listen to real bird recordings in Guess the call, or try the 3D bone quiz and find each bone on a real-looking skeleton.</p>
+    <p>A place to test yourself and learn. Collect the wildlife and microbe groups like a set of cards: guess each organism from its photo, then flip the card to see its name, what kind of organism it is, where it lives and its conservation status. Listen to real bird recordings in Guess the call, try the field signs quiz, or find bones and teeth on the 3D models.</p>
     <nav class="study-jump" aria-label="On this page">
       <a href="#flashcards">Flashcards</a>
       <a href="#guess-the-call">Guess the call</a>
+      <a href="#field-signs">Field signs</a>
       <a href="#bone-quiz">3D bone quiz</a>
+      <a href="#skull-quiz">3D skull quiz</a>
     </nav>
   </section>
 
   <Flashcards />
   <GuessTheCall />
+  <FieldSigns />
   <BoneQuiz />
+  <SkullQuiz />
   <section class="study-sec study-more" aria-labelledby="study-more-h">
     <h2 id="study-more-h">More ways to learn</h2>
     <div class="study-jump">

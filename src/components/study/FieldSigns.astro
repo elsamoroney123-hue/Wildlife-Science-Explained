@@ -1,0 +1,109 @@
+---
+import { fieldSigns } from "../../data/fieldSigns";
+import { withBase } from "../../lib/url";
+const signs = fieldSigns.map((s) => ({ ...s, photo: withBase(s.photo) }));
+---
+
+<section class="study-sec" id="field-signs" aria-labelledby="fs-h" data-field-signs data-signs={JSON.stringify(signs)}>
+  <p class="kicker">Field signs</p>
+  <h2 id="fs-h">Tracks, scat and other field signs</h2>
+  <p class="study-lead">Look at a real field photograph, then pick the species. After each answer you get a short tip on how to tell that sign apart outdoors, which is useful for fieldwork and for anyone training a detection dog to notice the same clues.</p>
+  <div class="gc-card fs-card">
+    <div class="fc-bar gc-bar">
+      <p data-fs-progress aria-live="polite"></p>
+      <p data-fs-score aria-live="polite"></p>
+    </div>
+    <div class="gc-face">
+      <p class="fc-type-chip" data-fs-kind>Field sign</p>
+      <img class="fs-photo" data-fs-photo src={signs[0].photo} alt={signs[0].alt} width="900" height="600" />
+      <p class="fc-q">Whose field sign is this?</p>
+      <div class="fc-choices" role="group" aria-label="Pick a species" data-fs-choices></div>
+      <p class="fc-verdict" data-fs-verdict aria-live="polite"></p>
+      <div class="gc-reveal" data-fs-reveal hidden>
+        <h3 class="fc-name" data-fs-name></h3>
+        <p class="fc-sci" data-fs-sci></p>
+        <p class="fs-tip" data-fs-tip></p>
+        <p class="fc-credit" data-fs-credit></p>
+      </div>
+    </div>
+    <div class="fc-actions">
+      <button type="button" class="fc-btn fc-btn--next" data-fs-next hidden>Next sign →</button>
+    </div>
+  </div>
+  <div class="fc-end" data-fs-end hidden>
+    <h3>Round complete!</h3>
+    <p data-fs-final></p>
+    <button type="button" class="fc-btn fc-btn--next" data-fs-again>Play again</button>
+  </div>
+  <p class="study-note">Photographs are from Wikimedia Commons. Each file was checked against the Commons API so the picture, photographer and licence match the species or sign named in the quiz.</p>
+</section>
+
+<script>
+  interface Sign {
+    id: string; species: string; sci: string; sign: string; photo: string; alt: string;
+    artist: string; licence: string; licenceUrl: string; source: string; choices: string[]; tip: string;
+  }
+  const root = document.querySelector<HTMLElement>("[data-field-signs]");
+  if (root) {
+    const all: Sign[] = JSON.parse(root.dataset.signs ?? "[]");
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s);
+    const photo = $<HTMLImageElement>("[data-fs-photo]")!;
+    const choices = $("[data-fs-choices]")!;
+    const verdict = $("[data-fs-verdict]")!;
+    const reveal = $("[data-fs-reveal]")!;
+    const next = $<HTMLButtonElement>("[data-fs-next]")!;
+    const card = root.querySelector<HTMLElement>(".fs-card")!;
+    const end = $("[data-fs-end]")!;
+    const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+    const shuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+    let order: Sign[] = [], i = 0, score = 0, answered = false;
+
+    function start() { order = shuffle(all); i = 0; score = 0; end.hidden = true; card.hidden = false; show(); }
+    function show() {
+      const s = order[i];
+      answered = false;
+      photo.src = s.photo; photo.alt = s.alt;
+      $("[data-fs-kind]")!.textContent = s.sign;
+      verdict.textContent = ""; verdict.className = "fc-verdict";
+      reveal.hidden = true; next.hidden = true;
+      $("[data-fs-progress]")!.textContent = "Sign " + (i + 1) + " of " + order.length;
+      $("[data-fs-score]")!.textContent = "Score " + score;
+      choices.innerHTML = "";
+      for (const label of shuffle(s.choices)) {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "fc-choice"; b.textContent = label;
+        b.addEventListener("click", () => answer(label));
+        choices.appendChild(b);
+      }
+    }
+    function answer(label: string) {
+      if (answered) return;
+      answered = true;
+      const s = order[i];
+      const ok = label === s.choices[0];
+      if (ok) score += 1;
+      choices.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === s.choices[0]) b.classList.add("is-right");
+        else if (b.textContent === label) b.classList.add("is-wrong");
+      });
+      verdict.textContent = ok ? "Yes! Well done." : "Not quite: this is " + s.species + ".";
+      verdict.className = "fc-verdict " + (ok ? "is-right" : "is-wrong");
+      $("[data-fs-name]")!.textContent = s.species;
+      $("[data-fs-sci]")!.textContent = s.sci + " · " + s.sign;
+      $("[data-fs-tip]")!.textContent = s.tip;
+      $("[data-fs-credit]")!.innerHTML = 'Photo: <a href="' + esc(s.source) + '" target="_blank" rel="noopener">' + esc(s.artist) + '</a>, <a href="' + esc(s.licenceUrl) + '" target="_blank" rel="noopener license">' + esc(s.licence) + "</a>, Wikimedia Commons";
+      reveal.hidden = false;
+      $("[data-fs-score]")!.textContent = "Score " + score;
+      next.hidden = false;
+      next.textContent = i + 1 < order.length ? "Next sign →" : "See my score";
+    }
+    next.addEventListener("click", () => {
+      if (i + 1 < order.length) { i += 1; show(); return; }
+      card.hidden = true; end.hidden = false;
+      $("[data-fs-final]")!.textContent = "You got " + score + " out of " + order.length + " field signs right.";
+    });
+    $("[data-fs-again]")?.addEventListener("click", start);
+    start();
+  }
+</script>

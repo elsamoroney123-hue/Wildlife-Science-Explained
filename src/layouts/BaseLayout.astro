@@ -19,6 +19,7 @@ import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "../styles/global.css";
 import "../styles/serene.css";
 import "../styles/pwa.css";
+import "../styles/features.css";
 import { site } from "../data/site";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
@@ -28,7 +29,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search";
+  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "seasonal" | "sightings" | "dogsmap";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -73,9 +74,12 @@ const nav = [
   { href: "/research", id: "research", label: "Research" },
   { href: "/biology", id: "biology", label: "Biology" },
   { href: "/study", id: "study", label: "Study" },
+  { href: "/seasonal", id: "seasonal", label: "What to spot", short: "What to spot" },
+  { href: "/sightings", id: "sightings", label: "Sightings log", short: "Sightings" },
   { href: "/fungi", id: "fungi", label: "Fungi" },
   { href: "/natures-hub", id: "world", label: "Nature's Hub" },
   { href: "/canine-conservation-research", id: "dogs", label: "Canine Conservation Research", short: "Canine Research" },
+  { href: "/detection-dogs-map", id: "dogsmap", label: "Detection dog map", short: "Dog map" },
   { href: "/about", id: "about", label: "About" },
   { href: "/search", id: "search", label: "Search" },
 ];
@@ -257,6 +261,9 @@ const appTabs = [
           <a href={withBase("/map")}>Map of every note</a>
           <a href={withBase("/lookalikes")}>Lookalikes</a>
           <a href={withBase("/tally")}>Garden bird tally</a>
+          <a href={withBase("/seasonal")}>What to spot this month</a>
+          <a href={withBase("/sightings")}>Sightings log</a>
+          <a href={withBase("/detection-dogs-map")}>Detection dog map</a>
           <a href={withBase("/2026-in-conservation-science")}>2026 in Conservation Science</a>
           <a href={rssUrl}>RSS feed</a>
         </nav>
@@ -412,6 +419,6 @@ const appTabs = [
     :global(body.sr) .site-nav a[aria-current="page"],
     :global(body.sr) .site-nav a.nav-bio,
     :global(body.sr) .site-nav a.nav-dogs,
-    :global(body.sr) .site-nav a:not(.nav-bio):not(.nav-dogs) { padding-inline: 0.28rem; font-size: 0.92rem; }
+    :global(body.sr) .site-nav a:not(.nav-bio):not(.nav-dogs) { padding-inline: 0.18rem; font-size: 0.84rem; }
   }
 </style>
