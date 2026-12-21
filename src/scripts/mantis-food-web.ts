@@ -201,9 +201,13 @@ export function initMantisFoodWeb(root: HTMLElement): void {
   for (const b of [zOut, zFit, zIn]) b.type = "button";
   const zNote = h("span", "mfw-note");
   zNote.setAttribute("aria-live", "polite");
-  zOut.addEventListener("click", () => { zi = Math.max(0, zi - 1); render(); });
-  zFit.addEventListener("click", () => { zi = 1; render(); });
-  zIn.addEventListener("click", () => { zi = Math.min(ZOOMS.length - 1, zi + 1); render(); });
+  const setZoom = (next: number) => {
+    zi = Math.max(0, Math.min(ZOOMS.length - 1, next));
+    render();
+  };
+  zOut.addEventListener("click", () => setZoom(zi - 1));
+  zFit.addEventListener("click", () => setZoom(1));
+  zIn.addEventListener("click", () => setZoom(zi + 1));
   zoomBar.append(zOut, zFit, zIn, zNote);
 
   const modeNote = h("p", "mfw-note");
@@ -217,6 +221,17 @@ export function initMantisFoodWeb(root: HTMLElement): void {
   const svg = el("svg", { viewBox: `0 0 ${VW} ${VH}`, preserveAspectRatio: "xMidYMin meet", role: "group", "aria-label": "Peacock mantis shrimp food web. Select an organism to see what it eats and what eats it." });
   svg.classList.add("mfw-svg");
   scroller.append(svg);
+  let wheelAcc = 0;
+  scroller.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= Math.max(1, scroller.clientHeight);
+    wheelAcc += dy;
+    if (Math.abs(wheelAcc) < 40) return;
+    setZoom(zi + (wheelAcc < 0 ? 1 : -1));
+    wheelAcc = 0;
+  }, { passive: false });
 
   const detail = h("div", "mfw-detail");
   detail.setAttribute("aria-live", "polite");
@@ -250,7 +265,7 @@ export function initMantisFoodWeb(root: HTMLElement): void {
     modeBtns.forEach((b, i) => b.setAttribute("aria-pressed", String(MODES[i]!.value === mode)));
     modeNote.textContent = MODES.find((m) => m.value === mode)!.note + " Arrows point from prey to predator, the way energy flows. Solid line: recorded in a diet study. Dashed: general feeding knowledge. Dotted: dead matter or the larva settling.";
     const zoom = ZOOMS[zi] ?? 1;
-    zNote.textContent = zoom === 1 ? "Fit to screen. On a phone, turn it sideways for the best view." : `Zoom ${Math.round(zoom * 100)}%. Swipe sideways to scroll.`;
+    zNote.textContent = zoom === 1 ? "Fit to screen. Scroll, pinch, or use Zoom + / − to zoom. On a phone, turn it sideways for the best view." : `Zoom ${Math.round(zoom * 100)}%. Scroll to zoom, or swipe sideways to pan.`;
     svg.style.width = zoom === 1 ? "100%" : `${Math.round(zoom * 100)}%`;
     svg.style.maxWidth = zoom > 1 ? "none" : "100%";
     svg.style.margin = zoom < 1 ? "0 auto" : "0";

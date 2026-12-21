@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { withBase } from "../../../lib/url";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Compare Any Two Species" description="Compare any two species on Earth side by side: photos, taxonomy, IUCN status, range, seasonality and calls." current="field">
+  <div class="ft-page" data-compare data-hub={withBase("/natures-hub/")}>
+    <p class="kicker">Field Tools</p>
+    <h1>Compare any two species</h1>
+    <p class="ft-lede">Search by common or scientific name. Matches use species names only, never author citations. Starter pairs load straight away so you can see a full comparison.</p>
+    <div class="ft-controls">
+      <button class="ft-chip" type="button" data-pair="Vulpes vulpes|Vulpes lagopus">Red Fox vs Arctic Fox</button>
+      <button class="ft-chip" type="button" data-pair="Erithacus rubecula|Turdus migratorius">European Robin vs American Robin</button>
+      <button class="ft-chip" type="button" data-pair="Amanita muscaria|Amanita phalloides">Fly Agaric vs Death Cap</button>
+      <button class="ft-chip" type="button" data-pair="Tyto alba|Strix aluco">Barn Owl vs Tawny Owl</button>
+    </div>
+    <div class="cmp-grid">
+      {[0, 1].map((i) => (
+        <div>
+          <div class="ft-search">
+            <label class="ws-sr" for={"cmp-q-" + i}>Search species {i + 1}</label>
+            <input id={"cmp-q-" + i} data-compare-q={String(i)} type="search" placeholder="Search a species name…" autocomplete="off" />
+            <div class="ft-suggest" data-compare-suggest={String(i)} hidden></div>
+          </div>
+          <article class="cmp-card" data-compare-card={String(i)}></article>
+        </div>
+      ))}
+    </div>
+    <p class="ft-status" data-compare-status>Loading a starter pair…</p>
+  </div>
+  <script>
+    import "../../../scripts/compare-species";
+  </script>
+</BaseLayout>

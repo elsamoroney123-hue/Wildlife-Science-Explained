@@ -18,9 +18,11 @@ import "@fontsource/cormorant-garamond/latin-600.css";
 import "@fontsource/cormorant-garamond/latin-400-italic.css";
 import "../styles/global.css";
 import "../styles/serene.css";
+import "../styles/nav.css";
 import "../styles/pwa.css";
 import "../styles/features.css";
 import { site } from "../data/site";
+import { navItems, fieldTools } from "../data/nav";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
 import { withBase, social } from "../lib/url";
@@ -29,7 +31,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "seasonal" | "sightings" | "dogsmap";
+  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year" | "seasonal" | "sightings" | "dogsmap";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -67,24 +69,18 @@ const longTitle = title === site.name ? title : `${title} · ${site.name}`;
 // (the page heading itself is unchanged).
 const pagePath = Astro.url.pathname.replace(/\/$/, "").replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "").replace(/^\//, "");
 const fullTitle = longTitle.length > 60 ? ((seoTitles as Record<string, string>)[pagePath] ?? longTitle) : longTitle;
-const nav = [
-  { href: "/", id: "notes", label: "Home" },
-  { href: "/blog", id: "blog", label: "All notes" },
-  { href: "/news", id: "news", label: "Daily news" },
-  { href: "/research", id: "research", label: "Research" },
-  { href: "/biology", id: "biology", label: "Biology" },
-  { href: "/study", id: "study", label: "Study" },
-  { href: "/seasonal", id: "seasonal", label: "What to spot", short: "What to spot" },
-  { href: "/sightings", id: "sightings", label: "Sightings log", short: "Sightings" },
-  { href: "/fungi", id: "fungi", label: "Fungi" },
-  { href: "/natures-hub", id: "world", label: "Nature's Hub" },
-  { href: "/canine-conservation-research", id: "dogs", label: "Canine Conservation Research", short: "Canine Research" },
-  { href: "/detection-dogs-map", id: "dogsmap", label: "Detection dog map", short: "Dog map" },
-  { href: "/about", id: "about", label: "About" },
-  { href: "/search", id: "search", label: "Search" },
-];
+const pathNow = Astro.url.pathname.replace(/\/$/, "") || "/";
+const tabActive = (href: string) => {
+  const full = withBase(href).replace(/\/$/, "") || "/";
+  if (href === "/") {
+    const home = withBase("/").replace(/\/$/, "") || "/";
+    return pathNow === home;
+  }
+  return pathNow === full || pathNow.startsWith(full + "/");
+};
+const groupActive = (items: { href: string; id: string }[]) => items.some((item) => current === item.id || tabActive(item.href));
 
-const siteUrl = Astro.site ?? new URL("https://oxon-wildlife-blog.netlify.app");
+const siteUrl = Astro.site ?? new URL("https://wildnatureguide.com");
 // Canonical URLs use the folder form with a trailing slash, matching the sitemap (the home page included).
 const canonicalPath = /\.[A-Za-z0-9]+$/.test(Astro.url.pathname) || Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 const canonical = new URL(canonicalPath, siteUrl).href;
@@ -116,15 +112,6 @@ if (ogType === "article" && datePublished) {
   });
 }
 const jsonLdHtml = jsonLd.map((block) => JSON.stringify(block).replace(/</g, "\\u003c"));
-const pathNow = Astro.url.pathname.replace(/\/$/, "") || "/";
-const tabActive = (href: string) => {
-  const full = withBase(href).replace(/\/$/, "") || "/";
-  if (href === "/") {
-    const home = withBase("/").replace(/\/$/, "") || "/";
-    return pathNow === home;
-  }
-  return pathNow === full || pathNow.startsWith(full + "/");
-};
 const appTabs = [
   { href: "/", label: "Home", icon: "home" },
   { href: "/natures-hub/", label: "Nature's Hub", icon: "hub" },
@@ -143,7 +130,7 @@ const appTabs = [
     <meta name="theme-color" content="#3B4A3E" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Wildlife Sci" />
+    <meta name="apple-mobile-web-app-title" content="Wild Nature" />
     <link rel="manifest" href={withBase("/manifest.webmanifest")} />
     <meta name="generator" content={Astro.generator} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -191,20 +178,38 @@ const appTabs = [
         <div class="header-menu" id="site-menu" data-menu>
           <nav class="site-nav" aria-label="Pages">
             {
-              nav.map((item) => (
+              navItems.map((item) => item.kind === "link" ? (
                 <a
                   href={withBase(item.href)}
-                  aria-current={current === item.id ? "page" : undefined}
-                  class:list={[item.id === "biology" ? "nav-bio" : item.id === "dogs" ? "nav-dogs" : undefined, item.id === "search" ? "nav-search" : undefined]}
+                  aria-current={current === item.id || tabActive(item.href) ? "page" : undefined}
+                  class:list={[item.search ? "nav-search" : undefined]}
                 >
-                  {item.id === "search" && (
+                  {item.search && (
                     <svg class="nav-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                       <circle cx="10.5" cy="10.5" r="6.5" />
                       <path d="M15.5 15.5 21 21" />
                     </svg>
                   )}
-                  {item.short ? (<><span class="nav-label-full">{item.label}</span><span class="nav-label-short">{item.short}</span></>) : item.label}
+                  {item.label}
                 </a>
+              ) : (
+                <div class:list={["nav-drop", groupActive(item.items) && "is-current"]} data-nav-drop>
+                  <p class="nav-group-label">{item.label}</p>
+                  <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls={"nav-drop-" + item.id} data-nav-drop-btn>
+                    {item.label}
+                    <span class="nav-chevron" aria-hidden="true"></span>
+                  </button>
+                  <div class="nav-drop-menu" id={"nav-drop-" + item.id} hidden data-nav-drop-menu>
+                    {item.items.map((link) => (
+                      <>
+                        <a href={withBase(link.href)} aria-current={current === link.id || tabActive(link.href) ? "page" : undefined}>{link.label}</a>
+                        {link.id === "field" && fieldTools.map((tool) => (
+                          <a class="nav-tool-link" href={withBase(tool.href)}>{tool.title}</a>
+                        ))}
+                      </>
+                    ))}
+                  </div>
+                </div>
               ))
             }
           </nav>
@@ -236,6 +241,77 @@ const appTabs = [
         toggle.addEventListener("click", () => set(toggle.getAttribute("aria-expanded") !== "true"));
         document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
       }
+
+      const drops = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-drop]"));
+      const closeDrops = (except?: HTMLElement) => {
+        for (const drop of drops) {
+          if (except && drop === except) continue;
+          drop.classList.remove("is-open");
+          drop.querySelector("[data-nav-drop-btn]")?.setAttribute("aria-expanded", "false");
+          const panel = drop.querySelector<HTMLElement>("[data-nav-drop-menu]");
+          if (panel) panel.hidden = true;
+        }
+      };
+      const openDrop = (drop: HTMLElement, exclusive = true) => {
+        if (exclusive) closeDrops(drop);
+        drop.classList.add("is-open");
+        drop.querySelector("[data-nav-drop-btn]")?.setAttribute("aria-expanded", "true");
+        const panel = drop.querySelector<HTMLElement>("[data-nav-drop-menu]");
+        if (panel) panel.hidden = false;
+      };
+      const desktopNav = () => window.matchMedia("(min-width: 1321px)").matches;
+      const syncMobileGroups = () => {
+        if (desktopNav()) {
+          closeDrops();
+          return;
+        }
+        for (const drop of drops) openDrop(drop, false);
+      };
+      syncMobileGroups();
+      window.addEventListener("resize", syncMobileGroups);
+      for (const drop of drops) {
+        const btn = drop.querySelector<HTMLButtonElement>("[data-nav-drop-btn]");
+        if (!btn) continue;
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (drop.classList.contains("is-open") && drop.dataset.openBy === "click") closeDrops();
+          else {
+            openDrop(drop);
+            drop.dataset.openBy = "click";
+          }
+        });
+        let leaveTimer = 0;
+        drop.addEventListener("mouseenter", () => {
+          window.clearTimeout(leaveTimer);
+          if (desktopNav()) {
+            openDrop(drop);
+            drop.dataset.openBy = "hover";
+          }
+        });
+        drop.addEventListener("mouseleave", () => {
+          if (!desktopNav()) return;
+          leaveTimer = window.setTimeout(() => closeDrops(), 180);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            openDrop(drop);
+            drop.querySelector<HTMLAnchorElement>("[data-nav-drop-menu] a")?.focus();
+          }
+        });
+      }
+      document.addEventListener("click", (e) => {
+        const t = e.target as Node | null;
+        if (!desktopNav() || !t || drops.some((drop) => drop.contains(t))) return;
+        closeDrops();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape" || !desktopNav()) return;
+        const open = drops.find((drop) => drop.classList.contains("is-open"));
+        closeDrops();
+        open?.querySelector<HTMLButtonElement>("[data-nav-drop-btn]")?.focus();
+      });
     </script>
     <div class="art-top" aria-hidden="true">
       <img class="art art-tl" src={withBase(art.topLeft.src)} alt="" aria-hidden="true" width={art.topLeft.width} height={art.topLeft.height} decoding="async" />
@@ -260,6 +336,7 @@ const appTabs = [
           <a href={withBase("/research")}>Research library</a>
           <a href={withBase("/map")}>Map of every note</a>
           <a href={withBase("/lookalikes")}>Lookalikes</a>
+          <a href={withBase("/field-tools")}>Field Tools</a>
           <a href={withBase("/tally")}>Garden bird tally</a>
           <a href={withBase("/seasonal")}>What to spot this month</a>
           <a href={withBase("/sightings")}>Sightings log</a>
@@ -417,8 +494,6 @@ const appTabs = [
     :global(body.sr) .site-nav a,
     :global(body.sr) .site-nav a:hover,
     :global(body.sr) .site-nav a[aria-current="page"],
-    :global(body.sr) .site-nav a.nav-bio,
-    :global(body.sr) .site-nav a.nav-dogs,
-    :global(body.sr) .site-nav a:not(.nav-bio):not(.nav-dogs) { padding-inline: 0.18rem; font-size: 0.84rem; }
+    :global(body.sr) .nav-drop-btn { padding-inline: 0.42rem; font-size: 0.95rem; }
   }
 </style>

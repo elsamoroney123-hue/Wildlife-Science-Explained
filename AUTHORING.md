@@ -1,4 +1,4 @@
-# Authoring guide: Wildlife Science Explained
+# Authoring guide: Wild Nature Guide
 
 **Rule for every post, old and new: 8 deck photos + IUCN Red List species link required.**
 (Elsa, 14 December 2026.)

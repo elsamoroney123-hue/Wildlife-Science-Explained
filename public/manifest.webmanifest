@@ -1,9 +1,9 @@
 {
-  "name": "Wildlife Science Explained",
-  "short_name": "Wildlife Sci",
+  "name": "Wild Nature Guide",
+  "short_name": "Wild Nature",
   "description": "Wildlife science, field notes, conservation, and Nature's Hub species explorer.",
-  "start_url": "/Wildlife-Science-Explained/",
-  "scope": "/Wildlife-Science-Explained/",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#F5F1E8",
   "theme_color": "#3B4A3E",
@@ -33,21 +33,21 @@
       "name": "Nature's Hub",
       "short_name": "Nature's Hub",
       "description": "Search and browse species from around the world.",
-      "url": "/Wildlife-Science-Explained/natures-hub/",
+      "url": "/natures-hub/",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Study",
       "short_name": "Study",
       "description": "Flashcards, bird call quiz, and bone quiz.",
-      "url": "/Wildlife-Science-Explained/study/",
+      "url": "/study/",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Daily News",
       "short_name": "Daily News",
       "description": "Recent wildlife science and conservation research.",
-      "url": "/Wildlife-Science-Explained/daily-news/",
+      "url": "/daily-news/",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]

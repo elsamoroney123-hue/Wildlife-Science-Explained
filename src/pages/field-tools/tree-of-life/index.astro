@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { buildArticleIndex } from "../../../lib/articleIndex";
+import { withBase } from "../../../lib/url";
+import "../../../styles/field-tools.css";
+const articles = await buildArticleIndex();
+---
+<BaseLayout title="Tree of Life Path" description="Follow a species from kingdom to species with live GBIF classification, cousins, and matching Wild Nature Guide notes." current="field">
+  <div class="ft-page" data-tree data-hub={withBase("/natures-hub/")} data-articles={JSON.stringify(articles)}>
+    <p class="kicker">Field Tools</p>
+    <h1>Tree of Life Path</h1>
+    <p class="ft-lede">Search any species and walk its living classification: kingdom, phylum, class, order, family, genus, species. Cousins in the same genus appear underneath, with links to matching notes on this site.</p>
+    <div class="ft-search">
+      <label for="tree-q">Search a species name</label>
+      <input id="tree-q" data-tree-q type="search" placeholder="e.g. red fox or Quercus robur" />
+      <div class="ft-suggest" data-tree-suggest hidden></div>
+    </div>
+    <p><button class="ft-btn" type="button" data-tree-go>Show the path</button></p>
+    <p class="ft-status" data-tree-status>Loading a red fox path…</p>
+    <div class="ft-panel" data-tree-host></div>
+  </div>
+  <script>
+    import "../../../scripts/tree-explorer";
+  </script>
+</BaseLayout>

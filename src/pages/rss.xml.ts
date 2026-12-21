@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: site.name,
     description: site.description,
-    site: new URL(base + "/", context.site ?? "https://oxon-wildlife-blog.netlify.app"),
+    site: new URL(base + "/", context.site ?? "https://wildnatureguide.com"),
     items: notes.map((note) => ({
       title: note.data.title,
       description: note.data.summary,

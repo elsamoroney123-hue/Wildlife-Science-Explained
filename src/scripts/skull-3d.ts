@@ -342,11 +342,17 @@ export function initSkullViewer(host: HTMLElement, kind: SkullKind, onPick: (id:
 
   type GestureLike = Event & { scale?: number };
   let gestureZoom0 = 1;
+  const wheelDelta = (e: WheelEvent) => {
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= Math.max(1, host.clientHeight);
+    return Math.max(-80, Math.min(80, dy));
+  };
   const onPinchWheel = (e: WheelEvent) => {
-    if (!e.ctrlKey && !e.metaKey) return;
     e.preventDefault();
     e.stopPropagation();
-    zoom = clampZoom(zoom * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01));
+    const pinch = e.ctrlKey || e.metaKey;
+    zoom = clampZoom(zoom * Math.exp(-wheelDelta(e) * (pinch ? 0.01 : 0.0035)));
     draw();
   };
   const onGestureStart = (e: Event) => {

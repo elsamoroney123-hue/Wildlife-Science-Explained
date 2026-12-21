@@ -32,8 +32,8 @@ jobs:
       - name: Build (astro build, then Pagefind search index via the npm build script)
         run: npm run build
         env:
-          SITE_URL: https://elsamoroney123-hue.github.io
-          BASE_PATH: /Wildlife-Science-Explained
+          SITE_URL: https://wildnatureguide.com
+          BASE_PATH: ""
       - name: Check photo decks and IUCN links
         run: npm run check:decks
       - name: Upload artifact

@@ -2,13 +2,14 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { withBase } from "../../lib/url";
+import "../../styles/field-tools.css";
 import bootstrapJson from "../../data/naturesHubBootstrap.json";
 import searchIndexJson from "../../data/naturesHubIndex.json";
 type HubPhotoRow = { id: number; name: string; common?: string; photo: string; photoFallback?: string; credit?: string; groups?: string[] };
 const localizePhoto = <T extends HubPhotoRow>(row: T): T => ({ ...row, photo: withBase(row.photo) });
 const bootstrap = Object.fromEntries(Object.entries(bootstrapJson as Record<string, HubPhotoRow[]>).map(([key, rows]) => [key, rows.map(localizePhoto)]));
 const searchIndex = (searchIndexJson as HubPhotoRow[]).map(localizePhoto);
-// "Read on Wildlife Science Explained": index of Elsa's blog posts, built at build time.
+// "Read on Wild Nature Guide": index of Elsa's blog posts, built at build time.
 // binomials = Latin binomials written in the post (mostly in italics); commons = English species names
 // from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
 const GENERIC_WORDS = new Set(["bird", "birds", "animal", "animals", "wildlife", "forest", "forests", "nature", "study", "studies", "species", "dog", "dogs", "life", "world", "plant", "plants", "tree", "trees", "fish", "insect", "insects", "mammal", "mammals", "fungi", "fungus", "flower", "flowers", "wood", "woods", "woodland", "garden", "gardens", "river", "rivers", "sea", "ocean", "reef", "reefs", "oxford", "oxfordshire", "britain", "british", "england", "science", "research", "conservation", "kennington", "coral", "corals", "habitat", "habitats"]);
@@ -90,13 +91,13 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   <img class="nh-hero-img" data-hero-src={withBase("/hero-woodland.webp")} alt="" width="1515" height="1554" decoding="async" fetchpriority="low" />
   <div class="nh-hero-veil" aria-hidden="true"></div>
   <div class="nh-hero-text">
-    <p class="nh-eyebrow">Wildlife Science Explained</p>
+    <p class="nh-eyebrow">Wild Nature Guide</p>
     <h1 class="nh-hero-h1" id="ws-title">Nature’s Hub</h1>
     <p class="nh-hero-tag">From woodland birds to deep-sea microbes — every named species on Earth.</p>
   </div>
 </header>
 <div class="fg nh-sheet">
-  <section class="ws" data-ws data-tabs={JSON.stringify(tabs)} aria-labelledby="ws-title">
+  <section class="ws" data-ws data-tabs={JSON.stringify(tabs)} data-hub={withBase("/natures-hub/")} aria-labelledby="ws-title">
     <p class="ws-sub">Browse every named animal, plant, tree, fungus, and microbe on Earth in alphabetical order, or search any species below.</p>
     <ul class="ws-counts" aria-label="Accepted species in GBIF">
       {tabs.map((t) => <li>{t.label}: <strong data-ws-live={t.id}>{fallback[t.id]}</strong></li>)}
@@ -116,6 +117,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     <div class="ws-utility">
       <p class="ws-status" data-ws-status role="status" aria-live="polite">Loading species...</p>
       <button type="button" class="ws-field-pill" data-ws-field aria-haspopup="dialog">My Field List (<span data-ws-field-n>0</span>)</button>
+      <a class="ws-field-pill nh-compare-link" href={withBase("/field-tools/compare/")}>Compare species</a>
     </div>
     <div class="ws-grid" data-ws-grid></div>
     <div class="ws-more" data-ws-more hidden>
@@ -146,6 +148,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
 </div>
 
 <script>
+  import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
   // World Species: live GBIF Backbone Taxonomy, every accepted species of animal, plant, fungus and other life.
   // All API-driven DOM is built with createElement / textContent only, never innerHTML.
   (() => {
@@ -219,6 +222,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       key: number; canonicalName?: string; scientificName?: string; authorship?: string;
       kingdom?: string; phylum?: string; class?: string; order?: string; family?: string; genus?: string;
       vernacularNames?: Vern[];
+      matchedTerm?: string; commonName?: string;
       source?: "inat" | "gbif"; inatId?: number; gbifKey?: number;
     };
     type Photo = { url: string; credit: string; fallback?: string; upgrade?: string } | null;
@@ -236,6 +240,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     let listSource: "inat" | "gbif" = "inat";
     let busy = false;     // true only while a list request is in flight
     let exhausted = true;
+    let droppedNameMisses = false;
     let shown = 0;
     let reqId = 0;
     let listCtrl: AbortController | null = null;
@@ -300,7 +305,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       }
       try { localStorage.setItem(PHOTO_STORE, JSON.stringify(photoStore)); } catch { /* storage unavailable */ }
     };
-    const sciName = (s: Sp) => (s.canonicalName || s.scientificName || "").trim();
+    const sciName = (s: Sp) => canonicalScientificName(s);
     const englishName = (s: Sp) => {
       const counts = new Map<string, { name: string; n: number; first: number }>();
       let i = 0;
@@ -399,7 +404,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       return englishName(s).toLocaleLowerCase().startsWith(needle) || sciName(s).toLocaleLowerCase().startsWith(needle);
     };
     const currentList = () => {
-      const list = pool.slice();
+      const list = pool.filter((s) => !query || matchesSpeciesQuery(s, query));
       if (!query) return list.sort(byName);
       return list.sort((a, b) => {
         const ap = prefixMatch(a, query) ? 0 : 1;
@@ -450,14 +455,21 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       return await res.json();
     };
     type InatPhoto = { square_url?: string; small_url?: string; medium_url?: string; attribution?: string };
-    type InatTaxon = { id?: number; name?: string; preferred_common_name?: string; iconic_taxon_name?: string; default_photo?: InatPhoto };
+    type InatTaxon = { id?: number; name?: string; preferred_common_name?: string; matched_term?: string; iconic_taxon_name?: string; default_photo?: InatPhoto };
     const fromInat = (r: InatTaxon): Sp | null => {
       if (!r?.id || !r.name) return null;
+      const vernacularNames: Vern[] = [];
+      if (r.preferred_common_name) vernacularNames.push({ vernacularName: r.preferred_common_name, language: "eng" });
+      if (r.matched_term && r.matched_term !== r.preferred_common_name && r.matched_term !== r.name) {
+        vernacularNames.push({ vernacularName: r.matched_term, language: "eng" });
+      }
       const s: Sp = {
         key: r.id, inatId: r.id, source: "inat",
         canonicalName: r.name, scientificName: r.name,
         kingdom: r.iconic_taxon_name,
-        vernacularNames: r.preferred_common_name ? [{ vernacularName: r.preferred_common_name, language: "eng" }] : [],
+        matchedTerm: r.matched_term,
+        commonName: r.preferred_common_name,
+        vernacularNames,
       };
       const local = LOCAL_PHOTOS.get(r.id);
       const credit = ((local?.credit || r.default_photo?.attribution || "iNaturalist") + ", via iNaturalist");
@@ -542,6 +554,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       shown = Math.min(PER, Math.max(pool.length, 0));
       apiCount = pool.length;
       exhausted = false;
+      droppedNameMisses = false;
       listSource = "inat";
       nextPage = 1;
       renderSearch();
@@ -560,6 +573,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         key: row.id, inatId: row.id, source: "inat",
         canonicalName: row.name, scientificName: row.name,
         vernacularNames: row.common ? [{ vernacularName: row.common, language: "eng" }] : [],
+        commonName: row.common,
       };
       if (row.photo) {
         const src = isLocalPhoto(row.photo) ? row.photo : upgradePhotoUrl(row.photo);
@@ -603,6 +617,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       for (const r of rows || []) {
         const s = fromInat(r);
         if (!s) continue;
+        if (query && !matchesSpeciesQuery(s, query)) { droppedNameMisses = true; continue; }
         const id = photoId(s);
         if (seen.has(id)) continue;
         seen.add(id);
@@ -613,6 +628,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const seen = new Set(pool.map((s) => photoId({ ...s, source: s.source || "gbif" })));
       (rows || []).forEach((s) => {
         if (!s || !s.key || !sciName(s)) return;
+        if (query && !matchesSpeciesQuery(s, query)) { droppedNameMisses = true; return; }
         s.source = s.source || "gbif";
         const id = photoId(s);
         if (seen.has(id)) return;
@@ -639,11 +655,13 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         const limit = Math.min(PAGE, MAX_OFFSET - nextOffset);
         const d = await getJson(searchUrl(query, limit, nextOffset), listCtrl?.signal) as { count: number; endOfRecords: boolean; results: Sp[] };
         if (my !== reqId) return;
-        apiCount = d.count || 0;
         addRows(d.results);
         nextOffset += limit;
         if (d.endOfRecords || !(d.results || []).length) exhausted = true;
-        render();
+        if (!query) apiCount = d.count || 0;
+        else if (exhausted || droppedNameMisses) apiCount = currentList().length;
+        else apiCount = d.count || currentList().length;
+        if (query) renderSearch(); else render();
       }
     };
     const loadInatRecords = async (my: number, want: number) => {
@@ -651,11 +669,11 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       while (!exhausted && currentList().length < want) {
         const d = await getJson(inatUrl(nextPage), listCtrl?.signal) as { total_results?: number; results?: InatTaxon[] };
         if (my !== reqId) return;
-        if (query) apiCount = d.total_results || apiCount;
         const rows = d.results || [];
         addInatRows(rows);
         nextPage++;
         if (rows.length < PER) exhausted = true;
+        if (query) apiCount = exhausted ? currentList().length : Math.max(currentList().length, d.total_results || 0);
         render();
       }
     };
@@ -687,14 +705,17 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       try {
         const d = await getJson(autocompleteUrl(q), listCtrl?.signal) as { total_results?: number; results?: InatTaxon[] };
         if (my !== reqId) return;
-        const live = (d.results || []).map(fromInat).filter((s): s is Sp => !!s);
+        const rawLive = (d.results || []).map(fromInat).filter((s): s is Sp => !!s);
+        const live = rawLive.filter((s) => matchesSpeciesQuery(s, q));
+        if (live.length !== rawLive.length) droppedNameMisses = true;
         searchCache.set(key, live);
         mergeLiveRows(live);
-        apiCount = d.total_results || pool.length;
-        exhausted = live.length < 12;
+        exhausted = (d.results || []).length < 12;
+        apiCount = (exhausted || droppedNameMisses) ? currentList().length : Math.max(currentList().length, d.total_results || 0);
         if (!pool.length) {
           exhausted = false;
           await loadGbifRecords(my, PER);
+          if (exhausted || droppedNameMisses) apiCount = currentList().length;
         }
         if (my !== reqId) return;
         renderSearch();
@@ -717,7 +738,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         await liveSearch(query, my);
         return;
       }
-      pool = []; shown = 0; apiCount = 0; nextOffset = 0; nextPage = 1; exhausted = false;
+      pool = []; shown = 0; apiCount = 0; nextOffset = 0; nextPage = 1; exhausted = false; droppedNameMisses = false;
       if (paintBootstrap()) {
         busy = false;
         moreBtn.disabled = false;
@@ -1261,7 +1282,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       const reads = matchArticles(s);
       if (reads.length) {
         const box = el("div", "ws-reads");
-        box.appendChild(el("p", "ws-reads-title", "Read on Wildlife Science Explained"));
+        box.appendChild(el("p", "ws-reads-title", "Read on Wild Nature Guide"));
         const ul = el("ul", "ws-reads-list");
         reads.forEach((a) => {
           const li = el("li");
@@ -1281,6 +1302,16 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       links.appendChild(gbifLink);
       void resolveGbifKey(s).then((k) => { if (k && my === modalReq) gbifLink.href = "https://www.gbif.org/species/" + encodeURIComponent(String(k)); });
       wrap.appendChild(links);
+      document.dispatchEvent(new CustomEvent("wng:species-detail", {
+        detail: {
+          scientific: sciName(s),
+          common: common,
+          gbifKey: resolveGbifKey(s),
+          wrap,
+          notes: reads.map((a) => ({ title: a.title, url: a.url })),
+          stillOpen: () => my === modalReq && dlg.open,
+        },
+      }));
       const credit = el("p", "ws-modal-credit", known ? "Photo: " + known.credit : "");
       wrap.appendChild(credit);
       body.appendChild(wrap);
@@ -1333,6 +1364,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     dlg.addEventListener("close", () => { document.documentElement.classList.remove("ws-modal-open"); lastTrigger?.focus({ preventScroll: true }); });
 
     load();
+    const startQ = new URLSearchParams(location.search).get("q");
+    if (startQ) {
+      input.value = startQ;
+      syncClear();
+      runSearch(startQ, false);
+    }
     const hero = document.querySelector<HTMLImageElement>(".nh-hero-img");
     const revealHero = () => {
       if (!hero) return;
@@ -1341,6 +1378,9 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
     window.setTimeout(revealHero, 350);
   })();
+</script>
+<script>
+  import "../../scripts/hub-extras";
 </script>
 <style>
   /* World Species: warm alabaster page behind the vintage botanical edge art (same as Fungi). */
@@ -1396,10 +1436,10 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-more-text) { margin:0; color:var(--sage); }
   :global(.ws-credit) { font-size:.78rem; color:#7a807c; margin:1.2rem 0 0; }
   /* World fungi detail modal: works on mobile and desktop. */
-  :global(.ws-modal) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 36rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
+  :global(.ws-modal) { border:0; padding:0; background:#FFFFFF; color:#2F3532; width:min(94vw, 42rem); max-height:88vh; max-height:88dvh; border-radius:8px; overflow:auto; box-shadow:0 18px 50px rgba(47,53,50,.28); }
   :global(.ws-modal)::backdrop { background:rgba(47,53,50,.55); }
   :global(.ws-modal-close) { position:sticky; top:.5rem; float:right; margin:.5rem .5rem -2.9rem 0; z-index:2; width:2.4rem; height:2.4rem; border-radius:50%; border:1px solid #E5E0D8; background:rgba(255,255,255,.94); color:#2F3532; font-size:1.6rem; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0 0 .15rem; }
-  :global(.ws-modal-content) > img, :global(.ws-modal-content) > :global(.ws-nophoto) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-content) > img, :global(.ws-modal-content) > :global(.ws-nophoto), :global(.ws-modal-photo img), :global(.ws-modal-photo .ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; border-bottom:1px solid #E5E0D8; }
   :global(.ws-modal-body) { padding:1rem 1.2rem 1.3rem; }
   :global(.ws-modal-label) { display:block; margin:0; }
   :global(.ws-modal-body) h3 { margin:.2rem 0 .3rem; color:#2F3532; padding-right:2.4rem; }
@@ -1432,8 +1472,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-ph-in) { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; width:100%; height:100%; border:1px solid #E5E0D8; text-align:center; padding:.2rem; box-sizing:border-box; min-width:0; }
   :global(.ws-ph-rank) { font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:#4E6158; opacity:.8; }
   :global(.ws-ph-name) { font-size:.8rem; font-style:italic; color:#4E6158; overflow-wrap:anywhere; hyphens:auto; max-width:100%; }
-  :global(.ws-modal-photo) > img, :global(.ws-modal-photo) > :global(.ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
-  :global(.ws-modal-photo) > img { display:block; }
+  :global(.ws-modal-photo > img), :global(.ws-modal-photo > .ws-ph) { width:100%; aspect-ratio:4/3; object-fit:cover; border-bottom:1px solid #E5E0D8; }
+  :global(.ws-modal-photo > img) { display:block; }
   :global(.ws-modal-photo) > :global(.ws-ph) { display:flex; align-items:center; justify-content:center; background:#F7F5F0; padding:1rem; box-sizing:border-box; }
   @media (max-width: 768px) {
     :global(.ws-ph-rank) { font-size:.5rem; letter-spacing:.08em; }
@@ -1496,7 +1536,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     :global(.ws-search) :global(.ws-btn-field) { flex:1 1 0; font-size:.88rem; padding:.55rem .5rem; }
   }
 
-  /* Read on Wildlife Science Explained */
+  /* Read on Wild Nature Guide */
   :global(.ws-reads) { margin:.9rem 0 .4rem; padding:.7rem .9rem; border:1px solid #E5E0D8; border-left:3px solid #D4845A; border-radius:4px; background:#F7F5F0; }
   :global(.ws-reads-title) { margin:0 0 .3rem; text-transform:uppercase; letter-spacing:.12em; font-size:.72rem; font-weight:600; color:#4E6158; }
   :global(.ws-reads-list) { margin:0; padding:0 0 0 1.1rem; }

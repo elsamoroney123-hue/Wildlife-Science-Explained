@@ -1,0 +1,16 @@
+---
+import { site } from "../../data/site";
+import { withBase } from "../../lib/url";
+const target = withBase("/blog/");
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={new URL(target, Astro.site ?? "https://wildnatureguide.com").href} />
+    <title>All notes · {site.name}</title>
+    <script is:inline define:vars={{ target }}>location.replace(target);</script>
+  </head>
+  <body><p><a href={target}>All notes</a></p></body>
+</html>

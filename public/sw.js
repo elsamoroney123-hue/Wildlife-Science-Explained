@@ -1,11 +1,11 @@
-/* Wildlife Science Explained service worker.
+/* Wild Nature Guide service worker.
    HTML pages: network-first. Static assets and icons: cache-first.
    Cross-origin APIs (GBIF, IUCN, Wikimedia, and similar): network-only. */
 
-const VERSION = "wse-v5";
+const VERSION = "wng-v2";
 const PAGE_CACHE = VERSION + "-pages";
 const ASSET_CACHE = VERSION + "-assets";
-const IMG_CACHE = "wse-img-v1";
+const IMG_CACHE = "wng-img-v1";
 const IMG_CAP = 400;
 const PHOTO_HOSTS = new Set([
   "inaturalist-open-data.s3.amazonaws.com",

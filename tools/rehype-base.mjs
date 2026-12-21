@@ -1,8 +1,8 @@
 /**
  * Adds the site base path to root-relative links and images that come from Markdown
- * (library shelves, post bodies, section photos), so they work under /Wildlife-Science-Explained/ on GitHub Pages.
+ * (library shelves, post bodies, section photos), so they work when the site is served from a subpath.
  */
-const base = (process.env.BASE_PATH ?? "/").replace(/\/$/, "");
+const base = (process.env.BASE_PATH || "/").replace(/\/$/, "");
 
 /** Page links (no file extension) get a trailing slash, to match the folder-style URLs in the sitemap. */
 function slash(path) {

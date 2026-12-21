@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { withBase } from "../../../lib/url";
+import "../../../styles/field-tools.css";
+---
+<BaseLayout title="Step-by-Step ID Keys" description="Interactive dichotomous keys for wildlife signs, woodland fungi and common trees." current="field">
+  <div class="ft-page" data-id-keys data-hub={withBase("/natures-hub/")} data-blog={withBase("/blog/")}>
+    <p class="kicker">Field Tools</p>
+    <h1>Step-by-Step ID Keys</h1>
+    <p class="ft-lede">One clear question at a time. Use Back or Restart whenever you need to, and follow the trail of choices you have already made. These keys cover common finds; they are a field guide, not a licence to eat wild fungi.</p>
+    <div class="ft-controls" data-key-tabs></div>
+    <div class="ft-panel" data-key-stage></div>
+  </div>
+  <script>
+    import "../../../scripts/id-keys";
+  </script>
+</BaseLayout>
