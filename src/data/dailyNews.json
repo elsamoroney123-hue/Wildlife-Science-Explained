@@ -1,5 +1,68 @@
 [
   {
+    "id": "zanzibar-tree-hyrax-new-species-2026-12-21",
+    "date": "2026-12-21",
+    "category": "mammals",
+    "species": "Zanzibar tree hyrax (Dendrohyrax neumanni)",
+    "headline": "Zanzibar's tree hyrax is a species in its own right — and fewer than 200 may remain on its main island",
+    "summary": "University of Helsinki researchers compared the skulls, fur colour, calls, habitat and distribution of tree hyraxes on the islands of Unguja and Pemba with those on the African mainland. They concluded that the Zanzibar tree hyrax, Dendrohyrax neumanni, should be recognised as a distinct species rather than a subspecies of the eastern tree hyrax. The animals make a loud cry the team call a \"chackle\", never recorded in mainland tree hyraxes, and the researchers also recorded their intricate songs for the first time. With most of Zanzibar's natural forest cleared, the hyraxes depend on a handful of scattered coral limestone caves, and fewer than 200 are estimated to remain on Unguja. Genetic studies to confirm the split are still under way.",
+    "why": "A population can only be assessed and protected once it is recognised as a species. The researchers are calling for urgent action: protecting the remaining caves, restoring the vegetation around them, monitoring numbers and reassessing the extinction risk.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Rosti et al. (2026), Annales Zoologici Fennici",
+        "url": "https://doi.org/10.5735/086.063.0114"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Helsinki, 11 Dec 2026",
+        "url": "https://phys.org/news/2026-12-newly-zanzibar-tree-hyrax-extinction.html"
+      }
+    ]
+  },
+  {
+    "id": "narwhal-seal-diet-overlap-greenland-2026-12-21",
+    "date": "2026-12-21",
+    "category": "marine",
+    "species": "Narwhal (Monodon monoceros) and Arctic seals",
+    "headline": "Warming Arctic could set narwhals and seals on a collision course over food",
+    "summary": "Researchers at Japan's National Institute of Polar Research examined the stomach contents of 126 marine mammals — 32 narwhals plus ringed, harp and bearded seals — collected with local Inuit hunters in Greenland's Inglefield Bredning fjord between 2022 and 2024. It was the first direct comparison of the diets of these four species, and they found that many of the same prey species are shared. Narwhals eat a far less varied diet than the seals, which could make them more vulnerable if prey changes. Several fish normally found further south, including redfish, turned up in the animals' stomachs despite no previous records in the region.",
+    "why": "As Arctic waters warm and the food web shifts, specialist feeders like the narwhal may struggle to adapt while generalist seals cope better. The team say continued sampling with Inuit hunters will be key to long-term monitoring of Arctic marine ecosystems.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Ogawa et al. (2026), Marine Ecology Progress Series",
+        "url": "https://doi.org/10.3354/meps15262"
+      },
+      {
+        "kind": "news",
+        "label": "ScienceDaily, 17 Dec 2026",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261215075921.htm"
+      }
+    ]
+  },
+  {
+    "id": "green-golden-bell-frog-iridescence-2026-12-21",
+    "date": "2026-12-21",
+    "category": "amphibians-reptiles",
+    "species": "Green and golden bell frog (Ranoidea aurea)",
+    "headline": "Endangered Australian bell frog hides colour-shifting skin",
+    "summary": "Researchers at the University of Newcastle have found that the endangered green and golden bell frog has skin that shimmers between blue and green depending on the viewing angle. This is true iridescence, one of the clearest examples documented in an amphibian and the first recorded in this species. The effect shows on the usually hidden blue patches on the frog's inner thighs, which flash into view when it leaps. The authors suggest the iridescence makes this \"flash coloration\" more eye-catching and may help startle predators. It also hints that the microscopic skin structures producing the blue are more ordered than previously thought.",
+    "why": "Even a well-known, well-studied species still has surprises, and understanding how an endangered frog's defences work adds to what we know about its biology. The study is by conservation biologist Dr John Gould, published in Austral Ecology.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Gould et al. (2026), Austral Ecology",
+        "url": "https://doi.org/10.1111/aec.70259"
+      },
+      {
+        "kind": "news",
+        "label": "ScienceDaily, 17 Dec 2026",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261215075930.htm"
+      }
+    ]
+  },
+  {
     "id": "great-grey-shrike-tarras-valley-scotland-2026-12-20",
     "date": "2026-12-20",
     "category": "birds",
