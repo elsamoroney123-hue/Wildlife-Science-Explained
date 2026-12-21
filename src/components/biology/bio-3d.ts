@@ -11,8 +11,8 @@
  * a part as before. The canvas uses touch-action: none so a pinch stays on the diagram instead of zooming the page.
  *
  * Zooming (Dec 2026): pinch with two fingers, press the Zoom in / Zoom out buttons, press + / - on the keyboard,
- * pinch on a trackpad, or hold Ctrl (or Cmd) and scroll the wheel over the diagram (plain scrolling is left alone
- * so the page still scrolls).
+ * pinch on a trackpad, or scroll the mouse wheel while the pointer is over the diagram. Wheel zoom stays on the
+ * diagram viewport so the page does not scroll; moving the pointer off the diagram restores normal page scrolling.
  * Zoom runs from ZOOM_MIN to ZOOM_MAX and "Reset view" puts the zoom back to 1 as well as the angle. When zoomed in,
  * two fingers (or Shift + drag with a mouse) slide the view around.
  */
@@ -648,7 +648,7 @@ export function init3d(fig: HTMLElement): boolean {
   canvas.tabIndex = 0;
   canvas.setAttribute("role", "img");
   const title = fig.querySelector("h3")?.textContent || "diagram";
-  canvas.setAttribute("aria-label", "3D model: " + title + ". Drag or swipe sideways to turn it all the way round, or use the arrow keys. Pinch, or press plus and minus, to zoom. Press R to reset.");
+  canvas.setAttribute("aria-label", "3D model: " + title + ". Drag or swipe sideways to turn it all the way round, or use the arrow keys. Scroll, pinch, or press plus and minus, to zoom. Press R to reset.");
   art.insertBefore(canvas, art.firstChild);
   const resize = () => {
     const w = art.clientWidth, h = svg.getBoundingClientRect().height || art.clientHeight;
@@ -896,15 +896,22 @@ export function init3d(fig: HTMLElement): boolean {
   const reset = () => goTo([Math.round(yaw / (Math.PI * 2)) * Math.PI * 2, 0, 1, 0, 0], 650);
   fig.querySelector("[data-3d-zoom-in]")?.addEventListener("click", () => zoomBy(ZOOM_STEP));
   fig.querySelector("[data-3d-zoom-out]")?.addEventListener("click", () => zoomBy(1 / ZOOM_STEP));
-  // Trackpad pinch arrives as Ctrl/Cmd + wheel, or as Safari gesture events. Either way, zoom the diagram only.
+  // Wheel over the diagram viewport zooms (plain scroll or trackpad pinch). Safari pinch uses gesture events.
   type GestureLike = Event & { scale?: number };
   let gestureZoom0 = 1;
-  const onPinchWheel = (e: WheelEvent) => {
-    if (!e.ctrlKey && !e.metaKey) return;
+  const wheelDelta = (e: WheelEvent) => {
+    let dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= Math.max(1, art.clientHeight);
+    return Math.max(-80, Math.min(80, dy));
+  };
+  const onWheelZoom = (e: WheelEvent) => {
     e.preventDefault();
     e.stopPropagation();
     anim = null;
-    zoom = clampZoom(zoom * Math.exp(-Math.max(-40, Math.min(40, e.deltaY)) * 0.01));
+    const pinch = e.ctrlKey || e.metaKey;
+    zoom = clampZoom(zoom * Math.exp(-wheelDelta(e) * (pinch ? 0.01 : 0.0035)));
+    if (zoom <= 1) panX = panY = 0;
     requestRender();
   };
   const onGestureStart = (e: Event) => {
@@ -927,8 +934,8 @@ export function init3d(fig: HTMLElement): boolean {
     e.stopPropagation();
     gesturing = false;
   };
+  art.addEventListener("wheel", onWheelZoom, { passive: false });
   for (const el of [art, canvas]) {
-    el.addEventListener("wheel", onPinchWheel, { passive: false });
     el.addEventListener("gesturestart", onGestureStart, { passive: false });
     el.addEventListener("gesturechange", onGestureChange, { passive: false });
     el.addEventListener("gestureend", onGestureEnd, { passive: false });
