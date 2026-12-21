@@ -44,7 +44,7 @@ export function mountSoundPlayer(host: HTMLElement, options: SoundPlayerOptions)
 
   const audio = document.createElement("audio");
   audio.controls = true;
-  audio.preload = options.preload || "metadata";
+  audio.preload = options.preload || "none";
   audio.setAttribute("playsinline", "");
   // Do not set crossOrigin: static.inaturalist.org serves range requests without CORS headers,
   // and anonymous CORS breaks playback on iOS WebKit.

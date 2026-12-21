@@ -1,6 +1,7 @@
-import { collectPlayableSounds, firstObservationUri, type InatSoundObservation } from "../lib/inatSound";
+import { collectPlayableSounds, firstObservationUri, observationsLibraryUrl, type InatSoundObservation } from "../lib/inatSound";
 import { mountSoundPlayer } from "../lib/inatSoundPlayer";
 import { searchSpeciesNames } from "../lib/speciesLookup";
+import { fetchJson, isAbortError } from "../lib/apiCache";
 
 type SoundObs = InatSoundObservation & {
   taxon?: { name?: string; preferred_common_name?: string; default_photo?: { medium_url?: string } };
@@ -18,6 +19,27 @@ if (root) {
   const tabs: Record<string, string> = { amphibians: "20978", insects: "47158", mammals: "40151", birds: "3" };
   let group = "birds";
   let taxonId = "";
+  let loadGen = 0;
+  let ctrl: AbortController | null = null;
+
+  const skeleton = () => {
+    grid.replaceChildren();
+    for (let i = 0; i < 6; i++) {
+      const art = document.createElement("article");
+      art.className = "sound-card sound-card--skel";
+      const img = document.createElement("div");
+      img.className = "ft-skel sound-skel-photo";
+      const body = document.createElement("div");
+      body.className = "sound-body";
+      for (let j = 0; j < 4; j++) {
+        const line = document.createElement("div");
+        line.className = "ft-skel";
+        body.appendChild(line);
+      }
+      art.append(img, body);
+      grid.appendChild(art);
+    }
+  };
 
   const card = (obs: SoundObs) => {
     const art = document.createElement("article");
@@ -26,6 +48,7 @@ if (root) {
     img.alt = obs.taxon?.preferred_common_name || obs.taxon?.name || "Species photograph";
     img.src = obs.taxon?.default_photo?.medium_url || "";
     img.loading = "lazy";
+    img.decoding = "async";
     const body = document.createElement("div");
     body.className = "sound-body";
     const h = document.createElement("h2");
@@ -53,40 +76,42 @@ if (root) {
     return art;
   };
 
+  const paintRows = (results: SoundObs[]) => {
+    const withSound = results.filter((r) => (r.sounds || []).some((s) => s.file_url));
+    const playable = withSound
+      .map((row) => ({ row, best: collectPlayableSounds([row], 5)[0]?.rank ?? 9 }))
+      .filter((item) => item.best < 9)
+      .sort((a, b) => a.best - b.best)
+      .map((item) => item.row);
+    const rows = (playable.length ? playable : withSound).slice(0, 12);
+    grid.replaceChildren();
+    if (!rows.length) {
+      status.textContent = "No research-grade recordings turned up for this filter. Try another group or species.";
+      return;
+    }
+    rows.forEach((row) => grid.appendChild(card(row)));
+    status.textContent = rows.length + " recordings from iNaturalist research-grade observations.";
+  };
+
   const load = async () => {
+    const gen = ++loadGen;
+    ctrl?.abort();
+    ctrl = new AbortController();
     status.classList.remove("is-error");
     status.textContent = "Loading research-grade recordings…";
     retry.hidden = true;
-    grid.replaceChildren();
-    const u = new URL("https://api.inaturalist.org/v1/observations");
-    u.searchParams.set("sounds", "true");
-    u.searchParams.set("quality_grade", "research");
-    u.searchParams.set("per_page", "24");
-    u.searchParams.set("order", "desc");
-    u.searchParams.set("order_by", "created_at");
-    u.searchParams.set("taxon_id", taxonId || tabs[group]);
+    skeleton();
+    const url = observationsLibraryUrl(taxonId || tabs[group], 24);
     try {
-      const data = await fetch(u.href).then((r) => {
-        if (!r.ok) throw new Error("bad");
-        return r.json();
-      }) as { results?: SoundObs[] };
-      const withSound = (data.results || []).filter((r) => (r.sounds || []).some((s) => s.file_url));
-      const playable = withSound
-        .map((row) => ({ row, best: collectPlayableSounds([row], 5)[0]?.rank ?? 9 }))
-        .filter((item) => item.best < 9)
-        .sort((a, b) => a.best - b.best)
-        .map((item) => item.row);
-      const rows = (playable.length ? playable : withSound).slice(0, 12);
-      if (!rows.length) {
-        status.textContent = "No research-grade recordings turned up for this filter. Try another group or species.";
-        return;
-      }
-      rows.forEach((row) => grid.appendChild(card(row)));
-      status.textContent = rows.length + " recordings from iNaturalist research-grade observations.";
-    } catch {
+      const data = await fetchJson<{ results?: SoundObs[] }>(url, { signal: ctrl.signal });
+      if (gen !== loadGen) return;
+      paintRows(data.results || []);
+    } catch (err) {
+      if (gen !== loadGen || isAbortError(err)) return;
       status.classList.add("is-error");
       status.textContent = "The sound library could not be loaded. Check the connection and try again.";
       retry.hidden = false;
+      grid.replaceChildren();
     }
   };
 
@@ -94,6 +119,7 @@ if (root) {
     btn.addEventListener("click", () => {
       group = btn.dataset.soundTab || "birds";
       taxonId = "";
+      input.value = "";
       root.querySelectorAll("[data-sound-tab]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
       void load();
     });

@@ -20,7 +20,18 @@ import "../../../styles/field-tools.css";
     </p>
     <p class="ft-status" data-sounds-status>Loading research-grade recordings…</p>
     <button class="ft-btn" type="button" data-sounds-retry hidden>Retry</button>
-    <div class="sound-grid" data-sounds-grid></div>
+    <div class="sound-grid" data-sounds-grid>
+      {Array.from({ length: 6 }).map(() => (
+        <article class="sound-card sound-card--skel" aria-hidden="true">
+          <div class="ft-skel sound-skel-photo"></div>
+          <div class="sound-body">
+            <div class="ft-skel"></div>
+            <div class="ft-skel"></div>
+            <div class="ft-skel"></div>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
   <script>
     import "../../../scripts/sounds-lab";

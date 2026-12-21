@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { classifySound, collectPlayableSounds, soundExtension, toHttpsUrl } from "../src/lib/inatSound.ts";
+import { classifySound, collectPlayableSounds, observationsSoundsUrl, soundExtension, toHttpsUrl, SOUND_FETCH_SIZE } from "../src/lib/inatSound.ts";
 
 test("upgrades http sound URLs and strips query strings when reading the extension", () => {
   assert.equal(toHttpsUrl("http://static.inaturalist.org/sounds/1.mp3?123"), "https://static.inaturalist.org/sounds/1.mp3?123");
@@ -44,4 +44,13 @@ test("prefers mp3, then m4a, then wav, and keeps a short candidate list", () => 
   assert.deepEqual(picked.map((s) => s.mime), ["audio/mpeg", "audio/mpeg", "audio/mp4", "audio/wav"]);
   assert.equal(picked[0].url.startsWith("https://"), true);
   assert.equal(picked.some((s) => s.url.includes(".3gp")), false);
+});
+
+test("asks iNaturalist for a short page of observations and only the sound fields needed for playback", () => {
+  const url = new URL(observationsSoundsUrl(42069));
+  assert.equal(SOUND_FETCH_SIZE, 10);
+  assert.equal(url.searchParams.get("per_page"), "10");
+  assert.equal(url.searchParams.get("only_id"), "false");
+  assert.match(url.searchParams.get("fields") || "", /sounds\.file_url/);
+  assert.equal(url.pathname.includes("/v2/"), true);
 });
