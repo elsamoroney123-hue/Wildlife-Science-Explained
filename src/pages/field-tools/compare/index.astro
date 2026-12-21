@@ -4,7 +4,7 @@ import { withBase } from "../../../lib/url";
 import "../../../styles/field-tools.css";
 ---
 <BaseLayout title="Compare Any Two Species" description="Compare any two species on Earth side by side: photos, taxonomy, IUCN status, range, seasonality and calls." current="field">
-  <div class="ft-page" data-compare data-hub={withBase("/natures-hub/")}>
+  <div class="ft-page" data-compare data-hub={withBase("/natures-hub/")} data-photo-base={withBase("/")}>
     <p class="kicker">Field Tools</p>
     <h1>Compare any two species</h1>
     <p class="ft-lede">Search by common or scientific name. Matches use species names only, never author citations. Starter pairs load straight away so you can see a full comparison.</p>
@@ -22,7 +22,27 @@ import "../../../styles/field-tools.css";
             <input id={"cmp-q-" + i} data-compare-q={String(i)} type="search" placeholder="Search a species name…" autocomplete="off" />
             <div class="ft-suggest" data-compare-suggest={String(i)} hidden></div>
           </div>
-          <article class="cmp-card" data-compare-card={String(i)}></article>
+          <article class="cmp-card" data-compare-card={String(i)}>
+            {i === 0 ? (
+              <>
+                <img src={withBase("/images/natures-hub/42069.webp")} alt="Red Fox" decoding="async" />
+                <div class="cmp-body">
+                  <h2>Red Fox</h2>
+                  <p class="cmp-sci">Vulpes vulpes</p>
+                  <p class="cmp-tax">Animalia › Chordata › Mammalia › Carnivora › Canidae</p>
+                </div>
+              </>
+            ) : (
+              <>
+                <img src="https://inaturalist-open-data.s3.amazonaws.com/photos/64217530/medium.jpg" alt="Arctic Fox" decoding="async" />
+                <div class="cmp-body">
+                  <h2>Arctic Fox</h2>
+                  <p class="cmp-sci">Vulpes lagopus</p>
+                  <p class="cmp-tax">Animalia › Chordata › Mammalia › Carnivora › Canidae</p>
+                </div>
+              </>
+            )}
+          </article>
         </div>
       ))}
     </div>

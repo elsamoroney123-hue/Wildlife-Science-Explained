@@ -1,4 +1,5 @@
 import { moonInfo } from "../lib/moon";
+import { fetchJson } from "../lib/apiCache";
 
 const PLACES: Record<string, { lat: number; lon: number; label: string }> = {
   oxford: { lat: 51.737, lon: -1.246, label: "Oxford / Kennington, UK" },
@@ -41,13 +42,10 @@ if (root) {
       u.searchParams.set("daily", "sunrise,sunset,daylight_duration");
       u.searchParams.set("current", "cloud_cover,weather_code,temperature_2m");
       u.searchParams.set("timezone", "auto");
-      const data = await fetch(u.href).then((r) => {
-        if (!r.ok) throw new Error("meteo");
-        return r.json();
-      }) as {
+      const data = await fetchJson<{
         daily?: { sunrise?: string[]; sunset?: string[]; daylight_duration?: number[] };
         current?: { cloud_cover?: number; temperature_2m?: number };
-      };
+      }>(u.href);
       const sunrise = data.daily?.sunrise?.[0];
       const sunset = data.daily?.sunset?.[0];
       if (!sunrise || !sunset) throw new Error("no sun");

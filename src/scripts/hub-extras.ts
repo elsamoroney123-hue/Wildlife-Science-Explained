@@ -2,6 +2,7 @@ import { fetchSeasonality, renderSeasonality } from "../lib/seasonality";
 import { fetchPlayableSounds } from "../lib/inatSound";
 import { mountSoundPlayer } from "../lib/inatSoundPlayer";
 import { fetchChildren, fetchLineage, renderTreePath } from "../lib/treeOfLife";
+import { fetchJson } from "../lib/apiCache";
 
 type Detail = {
   scientific: string;
@@ -20,8 +21,12 @@ const inatTaxonId = async (scientific: string): Promise<number | null> => {
   u.searchParams.set("q", scientific);
   u.searchParams.set("rank", "species");
   u.searchParams.set("per_page", "1");
-  const data = await fetch(u.href).then((r) => r.ok ? r.json() : null) as { results?: { id?: number; name?: string }[] } | null;
-  return data?.results?.[0]?.id ?? null;
+  try {
+    const data = await fetchJson<{ results?: { id?: number; name?: string }[] }>(u.href);
+    return data?.results?.[0]?.id ?? null;
+  } catch {
+    return null;
+  }
 };
 
 document.addEventListener("wng:species-detail", ((event: CustomEvent<Detail>) => {
@@ -49,7 +54,7 @@ document.addEventListener("wng:species-detail", ((event: CustomEvent<Detail>) =>
       mountSoundPlayer(sound, {
         candidates: found.candidates,
         observationUri: found.observationUri,
-        preload: "metadata",
+        preload: "none",
       });
     } catch {
       if (d.stillOpen()) mountSoundPlayer(sound, { candidates: [], empty: false });

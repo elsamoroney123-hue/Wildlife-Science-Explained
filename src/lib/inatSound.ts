@@ -1,5 +1,7 @@
 /** Pick iNaturalist recordings that iOS WebKit can actually play in <audio>. */
 
+import { fetchJson } from "./apiCache";
+
 export type InatSound = {
   file_url?: string | null;
   file_content_type?: string | null;
@@ -33,8 +35,10 @@ const MPEG_EXT = new Set(["mp3"]);
 const MP4_EXT = new Set(["m4a", "mp4", "aac", "m4b", "m4p"]);
 const WAV_EXT = new Set(["wav", "wave"]);
 
-export const SOUND_FETCH_SIZE = 20;
+export const SOUND_FETCH_SIZE = 10;
 export const SOUND_CANDIDATE_LIMIT = 5;
+export const SOUND_FIELDS = "id,uri,sounds.file_url,sounds.file_content_type";
+export const SOUND_LIBRARY_FIELDS = "id,uri,place_guess,taxon.name,taxon.preferred_common_name,taxon.default_photo.medium_url,user.login,user.name,sounds.file_url,sounds.file_content_type";
 
 export function toHttpsUrl(raw: string): string {
   const url = raw.trim();
@@ -107,13 +111,28 @@ export function firstObservationUri(observations: InatSoundObservation[] | null 
 }
 
 export function observationsSoundsUrl(taxonId: number | string, perPage = SOUND_FETCH_SIZE): string {
-  const u = new URL("https://api.inaturalist.org/v1/observations");
+  const u = new URL("https://api.inaturalist.org/v2/observations");
   u.searchParams.set("taxon_id", String(taxonId));
   u.searchParams.set("sounds", "true");
   u.searchParams.set("quality_grade", "research");
   u.searchParams.set("per_page", String(perPage));
   u.searchParams.set("order", "desc");
   u.searchParams.set("order_by", "created_at");
+  u.searchParams.set("only_id", "false");
+  u.searchParams.set("fields", SOUND_FIELDS);
+  return u.href;
+}
+
+export function observationsLibraryUrl(taxonId: number | string, perPage = 24): string {
+  const u = new URL("https://api.inaturalist.org/v2/observations");
+  u.searchParams.set("taxon_id", String(taxonId));
+  u.searchParams.set("sounds", "true");
+  u.searchParams.set("quality_grade", "research");
+  u.searchParams.set("per_page", String(perPage));
+  u.searchParams.set("order", "desc");
+  u.searchParams.set("order_by", "created_at");
+  u.searchParams.set("only_id", "false");
+  u.searchParams.set("fields", SOUND_LIBRARY_FIELDS);
   return u.href;
 }
 
@@ -121,9 +140,7 @@ export async function fetchPlayableSounds(
   taxonId: number | string,
   signal?: AbortSignal,
 ): Promise<{ candidates: PlayableSound[]; observationUri?: string }> {
-  const res = await fetch(observationsSoundsUrl(taxonId), { signal, headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error("Sound lookup failed");
-  const data = await res.json() as { results?: InatSoundObservation[] };
+  const data = await fetchJson<{ results?: InatSoundObservation[] }>(observationsSoundsUrl(taxonId), { signal });
   const results = data.results || [];
   return { candidates: collectPlayableSounds(results), observationUri: firstObservationUri(results) };
 }
