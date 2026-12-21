@@ -2,7 +2,7 @@
    HTML pages: network-first. Static assets and icons: cache-first.
    Cross-origin APIs (GBIF, IUCN, Wikimedia, and similar): network-only. */
 
-const VERSION = "wng-v2";
+const VERSION = "wng-v3";
 const PAGE_CACHE = VERSION + "-pages";
 const ASSET_CACHE = VERSION + "-assets";
 const IMG_CACHE = "wng-img-v1";
