@@ -1,6 +1,6 @@
 /** Grouped site navigation used by the desktop header and the mobile Menu drawer. */
 
-export type NavLink = { href: string; label: string; id: string };
+export type NavLink = { href: string; label: string; id: string; mobile?: boolean };
 export type NavGroup = { id: string; label: string; items: NavLink[] };
 export type NavItem =
   | { kind: "link"; href: string; label: string; id: string; search?: boolean }
@@ -17,8 +17,8 @@ export const navItems: NavItem[] = [
       { href: "/natures-hub/", label: "Nature's Hub", id: "world" },
       { href: "/field-tools/", label: "Field Tools", id: "field" },
       { href: "/fungi/", label: "Fungi", id: "fungi" },
-      { href: "/map/", label: "Where in the world map", id: "map" },
-      { href: "/lookalikes/", label: "Lookalikes", id: "lookalikes" },
+      { href: "/map/", label: "Map", id: "map" },
+      { href: "/lookalikes/", label: "Lookalikes", id: "lookalikes", mobile: false },
     ],
   },
   {
