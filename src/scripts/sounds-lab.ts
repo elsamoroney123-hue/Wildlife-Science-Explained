@@ -1,4 +1,12 @@
+import { collectPlayableSounds, firstObservationUri, type InatSoundObservation } from "../lib/inatSound";
+import { mountSoundPlayer } from "../lib/inatSoundPlayer";
 import { searchSpeciesNames } from "../lib/speciesLookup";
+
+type SoundObs = InatSoundObservation & {
+  taxon?: { name?: string; preferred_common_name?: string; default_photo?: { medium_url?: string } };
+  place_guess?: string;
+  user?: { login?: string; name?: string };
+};
 
 const root = document.querySelector<HTMLElement>("[data-sounds]");
 if (root) {
@@ -11,13 +19,7 @@ if (root) {
   let group = "birds";
   let taxonId = "";
 
-  const card = (obs: {
-    taxon?: { name?: string; preferred_common_name?: string; default_photo?: { medium_url?: string } };
-    place_guess?: string;
-    user?: { login?: string; name?: string };
-    sounds?: { file_url?: string }[];
-    uri?: string;
-  }) => {
+  const card = (obs: SoundObs) => {
     const art = document.createElement("article");
     art.className = "sound-card";
     const img = document.createElement("img");
@@ -35,16 +37,18 @@ if (root) {
     place.textContent = obs.place_guess || "Location not given";
     const who = document.createElement("p");
     who.textContent = "Recorded by " + (obs.user?.name || obs.user?.login || "an iNaturalist observer");
-    const audio = document.createElement("audio");
-    audio.controls = true;
-    audio.preload = "none";
-    audio.src = obs.sounds?.[0]?.file_url || "";
+    const player = document.createElement("div");
+    mountSoundPlayer(player, {
+      candidates: collectPlayableSounds([obs], 5),
+      observationUri: obs.uri || firstObservationUri([obs]),
+      preload: "none",
+    });
     const link = document.createElement("p");
     const a = document.createElement("a");
     a.href = hub + "?q=" + encodeURIComponent(obs.taxon?.name || "");
     a.textContent = "View in Nature's Hub";
     link.appendChild(a);
-    body.append(h, sci, place, who, audio, link);
+    body.append(h, sci, place, who, player, link);
     art.append(img, body);
     return art;
   };
@@ -57,7 +61,7 @@ if (root) {
     const u = new URL("https://api.inaturalist.org/v1/observations");
     u.searchParams.set("sounds", "true");
     u.searchParams.set("quality_grade", "research");
-    u.searchParams.set("per_page", "12");
+    u.searchParams.set("per_page", "24");
     u.searchParams.set("order", "desc");
     u.searchParams.set("order_by", "created_at");
     u.searchParams.set("taxon_id", taxonId || tabs[group]);
@@ -65,8 +69,14 @@ if (root) {
       const data = await fetch(u.href).then((r) => {
         if (!r.ok) throw new Error("bad");
         return r.json();
-      }) as { results?: Parameters<typeof card>[0][] };
-      const rows = (data.results || []).filter((r) => r.sounds?.[0]?.file_url);
+      }) as { results?: SoundObs[] };
+      const withSound = (data.results || []).filter((r) => (r.sounds || []).some((s) => s.file_url));
+      const playable = withSound
+        .map((row) => ({ row, best: collectPlayableSounds([row], 5)[0]?.rank ?? 9 }))
+        .filter((item) => item.best < 9)
+        .sort((a, b) => a.best - b.best)
+        .map((item) => item.row);
+      const rows = (playable.length ? playable : withSound).slice(0, 12);
       if (!rows.length) {
         status.textContent = "No research-grade recordings turned up for this filter. Try another group or species.";
         return;

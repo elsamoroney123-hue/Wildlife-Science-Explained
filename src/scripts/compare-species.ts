@@ -1,4 +1,6 @@
 import { fetchSeasonality, renderSeasonality } from "../lib/seasonality";
+import { fetchPlayableSounds } from "../lib/inatSound";
+import { mountSoundPlayer } from "../lib/inatSoundPlayer";
 import { gbifSpecies, resolveGbifKey, type LookupHit } from "../lib/speciesLookup";
 import { bindSpeciesPicker } from "./species-picker";
 
@@ -39,19 +41,18 @@ if (root) {
         const photo = tax.results?.[0]?.default_photo?.medium_url;
         if (photo) img.src = photo;
       } catch { /* keep search photo */ }
+      const player = document.createElement("div");
+      body.appendChild(player);
       try {
-        const obs = await fetch("https://api.inaturalist.org/v1/observations?taxon_id=" + hit.inatId + "&sounds=true&quality_grade=research&per_page=1").then((r) => r.json()) as {
-          results?: { sounds?: { file_url?: string }[]; uri?: string }[];
-        };
-        const sound = obs.results?.[0]?.sounds?.[0]?.file_url;
-        if (sound) {
-          const audio = document.createElement("audio");
-          audio.controls = true;
-          audio.src = sound;
-          audio.preload = "none";
-          body.appendChild(audio);
-        }
-      } catch { /* no sound */ }
+        const sounds = await fetchPlayableSounds(hit.inatId);
+        mountSoundPlayer(player, {
+          candidates: sounds.candidates,
+          observationUri: sounds.observationUri,
+          preload: "metadata",
+        });
+      } catch {
+        mountSoundPlayer(player, { candidates: [], preload: "metadata" });
+      }
     }
     if (!img.src) {
       try {
