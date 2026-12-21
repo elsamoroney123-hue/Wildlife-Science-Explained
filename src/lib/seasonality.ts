@@ -1,5 +1,7 @@
 /** Month-by-month GBIF occurrence seasonality, drawn as a simple bar chart. */
 
+import { fetchJson } from "./apiCache";
+
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
 
 export type Seasonality = { months: number[]; total: number; peak: number[] };
@@ -8,9 +10,7 @@ const nf = new Intl.NumberFormat("en-GB");
 
 export async function fetchSeasonality(taxonKey: number, signal?: AbortSignal): Promise<Seasonality> {
   const url = "https://api.gbif.org/v1/occurrence/search?taxonKey=" + encodeURIComponent(String(taxonKey)) + "&facet=month&facetLimit=12&limit=0";
-  const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error("Seasonality unavailable");
-  const data = await res.json() as { count?: number; facets?: { field?: string; counts?: { name: string; count: number }[] }[] };
+  const data = await fetchJson<{ count?: number; facets?: { field?: string; counts?: { name: string; count: number }[] }[] }>(url, { signal });
   const months = Array.from({ length: 12 }, () => 0);
   const counts = (data.facets || []).find((f) => (f.field || "").toUpperCase() === "MONTH")?.counts || [];
   for (const row of counts) {

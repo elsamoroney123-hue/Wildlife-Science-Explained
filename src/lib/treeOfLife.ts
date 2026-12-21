@@ -1,16 +1,14 @@
 /** Clickable GBIF lineage from kingdom to species, plus genus and family cousins. */
 
+import { fetchJson } from "./apiCache";
+
 export type LineageStep = { rank: string; name: string; key?: number };
 export type Cousin = { key: number; name: string; common?: string };
 
 const GBIF = "https://api.gbif.org/v1";
 const RANKS = ["kingdom", "phylum", "class", "order", "family", "genus", "species"] as const;
 
-const json = async (url: string, signal?: AbortSignal) => {
-  const res = await fetch(url, { signal, headers: { Accept: "application/json" } });
-  if (!res.ok) throw new Error("GBIF request failed");
-  return res.json();
-};
+const json = async (url: string, signal?: AbortSignal) => fetchJson(url, { signal });
 
 export async function fetchLineage(taxonKey: number, signal?: AbortSignal) {
   const sp = await json(GBIF + "/species/" + encodeURIComponent(String(taxonKey)), signal) as Record<string, string | number | undefined>;

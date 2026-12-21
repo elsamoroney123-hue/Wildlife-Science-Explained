@@ -22,7 +22,7 @@ import "../styles/nav.css";
 import "../styles/pwa.css";
 import "../styles/features.css";
 import { site } from "../data/site";
-import { navItems, fieldTools } from "../data/nav";
+import { navItems } from "../data/nav";
 import { rover } from "../data/rover";
 import { marginThemes, type MarginTheme } from "../data/marginThemes";
 import { withBase, social } from "../lib/url";
@@ -194,19 +194,17 @@ const appTabs = [
                 </a>
               ) : (
                 <div class:list={["nav-drop", groupActive(item.items) && "is-current"]} data-nav-drop>
-                  <p class="nav-group-label">{item.label}</p>
                   <button class="nav-drop-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls={"nav-drop-" + item.id} data-nav-drop-btn>
                     {item.label}
                     <span class="nav-chevron" aria-hidden="true"></span>
                   </button>
                   <div class="nav-drop-menu" id={"nav-drop-" + item.id} hidden data-nav-drop-menu>
                     {item.items.map((link) => (
-                      <>
-                        <a href={withBase(link.href)} aria-current={current === link.id || tabActive(link.href) ? "page" : undefined}>{link.label}</a>
-                        {link.id === "field" && fieldTools.map((tool) => (
-                          <a class="nav-tool-link" href={withBase(tool.href)}>{tool.title}</a>
-                        ))}
-                      </>
+                      <a
+                        href={withBase(link.href)}
+                        aria-current={current === link.id || tabActive(link.href) ? "page" : undefined}
+                        class:list={[link.mobile === false ? "nav-desktop-only" : undefined]}
+                      >{link.label}</a>
                     ))}
                   </div>
                 </div>
@@ -233,16 +231,8 @@ const appTabs = [
       // Mobile menu: the nav folds into a Menu button on phones and small tablets.
       const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
       const menu = document.querySelector<HTMLElement>("[data-menu]");
-      if (toggle && menu) {
-        const set = (open: boolean) => {
-          toggle.setAttribute("aria-expanded", String(open));
-          menu.dataset.open = open ? "true" : "false";
-        };
-        toggle.addEventListener("click", () => set(toggle.getAttribute("aria-expanded") !== "true"));
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
-      }
-
       const drops = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-drop]"));
+      const desktopNav = () => window.matchMedia("(min-width: 1321px)").matches;
       const closeDrops = (except?: HTMLElement) => {
         for (const drop of drops) {
           if (except && drop === except) continue;
@@ -250,6 +240,7 @@ const appTabs = [
           drop.querySelector("[data-nav-drop-btn]")?.setAttribute("aria-expanded", "false");
           const panel = drop.querySelector<HTMLElement>("[data-nav-drop-menu]");
           if (panel) panel.hidden = true;
+          delete drop.dataset.openBy;
         }
       };
       const openDrop = (drop: HTMLElement, exclusive = true) => {
@@ -259,23 +250,36 @@ const appTabs = [
         const panel = drop.querySelector<HTMLElement>("[data-nav-drop-menu]");
         if (panel) panel.hidden = false;
       };
-      const desktopNav = () => window.matchMedia("(min-width: 1321px)").matches;
-      const syncMobileGroups = () => {
-        if (desktopNav()) {
-          closeDrops();
-          return;
-        }
-        for (const drop of drops) openDrop(drop, false);
+      const setMenu = (open: boolean) => {
+        if (!toggle || !menu) return;
+        toggle.setAttribute("aria-expanded", String(open));
+        menu.dataset.open = open ? "true" : "false";
+        document.documentElement.classList.toggle("nav-menu-open", open);
+        document.body.classList.toggle("nav-menu-open", open);
+        if (!open) closeDrops();
+        if (open) menu.scrollTop = 0;
       };
-      syncMobileGroups();
-      window.addEventListener("resize", syncMobileGroups);
+      if (toggle && menu) {
+        toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+      }
+
+      closeDrops();
+      let wasDesktop = desktopNav();
+      window.addEventListener("resize", () => {
+        const nowDesktop = desktopNav();
+        if (nowDesktop === wasDesktop) return;
+        wasDesktop = nowDesktop;
+        if (nowDesktop) setMenu(false);
+        else closeDrops();
+      });
       for (const drop of drops) {
         const btn = drop.querySelector<HTMLButtonElement>("[data-nav-drop-btn]");
         if (!btn) continue;
         btn.addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
-          if (drop.classList.contains("is-open") && drop.dataset.openBy === "click") closeDrops();
+          if (drop.classList.contains("is-open")) closeDrops();
           else {
             openDrop(drop);
             drop.dataset.openBy = "click";

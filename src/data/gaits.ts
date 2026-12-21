@@ -27,7 +27,7 @@ export type GaitScenario = {
 };
 
 export const gaitScenarios: GaitScenario[] = [
-  { id: "g1", prompt: "A neat single line of oval prints, each hind foot landing exactly in the front print. The trail runs straight along a field edge.", answer: "walk", why: "Direct register: fox, deer and cats often walk this way, placing the hind foot in the front print." },
+  { id: "g1", prompt: "A neat single line of fox-like paw prints, each hind foot landing exactly in the front print. The trail runs straight along a field edge.", answer: "walk", why: "Direct register: fox, deer and cats often walk this way, placing the hind foot in the front print." },
   { id: "g2", prompt: "Paired prints, two by two, with a clear gap, then another pair. The animal is small and the trail dives into a stone wall.", answer: "bound", why: "Mustelids such as stoats and weasels bound, leaving paired groups." },
   { id: "g3", prompt: "Large hind prints land in front of smaller front prints, in long leaps across snow.", answer: "gallop", why: "Rabbits, hares and squirrels gallop with the hind feet overtaking the front feet." },
   { id: "g4", prompt: "A wide trail: five-toed prints well apart, claws printing ahead, as if the animal rolled from side to side.", answer: "waddle", why: "Badgers and hedgehogs waddle, so the straddle is wide." },

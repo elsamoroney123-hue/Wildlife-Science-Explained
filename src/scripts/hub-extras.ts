@@ -1,5 +1,8 @@
 import { fetchSeasonality, renderSeasonality } from "../lib/seasonality";
+import { fetchPlayableSounds } from "../lib/inatSound";
+import { mountSoundPlayer } from "../lib/inatSoundPlayer";
 import { fetchChildren, fetchLineage, renderTreePath } from "../lib/treeOfLife";
+import { fetchJson } from "../lib/apiCache";
 
 type Detail = {
   scientific: string;
@@ -12,13 +15,53 @@ type Detail = {
 
 const hub = document.querySelector<HTMLElement>("[data-ws]")?.dataset.hub || "/natures-hub/";
 
+const inatTaxonId = async (scientific: string): Promise<number | null> => {
+  if (!scientific) return null;
+  const u = new URL("https://api.inaturalist.org/v1/taxa");
+  u.searchParams.set("q", scientific);
+  u.searchParams.set("rank", "species");
+  u.searchParams.set("per_page", "1");
+  try {
+    const data = await fetchJson<{ results?: { id?: number; name?: string }[] }>(u.href);
+    return data?.results?.[0]?.id ?? null;
+  } catch {
+    return null;
+  }
+};
+
 document.addEventListener("wng:species-detail", ((event: CustomEvent<Detail>) => {
   const d = event.detail;
   if (!d?.wrap) return;
+  const sound = document.createElement("div");
+  sound.className = "sound-player nh-sound";
   const season = document.createElement("div");
   const tree = document.createElement("div");
-  d.wrap.append(season, tree);
+  d.wrap.append(sound, season, tree);
   renderSeasonality(season, null);
+  void inatTaxonId(d.scientific).then(async (inatId) => {
+    if (!d.stillOpen()) return;
+    if (!inatId) {
+      mountSoundPlayer(sound, { candidates: [], empty: false });
+      return;
+    }
+    try {
+      const found = await fetchPlayableSounds(inatId);
+      if (!d.stillOpen()) return;
+      if (!found.candidates.length && !found.observationUri) {
+        mountSoundPlayer(sound, { candidates: [], empty: false });
+        return;
+      }
+      mountSoundPlayer(sound, {
+        candidates: found.candidates,
+        observationUri: found.observationUri,
+        preload: "none",
+      });
+    } catch {
+      if (d.stillOpen()) mountSoundPlayer(sound, { candidates: [], empty: false });
+    }
+  }).catch(() => {
+    if (d.stillOpen()) mountSoundPlayer(sound, { candidates: [], empty: false });
+  });
   void d.gbifKey.then(async (key) => {
     if (!d.stillOpen()) return;
     if (!key) {
