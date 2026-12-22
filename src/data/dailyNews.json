@@ -1,5 +1,68 @@
 [
   {
+    "id": "scalloped-hammerhead-birthing-migrations-2026-12-22",
+    "date": "2026-12-22",
+    "category": "fish",
+    "species": "Scalloped hammerhead shark (Sphyrna lewini)",
+    "headline": "Pregnant hammerheads swim 1,500 km to give birth — and nearly a third may have been caught on the way",
+    "summary": "Researchers fitted satellite tags to 60 female scalloped hammerheads, likely to be pregnant, at the Galápagos Marine Reserve and Cocos Island National Park between 2020 and 2025. Of the 27 that headed straight for the mainland, 81% ended up at nursery sites on Panama's Pacific coast, around 1,500 km away, and the migrations happened consistently between January and June. Nineteen of the 60 tags stopped transmitting within 65 km of a fishing vessel or port, so the team classed those sharks as \"likely fished\", although this is not proof of capture. Seven of these suspected incidents were inside no-take marine protected areas, and on average the sharks spent less than half of their journey within protected boundaries.",
+    "why": "The global population of this Critically Endangered shark has fallen by more than 80% in around seven decades. Because the timing and route are so predictable, the researchers say protection can be targeted across borders and along the full migration route, not only inside island reserves.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Conservation Letters (2026), satellite tracking of scalloped hammerhead birthing migrations",
+        "url": "https://doi.org/10.1111/con4.70099"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / Save Our Seas Foundation, 10 Dec 2026",
+        "url": "https://phys.org/news/2026-12-tagged-female-hammerheads-caught-birth.html"
+      }
+    ]
+  },
+  {
+    "id": "rhacophorus-kurniatiae-sulawesi-flying-frog-2026-12-22",
+    "date": "2026-12-22",
+    "category": "amphibians-reptiles",
+    "species": "Kurniati's flying frog (Rhacophorus kurniatiae)",
+    "headline": "New flying frog found at a logging lake in Sulawesi — 15 years after it was first collected",
+    "summary": "Indonesian and American researchers have formally described a new species of flying frog from the Mekongga Mountains of Sulawesi, where bright green frogs were first collected at a lake at 1,876 metres in November 2011. Using genetic tests, body measurements, a recording of its call and 81 museum specimens of all six Sulawesi flying frogs, they showed it is distinct from its relatives. It lays its eggs in a jelly-like mass on vegetation above or near water, unlike its closest relative, which builds foam nests, and this egg-laying method had not been documented in Sulawesi's flying frogs before. It is known from only one locality, and nobody yet knows how many there are or whether farming, deforestation or climate change threaten it.",
+    "why": "The discovery shows how much remains unknown in Sulawesi's understudied mountain forests, and the team say it could strengthen the case for making the area a national park, with local communities involved in protecting it.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Zootaxa 5900(4), 349–370 (2026), new species of flying frog from Sulawesi",
+        "url": "https://doi.org/10.11646/zootaxa.5900.4.3"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 22 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/new-flying-frog-species-discovered-at-a-lake-high-in-sulawesis-rainforest-mountains/"
+      }
+    ]
+  },
+  {
+    "id": "capercaillie-integrated-population-model-scotland-2026-12-22",
+    "date": "2026-12-22",
+    "category": "birds",
+    "species": "Western capercaillie (Tetrao urogallus), Scotland",
+    "headline": "Modelling suggests removing deer fences and diversionary feeding could help Scotland's capercaillie recover",
+    "summary": "A University of Glasgow-led team built a Bayesian state-space model that pulls together sparse, patchy monitoring data and the first-hand experience of field experts. It confirmed that Scotland's capercaillie population kept declining between 1990 and 2023 despite conservation efforts, and it improved the precision of population estimates by up to 46%. Breeding success rose with vole numbers and fell with rain before the breeding season and with how quickly temperatures climbed in early April. The model suggests that combining fence removal or marking with diversionary feeding, which gives pine martens other food so they take fewer eggs and chicks, could lead to long-term recovery, although short-term growth may be uncertain.",
+    "why": "The Cairngorms National Park is home to the vast majority of Scotland's remaining capercaillie. The modelling approach already feeds into Scotland's Capercaillie Emergency Plan 2025–2030 and helps managers weigh up which actions are most likely to work.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Niven et al. (2026), Journal of Applied Ecology",
+        "url": "https://doi.org/10.1111/1365-2664.70687"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Glasgow, 16 Dec 2026",
+        "url": "https://phys.org/news/2026-12-comeback-scotland-threatened-capercaillie.html"
+      }
+    ]
+  },
+  {
     "id": "zanzibar-tree-hyrax-new-species-2026-12-21",
     "date": "2026-12-21",
     "category": "mammals",

@@ -9,51 +9,89 @@ import { withBase, social } from "../../lib/url";
   description="About Elsa Moroney, who writes Wild Nature Guide: wildlife, conservation and animal science explained clearly with real sources."
 >
   <article class="about-page">
-    <header class="about-head">
-      <div>
-        <p class="kicker">About</p>
-        <h1>Hello, I'm Elsa</h1>
-        <p class="standfirst">I write Wild Nature Guide to share the science behind the wildlife I love.</p>
+    <div class="about-main">
+      <header class="about-head">
+        <div>
+          <p class="kicker">About</p>
+          <h1>Hello, I'm Elsa</h1>
+          <p class="standfirst">I write Wild Nature Guide to share the science behind the wildlife I love.</p>
+        </div>
+      </header>
+
+      <div class="prose about-prose">
+        <p>
+          I'm Elsa Moroney, and I'm based in Oxfordshire. I'm passionate about bird watching,
+          conservation detection dogs and animal science.
+        </p>
+        <p>
+          I have a City &amp; Guilds Level 3 Advanced Technical Extended Diploma in Animal Management (Zoos).
+        </p>
+        <p>
+          I started this blog to explain wildlife science clearly, with real sources, so anyone curious about animals
+          can follow the research for themselves.
+        </p>
+
+        <h2>How the blog works</h2>
+        <ul>
+          <li>Every note uses real photographs, each credited to its photographer with its licence.</li>
+          <li>Claims are backed by cited studies and sources, listed at the end of each note so you can read them yourself.</li>
+          <li>Field ID cards link to the species' own page on the IUCN Red List, so you can check its conservation status.</li>
+        </ul>
+        <p>
+          You'll find species notes from Oxfordshire and around the world, a daily wildlife science news digest,
+          bird biology pages and a section on <a href={withBase("/canine-conservation-research/")}>canine conservation research</a>.
+        </p>
+
+        <h2>Corrections and contact</h2>
+        <p>
+          If you spot a mistake, or you'd just like to get in touch, please email me at
+          <span class="about-email" data-email-slot><noscript>elsamoroney123 at gmail dot com</noscript></span>.
+          I check corrections carefully against the sources.
+        </p>
+        <ul class="about-links">
+          <li><a href={social.tiktok.url} target="_blank" rel="noopener">TikTok: {social.tiktok.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+          <li><a href={social.youtube.url} target="_blank" rel="noopener">YouTube: {social.youtube.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+          <li><a href={social.etsy.url} target="_blank" rel="noopener">Etsy shop: {social.etsy.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+        </ul>
       </div>
-    </header>
-
-    <div class="prose about-prose">
-      <p>
-        I'm Elsa Moroney, and I'm based in Oxfordshire. I'm passionate about bird watching,
-        conservation detection dogs and animal science.
-      </p>
-      <p>
-        I have a City &amp; Guilds Level 3 Advanced Technical Extended Diploma in Animal Management (Zoos).
-        I also volunteer at Abingdon Wood Recycling.
-      </p>
-      <p>
-        I started this blog to explain wildlife science clearly, with real sources, so anyone curious about animals
-        can follow the research for themselves.
-      </p>
-
-      <h2>How the blog works</h2>
-      <ul>
-        <li>Every note uses real photographs, each credited to its photographer with its licence.</li>
-        <li>Claims are backed by cited studies and sources, listed at the end of each note so you can read them yourself.</li>
-        <li>Field ID cards link to the species' own page on the IUCN Red List, so you can check its conservation status.</li>
-      </ul>
-      <p>
-        You'll find species notes from Oxfordshire and around the world, a daily wildlife science news digest,
-        bird biology pages and a section on <a href={withBase("/canine-conservation-research/")}>canine conservation research</a>.
-      </p>
-
-      <h2>Corrections and contact</h2>
-      <p>
-        If you spot a mistake, or you'd just like to get in touch, please email me at
-        <span class="about-email" data-email-slot><noscript>elsamoroney123 at gmail dot com</noscript></span>.
-        I check corrections carefully against the sources.
-      </p>
-      <ul class="about-links">
-        <li><a href={social.tiktok.url} target="_blank" rel="noopener">TikTok: {social.tiktok.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
-        <li><a href={social.youtube.url} target="_blank" rel="noopener">YouTube: {social.youtube.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
-        <li><a href={social.etsy.url} target="_blank" rel="noopener">Etsy shop: {social.etsy.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
-      </ul>
     </div>
+
+    <aside class="about-aside">
+      <figure class="about-portrait">
+        <img
+          src={withBase("/about/elsa.jpg")}
+          alt="Elsa Moroney standing on a rocky hillside with arms outstretched, overlooking green valleys"
+          width="951"
+          height="1189"
+          decoding="async"
+          fetchpriority="high"
+        />
+        <figcaption>Elsa Moroney — Oxfordshire</figcaption>
+      </figure>
+
+      <section class="about-glance" aria-labelledby="about-glance-title">
+        <p class="kicker">About Elsa</p>
+        <h2 id="about-glance-title">At a glance</h2>
+        <ul class="about-glance-facts">
+          <li><strong>Based in</strong> Oxfordshire</li>
+          <li><strong>Qualification</strong> City &amp; Guilds Level 3 Advanced Technical Extended Diploma in Animal Management (Zoos)</li>
+          <li><strong>Focus</strong> Bird watching, conservation detection dogs and animal science</li>
+        </ul>
+        <p class="about-glance-label">Explore the guide</p>
+        <ul class="about-glance-links">
+          <li><a href={withBase("/field-tools/")}>Field Tools</a></li>
+          <li><a href={withBase("/natures-hub/")}>Nature's Hub</a></li>
+          <li><a href={withBase("/news/")}>Daily News</a></li>
+          <li><a href={withBase("/canine-conservation-research/")}>Canine conservation research</a></li>
+        </ul>
+        <p class="about-glance-label">Find Elsa</p>
+        <ul class="about-glance-links">
+          <li><a href={social.tiktok.url} target="_blank" rel="noopener">TikTok: {social.tiktok.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+          <li><a href={social.youtube.url} target="_blank" rel="noopener">YouTube: {social.youtube.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+          <li><a href={social.etsy.url} target="_blank" rel="noopener">Etsy shop: {social.etsy.handle}</a> <span class="about-newtab">(opens in a new tab)</span></li>
+        </ul>
+      </section>
+    </aside>
   </article>
 </BaseLayout>
 

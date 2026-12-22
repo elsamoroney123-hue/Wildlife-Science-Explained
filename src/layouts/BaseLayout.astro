@@ -31,7 +31,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year" | "seasonal" | "sightings" | "dogsmap";
+  current?: "notes" | "research" | "oxfordshire-notes" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year" | "seasonal" | "sightings" | "dogsmap";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -337,7 +337,8 @@ const appTabs = [
         </ul>
         <nav class="footer-nav" aria-label="Footer">
           <a href={withBase("/about")}>About</a>
-          <a href={withBase("/research")}>Research library</a>
+          <a href={withBase("/research")}>Research Library</a>
+          <a href={withBase("/oxfordshire-notes")}>Oxfordshire notes</a>
           <a href={withBase("/map")}>Map of every note</a>
           <a href={withBase("/lookalikes")}>Lookalikes</a>
           <a href={withBase("/field-tools")}>Field Tools</a>

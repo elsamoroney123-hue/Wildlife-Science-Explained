@@ -26,7 +26,7 @@ The survey report credits three main factors: the ban on the pesticides that wip
 
 ## Otters in Oxfordshire
 
-The Thames region showed the biggest increase in otter signs of any region after 2000–02 [[102]](https://ptes.org/wp-content/uploads/2015/06/National-Otter-Survey.pdf). That fits what naturalists now see locally, and [my research library](/research) notes that otters at the Radley Lakes near Abingdon eat a lot of invasive signal crayfish.
+The Thames region showed the biggest increase in otter signs of any region after 2000–02 [[102]](https://ptes.org/wp-content/uploads/2015/06/National-Otter-Survey.pdf). That fits what naturalists now see locally, and [my Oxfordshire research notes](/oxfordshire-notes/) note that otters at the Radley Lakes near Abingdon eat a lot of invasive signal crayfish.
 
 ## Not out of the water yet
 

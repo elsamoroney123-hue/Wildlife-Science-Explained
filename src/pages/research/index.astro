@@ -1,0 +1,302 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import papers from "../../data/researchLibrary.json";
+import { withBase } from "../../lib/url";
+
+type Paper = (typeof papers)[number];
+
+const topics = [...new Set(papers.flatMap((paper) => paper.topics))].sort((a, b) => a.localeCompare(b, "en-GB"));
+const sorted = [...papers].sort((a, b) => b.year - a.year || a.title.localeCompare(b.title, "en-GB"));
+const noteText = (paper: Paper) => (paper.elsaNote || "").trim();
+---
+
+<BaseLayout
+  title="Research Library"
+  current="research"
+  description="Elsa's hand-picked wildlife, ecology and conservation research library: real peer-reviewed papers with plain-English takeaways and student-friendly filters."
+>
+  <div id="research-papers" class="rp">
+    <p class="kicker">Research Library</p>
+    <h1>Elsa's wildlife research library</h1>
+    <p class="lede">
+      This is my hand-picked library of wildlife, ecology and conservation papers. Each card is a real peer-reviewed study already used on Wild Nature Guide, with a plain-English key finding and filters that work well for students. Search by species, method or journal, then open the original paper when you want the full science.
+    </p>
+    <p class="rp-aside">
+      Looking for the Oxfordshire bird tables and source list? Those notes still live on the
+      <a href={withBase("/oxfordshire-notes/")}>Oxfordshire research notes</a> page.
+    </p>
+
+    <noscript>
+      <p>Search and filters use JavaScript. Every paper card is still listed below, newest first.</p>
+    </noscript>
+
+    <form class="rp-filters" data-paper-filters>
+      <label class="field rp-search">
+        Search papers
+        <input
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="Try koala, seagrass, Nature, or sneezes"
+          autocomplete="off"
+          data-paper-search
+        />
+      </label>
+
+      <div class="rp-toolbar">
+        <button class="chip" type="button" data-open-access aria-pressed="false">Free to read (Open Access)</button>
+        <button class="button" type="button" data-clear-filters hidden>Clear filters</button>
+      </div>
+
+      <div class="cluster" role="group" aria-label="Filter by topic">
+        <button class="chip" type="button" data-topic="all" aria-pressed="true">All</button>
+        {topics.map((topic) => (
+          <button class="chip" type="button" data-topic={topic} aria-pressed="false">{topic}</button>
+        ))}
+      </div>
+
+      <div class="rp-selects">
+        <label class="field">
+          Difficulty
+          <select class="select" data-readability>
+            <option value="all">All</option>
+            <option value="Easy read">Easy read</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Technical">Technical</option>
+          </select>
+        </label>
+        <label class="field">
+          Method
+          <select class="select" data-method>
+            <option value="all">All</option>
+            <option value="Fieldwork">Fieldwork</option>
+            <option value="Review">Review</option>
+            <option value="Lab & Modelling">Lab &amp; Modelling</option>
+          </select>
+        </label>
+        <label class="field">
+          Sort
+          <select class="select" data-sort>
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="title">Title A–Z</option>
+          </select>
+        </label>
+      </div>
+    </form>
+
+    <p class="meta rp-count" data-paper-count aria-live="polite">Showing {sorted.length} of {sorted.length} papers</p>
+    <p class="empty-note" data-paper-empty hidden>No papers match those filters. Try a broader search, or clear the filters to see the full library.</p>
+
+    <div class="rp-list" data-paper-list>
+      {sorted.map((paper) => {
+        const note = noteText(paper);
+        return (
+          <article
+            class="rp-card"
+            data-paper
+            data-title={paper.title}
+            data-authors={paper.authors}
+            data-journal={paper.journal}
+            data-year={paper.year}
+            data-topics={paper.topics.join("|")}
+            data-finding={paper.keyFinding}
+            data-note={note}
+            data-open-access={paper.openAccess ? "true" : "false"}
+            data-readability={paper.readability}
+            data-method={paper.method}
+          >
+            <p class="rp-meta">
+              <span>{paper.journal}</span>
+              <span>{paper.year}</span>
+            </p>
+            <h2>
+              <a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a>
+            </h2>
+            <p class="rp-authors">{paper.authors}</p>
+            <ul class="rp-badges">
+              {paper.openAccess && <li class="rp-badge rp-badge--oa">Open Access</li>}
+              <li class="rp-badge">{paper.readability}</li>
+              <li class="rp-badge">{paper.method}</li>
+              {paper.topics.map((topic) => <li class="rp-badge rp-badge--topic">{topic}</li>)}
+            </ul>
+            <p class="rp-finding"><strong>Key finding.</strong> {paper.keyFinding}</p>
+            {note && (
+              <aside class="rp-elsa">
+                <p class="rp-elsa-label">Elsa's take</p>
+                <p>{note}</p>
+              </aside>
+            )}
+            <p class="rp-links">
+              {paper.relatedPost && (
+                <a href={withBase(paper.relatedPost)}>Related note</a>
+              )}
+              <a href={paper.url} target="_blank" rel="noopener noreferrer">Read original paper ↗</a>
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { initResearchPapers } from "../../scripts/research-papers";
+
+  const root = document.getElementById("research-papers");
+  if (root) initResearchPapers(root);
+</script>
+
+<style>
+  .rp-aside {
+    max-width: var(--measure);
+  }
+
+  .rp-filters {
+    display: grid;
+    gap: 1rem;
+    margin: 1.5rem 0 1rem;
+    padding: 1rem 1.1rem 1.15rem;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .rp-search {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  .rp-toolbar,
+  .rp-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: end;
+  }
+
+  .rp-selects .field {
+    display: grid;
+    gap: 0.3rem;
+    min-width: min(100%, 12rem);
+    font-weight: 600;
+  }
+
+  .rp-selects .select {
+    min-height: 44px;
+    border: 1px solid var(--moss);
+    border-radius: 10px;
+    background: var(--paper-2);
+    color: var(--forest);
+    padding: 0.35rem 0.7rem;
+  }
+
+  .rp-count {
+    margin: 0.4rem 0 0.8rem;
+  }
+
+  .rp-list {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 52rem) {
+    .rp-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .rp-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--moss);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem 1.2rem;
+  }
+
+  .rp-card[hidden] {
+    display: none;
+  }
+
+  .rp-card h2 {
+    margin: 0.2rem 0 0.35rem;
+    font-size: 1.28rem;
+    line-height: 1.28;
+  }
+
+  .rp-card h2 a {
+    text-decoration-thickness: 1px;
+  }
+
+  .rp-meta,
+  .rp-authors {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .rp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .rp-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+
+  .rp-badge {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--paper);
+  }
+
+  .rp-badge--oa {
+    background: var(--paper-3);
+  }
+
+  .rp-finding {
+    margin: 0.85rem 0 0;
+  }
+
+  .rp-elsa {
+    margin-top: 0.9rem;
+    padding: 0.75rem 0.9rem;
+    background: #f8dde3;
+    border-radius: 10px;
+  }
+
+  .rp-elsa p {
+    margin: 0.25rem 0 0;
+  }
+
+  .rp-elsa-label {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+  }
+
+  .rp-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.1rem;
+    margin: auto 0 0;
+    padding-top: 0.95rem;
+    font-weight: 600;
+  }
+</style>
