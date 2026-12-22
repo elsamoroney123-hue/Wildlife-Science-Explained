@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
-import { categories, categoryLabel, type CategoryId } from "../data/categories";
-import { linkifyCitations, sourceById, sources, studies, unverified, visitSites } from "../data/research";
-import BaseLayout from "../layouts/BaseLayout.astro";
+import { categories, categoryLabel, type CategoryId } from "../../data/categories";
+import { linkifyCitations, sourceById, sources, studies, unverified, visitSites } from "../../data/research";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const notes = await getCollection("library");
 const order = categories.map((category) => category.id);
@@ -17,8 +17,8 @@ const shelfAttr = (category: CategoryId) => (category === "birds" ? "all birds" 
 ---
 
 <BaseLayout
-  title="Research library"
-  current="research"
+  title="Oxfordshire research notes"
+  current="oxfordshire-notes"
   description="Oxfordshire bird studies, places to visit, and the source list behind these notes. Other wildlife shelves are ready for notes still to be filed."
 >
   <script slot="head" is:inline>
@@ -31,8 +31,8 @@ const shelfAttr = (category: CategoryId) => (category === "birds" ? "all birds" 
   </script>
 
   <div id="research-library">
-    <p class="kicker">Library</p>
-    <h1>Research library</h1>
+    <p class="kicker">Oxfordshire notes</p>
+    <h1>Oxfordshire research notes</h1>
     <p class="lede">
       Oxfordshire bird patterns, the studies behind them, places to visit, and every source. Other wildlife shelves are empty on purpose until you file notes of your own.
     </p>
@@ -204,7 +204,7 @@ const shelfAttr = (category: CategoryId) => (category === "birds" ? "all birds" 
 </BaseLayout>
 
 <script>
-  import { initResearchLibrary } from "../scripts/research-library";
+  import { initResearchLibrary } from "../../scripts/research-library";
 
   const root = document.getElementById("research-library");
   if (root) initResearchLibrary(root);

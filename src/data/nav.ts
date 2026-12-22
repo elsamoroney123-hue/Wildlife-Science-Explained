@@ -36,7 +36,8 @@ export const navItems: NavItem[] = [
     label: "News & Research",
     items: [
       { href: "/news/", label: "Daily news", id: "news" },
-      { href: "/research/", label: "Research", id: "research" },
+      { href: "/research/", label: "Research Library", id: "research" },
+      { href: "/oxfordshire-notes/", label: "Oxfordshire notes", id: "oxfordshire-notes" },
       { href: "/canine-conservation-research/", label: "Canine Research", id: "dogs" },
       { href: "/2026-in-conservation-science/", label: "2026 in Conservation Science", id: "year" },
     ],
