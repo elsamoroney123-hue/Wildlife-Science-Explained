@@ -362,6 +362,26 @@ body.sr .rover-card .rover-button:hover { background: var(--sr-clay-hover) !impo
 body.sr .about-head { background: var(--sr-sage-1); border-radius: 28px; box-shadow: var(--sr-shadow); border: 0; }
 body.sr .about-head h1, body.sr .about-head .kicker, body.sr .about-head .standfirst { color: var(--sr-head); }
 body.sr .about-head .kicker { color: #6b4129; }
+body.sr .about-portrait,
+body.sr .about-glance {
+  background: var(--sr-white);
+  border-radius: 28px;
+  box-shadow: var(--sr-shadow);
+}
+body.sr .about-glance {
+  background:
+    linear-gradient(180deg, rgb(206 216 204 / 0.42) 0%, rgb(255 255 255 / 0.96) 7.5rem),
+    var(--sr-white);
+}
+body.sr .about-portrait figcaption { color: var(--sr-head); }
+body.sr .about-glance h2 { color: var(--sr-head); }
+body.sr .about-glance .kicker { color: #6b4129; }
+body.sr .about-glance-links a {
+  border-color: var(--sr-sage-2);
+  background: var(--sr-white);
+  color: var(--sr-head);
+}
+body.sr .about-glance-links a:hover { background: var(--sr-sand); color: var(--sr-clay-hover); }
 body.sr .news-card { border-left-color: var(--sr-sage-3) !important; }
 
 /* ---------- Combined preview: Merlin button, Birdsong player, Related/Share cards ---------- */
