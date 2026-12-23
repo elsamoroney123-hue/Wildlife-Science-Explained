@@ -38,6 +38,7 @@ const other = dogArticles.filter((a) => a.slug !== article.slug);
         <h2 id="more-h">Keep reading</h2>
         <ul>
           <li><a href={withBase("/canine-conservation-research/")}>Canine Conservation Research: the full guide</a></li>
+          <li><a href={withBase("/detection-dog-qas/")}>UK Detection Dog Handler Q&amp;As</a></li>
           {other.map((o) => <li><a href={withBase("/canine-conservation-research/" + o.slug + "/")}>{o.title}</a></li>)}
         </ul>
       </section>

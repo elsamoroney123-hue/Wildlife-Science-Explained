@@ -95,6 +95,7 @@ const pills: [string, string][] = [
       <h1>How dogs help save endangered species</h1>
       <p class="dcr-lede" set:html={T.lede} />
       <p class="dcr-callout"><a href={withBase("/field-tools/scent-lab/")}>Open the Detection Dog Scent Lab</a> — watch a scent plume drift on the wind, try quartering versus a downwind approach, and run a short double-blind alert trial.</p>
+      <p class="dcr-callout"><a href={withBase("/detection-dog-qas/")}>UK Detection Dog Handler Q&amp;As</a> — existing detection-dog articles, plus a note that the first handler interviews are still underway.</p>
     </header>
 
     <nav class="dcr-subnav" aria-label="Sections on this page" data-dcr-subnav>
@@ -213,6 +214,7 @@ const pills: [string, string][] = [
           {dogArticles.map((a) => (
             <li><a href={withBase("/canine-conservation-research/" + a.slug + "/")}><strong>{a.title}</strong></a><br />{a.summary}</li>
           ))}
+          <li><a href={withBase("/detection-dog-qas/")}><strong>UK Detection Dog Handler Q&amp;As</strong></a><br />A hub for the existing detection-dog articles. First handler interviews are still underway, so no Q&amp;A answers are published yet.</li>
         </ul>
       </section>
 

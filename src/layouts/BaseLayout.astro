@@ -20,6 +20,7 @@ import "../styles/global.css";
 import "../styles/serene.css";
 import "../styles/nav.css";
 import "../styles/pwa.css";
+import "../styles/upgrades.css";
 import { site } from "../data/site";
 import { navItems } from "../data/nav";
 import { rover } from "../data/rover";
@@ -30,7 +31,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "oxfordshire-notes" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year";
+  current?: "notes" | "research" | "oxfordshire-notes" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "dogqa" | "about" | "search" | "field" | "map" | "lookalikes" | "year" | "work";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -336,8 +337,10 @@ const appTabs = [
         </ul>
         <nav class="footer-nav" aria-label="Footer">
           <a href={withBase("/about")}>About</a>
+          <a href={withBase("/work-with-me")}>Work With Me</a>
           <a href={withBase("/research")}>Research Library</a>
           <a href={withBase("/oxfordshire-notes")}>Oxfordshire notes</a>
+          <a href={withBase("/detection-dog-qas")}>Detection Dog Q&amp;As</a>
           <a href={withBase("/map")}>Map of every note</a>
           <a href={withBase("/lookalikes")}>Lookalikes</a>
           <a href={withBase("/field-tools")}>Field Tools</a>

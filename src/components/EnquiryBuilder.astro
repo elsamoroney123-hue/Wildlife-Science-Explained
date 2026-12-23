@@ -1,0 +1,130 @@
+---
+import { services } from "../data/services";
+---
+
+<section class="enquiry" id="enquiry" aria-labelledby="enquiry-h" data-enquiry>
+  <h2 id="enquiry-h">Enquiry message builder</h2>
+  <p class="enquiry-help">
+    Choose a service, add a few details, then copy a clean UK email message. Nothing is sent from this page,
+    and nothing you type is saved on a server. The draft stays in this browser tab only.
+  </p>
+
+  <form data-enquiry-form>
+    <fieldset class="enquiry-services">
+      <legend>Which service(s) are you enquiring about?</legend>
+      {services.map((service) => (
+        <label class="enquiry-check">
+          <input type="checkbox" name="service" value={service.title} />
+          <span>{service.title}</span>
+        </label>
+      ))}
+    </fieldset>
+
+    <div class="enquiry-fields">
+      <label>
+        Your name
+        <input type="text" name="name" autocomplete="name" maxlength="80" />
+      </label>
+      <label>
+        Preferred dates
+        <input type="text" name="dates" maxlength="120" placeholder="For example, a weekday in March, or flexible" />
+      </label>
+      <label>
+        Area, or online
+        <input type="text" name="area" maxlength="120" placeholder="For example, Oxfordshire, Cotswolds, or online" />
+      </label>
+      <label>
+        Short notes
+        <textarea name="notes" maxlength="800" placeholder="Group size, property type, or anything else that would help with a quote."></textarea>
+      </label>
+    </div>
+
+    <div class="enquiry-actions">
+      <button class="button primary" type="submit">Build message</button>
+      <button class="button" type="button" data-copy-message disabled>Copy message</button>
+    </div>
+  </form>
+
+  <label>
+    Your message
+    <textarea class="enquiry-preview" data-enquiry-preview readonly rows="12" placeholder="Your draft will appear here."></textarea>
+  </label>
+  <p class="enquiry-status" data-enquiry-status aria-live="polite"></p>
+  <p class="ww-note">
+    Before sharing this page widely, Elsa still needs to add her preferred public contact email or form.
+    Until then, use the contact details already published on the About page if you wish to send the copied message.
+  </p>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-enquiry]");
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>("[data-enquiry-form]");
+    const preview = root.querySelector<HTMLTextAreaElement>("[data-enquiry-preview]");
+    const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy-message]");
+    const status = root.querySelector<HTMLElement>("[data-enquiry-status]");
+
+    const value = (name: string) => {
+      const field = form?.elements.namedItem(name);
+      return field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement ? field.value.trim() : "";
+    };
+
+    const buildMessage = () => {
+      if (!form) return "";
+      const chosen = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="service"]:checked')).map((box) => box.value);
+      const name = value("name") || "there";
+      const dates = value("dates") || "to be confirmed";
+      const area = value("area") || "to be confirmed";
+      const notes = value("notes") || "None added.";
+      const servicesLine = chosen.length ? chosen.join("; ") : "a Wild Nature Guide service";
+      return [
+        "Hello Elsa,",
+        "",
+        "I would like to enquire about: " + servicesLine + ".",
+        "",
+        "Name: " + name,
+        "Preferred dates: " + dates,
+        "Area or online: " + area,
+        "Notes: " + notes,
+        "",
+        "Please could you let me know availability and a quote?",
+        "",
+        "Kind regards,",
+        name === "there" ? "" : name,
+      ].join("\n").trim() + "\n";
+    };
+
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const message = buildMessage();
+      if (preview) preview.value = message;
+      if (copyBtn) copyBtn.disabled = !message;
+      if (status) {
+        status.textContent = "Message ready. Copy it, then send it yourself.";
+        status.classList.remove("is-copied");
+      }
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const message = preview?.value.trim() ?? "";
+      if (!message) return;
+      try {
+        await navigator.clipboard.writeText(message);
+        if (status) {
+          status.textContent = "Copied. You can paste the message into your email.";
+          status.classList.add("is-copied");
+        }
+        copyBtn.textContent = "Copied";
+        window.setTimeout(() => {
+          copyBtn.textContent = "Copy message";
+        }, 2200);
+      } catch {
+        preview?.select();
+        if (status) {
+          status.textContent = "Copy did not work automatically. Select the message and copy it yourself.";
+          status.classList.remove("is-copied");
+        }
+      }
+    });
+  }
+</script>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { lookalikePairs, type LookSide } from "../../data/lookalikes";
+import PocketPackCards from "../../components/PocketPackCards.astro";
 import { withBase } from "../../lib/url";
 const sideLabel = (s: LookSide) => s.name;
 ---
@@ -47,6 +48,11 @@ const sideLabel = (s: LookSide) => s.name;
       <p class="lk-src">Sources: {pair.sources.map((s, i) => <>{i > 0 && " · "}<a href={s.url} rel="noopener" target="_blank">{s.label}</a></>)}</p>
     </section>
   ))}
+
+  <PocketPackCards
+    heading="Take the lookalikes into the field"
+    intro="These lookalike cards stay free. A printable Oxfordshire woodland birds and lookalikes pocket deck is planned for Studio of Things."
+  />
 </BaseLayout>
 
 <style is:global>
