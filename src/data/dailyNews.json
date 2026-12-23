@@ -1,5 +1,58 @@
 [
   {
+    "id": "kea-warble-calls-sunny-weather-pnas-2026-12-23",
+    "date": "2026-12-23",
+    "category": "birds",
+    "species": "Kea (Nestor notabilis)",
+    "headline": "Endangered mountain parrots 'laugh' four times as often in sunny weather",
+    "summary": "An international team including researchers at the University of Canterbury analysed play-associated vocalisations in three socially complex species: wild kea in New Zealand's South Island (recorded between 2018 and 2024), bottlenose dolphins and western chimpanzees. Writing in the Proceedings of the National Academy of Sciences, they found that wild kea gave their socially contagious 'warble' call — often described as a laughter call — four times as often on sunny days as in overcast weather, independently of play. Both kea and bottlenose dolphins also produced play-associated calls in other positive contexts, whereas western chimpanzees laughed exclusively during play.",
+    "why": "It is the first time an environmental condition has been shown to influence positive emotional signalling in a wild, non-human animal. The findings suggest that play-linked calls in kea and dolphins can reflect a broader positive mood, opening new ways to study how positive vocalisations evolved across distant branches of the animal kingdom.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Proceedings of the National Academy of Sciences (2026), contextual flexibility in play-associated calls",
+        "url": "https://doi.org/10.1073/pnas.2521805123"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Canterbury, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-mountain-parrots-sun.html"
+      }
+    ]
+  },
+  {
+    "id": "orca-swallows-tagged-bluefin-tuna-uk-2026-12-23",
+    "date": "2026-12-23",
+    "category": "marine",
+    "species": "Orca (Orcinus orca)",
+    "headline": "Killer whale swallows a tagged bluefin tuna off south-west England — and accidentally logs 77 meals",
+    "summary": "Marine ecologists at the University of Exeter, led by Dr Lucy Hawkes, were left puzzled when a tracking tag attached to an Atlantic bluefin tuna off the south-west coast of England began recording darkness, depth and internal temperatures of 36°C (96°F). They concluded that a killer whale — the only marine mammal large enough to swallow the tuna whole — had eaten the tagged fish, and that the device lodged in its stomach for 11 days. Each time the whale fed, cold seawater entered its stomach and caused a measurable temperature drop, suggesting the orca ate 77 times over those 11 days.",
+    "why": "Standard suction-cup tags used on killer whales stay attached for far fewer days, making this accidental 11-day log by far the longest continuous dataset of its kind. It offers rare insight into wild orca foraging frequency and meal sizes in UK waters, alongside the ongoing return of Atlantic bluefin tuna.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "BBC News, 22 Dec 2026",
+        "url": "https://www.bbc.com/news/articles/c65yyker1089o"
+      }
+    ]
+  },
+  {
+    "id": "european-mistletoe-world-record-genome-2026-12-23",
+    "date": "2026-12-23",
+    "category": "ecology",
+    "species": "European mistletoe (Viscum album)",
+    "headline": "European mistletoe claims world record for the largest fully sequenced genome",
+    "summary": "European mistletoe has been awarded a Guinness World Record for having the largest genome of any organism to be fully sequenced and assembled, containing 94 billion DNA 'letters' — edging past the previous record holder, the South American lungfish (91 billion letters). Sequenced as part of an effort to read the DNA of every organism in Britain and Ireland, mistletoe holds 30 times more genetic material than the human genome; unravelled, the DNA in a single cell would stretch for more than 60 metres. According to Dr Ilia Leitch at the Royal Botanic Gardens, Kew, only 0.05% of the genome is used by the parasitic plant to live and survive, with the vast remainder consisting of non-functional 'junk DNA'.",
+    "why": "Understanding how a tiny cell packages and manages such an enormous genome sheds light on how genome size evolves across living organisms. Researchers also hope the sequence will reveal how mistletoe functions and why it is so hard to cultivate — even at Kew, around 80% of attempts fail.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "BBC News, 23 Dec 2026",
+        "url": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo"
+      }
+    ]
+  },
+  {
     "id": "scalloped-hammerhead-birthing-migrations-2026-12-22",
     "date": "2026-12-22",
     "category": "fish",
