@@ -48,7 +48,7 @@ for (const note of notes) scopeCounts[note.data.scope ?? "oxfordshire"] += 1;
   <div class="filter-panel">
     <div class="filter-group" role="group" aria-label="Filter notes by place">
       <p class="filter-label">Where</p>
-      <div class="filter-grid filter-grid--scope">
+      <div class="filter-grid filter-grid--scope ed-tabs">
         <button class="chip chip--scope" type="button" data-scope-filter="all" aria-pressed="true">
           <span class="chip-label">All</span> <span class="count">{notes.length}</span>
         </button>
@@ -62,7 +62,7 @@ for (const note of notes) scopeCounts[note.data.scope ?? "oxfordshire"] += 1;
     </div>
     <div class="filter-group" role="group" aria-label="Filter notes by category">
       <p class="filter-label">Topic</p>
-      <div class="filter-grid filter-grid--topic">
+      <div class="filter-grid filter-grid--topic ed-tabs ed-tabs--scroll">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">
           <span class="chip-label">All</span> <span class="count">{notes.length}</span>
         </button>

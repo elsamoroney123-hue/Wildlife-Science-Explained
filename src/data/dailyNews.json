@@ -1,5 +1,121 @@
 [
   {
+    "id": "northern-bobwhite-unique-calls-ibis-2026-12-24",
+    "date": "2026-12-24",
+    "category": "birds",
+    "species": "Northern bobwhite quail (Colinus virginianus)",
+    "headline": "Every male bobwhite quail puts a unique signature on its namesake call",
+    "summary": "Biologists at the University of Cincinnati recorded 21 male northern bobwhite quail — birds whose signature 'bob-white' call is innate rather than learned — and analysed the recordings using spectrographic cross-correlation. Writing in the journal Ibis, lead author Ashley Staab and colleagues found that each male produced an acoustically distinct call, allowing individual birds to be identified from audio recordings alone. Surprisingly, when the team re-recorded the males a year later, each bird's call had changed so markedly that it was no longer recognisable from the previous year.",
+    "why": "Northern bobwhite populations have fallen by 80% across their historic North American range over the past 50 years, and the birds are notoriously hard to monitor in thick cover. Being able to tell individual males apart by sound offers conservationists a non-invasive acoustic tool for tracking wild populations during a breeding season, while raising an intriguing puzzle about why innate calls shift from year to year.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Ibis (2026), individual-level call variation in northern bobwhite quail",
+        "url": "https://doi.org/10.1111/ibi.70163"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Cincinnati, 23 Dec 2026",
+        "url": "https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html"
+      }
+    ]
+  },
+  {
+    "id": "bumblebee-pesticide-risk-thresholds-2026-12-24",
+    "date": "2026-12-24",
+    "category": "insects",
+    "species": "Buff-tailed bumblebee (Bombus terrestris)",
+    "headline": "Field experiment pinpoints pesticide thresholds that harm bumblebee colonies",
+    "summary": "Researchers at Lund University, led by Jessica Knapp and senior author Maj Rundlöf, ran a field experiment on 120 colonies of the buff-tailed bumblebee (Bombus terrestris) to test how combined pesticide exposure translates into real-world harm. Writing in Nature Communications, the team fed colonies different concentrations of two pesticides — alone and in combination — and tracked colony weight, foraging activity, total offspring and new queen production. All four measures declined as overall pesticide risk rose, at exposure levels that overlapped with those recorded in an earlier study of 316 wild bumblebee colonies across eight European countries.",
+    "why": "Pesticides are normally approved one by one, even though wild pollinators routinely encounter chemical cocktails in farmland pollen. By identifying clear thresholds where colony growth and queen production suffer, the study provides a practical framework for linking post-approval pesticide monitoring directly to pollinator conservation.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Communications (2026), pesticide assessment-monitoring-feedback for pollinators",
+        "url": "https://doi.org/10.1038/s41467-026-79647-7"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / Lund University, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-field-pesticide-exposure-heavier-toll.html"
+      }
+    ]
+  },
+  {
+    "id": "sea-anemone-oral-nerve-ring-2026-12-24",
+    "date": "2026-12-24",
+    "category": "marine",
+    "species": "Sea anemone (Nematostella vectensis)",
+    "headline": "'Brainless' sea anemone hides a ring of brain-like neurons around its mouth",
+    "summary": "Sea anemones lack a brain and spinal cord and have long been thought to rely on a simple, diffuse 'nerve net'. Using fluorescently labelled transgenic anemones imaged straight into the mouth, researchers led by Ruohan Zhong and Matt Gibson at the Stowers Institute for Medical Research discovered a tightly clustered, ganglion-like ring of enlarged neurons encircling the mouth of Nematostella vectensis. Writing in Nature Communications, the team showed through single-cell RNA sequencing that two neuron types in the ring express receptor mixes typical of information-processing interneurons, and disabling a GABA-A-like receptor subunit with CRISPR delayed swallowing without affecting prey capture.",
+    "why": "The oral nerve ring looks like an evolutionary stepping stone between a simple nerve net and a centralised nervous system. It shows that key cellular building blocks for processing signals and coordinating behaviour were already in place in cnidarians long before true brains evolved.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Communications (2026), ganglion-like oral nerve ring in Nematostella vectensis",
+        "url": "https://doi.org/10.1038/s41467-026-79343-6"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / Stowers Institute for Medical Research, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html"
+      }
+    ]
+  },
+  {
+    "id": "kea-warble-calls-sunny-weather-pnas-2026-12-23",
+    "date": "2026-12-23",
+    "category": "birds",
+    "species": "Kea (Nestor notabilis)",
+    "headline": "Endangered mountain parrots 'laugh' four times as often in sunny weather",
+    "summary": "An international team including researchers at the University of Canterbury analysed play-associated vocalisations in three socially complex species: wild kea in New Zealand's South Island (recorded between 2018 and 2024), bottlenose dolphins and western chimpanzees. Writing in the Proceedings of the National Academy of Sciences, they found that wild kea gave their socially contagious 'warble' call — often described as a laughter call — four times as often on sunny days as in overcast weather, independently of play. Both kea and bottlenose dolphins also produced play-associated calls in other positive contexts, whereas western chimpanzees laughed exclusively during play.",
+    "why": "It is the first time an environmental condition has been shown to influence positive emotional signalling in a wild, non-human animal. The findings suggest that play-linked calls in kea and dolphins can reflect a broader positive mood, opening new ways to study how positive vocalisations evolved across distant branches of the animal kingdom.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Proceedings of the National Academy of Sciences (2026), contextual flexibility in play-associated calls",
+        "url": "https://doi.org/10.1073/pnas.2521805123"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Canterbury, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-mountain-parrots-sun.html"
+      }
+    ]
+  },
+  {
+    "id": "orca-swallows-tagged-bluefin-tuna-uk-2026-12-23",
+    "date": "2026-12-23",
+    "category": "marine",
+    "species": "Orca (Orcinus orca)",
+    "headline": "Killer whale swallows a tagged bluefin tuna off south-west England — and accidentally logs 77 meals",
+    "summary": "Marine ecologists at the University of Exeter, led by Dr Lucy Hawkes, were left puzzled when a tracking tag attached to an Atlantic bluefin tuna off the south-west coast of England began recording darkness, depth and internal temperatures of 36°C (96°F). They concluded that a killer whale — the only marine mammal large enough to swallow the tuna whole — had eaten the tagged fish, and that the device lodged in its stomach for 11 days. Each time the whale fed, cold seawater entered its stomach and caused a measurable temperature drop, suggesting the orca ate 77 times over those 11 days.",
+    "why": "Standard suction-cup tags used on killer whales stay attached for far fewer days, making this accidental 11-day log by far the longest continuous dataset of its kind. It offers rare insight into wild orca foraging frequency and meal sizes in UK waters, alongside the ongoing return of Atlantic bluefin tuna.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "BBC News, 22 Dec 2026",
+        "url": "https://www.bbc.com/news/articles/c65yyker1089o"
+      }
+    ]
+  },
+  {
+    "id": "european-mistletoe-world-record-genome-2026-12-23",
+    "date": "2026-12-23",
+    "category": "ecology",
+    "species": "European mistletoe (Viscum album)",
+    "headline": "European mistletoe claims world record for the largest fully sequenced genome",
+    "summary": "European mistletoe has been awarded a Guinness World Record for having the largest genome of any organism to be fully sequenced and assembled, containing 94 billion DNA 'letters' — edging past the previous record holder, the South American lungfish (91 billion letters). Sequenced as part of an effort to read the DNA of every organism in Britain and Ireland, mistletoe holds 30 times more genetic material than the human genome; unravelled, the DNA in a single cell would stretch for more than 60 metres. According to Dr Ilia Leitch at the Royal Botanic Gardens, Kew, only 0.05% of the genome is used by the parasitic plant to live and survive, with the vast remainder consisting of non-functional 'junk DNA'.",
+    "why": "Understanding how a tiny cell packages and manages such an enormous genome sheds light on how genome size evolves across living organisms. Researchers also hope the sequence will reveal how mistletoe functions and why it is so hard to cultivate — even at Kew, around 80% of attempts fail.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "BBC News, 23 Dec 2026",
+        "url": "https://www.bbc.co.uk/news/articles/c8r4gyq79eygo"
+      }
+    ]
+  },
+  {
     "id": "scalloped-hammerhead-birthing-migrations-2026-12-22",
     "date": "2026-12-22",
     "category": "fish",

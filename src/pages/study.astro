@@ -7,7 +7,6 @@ import BoneQuiz from "../components/study/BoneQuiz.astro";
 import GuessTheCall from "../components/study/GuessTheCall.astro";
 import FieldSigns from "../components/study/FieldSigns.astro";
 import SkullQuiz from "../components/study/SkullQuiz.astro";
-import "../styles/features.css";
 import { withBase } from "../lib/url";
 ---
 
@@ -23,13 +22,13 @@ import { withBase } from "../lib/url";
     <p class="kicker">Study</p>
     <h1>Quizzes and flashcards</h1>
     <p>A place to test yourself and learn. Collect the wildlife and microbe groups like a set of cards: guess each organism from its photo, then flip the card to see its name, what kind of organism it is, where it lives and its conservation status. Listen to real bird recordings in Guess the call, try the field signs quiz, or find bones and teeth on the 3D models.</p>
-    <nav class="study-jump" aria-label="On this page">
-      <a href="#flashcards">Flashcards</a>
-      <a href="#guess-the-call">Guess the call</a>
-      <a href="#field-signs">Field signs</a>
-      <a href="#bone-quiz">3D bone quiz</a>
-      <a href="#skull-quiz">3D skull quiz</a>
-    </nav>
+    <div class="ed-tabs ed-tabs--scroll study-jump" role="tablist" aria-label="Study activities" data-study-tabs>
+      <button class="ed-tab" type="button" role="tab" id="tab-flashcards" data-tab="flashcards" aria-controls="flashcards" aria-selected="true">Flashcards</button>
+      <button class="ed-tab" type="button" role="tab" id="tab-guess-the-call" data-tab="guess-the-call" aria-controls="guess-the-call" aria-selected="false" tabindex="-1">Guess the call</button>
+      <button class="ed-tab" type="button" role="tab" id="tab-field-signs" data-tab="field-signs" aria-controls="field-signs" aria-selected="false" tabindex="-1">Field signs</button>
+      <button class="ed-tab" type="button" role="tab" id="tab-bone-quiz" data-tab="bone-quiz" aria-controls="bone-quiz" aria-selected="false" tabindex="-1">3D bone quiz</button>
+      <button class="ed-tab" type="button" role="tab" id="tab-skull-quiz" data-tab="skull-quiz" aria-controls="skull-quiz" aria-selected="false" tabindex="-1">3D skull quiz</button>
+    </div>
   </section>
 
   <Flashcards />
@@ -47,3 +46,14 @@ import { withBase } from "../lib/url";
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  import { initStudyTabs } from "../scripts/study-tabs";
+  initStudyTabs();
+</script>
+
+<noscript>
+  <style>
+    .study-sec[hidden] { display: block !important; }
+  </style>
+</noscript>

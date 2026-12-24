@@ -176,7 +176,11 @@ export function initFlashcards() {
     i = 0;
     right = 0;
     wrong = 0;
-    groupBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.group === g)));
+    groupBtns.forEach((b) => {
+      const on = b.dataset.group === g;
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-selected", String(on));
+    });
     play.hidden = false;
     end.hidden = true;
     card.hidden = false;

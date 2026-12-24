@@ -13,12 +13,12 @@ const sets = [
 ] as const;
 ---
 
-<section class="study-sec" id="bone-quiz" aria-labelledby="bq-h" data-bone-quiz>
+<section class="study-sec" id="bone-quiz" role="tabpanel" aria-labelledby="tab-bone-quiz" data-bone-quiz hidden>
   <p class="kicker">3D bone quiz</p>
   <h2 id="bq-h">Find the bone</h2>
   <p class="study-lead">Pick a skeleton. The quiz names a bone: turn and zoom the 3D skeleton, then tap the bone you think it is. Get it wrong and the right bone lights up so you can learn it.</p>
-  <div class="bq-tabs" role="group" aria-label="Choose a skeleton">
-    {sets.map((s, i) => (<button class="bq-tab" type="button" data-set={s.id} aria-pressed={i === 0 ? "true" : "false"}>{s.label}</button>))}
+  <div class="bq-tabs ed-tabs ed-tabs--scroll" role="tablist" aria-label="Choose a skeleton">
+    {sets.map((s, i) => (<button class="bq-tab" type="button" role="tab" data-set={s.id} aria-pressed={i === 0 ? "true" : "false"} aria-selected={i === 0 ? "true" : "false"}>{s.label}</button>))}
   </div>
   {
     sets.map((s, i) => (

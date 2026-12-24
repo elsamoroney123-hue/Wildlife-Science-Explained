@@ -14,7 +14,7 @@ import { seasonalMonths } from "../../data/seasonalWildlife";
     <p>A UK wildlife calendar. It opens on the current month. Tap a month to browse the year, and tick Seen it when you find something. Ticks stay on this device only.</p>
   </section>
 
-  <div class="month-tabs" role="tablist" aria-label="Months" data-month-tabs>
+  <div class="month-tabs ed-tabs ed-tabs--scroll" role="tablist" aria-label="Months" data-month-tabs>
     {seasonalMonths.map((m) => (
       <button class="month-tab" type="button" role="tab" data-month={m.month} aria-selected="false">{m.name.slice(0, 3)}</button>
     ))}

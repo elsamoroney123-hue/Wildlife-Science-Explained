@@ -4,7 +4,7 @@ import { withBase } from "../../lib/url";
 const signs = fieldSigns.map((s) => ({ ...s, photo: withBase(s.photo) }));
 ---
 
-<section class="study-sec" id="field-signs" aria-labelledby="fs-h" data-field-signs data-signs={JSON.stringify(signs)}>
+<section class="study-sec" id="field-signs" role="tabpanel" aria-labelledby="tab-field-signs" data-field-signs data-signs={JSON.stringify(signs)} hidden>
   <p class="kicker">Field signs</p>
   <h2 id="fs-h">Tracks, scat and other field signs</h2>
   <p class="study-lead">Look at a real field photograph, then pick the species. After each answer you get a short tip on how to tell that sign apart outdoors, which is useful for fieldwork and for anyone training a detection dog to notice the same clues.</p>
