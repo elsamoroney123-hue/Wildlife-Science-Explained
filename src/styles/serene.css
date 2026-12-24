@@ -26,7 +26,7 @@
   --sr-body: #525850;
   --sr-white: #FFFFFF;
   --sr-shadow: 0 8px 24px rgba(47, 54, 47, 0.06);
-  --sr-serif: "Cormorant Garamond", "Lora", "Playfair Display", Georgia, "Times New Roman", serif;
+  --sr-serif: "Lustria", "Iowan Old Style", Palatino, Georgia, serif;
 
   --paper: var(--sr-cream);
   --paper-2: var(--sr-white);

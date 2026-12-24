@@ -18,6 +18,7 @@
   --ed-green-soft: #E7F0E9;
   --ed-radius: 18px;
   --ed-shadow: 0 10px 30px rgb(9 9 9 / 0.06);
+  --ed-serif: "Lustria", "Iowan Old Style", Palatino, Georgia, serif;
 
   --paper: var(--ed-canvas);
   --paper-2: var(--ed-canvas);
@@ -31,6 +32,8 @@
   --moss-deep: var(--ed-green);
   --link: var(--ed-ink-2);
   --focus: var(--ed-green);
+  --serif: var(--ed-serif);
+  --sr-serif: var(--ed-serif);
   --sr-cream: var(--ed-canvas);
   --sr-cream-2: var(--ed-card);
   --sr-sand: var(--ed-card);
@@ -59,9 +62,30 @@ body.sr :focus-visible { outline: 3px solid var(--ed-green); outline-offset: 3px
 body.sr h1,
 body.sr h2,
 body.sr h3,
+body.sr h4,
+body.sr .brand-name,
+body.sr .ed-feature-title,
+body.sr .ed-latest-item strong,
+body.sr .ed-card h3,
+body.sr .note-card h3,
+body.sr .news-card h2,
+body.sr .footer-title,
+body.sr .standfirst,
+body.sr .study-hero h1,
+body.sr .study-sec h2 {
+  font-family: var(--ed-serif);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: 0.005em;
+}
+body.sr h1,
+body.sr h2,
+body.sr h3,
 body.sr h4 {
   color: var(--ed-ink);
-  font-weight: 500;
+  font-weight: 400;
+  line-height: 1.2;
 }
 body.sr .kicker,
 body.sr .filter-label {
@@ -92,8 +116,12 @@ body.sr .brand-logo {
 body.sr .brand-name,
 body.sr .brand .brand-name {
   color: var(--ed-ink) !important;
-  font-size: 1.28rem;
-  font-weight: 600;
+  font-family: var(--ed-serif) !important;
+  font-size: 1.32rem;
+  font-weight: 400 !important;
+  font-synthesis: none;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
 }
 body.sr .site-nav a,
 body.sr .site-nav a:hover,
@@ -434,6 +462,16 @@ body.sr .about-head .kicker,
 body.sr .about-head .standfirst { color: var(--ed-ink); }
 body.sr .about-head .kicker { color: var(--ed-green); }
 body.sr .study-sec { padding: 1.3rem 1.2rem 1.4rem; }
+body.sr .fc-q,
+body.sr .fc-name,
+body.sr .nh-hero-h1,
+body.sr .nh-hero-tag,
+body.sr .ws-tagline {
+  font-family: var(--ed-serif);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+}
 body.sr .fc-group {
   background: var(--ed-card);
   box-shadow: none;
@@ -521,9 +559,11 @@ body.sr-home .page {
 .ed-feature .ed-feature-title {
   margin: 0;
   color: #FFFFFF !important;
-  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
-  line-height: 1.15;
-  font-weight: 600;
+  font-family: var(--ed-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  line-height: 1.22;
+  font-weight: 400;
+  font-synthesis: none;
 }
 .ed-feature-meta { margin: 0; color: rgb(255 255 255 / 0.88); font-size: 0.92rem; }
 .ed-cat {
@@ -571,9 +611,11 @@ body.sr-home .page {
 .ed-latest-item strong {
   display: block;
   color: var(--ed-ink);
-  font-size: 0.98rem;
-  line-height: 1.3;
-  font-weight: 650;
+  font-family: var(--ed-serif);
+  font-size: 1.02rem;
+  line-height: 1.32;
+  font-weight: 400;
+  font-synthesis: none;
 }
 .ed-latest-item span { color: var(--ed-muted); font-size: 0.82rem; }
 
@@ -627,8 +669,11 @@ body.sr-home .page {
 .ed-card h3 {
   margin: 0;
   color: var(--ed-ink);
-  font-size: 1.12rem;
-  line-height: 1.25;
+  font-family: var(--ed-serif);
+  font-size: 1.18rem;
+  line-height: 1.28;
+  font-weight: 400;
+  font-synthesis: none;
 }
 .ed-card p { margin: 0; color: var(--ed-muted); font-size: 0.94rem; line-height: 1.5; }
 .ed-card .ed-cat { background: var(--ed-canvas); border: 1px solid var(--ed-line); }
@@ -690,9 +735,11 @@ body.sr-home .page {
 .ed-quote p {
   margin: 0 0 0.5rem;
   color: var(--ed-ink);
-  font-family: var(--serif);
+  font-family: var(--ed-serif);
   font-size: clamp(1.25rem, 2.4vw, 1.7rem);
-  line-height: 1.3;
+  line-height: 1.35;
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 body.sr .sr-credits { width: min(78rem, calc(100% - 2.4rem)); }
