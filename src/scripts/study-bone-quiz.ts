@@ -142,7 +142,11 @@ export function initBoneQuiz() {
   panels.forEach(setupSet);
   tabs.forEach((t) =>
     t.addEventListener("click", () => {
-      tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === t)));
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-pressed", String(on));
+        x.setAttribute("aria-selected", String(on));
+      });
       panels.forEach((p) => (p.hidden = p.dataset.setPanel !== t.dataset.set));
       window.dispatchEvent(new Event("resize"));
     }),

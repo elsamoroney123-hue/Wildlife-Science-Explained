@@ -11,7 +11,7 @@ const postFor = (sci: string) => Object.entries(postCalls).find(([slug, list]) =
 const calls = ukBirdCalls.map((c) => ({ ...c, src: withBase(c.src), post: postFor(c.sci) ? withBase("/blog/" + postFor(c.sci) + "/") : "", via: c.via || "Wikimedia Commons" }));
 ---
 
-<section class="study-sec" id="guess-the-call" aria-labelledby="gc-h" data-gcall data-calls={JSON.stringify(calls)}>
+<section class="study-sec" id="guess-the-call" role="tabpanel" aria-labelledby="tab-guess-the-call" data-gcall data-calls={JSON.stringify(calls)} hidden>
   <p class="kicker">Guess the call</p>
   <h2 id="gc-h">Whose song is this?</h2>
   <p class="study-lead">Press play, listen to a real wild bird, then pick who you think it is. Each round uses 10 different UK species from a pool of {calls.length} birds, recorded by wildlife sound recordists.</p>
