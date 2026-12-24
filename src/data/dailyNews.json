@@ -1,5 +1,68 @@
 [
   {
+    "id": "northern-bobwhite-unique-calls-ibis-2026-12-24",
+    "date": "2026-12-24",
+    "category": "birds",
+    "species": "Northern bobwhite quail (Colinus virginianus)",
+    "headline": "Every male bobwhite quail puts a unique signature on its namesake call",
+    "summary": "Biologists at the University of Cincinnati recorded 21 male northern bobwhite quail — birds whose signature 'bob-white' call is innate rather than learned — and analysed the recordings using spectrographic cross-correlation. Writing in the journal Ibis, lead author Ashley Staab and colleagues found that each male produced an acoustically distinct call, allowing individual birds to be identified from audio recordings alone. Surprisingly, when the team re-recorded the males a year later, each bird's call had changed so markedly that it was no longer recognisable from the previous year.",
+    "why": "Northern bobwhite populations have fallen by 80% across their historic North American range over the past 50 years, and the birds are notoriously hard to monitor in thick cover. Being able to tell individual males apart by sound offers conservationists a non-invasive acoustic tool for tracking wild populations during a breeding season, while raising an intriguing puzzle about why innate calls shift from year to year.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Ibis (2026), individual-level call variation in northern bobwhite quail",
+        "url": "https://doi.org/10.1111/ibi.70163"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / University of Cincinnati, 23 Dec 2026",
+        "url": "https://phys.org/news/2026-12-bobwhite-male-quail-individual-namesake.html"
+      }
+    ]
+  },
+  {
+    "id": "bumblebee-pesticide-risk-thresholds-2026-12-24",
+    "date": "2026-12-24",
+    "category": "insects",
+    "species": "Buff-tailed bumblebee (Bombus terrestris)",
+    "headline": "Field experiment pinpoints pesticide thresholds that harm bumblebee colonies",
+    "summary": "Researchers at Lund University, led by Jessica Knapp and senior author Maj Rundlöf, ran a field experiment on 120 colonies of the buff-tailed bumblebee (Bombus terrestris) to test how combined pesticide exposure translates into real-world harm. Writing in Nature Communications, the team fed colonies different concentrations of two pesticides — alone and in combination — and tracked colony weight, foraging activity, total offspring and new queen production. All four measures declined as overall pesticide risk rose, at exposure levels that overlapped with those recorded in an earlier study of 316 wild bumblebee colonies across eight European countries.",
+    "why": "Pesticides are normally approved one by one, even though wild pollinators routinely encounter chemical cocktails in farmland pollen. By identifying clear thresholds where colony growth and queen production suffer, the study provides a practical framework for linking post-approval pesticide monitoring directly to pollinator conservation.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Communications (2026), pesticide assessment-monitoring-feedback for pollinators",
+        "url": "https://doi.org/10.1038/s41467-026-79647-7"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / Lund University, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-field-pesticide-exposure-heavier-toll.html"
+      }
+    ]
+  },
+  {
+    "id": "sea-anemone-oral-nerve-ring-2026-12-24",
+    "date": "2026-12-24",
+    "category": "marine",
+    "species": "Sea anemone (Nematostella vectensis)",
+    "headline": "'Brainless' sea anemone hides a ring of brain-like neurons around its mouth",
+    "summary": "Sea anemones lack a brain and spinal cord and have long been thought to rely on a simple, diffuse 'nerve net'. Using fluorescently labelled transgenic anemones imaged straight into the mouth, researchers led by Ruohan Zhong and Matt Gibson at the Stowers Institute for Medical Research discovered a tightly clustered, ganglion-like ring of enlarged neurons encircling the mouth of Nematostella vectensis. Writing in Nature Communications, the team showed through single-cell RNA sequencing that two neuron types in the ring express receptor mixes typical of information-processing interneurons, and disabling a GABA-A-like receptor subunit with CRISPR delayed swallowing without affecting prey capture.",
+    "why": "The oral nerve ring looks like an evolutionary stepping stone between a simple nerve net and a centralised nervous system. It shows that key cellular building blocks for processing signals and coordinating behaviour were already in place in cnidarians long before true brains evolved.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Communications (2026), ganglion-like oral nerve ring in Nematostella vectensis",
+        "url": "https://doi.org/10.1038/s41467-026-79343-6"
+      },
+      {
+        "kind": "news",
+        "label": "Phys.org / Stowers Institute for Medical Research, 22 Dec 2026",
+        "url": "https://phys.org/news/2026-12-brainless-sea-anemone-reveals-unexpected.html"
+      }
+    ]
+  },
+  {
     "id": "kea-warble-calls-sunny-weather-pnas-2026-12-23",
     "date": "2026-12-23",
     "category": "birds",
