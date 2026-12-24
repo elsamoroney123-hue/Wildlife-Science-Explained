@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PocketPackCards from "../../../components/PocketPackCards.astro";
 import { withBase } from "../../../lib/url";
 import "../../../styles/field-tools.css";
 ---
@@ -57,7 +58,12 @@ import "../../../styles/field-tools.css";
         <li>Glover NJ, Wilson LE, Leedale AE, Jehle R (2023). An experimental assessment of detection dog ability to locate great crested newts at distance and through soil. <em>PLoS ONE</em> 18: e0285084. <a href="https://doi.org/10.1371/journal.pone.0285084">doi.org/10.1371/journal.pone.0285084</a></li>
       </ol>
       <p><a href={withBase("/canine-conservation-research/")}>Read the Canine Conservation Research pages</a></p>
+      <p><a href={withBase("/detection-dog-qas/")}>UK Detection Dog Handler Q&amp;As</a></p>
     </div>
+    <PocketPackCards
+      heading="A printable log for detection-dog practice"
+      intro="The Scent Lab stays free. An A4 field logbook pack, including detection-dog blind-trial sheets, is planned for Studio of Things."
+    />
   </div>
   <script>
     import "../../../scripts/scent-lab";

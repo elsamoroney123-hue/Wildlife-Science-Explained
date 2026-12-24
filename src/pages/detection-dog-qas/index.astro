@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { dogArticles } from "../../data/dogArticles";
+import { withBase } from "../../lib/url";
+import "../../styles/upgrades.css";
+import "../../components/dogs/dogs.css";
+
+const planned = [
+  "How they got into detection dogs",
+  "Hardest scents or species",
+  "What makes a good conservation dog",
+  "Handling wildlife distractions",
+  "Most surprising field moment",
+  "Advice for aspiring handlers",
+];
+---
+
+<BaseLayout
+  title="UK Detection Dog Handler Q&As"
+  current="dogqa"
+  marginTheme="dogs"
+  description="A hub for UK conservation detection dog handler Q&As, with links to existing Wild Nature Guide detection-dog articles. First interviews are still underway."
+>
+  <article class="qa-page dcr">
+    <p class="kicker dcr-kicker">Canine conservation</p>
+    <h1>UK Detection Dog Handler Q&amp;As</h1>
+    <p class="qa-lede">
+      This series is for UK conservation detection dogs: how teams train, what they search for, and what the work is like in the field.
+      The research pages already on Wild Nature Guide stay the starting point. Handler interviews will be added here only after they have actually taken place.
+    </p>
+
+    <nav class="qa-jump" aria-label="On this page">
+      <a href="#existing">Existing articles</a>
+      <a href="#coming-soon">Coming soon</a>
+      <a href="#take-part">Take part</a>
+    </nav>
+
+    <section id="existing" aria-labelledby="existing-h">
+      <h2 id="existing-h">Detection-dog reading already on this site</h2>
+      <p>These pages are already published. They use cited studies, not interview quotes.</p>
+      <ul class="qa-list">
+        <li>
+          <a href={withBase("/canine-conservation-research/")}>Canine Conservation Research</a>
+          <br />How detection dogs help endangered species: the science of the dog's nose, UK projects, accuracy, training, welfare and careers.
+        </li>
+        {dogArticles.map((article) => (
+          <li>
+            <a href={withBase("/canine-conservation-research/" + article.slug + "/")}>{article.title}</a>
+            <br />{article.summary}
+          </li>
+        ))}
+        <li>
+          <a href={withBase("/blog/sunda-pangolin-trafficking-detection-dogs/")}>The Sunda pangolin and the dogs sniffing out wildlife crime</a>
+          <br />How Sunda pangolins live, how trafficking works, and how detection dogs help stop it.
+        </li>
+        <li>
+          <a href={withBase("/field-tools/scent-lab/")}>Detection Dog Scent Lab</a>
+          <br />Watch a scent plume drift on the wind, follow a search pattern, and try a short double-blind trial.
+        </li>
+      </ul>
+    </section>
+
+    <section class="qa-soon" id="coming-soon" aria-labelledby="soon-h">
+      <h2 id="soon-h">First Q&amp;As coming soon — interviews underway</h2>
+      <p>
+        No handler answers are published yet. The first interviews will use the same six questions:
+      </p>
+      <ol>
+        {planned.map((question) => <li>{question}</li>)}
+      </ol>
+    </section>
+
+    <section id="take-part" aria-labelledby="take-part-h">
+      <h2 id="take-part-h">UK teams who would like to take part</h2>
+      <p>
+        If you work with a UK conservation detection dog team and would like to be considered for a future Q&amp;A,
+        please get in touch through the contact details on the <a href={withBase("/about/")}>About</a> page.
+        No team is listed here as confirmed. Private emails for other handlers are not published on this page.
+      </p>
+      <p>
+        Related local pages:
+        <a href={withBase("/research/")}>Research Library</a>,
+        <a href={withBase("/oxfordshire-notes/")}>Oxfordshire research notes</a>,
+        and <a href={withBase("/work-with-me/")}>Work With Me</a>.
+      </p>
+    </section>
+  </article>
+</BaseLayout>

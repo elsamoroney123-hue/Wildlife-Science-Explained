@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { fieldTools } from "../../data/nav";
+import PocketPackCards from "../../components/PocketPackCards.astro";
 import { withBase } from "../../lib/url";
 import "../../styles/field-tools.css";
 ---
@@ -18,5 +19,9 @@ import "../../styles/field-tools.css";
       ))}
     </div>
     <p>Seasonality charts and Tree of Life paths also appear on every Nature's Hub species card. The Detection Dog Scent Lab is linked from Canine Research as well.</p>
+    <PocketPackCards
+      heading="Printable companions for field days"
+      intro="These Field Tools stay free in the browser. Two printable Wild Nature Guide packs are planned for Studio of Things: a woodland birds pocket deck, and an A4 survey logbook pack."
+    />
   </div>
 </BaseLayout>

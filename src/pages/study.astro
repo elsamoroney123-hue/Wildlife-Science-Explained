@@ -5,6 +5,7 @@ import "../styles/study.css";
 import Flashcards from "../components/study/Flashcards.astro";
 import BoneQuiz from "../components/study/BoneQuiz.astro";
 import GuessTheCall from "../components/study/GuessTheCall.astro";
+import PocketPackCards from "../components/PocketPackCards.astro";
 import { withBase } from "../lib/url";
 ---
 
@@ -29,6 +30,10 @@ import { withBase } from "../lib/url";
 
   <Flashcards />
   <GuessTheCall />
+  <PocketPackCards
+    heading="After the UK bird call quiz"
+    intro="Guess the call stays free. If you would like a printed companion for woodland birds and lookalikes, a pocket deck is planned for Studio of Things."
+  />
   <BoneQuiz />
   <section class="study-sec study-more" aria-labelledby="study-more-h">
     <h2 id="study-more-h">More ways to learn</h2>

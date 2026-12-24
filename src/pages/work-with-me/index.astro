@@ -1,0 +1,68 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EnquiryBuilder from "../../components/EnquiryBuilder.astro";
+import { services } from "../../data/services";
+import { rover } from "../../data/rover";
+import { withBase } from "../../lib/url";
+import "../../styles/upgrades.css";
+---
+
+<BaseLayout
+  title="Work With Me"
+  current="work"
+  description="Wildlife talks, custom guest guides, dog scentwork and remote ecological admin from Elsa in Oxfordshire, with online work UK-wide. Illustrative starting guides only."
+>
+  <article class="ww-page">
+    <p class="kicker">Work With Me</p>
+    <h1>Local services and online UK-wide help</h1>
+    <p class="ww-lede">
+      I am Elsa, based in Oxfordshire. I offer wildlife and birdsong talks, custom guest wildlife guides,
+      dog scentwork, and remote ecological admin or wildlife writing. Talks and remote work can also run online UK-wide.
+    </p>
+    <p class="ww-note">
+      Any £ figures on this page are illustrative starting guides, not locked final quotes.
+      Each job depends on the group, format, travel and time involved. No extra contact details are listed here.
+    </p>
+
+    <nav class="ww-jump" aria-label="On this page">
+      <a href="#services">Services</a>
+      <a href="#enquiry">Enquiry builder</a>
+    </nav>
+
+    <section id="services" aria-labelledby="services-h">
+      <h2 id="services-h">What I can help with</h2>
+      <div class="ww-grid">
+        {services.map((service) => (
+          <article class="ww-card" id={service.id}>
+            <p class="ww-where">{service.where}</p>
+            <h2>{service.title}</h2>
+            <p>{service.summary}</p>
+            {service.id === "dogs" && (
+              <p>
+                Dog sitting is booked on my Rover profile, from £16/night.
+                <a href={rover.profileUrl} target="_blank" rel="sponsored noopener"> Open Elsa's Rover profile</a>
+                <span class="about-newtab"> (opens in a new tab)</span>.
+              </p>
+            )}
+            {service.id === "guides" && (
+              <p>
+                Hosts receive a printed local guide for the property. The QR code on that guide opens seasonal
+                updates on Wild Nature Guide, so guests can check what is around in spring, summer, autumn or winter.
+              </p>
+            )}
+            <p class="ww-guide">{service.guide}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <p>
+      For the science behind the talks and guides, see the
+      <a href={withBase("/oxfordshire-notes/")}>Oxfordshire research notes</a>,
+      the <a href={withBase("/research/")}>Research Library</a>,
+      and <a href={withBase("/detection-dog-qas/")}>UK Detection Dog Handler Q&amp;As</a>.
+    </p>
+
+    <EnquiryBuilder />
+  </article>
+</BaseLayout>

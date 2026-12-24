@@ -39,9 +39,11 @@ export const navItems: NavItem[] = [
       { href: "/research/", label: "Research Library", id: "research" },
       { href: "/oxfordshire-notes/", label: "Oxfordshire notes", id: "oxfordshire-notes" },
       { href: "/canine-conservation-research/", label: "Canine Research", id: "dogs" },
+      { href: "/detection-dog-qas/", label: "Detection Dog Q&As", id: "dogqa" },
       { href: "/2026-in-conservation-science/", label: "2026 in Conservation Science", id: "year" },
     ],
   },
+  { kind: "link", href: "/work-with-me/", label: "Work With Me", id: "work" },
   { kind: "link", href: "/about/", label: "About", id: "about" },
   { kind: "link", href: "/search/", label: "Search", id: "search", search: true },
 ];
