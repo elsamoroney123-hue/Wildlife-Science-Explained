@@ -6,193 +6,241 @@ import { withBase, social } from "../lib/url";
 import { loadNotes } from "../lib/notes";
 import { categoryLabel } from "../data/categories";
 import { formatDate } from "../lib/dates";
+import { deckFor } from "../data/speciesDeck";
+import { readingMinutes } from "../lib/postStats";
 import credits from "../data/speciesPhotoCredits.json";
-import sectionPhotos from "../data/sectionPhotos.json";
 import { loadNews } from "../lib/news";
 
 const notes = await loadNotes();
 
-const cardSlugs = ["why-red-kites-rule-the-oxfordshire-sky", "eurasian-otter-return-oxfordshire", "humpback-whale-song-culture"];
-const mosaicSlugs = ["wytham-woods-great-tits-and-climate", "english-bluebell-ancient-woodland", "giant-kelp-forests-trophic-cascades", "sea-otter-kelp-keystone", "hazel-dormouse-woods-and-hedgerows", "birds-of-kennington-and-oxfordshire", "baobabs-africa-madagascar"];
-
 type Credit = { src: string; artist: string; licence: string; licenceUrl: string; source: string };
 const creditMap = credits as unknown as Record<string, Credit[]>;
-const bySlug = (slug: string) => {
-  const note = notes.find((n) => n.id === slug);
-  const photo = creditMap[slug]?.[0];
-  if (!note || !photo) throw new Error("Homepage photo or note missing for " + slug);
-  return { slug, note, photo };
-};
-const cards = cardSlugs.map(bySlug);
-const mosaic = mosaicSlugs.map(bySlug);
-const wytham = (sectionPhotos as unknown as Record<string, Credit>)["wytham-bluebells"];
 
-// Section photos added for the redesign (all Wikimedia Commons, credited at the foot of the page).
-const extraCredits = [
-  { what: "Misty wood", title: "A Misty Day in Shobdon Hill Wood", artist: "Des Blenkinsopp", licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/", source: "https://commons.wikimedia.org/wiki/File:A_Misty_Day_in_Shobdon_Hill_Wood_-_geograph.org.uk_-_4731211.jpg" },
-];
-const noteCount = notes.length;
-// The 3 newest daily news stories (newest first), shown right under the hero.
+const pictured = notes.flatMap((note) => {
+  const photo = deckFor(note.id)[0] ?? creditMap[note.id]?.[0];
+  if (!photo) return [];
+  return [{
+    slug: note.id,
+    note,
+    photo,
+    minutes: readingMinutes(note.body ?? ""),
+  }];
+});
+
+if (pictured.length < 8) throw new Error("Homepage needs more pictured notes");
+
+const featured = pictured[0];
+const latest = pictured.slice(1, 5);
+const fieldNotes = pictured.slice(5);
+const kennington = pictured.find((item) => item.slug === "birds-of-kennington-and-oxfordshire");
 const latestNews = loadNews().slice(0, 3);
 const rssUrl = withBase("/rss.xml");
+const noteCount = notes.length;
+const PAGE_SIZE = 6;
 ---
 
 <BaseLayout title={site.name} current="notes" marginTheme="fox" homeStyle>
-  <!-- Band 1: woodland photo hero (Elsa's own photo) -->
-  <section class="sr-hero sr-hero--woodland" aria-labelledby="home-title">
-    <img class="sr-hero-photo" src={withBase("/hero-woodland.webp")} alt="A sunlit woodland ride between tall conifers, with a mossy path, golden bracken and ferns" width="1515" height="1554" decoding="async" fetchpriority="high" />
-    <div class="sr-hero-scrim" aria-hidden="true"></div>
-    <div class="sr-hero-copy">
-      <h1 id="home-title"><span>Wild Nature</span> <span>Guide</span></h1>
-      <p class="sr-hero-sub">Explore. Learn. Protect.</p>
-      <p class="sr-hero-lede">Wildlife science, field notes &amp; conservation.</p>
-      <a class="sr-pill" href={withBase("/blog/")}>Explore Field Notes</a>
-    </div>
-  </section>
-
-  <!-- Daily News: the 3 newest stories, updated automatically from src/data/dailyNews.json -->
-  <section class="sr-daily" aria-labelledby="sr-daily-title">
-    <h2 id="sr-daily-title">Daily News</h2>
-    <ul class="sr-daily-grid">
-      {
-        latestNews.map((item) => (
-          <li class="sr-daily-card">
-            <p class="sr-daily-meta">
-              <span class="sr-daily-cat">{categoryLabel(item.category)}</span>
-              <time datetime={item.date}>{formatDate(item.date)}</time>
-            </p>
-            <p class="sr-daily-species">{item.species}</p>
-            <h3 class="sr-daily-headline"><a href={withBase("/news/#" + item.id)}>{item.headline}</a></h3>
-            <p class="sr-daily-summary">{item.summary}</p>
-            <a class="sr-daily-read" href={withBase("/news/#" + item.id)}>Read story <span aria-hidden="true">→</span></a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="sr-daily-all"><a href={withBase("/news/")}>All daily news →</a></p>
-  </section>
-
-  <!-- Band 2: what you'll find here -->
-  <section class="sr-philosophy" aria-labelledby="sr-find-title">
-    <div class="sr-philosophy-text">
-      <h2 id="sr-find-title">Wild Nature, Made Clear</h2>
-      <p>{site.description} Every note has real photographs and links to the original studies, so you can read the science for yourself.</p>
-      <ul class="sr-cards">
-        <li>
-          <a class="sr-card" href={withBase("/blog/")}>
-            <span class="sr-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-13 15"/><path d="M5 19c3-5 6-8 10-10"/></svg>
-            </span>
-            <span class="sr-card-text"><strong>Species Field Notes</strong><span>{noteCount} global &amp; Oxfordshire species guides</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="sr-card" href={withBase("/canine-conservation-research/")}>
-            <span class="sr-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="10" r="1.8"/><circle cx="10" cy="6" r="1.8"/><circle cx="14" cy="6" r="1.8"/><circle cx="17.5" cy="10" r="1.8"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.6 1.3 2.3 2.7 2.3 1 0 1.8-.5 2.8-.5s1.800.5 2.8.5c1.400 0 2.700-.7 2.700-2.300C17.500 15 15 12 12 12Z"/></svg>
-            </span>
-            <span class="sr-card-text"><strong>Conservation Detection Dogs</strong><span>Scentwork, scat detection &amp; field science</span></span>
-          </a>
-        </li>
-        <li>
-          <a class="sr-card" href={withBase("/study/")}>
-            <span class="sr-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500C4 4.700 4.700 4 5.500 4H11v15H5.500C4.700 19 4 18.300 4 17.500Z"/><path d="M20 5.500C20 4.700 19.300 4 18.500 4H13v15h5.500c.8 0 1.500-.7 1.500-1.500Z"/></svg>
-            </span>
-            <span class="sr-card-text"><strong>Study &amp; Daily News</strong><span>Flashcards, bone quiz &amp; daily wildlife science</span></span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Band 3: latest field notes -->
-  <section class="sr-notes" aria-labelledby="sr-notes-title">
-    <div class="sr-notes-box">
-      <h2 id="sr-notes-title">Latest Field Notes</h2>
-      <ul class="sr-photo-cards">
-        {
-          cards.map(({ slug, note, photo }) => (
+  <div class="ed-home">
+    <section class="ed-hero" aria-labelledby="home-title">
+      <a class="ed-feature" href={withBase("/blog/" + featured.slug + "/")}>
+        <img
+          src={withBase(featured.photo.src)}
+          alt={featured.photo.alt ?? featured.note.data.title}
+          width={featured.photo.width ?? 900}
+          height={featured.photo.height ?? 600}
+          decoding="async"
+          fetchpriority="high"
+        />
+        <div class="ed-feature-copy">
+          <span class="ed-cat"><span class="ed-dot" aria-hidden="true"></span>{categoryLabel(featured.note.data.category)}</span>
+          <h1 id="home-title" class="ed-feature-title">{featured.note.data.title}</h1>
+          <p class="ed-feature-meta">
+            <time datetime={featured.note.data.date}>{formatDate(featured.note.data.date)}</time>
+            {" · "}
+            {featured.minutes} min read
+          </p>
+        </div>
+      </a>
+      <aside class="ed-latest" aria-labelledby="latest-posts-title">
+        <h2 id="latest-posts-title">Latest posts</h2>
+        <ul class="ed-latest-list">
+          {latest.map(({ slug, note, photo, minutes }) => (
             <li>
-              <a class="sr-photo-card" href={withBase("/blog/" + slug + "/")}>
-                <img src={withBase(photo.src)} alt="" width="900" height="600" loading="lazy" decoding="async" />
-                <span class="sr-badge">{categoryLabel(note.data.category)}</span>
-                <span class="sr-photo-card-title">
+              <a class="ed-latest-item" href={withBase("/blog/" + slug + "/")}>
+                <img src={withBase(photo.src)} alt="" width="176" height="176" loading="lazy" decoding="async" />
+                <span>
                   <strong>{note.data.title}</strong>
-                  <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+                  <span>
+                    <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+                    {" · "}
+                    {minutes} min read
+                  </span>
                 </span>
               </a>
             </li>
-          ))
-        }
-      </ul>
-      <p class="sr-notes-links"><a href={withBase("/blog/")}>All notes →</a><a href={withBase("/news/")}>Daily news →</a></p>
-    </div>
-  </section>
+          ))}
+        </ul>
+      </aside>
+    </section>
 
-  <!-- Band 4: quote -->
-  <section class="sr-quote" aria-label="A note from Elsa">
-    <span class="sr-quote-mark" aria-hidden="true">“</span>
-    <blockquote>
-      <p>Every note starts with real photographs and the original studies behind it, so you can explore the science for yourself.</p>
-      <footer>Elsa · <a href={withBase("/about/")}>About me</a></footer>
-    </blockquote>
-    <img class="sr-quote-badge" src={withBase("/logo-bluebell.webp")} alt="" aria-hidden="true" width="56" height="56" loading="lazy" decoding="async" />
-  </section>
-
-  <!-- Band 5: photo mosaic -->
-  <section class="sr-mosaic" aria-labelledby="sr-mosaic-title">
-    <div class="sr-mosaic-inner">
-      <h2 id="sr-mosaic-title">Explore the Fieldbook</h2>
-      <div class="sr-tiles">
-        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[0].slug + "/")} aria-label={mosaic[0].note.data.title}><img src={withBase(mosaic[0].photo.src)} alt="" loading="lazy" decoding="async" width="900" height="704" /></a>
-        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[1].slug + "/")} aria-label={mosaic[1].note.data.title}><img src={withBase(mosaic[1].photo.src)} alt="" loading="lazy" decoding="async" width="960" height="960" /></a>
-        <div class="sr-mini">
-          {
-            mosaic.slice(2, 6).map(({ slug, note, photo }) => (
-              <a class="sr-tile" href={withBase("/blog/" + slug + "/")} aria-label={note.data.title}><img src={withBase(photo.src)} alt="" loading="lazy" decoding="async" width="900" height="600" /></a>
-            ))
-          }
-        </div>
-        <a class="sr-tile sr-tile--tall" href={withBase("/blog/" + mosaic[6].slug + "/")} aria-label={mosaic[6].note.data.title}><img src={withBase(mosaic[6].photo.src)} alt="" loading="lazy" decoding="async" width="960" height="720" /></a>
+    <section aria-labelledby="daily-news-title">
+      <div class="ed-section-head">
+        <h2 id="daily-news-title">Daily News</h2>
+        <a href={withBase("/news/")}>All daily news</a>
       </div>
-      <p class="sr-follow">
+      <div class="ed-grid">
+        {latestNews.map((item) => (
+          <article class="ed-card ed-news-card">
+            <a href={withBase("/news/#" + item.id)}>
+              <span class="ed-cat"><span class="ed-dot" aria-hidden="true"></span>{categoryLabel(item.category)}</span>
+              <h3>{item.headline}</h3>
+              <p>{item.summary}</p>
+              <p class="ed-card-meta">
+                <time datetime={item.date}>{formatDate(item.date)}</time>
+                {" · "}
+                {item.species}
+              </p>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="field-notes-title" data-home-pager data-page-size={PAGE_SIZE}>
+      <div class="ed-section-head">
+        <h2 id="field-notes-title">Field notes</h2>
+        <div class="ed-arrows">
+          <button class="ed-arrow" type="button" data-page-prev aria-label="Previous field notes">←</button>
+          <button class="ed-arrow" type="button" data-page-next aria-label="Next field notes">→</button>
+        </div>
+      </div>
+      <div class="ed-grid" data-page-grid>
+        {fieldNotes.map(({ slug, note, photo, minutes }, index) => (
+          <a
+            class="ed-card"
+            href={withBase("/blog/" + slug + "/")}
+            data-page-card
+            hidden={index >= PAGE_SIZE}
+          >
+            <img src={withBase(photo.src)} alt={photo.alt ?? ""} width={photo.width ?? 900} height={photo.height ?? 600} loading={index < PAGE_SIZE ? "eager" : "lazy"} decoding="async" />
+            <div class="ed-card-body">
+              <span class="ed-cat"><span class="ed-dot" aria-hidden="true"></span>{categoryLabel(note.data.category)}</span>
+              <h3>{note.data.title}</h3>
+              <p>{note.data.summary}</p>
+              <p class="ed-card-meta">
+                <time datetime={note.data.date}>{formatDate(note.data.date)}</time>
+                {" · "}
+                {minutes} min read
+              </p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <nav class="ed-pager" data-page-nav aria-label="Field notes pages"></nav>
+      <p class="ed-card-meta" style="text-align:center;margin-top:0.8rem"><a href={withBase("/blog/")}>All {noteCount} notes</a></p>
+    </section>
+
+    <section aria-labelledby="explore-title">
+      <div class="ed-section-head">
+        <h2 id="explore-title">Explore the guide</h2>
+      </div>
+      <div class="ed-explore">
+        <a href={withBase("/blog/")}>
+          <strong>Species field notes</strong>
+          <span>{noteCount} global and Oxfordshire species guides</span>
+        </a>
+        <a href={withBase("/study/")}>
+          <strong>Study</strong>
+          <span>Flashcards, bird calls and the 3D bone quiz</span>
+        </a>
+        <a href={withBase("/natures-hub/")}>
+          <strong>Nature’s Hub</strong>
+          <span>Search and browse named species worldwide</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="ed-quote" aria-label="A note from Elsa">
+      <p>Every note starts with real photographs and the original studies behind it, so you can explore the science for yourself.</p>
+      <p class="ed-card-meta">Elsa · <a href={withBase("/about/")}>About me</a> · <a href={rssUrl}>RSS feed</a></p>
+      <p class="ed-card-meta">
         <a href={social.youtube.url} target="_blank" rel="noopener">YouTube {social.youtube.handle}</a>
+        {" · "}
         <a href={social.tiktok.url} target="_blank" rel="noopener">TikTok {social.tiktok.handle}</a>
+        {" · "}
         <a href={social.etsy.url} target="_blank" rel="noopener">Etsy · {social.etsy.handle}</a>
       </p>
-    </div>
-  </section>
-
-  <!-- Band 6: stay connected -->
-  <section class="sr-connect" aria-labelledby="sr-connect-title">
-    <svg class="sr-connect-wave" viewBox="0 0 700 560" aria-hidden="true" focusable="false">
-      <path d="M0 40C120 20 230 80 300 180C370 280 330 400 220 470C150 515 70 540 0 540Z" fill="#CED8CC"/>
-      <path d="M0 150C90 140 170 190 200 270C230 350 180 430 110 470C70 492 30 500 0 500Z" fill="#99AA98" fill-opacity="0.8"/>
-    </svg>
-    <img class="sr-connect-photo" src={withBase("/section-photos/serene-misty-wood-shobdon.webp")} alt="Mist drifting between trees in an English wood" width="800" height="532" loading="lazy" decoding="async" />
-    <div class="sr-connect-text">
-      <h2 id="sr-connect-title">Stay Connected</h2>
-      <p>No sign-up needed. Follow along whichever way suits you.</p>
-      <ul class="sr-links">
-        <li><a class="sr-card sr-card--link" href={rssUrl}><strong>RSS feed</strong><span>New notes in your reader</span></a></li>
-        <li><a class="sr-card sr-card--link" href={withBase("/news/")}><strong>Daily news</strong><span>Wildlife science, every day</span></a></li>
-        <li><a class="sr-card sr-card--link" href={withBase("/study/")}><strong>Study tab</strong><span>Flashcards &amp; bone quiz</span></a></li>
-        <li><a class="sr-card sr-card--link" href={withBase("/about/")}><strong>About Elsa</strong><span>Who writes the notes</span></a></li>
-      </ul>
       <RoverCard class="rover-home" />
-    </div>
-  </section>
+    </section>
+  </div>
 
   <details class="sr-credits">
     <summary>Photo credits</summary>
     <ul>
-      <li>Home page scenery (Wikimedia Commons):
-        {extraCredits.map((c, i) => (<>{i > 0 && "; "}{c.what}: <a href={c.source} target="_blank" rel="noopener">{c.title}</a> by {c.artist}, <a href={c.licenceUrl} target="_blank" rel="noopener">{c.licence}</a></>))}.
-      </li>
       <li>Species photos (Wikimedia Commons):
-        {[...cards, ...mosaic].map((c, i) => (<>{i > 0 && "; "}<a href={c.photo.source} target="_blank" rel="noopener">{c.note.data.title.split(":")[0]}</a> by {c.photo.artist}, <a href={c.photo.licenceUrl} target="_blank" rel="noopener">{c.photo.licence}</a></>))}.
+        {[featured, ...latest, ...fieldNotes].map((c, i) => (<>{i > 0 && "; "}<a href={c.photo.source} target="_blank" rel="noopener">{c.note.data.title.split(":")[0]}</a> by {c.photo.artist}, <a href={c.photo.licenceUrl} target="_blank" rel="noopener">{c.photo.licence}</a></>))}.
       </li>
+      {kennington && (
+        <li>
+          Birds of Kennington &amp; Oxfordshire:
+          {" "}
+          <a href={kennington.photo.source} target="_blank" rel="noopener">{kennington.note.data.title}</a>
+          {" "}by {kennington.photo.artist},
+          {" "}
+          <a href={kennington.photo.licenceUrl} target="_blank" rel="noopener">{kennington.photo.licence}</a>.
+        </li>
+      )}
     </ul>
   </details>
 </BaseLayout>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-home-pager]");
+  if (root) {
+    const cards = Array.from(root.querySelectorAll<HTMLElement>("[data-page-card]"));
+    const nav = root.querySelector<HTMLElement>("[data-page-nav]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-page-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-page-next]");
+    const size = Number(root.dataset.pageSize || 6);
+    const pages = Math.max(1, Math.ceil(cards.length / size));
+    let page = 1;
+
+    const render = () => {
+      cards.forEach((card, index) => {
+        const on = index >= (page - 1) * size && index < page * size;
+        card.hidden = !on;
+      });
+      if (nav) {
+        nav.replaceChildren();
+        for (let i = 1; i <= pages; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "ed-page";
+          btn.textContent = String(i);
+          if (i === page) btn.setAttribute("aria-current", "page");
+          btn.addEventListener("click", () => {
+            page = i;
+            render();
+          });
+          nav.append(btn);
+        }
+      }
+      if (prev) prev.disabled = page <= 1;
+      if (next) next.disabled = page >= pages;
+    };
+
+    prev?.addEventListener("click", () => {
+      if (page > 1) {
+        page -= 1;
+        render();
+      }
+    });
+    next?.addEventListener("click", () => {
+      if (page < pages) {
+        page += 1;
+        render();
+      }
+    });
+    render();
+  }
+</script>

@@ -130,7 +130,7 @@ body.sr .header-rover-label--short { display: inline; }
 body.sr .header-rover-ad { color: var(--sr-body); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid rgba(82, 88, 80, 0.45); border-radius: 4px; padding: 0 0.3rem; background: transparent; }
 body.sr .menu-toggle { display: none; }
 
-@media (max-width: 1320px) {
+@media (max-width: 1099px) {
   body.sr .header-inner { flex-wrap: wrap; }
   body.sr .menu-toggle {
     display: inline-flex; align-items: center; gap: 0.55rem; margin-left: auto; min-height: 44px;
@@ -309,7 +309,7 @@ body.sr .header-rover-link:hover,
 body.sr .header-rover-link:focus-visible { color: var(--sr-head) !important; }
 body.sr .header-rover-link { background: var(--sr-white); }
 body.sr .header-rover-link:hover { background: var(--sr-sand); }
-@media (max-width: 1320px) {
+@media (max-width: 1099px) {
   body.sr .site-nav a,
   body.sr .site-nav a.nav-bio,
   body.sr .site-nav a.nav-dogs,

@@ -20,6 +20,7 @@ import "../styles/global.css";
 import "../styles/serene.css";
 import "../styles/nav.css";
 import "../styles/pwa.css";
+import "../styles/editorial.css";
 import { site } from "../data/site";
 import { navItems } from "../data/nav";
 import { rover } from "../data/rover";
@@ -126,7 +127,7 @@ const appTabs = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#3B4A3E" />
+    <meta name="theme-color" content="#2F5A38" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Wild Nature" />
@@ -224,6 +225,10 @@ const appTabs = [
             <p class="pwa-install-tip" data-pwa-install-tip hidden>Tap Share → Add to Home Screen</p>
           </div>
         </div>
+        <div class="header-actions">
+          <a class="header-search" href={withBase("/search/")}>Search</a>
+          <a class="header-cta" href={withBase("/study/")}>Study</a>
+        </div>
       </div>
     </header>
     <script>
@@ -231,7 +236,7 @@ const appTabs = [
       const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
       const menu = document.querySelector<HTMLElement>("[data-menu]");
       const drops = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-drop]"));
-      const desktopNav = () => window.matchMedia("(min-width: 1321px)").matches;
+      const desktopNav = () => window.matchMedia("(min-width: 1100px)").matches;
       const closeDrops = (except?: HTMLElement) => {
         for (const drop of drops) {
           if (except && drop === except) continue;
@@ -489,7 +494,7 @@ const appTabs = [
 </html>
 <style>
   /* Desktop header: the new World Species link made the nav overlap the site name, so tighten nav spacing on wide screens. */
-  @media (min-width: 1321px) {
+  @media (min-width: 1100px) {
     :global(body.sr) .header-inner { gap: 0.8rem; }
     :global(body.sr) .header-menu { gap: 0.5rem; }
     :global(body.sr) .site-nav a,

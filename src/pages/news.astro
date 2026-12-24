@@ -22,7 +22,7 @@ const used = categories.filter((category) => (counts.get(category.id) ?? 0) > 0)
     plus the news report it came from, so you can read the real thing.
   </p>
   <section class="note-browser news-browser" data-note-browser>
-    <div class="cluster" role="group" aria-label="Filter news by animal group">
+    <div class="cluster ed-tabs ed-tabs--scroll" role="tablist" aria-label="Filter news by animal group">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">
         All <span class="count">{items.length}</span>
       </button>
