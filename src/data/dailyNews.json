@@ -1,5 +1,68 @@
 [
   {
+    "id": "barren-ground-caribou-parasite-outbreak-2026-12-25",
+    "date": "2026-12-25",
+    "category": "mammals",
+    "species": "Barren-ground caribou (Rangifer tarandus groenlandicus)",
+    "headline": "Inuit hunters help scientists uncover climate-linked parasite outbreak in Arctic caribou",
+    "summary": "Through a decade-long community wildlife health programme in Kugluktuk, Nunavut, Inuit hunters alerted researchers after finding discoloured organs and thick yellow fluid in roughly 25% of the barren-ground caribou they harvested from the Bluenose-East herd in September 2023. Writing in Scientific Reports, University of Calgary researchers led by Rachele Vada and Susan Kutz diagnosed the condition within a month as eosinophilic peritonitis and pleuritis caused by two insect-borne filarioid nematodes — Setaria yehi and Onchocerca cf. cervipedis — marking the first documented outbreak of its kind in Canadian caribou. While the worms are non-zoonotic and do not infect humans, the team warns that Arctic warming is lengthening the biting-insect season and speeding parasite development.",
+    "why": "The Bluenose-East caribou herd has plunged from more than 100,000 animals in 2000 to around 28,700 in 2025, making emerging climate-sensitive diseases a serious added threat alongside habitat change and nutritional stress. The rapid diagnosis also shows how Indigenous-led monitoring provides early warnings across vast northern landscapes that conventional scientific surveys alone cannot cover, while reassuring harvesters that meat remains safe once affected tissue is discarded.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Scientific Reports (2026), climate-sensitive emerging disease in barren-ground caribou",
+        "url": "https://doi.org/10.1038/s41598-026-68029-0"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/"
+      }
+    ]
+  },
+  {
+    "id": "caribbean-manatees-reappear-lesser-antilles-2026-12-25",
+    "date": "2026-12-25",
+    "category": "marine",
+    "species": "Greater Caribbean manatee (Trichechus manatus manatus)",
+    "headline": "Endangered manatees are reappearing across Caribbean islands after a century-long absence",
+    "summary": "Greater Caribbean manatees are turning up across the Lesser Antilles island chain where few or none have been recorded for generations, including Guadeloupe's first confirmed free-ranging manatee in about 100 years — a rehabilitated female named Taicaraya who travelled roughly 500 km from Puerto Rico — alongside first confirmed sightings since July 2025 in Anguilla, Antigua and Saint Barthélemy. Recent studies in Aquatic Conservation and the Latin American Journal of Aquatic Mammals document rising sightings in the Virgin Islands since 2018 and spatial redistribution within Puerto Rico's population. With only an estimated 7,300 Greater Caribbean manatees remaining across their range, researchers are still investigating whether these wanderers represent natural recolonisation or shifting ocean conditions.",
+    "why": "When lone manatees arrive in islands without national action plans or marine mammal specialists, delays in rescue permits can prove fatal — as happened when Taicaraya died in January 2026 before a planned health check could take place. The newly formed Wider Caribbean Manatee Alliance, linking conservationists and governments across 17 countries, aims to build coordinated cross-border monitoring and rapid response before recolonising animals are lost.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Aquatic Conservation (2026), spatial redistribution of Greater Caribbean manatees in Puerto Rico",
+        "url": "https://doi.org/10.1002/aqc.70496"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation/"
+      }
+    ]
+  },
+  {
+    "id": "australian-reptiles-pet-trade-traits-2026-12-25",
+    "date": "2026-12-25",
+    "category": "amphibians-reptiles",
+    "species": "Australian snakes and lizards (Squamata)",
+    "headline": "Body size and uniqueness — not bright colours — drive illegal global pet trade in Australian reptiles",
+    "summary": "Although Australia banned the commercial export of live native wildlife in 1982, roughly 15% of its endemic snakes and lizards still appear in the international exotic pet trade. Writing in Conservation Science and Practice, researchers at Adelaide University's Wildlife Crime Research Hub, led by Sebastian Chekunov, analysed trait data for more than 900 Australian squamate species alongside over 5,000 photographs of nearly 800 species to work out what attracts overseas buyers. Surprisingly, bright colours and bold patterns mattered far less than large body size — especially non-venomous snakes longer than 2 metres — and evolutionary uniqueness, with endemic species and geckos far more heavily targeted than skinks.",
+    "why": "Using their model, the team identified 59 Australian reptile species at high risk of future poaching and withheld the species' names so traffickers cannot use the list as a shopping guide. Pinpointing the exact traits that fuel demand gives customs officers and wildlife crime agencies a proactive way to focus enforcement before rare endemic reptiles are smuggled out — or released abroad as damaging invasive species.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Conservation Science and Practice (2026), predicting international trade in Australian squamates",
+        "url": "https://doi.org/10.1111/csp2.70233"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 24 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/these-two-traits-spark-demand-for-australian-reptiles-in-global-pet-trade-researchers-find/"
+      }
+    ]
+  },
+  {
     "id": "northern-bobwhite-unique-calls-ibis-2026-12-24",
     "date": "2026-12-24",
     "category": "birds",
