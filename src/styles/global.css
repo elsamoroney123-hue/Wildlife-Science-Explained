@@ -3988,6 +3988,7 @@ h1, h2, h3, .note-card h3, .news-teaser h2 { font-weight: 300; }
   box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
   transition: transform 0.15s ease;
 }
+.fb-icon svg { display: block; overflow: visible; }
 .fb-item a:hover .fb-icon { transform: translateY(-2px); background: #ffffff; }
 .fb-label { font-size: 0.95rem; color: #F6F2EB !important; }
 .fb-item a:hover .fb-label { text-decoration: underline; }

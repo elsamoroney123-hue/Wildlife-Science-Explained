@@ -492,7 +492,16 @@ body.sr .footer-small,
 body.sr .fb-label { color: var(--ed-muted) !important; }
 body.sr .site-footer a,
 body.sr .site-footer .footer-nav a { color: var(--ed-ink-2) !important; }
-body.sr .fb-icon { background: var(--ed-canvas); color: var(--ed-green); box-shadow: none; border: 1px solid var(--ed-line); }
+body.sr .fb-icon { background: #FFFFFF; color: var(--ed-ink-2); box-shadow: none; border: 1px solid var(--ed-line); }
+body.sr .fb-icon svg,
+body.sr .fb-logo { display: block; overflow: visible; flex: none; }
+body.sr .fb-logo-email { width: 1.55rem; height: 1.55rem; }
+body.sr .fb-logo-tiktok { width: 1.28rem; height: 1.45rem; }
+body.sr .fb-logo-youtube { width: 1.85rem; height: 1.3rem; }
+body.sr .fb-logo-etsy { width: 1.42rem; height: 1.42rem; }
+body.sr .fb-logo-substack { width: 1.38rem; height: 1.38rem; }
+body.sr .fb-item a:hover .fb-icon,
+body.sr .fb-item a:focus-visible .fb-icon { transform: translateY(-2px); background: #FFFFFF; border-color: var(--ed-line-2); }
 
 body.sr .app-tabbar {
   background: rgb(255 255 255 / 0.96);
