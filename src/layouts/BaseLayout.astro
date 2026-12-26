@@ -22,6 +22,7 @@ import "../styles/serene.css";
 import "../styles/nav.css";
 import "../styles/pwa.css";
 import "../styles/editorial.css";
+import "../styles/features.css";
 import { site } from "../data/site";
 import { navItems } from "../data/nav";
 import { rover } from "../data/rover";
@@ -32,7 +33,7 @@ import seoTitles from "../data/seoTitles.json";
 interface Props {
   title: string;
   description?: string;
-  current?: "notes" | "research" | "oxfordshire-notes" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year";
+  current?: "notes" | "research" | "oxfordshire-notes" | "write" | "blog" | "news" | "biology" | "study" | "fungi" | "world" | "dogs" | "about" | "search" | "field" | "map" | "lookalikes" | "year" | "seasonal" | "sightings" | "dogsmap";
   /** Which set of margin illustrations frames the page. Defaults to the Oxfordshire woodland set. */
   marginTheme?: MarginTheme;
   /** Share-preview image, as a root-relative path. Defaults to the watercolour robin. */
@@ -349,6 +350,9 @@ const appTabs = [
           <a href={withBase("/lookalikes")}>Lookalikes</a>
           <a href={withBase("/field-tools")}>Field Tools</a>
           <a href={withBase("/tally")}>Garden bird tally</a>
+          <a href={withBase("/seasonal")}>What to spot this month</a>
+          <a href={withBase("/sightings")}>Sightings log</a>
+          <a href={withBase("/detection-dogs-map")}>Detection dog map</a>
           <a href={withBase("/2026-in-conservation-science")}>2026 in Conservation Science</a>
           <a href={rssUrl}>RSS feed</a>
         </nav>

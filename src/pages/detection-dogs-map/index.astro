@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { detectionDogStudies } from "../../data/detectionDogStudies";
+import { withBase } from "../../lib/url";
+const studies = detectionDogStudies;
+---
+
+<BaseLayout
+  title="Conservation detection dog world map"
+  current="dogsmap"
+  description="An interactive map of peer-reviewed conservation detection dog studies, from right whale scat and koalas to great crested newts, pangolins and invasive species."
+>
+  <section class="feat-hero">
+    <p class="kicker">Canine research</p>
+    <h1>Detection dogs around the world</h1>
+    <p>Tap a pin to read a live-checked peer-reviewed study: who wrote it, what the dogs were looking for, and the published result. Filter by the kind of conservation work.</p>
+    <p><a href={withBase("/canine-conservation-research/")}>Back to Canine Conservation Research</a></p>
+  </section>
+
+  <div class="chip-row ed-tabs ed-tabs--scroll" role="group" aria-label="Filter studies" data-dog-filters>
+    <button class="chip is-on" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-filter="endangered" aria-pressed="false">Endangered species</button>
+    <button class="chip" type="button" data-filter="invasive" aria-pressed="false">Invasive species</button>
+    <button class="chip" type="button" data-filter="marine" aria-pressed="false">Marine and freshwater</button>
+    <button class="chip" type="button" data-filter="ecology" aria-pressed="false">Ecology and monitoring</button>
+  </div>
+
+  <div class="wmap dog-map" id="dog-map" data-studies={JSON.stringify(studies)} role="region" aria-label="World map of detection dog studies"></div>
+  <p class="wmap-note">Pins mark the country or region of each study. Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a> contributors, shown with Leaflet. No API key is needed.</p>
+
+  <article class="dog-card" data-dog-card hidden>
+    <p class="kicker" data-dog-place></p>
+    <h2 data-dog-title></h2>
+    <p data-dog-meta></p>
+    <p><strong>Scent target:</strong> <span data-dog-scent></span></p>
+    <p data-dog-finding></p>
+    <p><a data-dog-link href="#" target="_blank" rel="noopener">Open the paper</a></p>
+  </article>
+
+  <section class="dog-list" aria-labelledby="dog-list-h">
+    <h2 id="dog-list-h">Studies on the map</h2>
+    <ul>
+      {studies.map((s) => (
+        <li>
+          <button type="button" class="dog-list-btn" data-open={s.id}>{s.firstAuthor} {s.year}: {s.species}</button>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .wmap { height: min(78vh, 32rem); min-height: 28rem; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; background: #dfe7df; z-index: 0; }
+  .wmap-note { font-size: 0.85rem; margin: 0.5rem 0 1.5rem; }
+</style>
+
+<script>
+  import L from "leaflet";
+  import "leaflet/dist/leaflet.css";
+
+  interface Study {
+    id: string; lat: number; lng: number; place: string; firstAuthor: string; year: number;
+    journal: string; species: string; scentTarget: string; finding: string; doi: string; url: string; categories: string[];
+  }
+  const el = document.getElementById("dog-map");
+  const card = document.querySelector<HTMLElement>("[data-dog-card]");
+  if (el && card) {
+    const studies: Study[] = JSON.parse(el.dataset.studies ?? "[]");
+    const map = L.map(el, { worldCopyJump: true, scrollWheelZoom: true, minZoom: 1 });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+    }).addTo(map);
+    const markers = new Map<string, L.CircleMarker>();
+    const show = (s: Study) => {
+      card.hidden = false;
+      card.querySelector("[data-dog-place]")!.textContent = s.place;
+      card.querySelector("[data-dog-title]")!.textContent = s.firstAuthor + " et al. " + s.year;
+      card.querySelector("[data-dog-meta]")!.textContent = s.journal + " · " + s.species;
+      card.querySelector("[data-dog-scent]")!.textContent = s.scentTarget;
+      card.querySelector("[data-dog-finding]")!.textContent = s.finding;
+      const a = card.querySelector<HTMLAnchorElement>("[data-dog-link]")!;
+      a.href = s.url;
+      a.textContent = "Open the paper (DOI " + s.doi + ")";
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+    for (const s of studies) {
+      const marker = L.circleMarker([s.lat, s.lng], { radius: 8, color: "#ffffff", weight: 2, fillColor: "#6b7f4e", fillOpacity: 0.95 })
+        .bindPopup("<strong>" + s.firstAuthor + " " + s.year + "</strong><br>" + s.species)
+        .addTo(map);
+      marker.on("click", () => show(s));
+      markers.set(s.id, marker);
+    }
+    map.fitBounds(L.latLngBounds(studies.map((s) => [s.lat, s.lng] as [number, number])).pad(0.2), { animate: false });
+
+    const apply = (filter: string) => {
+      for (const s of studies) {
+        const marker = markers.get(s.id)!;
+        const on = filter === "all" || s.categories.includes(filter);
+        if (on) marker.addTo(map);
+        else map.removeLayer(marker);
+      }
+    };
+    document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach((o) => {
+          const on = o === b;
+          o.classList.toggle("is-on", on);
+          o.setAttribute("aria-pressed", String(on));
+        });
+        apply(b.dataset.filter || "all");
+      });
+    });
+    document.querySelectorAll<HTMLButtonElement>("[data-open]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const s = studies.find((x) => x.id === b.dataset.open);
+        if (!s) return;
+        map.setView([s.lat, s.lng], 5);
+        markers.get(s.id)?.openPopup();
+        show(s);
+      });
+    });
+  }
+</script>

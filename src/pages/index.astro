@@ -10,6 +10,7 @@ import { deckFor } from "../data/speciesDeck";
 import { readingMinutes } from "../lib/postStats";
 import credits from "../data/speciesPhotoCredits.json";
 import { loadNews } from "../lib/news";
+import { speciesForWeek } from "../data/speciesOfWeek";
 
 const notes = await loadNotes();
 
@@ -37,6 +38,7 @@ const latestNews = loadNews().slice(0, 3);
 const rssUrl = withBase("/rss.xml");
 const noteCount = notes.length;
 const PAGE_SIZE = 6;
+const spotlight = speciesForWeek();
 ---
 
 <BaseLayout title={site.name} current="notes" marginTheme="fox" homeStyle>
@@ -103,6 +105,43 @@ const PAGE_SIZE = 6;
             </a>
           </article>
         ))}
+      </div>
+    </section>
+
+
+    <section class="sow-card" aria-labelledby="sow-title">
+      <div class="sow-inner">
+        <img src={withBase(spotlight.photo)} alt={spotlight.alt} width="900" height="600" decoding="async" />
+        <div class="sow-copy">
+          <p class="kicker">Species of the Week</p>
+          <h2 id="sow-title">{spotlight.name}</h2>
+          <p class="sow-sci">{spotlight.sci}</p>
+          <ul>
+            {spotlight.facts.map((fact) => <li>{fact}</li>)}
+          </ul>
+          <a class="ed-sow-link" href={withBase("/natures-hub/")}>Explore more in Nature's Hub</a>
+          <p class="sow-credit">Photo: <a href={spotlight.source} target="_blank" rel="noopener">{spotlight.artist}</a>, <a href={spotlight.licenceUrl} target="_blank" rel="noopener">{spotlight.licence}</a>, Wikimedia Commons.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="field-tools-title">
+      <div class="ed-section-head">
+        <h2 id="field-tools-title">In the field</h2>
+      </div>
+      <div class="ed-explore">
+        <a href={withBase("/seasonal/")}>
+          <strong>What to spot this month</strong>
+          <span>A UK wildlife calendar with a Seen it checklist</span>
+        </a>
+        <a href={withBase("/sightings/")}>
+          <strong>Sightings log</strong>
+          <span>A private notebook stored on your device</span>
+        </a>
+        <a href={withBase("/detection-dogs-map/")}>
+          <strong>Detection dog map</strong>
+          <span>Peer-reviewed studies from around the world</span>
+        </a>
       </div>
     </section>
 

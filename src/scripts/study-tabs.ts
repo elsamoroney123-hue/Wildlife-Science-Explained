@@ -1,6 +1,6 @@
-/** Study page tabs: Flashcards, Guess the call, 3D bone quiz. */
+/** Study page tabs: Flashcards, Guess the call, field signs, 3D bone quiz, 3D skull quiz. */
 
-const TAB_IDS = ["flashcards", "guess-the-call", "bone-quiz"] as const;
+const TAB_IDS = ["flashcards", "guess-the-call", "field-signs", "bone-quiz", "skull-quiz"] as const;
 type TabId = (typeof TAB_IDS)[number];
 
 function isTabId(value: string): value is TabId {
@@ -27,7 +27,7 @@ export function initStudyTabs() {
       panel.hidden = !on;
       panel.setAttribute("aria-hidden", String(!on));
     }
-    if (id === "bone-quiz") {
+    if (id === "bone-quiz" || id === "skull-quiz") {
       window.dispatchEvent(new Event("resize"));
     }
   };
