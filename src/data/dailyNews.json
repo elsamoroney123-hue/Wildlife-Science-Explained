@@ -1,5 +1,63 @@
 [
   {
+    "id": "italian-red-deer-calabria-rewilding-2026-12-26",
+    "date": "2026-12-26",
+    "category": "mammals",
+    "species": "Italian red deer (Cervus elaphus italicus)",
+    "headline": "Italy's 'Operation Red Deer' brings endemic Mesola deer back from fewer than 300 survivors",
+    "summary": "Until 2023, every living Italian red deer (Cervus elaphus italicus) — a distinct, smaller endemic subspecies adapted to nutrient-poor coastal woodland — was confined to a single fenced 1,058-hectare reserve in northeastern Italy's Mesola forest, with fewer than 300 animals descending from roughly a dozen post-war founders. Through Operation Italian Red Deer, researchers led by Francesco Ferretti at the University of Siena and deer specialist Stefano Mattioli have translocated deer from Mesola into Calabria's Serre regional nature park across releases in 2023, 2024 and October 2026, tracking them with camera traps and satellite telemetry. Before the latest October release, around 35 deer had already established themselves in the mountain reserve, including 12 calves born in the wild — from both Mesola-mated females and matings in the Serre itself — with early wolf-related mortality dropping sharply once later releases targeted habitats the deer preferred.",
+    "why": "Having a single isolated population left the subspecies acutely vulnerable to disease, drought or fire. Establishing a second, free-ranging and breeding population in Calabria's beech, fir and holm oak mountains is a critical safeguard for one of Europe's rarest large mammals, and shows how adaptive telemetry monitoring can cut post-release mortality in reintroductions.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "The Guardian, 26 Dec 2026",
+        "url": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe"
+      }
+    ]
+  },
+  {
+    "id": "giant-dung-beetles-chimpanzee-seed-dispersal-2026-12-26",
+    "date": "2026-12-26",
+    "category": "insects",
+    "species": "Giant dung beetle (Heliocopris dianae) and tunnelling dung beetles",
+    "headline": "Giant dung beetles help chimpanzees regenerate West African rainforests",
+    "summary": "In Côte d'Ivoire's Taï National Park, western chimpanzees (Pan troglodytes verus) disperse seeds of more than 20 rainforest tree species in their droppings, but seeds left on the forest floor rarely survive to sprout. Writing in The Science of Nature, Sylvestre Koffi at Nangui Abrogoua University and colleagues moulded chimp dung into 210 identical droppings packed with 5,880 seeds from four tree species and placed them around chimp nests across three territories. Tunnelling dung beetles — including the giant dung beetle (Heliocopris dianae) — moved more than half of the seeds and buried 12% of those dispersed, and a companion germination trial showed seeds buried 2–5 cm deep were 55–65 times more likely to germinate than surface seeds, with only a single surface seed developing into a viable seedling.",
+    "why": "Even though beetles bury only a modest share of chimp-dispersed seeds, that shallow burial acts as a vital ecological filter shielding seeds of dominant trees like ebony (Diospyros mannii) and Guinea plum (Uapaca guineense) from predators and drying out. The findings underline that conserving charismatic primates alone is not enough to keep tropical forests regenerating — overlooked invertebrates such as dung beetles are essential partners in the same food web.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "The Science of Nature (2026), dung beetles and chimpanzee secondary seed dispersal in Taï National Park",
+        "url": "https://doi.org/10.1007/s00114-026-02196-y"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/short-article/giant-dung-beetles-help-chimpanzees-regenerate-rainforests/"
+      }
+    ]
+  },
+  {
+    "id": "human-noise-alters-80-percent-species-science-2026-12-26",
+    "date": "2026-12-26",
+    "category": "ecology",
+    "species": "177 terrestrial, freshwater and marine animal species",
+    "headline": "Global analysis finds human-made noise alters 80% of wild animal species studied",
+    "summary": "In a global meta-analysis published in Science, Hansjoerg Kunc and Rouven Schmidt at Queen's University Belfast pooled 214 controlled experiments covering 177 species across six continents and the global ocean — from songbirds, bats, frogs and crickets to whales, fish, lobsters and corals. Human-made noise from traffic, aircraft, shipping and construction altered at least one aspect of behaviour, physiology or development in 80% of the species tested, raising stress hormones, weakening immunity and cutting animal abundance by roughly 37% in noisy areas compared with quiet ones. Tracing effects beyond individual animals into food webs, the researchers found predators worked 2.5 times harder in noisy conditions yet caught 25% less prey on average, while some enclosed shelters acted as 'acoustic traps' that drove prey like lobsters into the open.",
+    "why": "Because noise pushes some species in opposite directions, simple averages can mask genuine biological disruption, creating winners and losers across entire ecosystems. The authors argue that protecting physical habitat alone is no longer enough: conservation plans need to safeguard natural soundscapes too, using quieter technology, barriers and low-noise acoustic refuges.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Science (2026), Echoes of the Anthropocene: Noise pollution as a global threat",
+        "url": "https://doi.org/10.1126/science.adu9593"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 24 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/human-made-noise-changes-80-of-species-studied-analysis-finds/"
+      }
+    ]
+  },
+  {
     "id": "barren-ground-caribou-parasite-outbreak-2026-12-25",
     "date": "2026-12-25",
     "category": "mammals",
