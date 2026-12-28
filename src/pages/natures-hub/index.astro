@@ -27,6 +27,7 @@ const EXTRA_BINOMIALS: Record<string, string[]> = {
   "why-red-kites-rule-the-oxfordshire-sky": ["Milvus milvus"],
   "wytham-woods-great-tits-and-climate": ["Parus major"],
   "english-bluebell-ancient-woodland": ["Hyacinthoides non-scripta"],
+  "peacock-mantis-shrimp-coral-reef-food-web": ["Odontodactylus scyllarus"],
 };
 const EXTRA_COMMONS: Record<string, string[]> = {
   "long-tailed-tit-family-flocks": ["long-tailed tit"],
@@ -35,6 +36,7 @@ const EXTRA_COMMONS: Record<string, string[]> = {
   "otmoor-starling-murmuration": ["starling", "common starling"],
   "kakapo-flightless-night-parrot": ["kakapo"],
   "wetapunga-giant-weta-hauturu": ["giant weta"],
+  "peacock-mantis-shrimp-coral-reef-food-web": ["peacock mantis shrimp", "mantis shrimp"],
 };
 const stripLead = (c: string) => c.replace(/^(?:.*\b(?:of|that|with|and|fed|caught|eats|is|a|an|the)\s+)/i, "").trim();
 const BAD_COMMON = /\b(decades|see|fen|valley|meadow|woods|islands?|hedgerows|peatlands|birds?|forests?|grasslands?)\b/i;
@@ -148,6 +150,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
 </div>
 
 <script>
+  import { withBase } from "../../lib/url";
   import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
   import {
     gbifHumanObservationPhotoSearch,
@@ -235,6 +238,13 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     type Photo = { url: string; credit: string; fallback?: string; upgrade?: string } | null;
     const LOCAL_PHOTOS = new Map<number, BootItem>();
     INDEX.forEach((row) => LOCAL_PHOTOS.set(row.id, row));
+    const FOOD_WEB_BINOMIAL = "odontodactylus scyllarus";
+    const FOOD_WEB_HREF = withBase("/blog/peacock-mantis-shrimp-coral-reef-food-web/");
+    const isFoodWebSpecies = (s: Sp) => sciName(s).toLocaleLowerCase() === FOOD_WEB_BINOMIAL;
+    const photoCredit = (credit?: string) => {
+      const c = (credit || "iNaturalist").trim();
+      return /via iNaturalist|Wikimedia Commons/i.test(c) ? c : c + ", via iNaturalist";
+    };
 
     let keys: number[] = [];   // GBIF highertaxonKey list for the active tab / pill (empty = all life)
     let scope = "All Life";
@@ -388,8 +398,14 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     };
 
     const card = (s: Sp, index = 99) => {
-      const b = el("button", "ws-card");
-      b.type = "button"; b.dataset.key = photoId(s); b.setAttribute("aria-haspopup", "dialog");
+      const foodWeb = isFoodWebSpecies(s);
+      const b = foodWeb ? el("a", "ws-card") : el("button", "ws-card");
+      if (foodWeb) (b as HTMLAnchorElement).href = FOOD_WEB_HREF;
+      else {
+        (b as HTMLButtonElement).type = "button";
+        b.setAttribute("aria-haspopup", "dialog");
+      }
+      b.dataset.key = photoId(s);
       const cached = photoCache.get(photoId(s)) || null;
       if (cached) {
         const media = makeImg(s, cached, index);
@@ -401,8 +417,9 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       bd.appendChild(el("span", "ws-card-name", displayName(s)));
       if (common) { const sc = el("span", "ws-card-sci"); sc.appendChild(el("em", undefined, sciName(s))); bd.appendChild(sc); }
       else if (s.family) bd.appendChild(el("span", "ws-card-sci", s.family));
+      if (foodWeb) bd.appendChild(el("span", "ws-card-feature", "See the interactive food web"));
       b.appendChild(bd);
-      b.addEventListener("click", () => openDetail(s, b));
+      if (!foodWeb) b.addEventListener("click", () => openDetail(s, b));
       return b;
     };
 
@@ -484,7 +501,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         vernacularNames,
       };
       const local = LOCAL_PHOTOS.get(r.id);
-      const credit = ((local?.credit || r.default_photo?.attribution || "iNaturalist") + ", via iNaturalist");
+      const credit = photoCredit(local?.credit || r.default_photo?.attribution);
       if (local?.photo) {
         rememberPhoto(s, { url: local.photo, fallback: local.photoFallback, credit });
         return s;
@@ -590,7 +607,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       };
       if (row.photo) {
         const src = isLocalPhoto(row.photo) ? row.photo : upgradePhotoUrl(row.photo);
-        if (src) rememberPhoto(s, { url: src, fallback: row.photoFallback, credit: (row.credit || "iNaturalist") + ", via iNaturalist" });
+        if (src) rememberPhoto(s, { url: src, fallback: row.photoFallback, credit: photoCredit(row.credit) });
       }
       return s;
     };
@@ -1292,7 +1309,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         const ul = el("ul", "ws-reads-list");
         reads.forEach((a) => {
           const li = el("li");
-          const link2 = el("a", "ws-reads-link", a.title);
+          const featured = a.url.includes("peacock-mantis-shrimp-coral-reef-food-web");
+          const link2 = el("a", "ws-reads-link", featured ? "See the interactive food web" : a.title);
           link2.href = a.url;
           li.appendChild(link2);
           ul.appendChild(li);
@@ -1428,7 +1446,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
   :global(.ws-status)[hidden] { display:none; }
   :global(.ws-status):global(.ws-error) { color:#8a4b2f; border-left:3px solid #D4845A; padding:.5rem .8rem; background:rgba(255,255,255,.94); }
   :global(.ws-grid) { display:grid; gap:.85rem; grid-template-columns:repeat(2, minmax(0, 1fr)); align-items:stretch; }
-  :global(.ws-card) { min-width:0; max-width:100%; height:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
+  :global(.ws-card) { min-width:0; max-width:100%; height:100%; display:flex; flex-direction:column; text-align:left; padding:0; overflow:hidden; cursor:pointer; background:#FFFFFF; border:1px solid var(--line); border-radius:4px; color:var(--ink); font:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; transition:border-color .15s; }
+  :global(.ws-card-feature) { color:#3B4A3E; font-size:.82rem; font-weight:600; margin-top:.4rem; text-decoration:underline; text-decoration-color:#D4845A; text-underline-offset:2px; }
   :global(.ws-card):hover { border-color:#D4845A; }
   :global(.ws-card img), :global(.ws-card .ws-nophoto) { width:100%; aspect-ratio:1 / 1; object-fit:cover; display:block; border-bottom:1px solid var(--line); }
   :global(.ws-nophoto) { display:flex; align-items:center; justify-content:center; background:#F1EEE8; color:#7a807c; font-size:.85rem; }
