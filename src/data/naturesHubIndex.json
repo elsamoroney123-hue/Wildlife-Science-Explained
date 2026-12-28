@@ -6206,6 +6206,18 @@
     "photoFallback": "https://inaturalist-open-data.s3.amazonaws.com/photos/38560562/medium.jpeg"
   },
   {
+    "id": 119395,
+    "name": "Odontodactylus scyllarus",
+    "common": "Peacock Mantis Shrimp",
+    "photo": "/images/natures-hub/119395.webp",
+    "credit": "Diego Delso, CC BY-SA 4.0, Wikimedia Commons",
+    "groups": [
+      "all",
+      "animals"
+    ],
+    "photoFallback": "https://static.inaturalist.org/photos/30551110/medium.jpeg"
+  },
+  {
     "id": 972793,
     "name": "Apioperdon pyriforme",
     "common": "Pear-shaped Puffball",
