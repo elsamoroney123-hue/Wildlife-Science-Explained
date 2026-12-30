@@ -1,4 +1,74 @@
 [
+
+  {
+    "id": "arran-blackbirds-usutu-virus-scotland-2026-12-30",
+    "date": "2026-12-30",
+    "category": "birds",
+    "species": "Eurasian blackbird (Turdus merula)",
+    "headline": "Mosquito-borne Usutu virus found in wild birds in Scotland for the first time, after blackbird deaths on Arran",
+    "summary": "In summer 2025, people on the Isle of Arran reported a cluster of 20 to 22 Eurasian blackbirds showing neurological signs, such as poor coordination, or found dead between 17 June and 28 July. Writing in Medical and Veterinary Entomology, Andra-Maria Ionescu of the Animal and Plant Health Agency and colleagues examined three of the carcasses. They found genetic material (RNA) from Usutu virus in two, one of them a juvenile, while tests for West Nile virus, avian influenza and avian paramyxovirus were negative. Sequencing placed the virus in the Africa 3.2 lineage, close to earlier UK and Danish detections, suggesting it spread north from areas where it already circulates in Britain rather than arriving fresh from abroad. Later surveys on Arran, from October 2025 to February 2026, found Culex pipiens mosquitoes, a known UK carrier of the virus, but none of the 28 mosquitoes or 67 birds sampled tested positive.",
+    "why": "Usutu virus has been linked to blackbird population declines in Europe and has circulated in south-east England since 2020, but UK bird surveillance had not detected it north of Cambridgeshire before 2025. Across the UK, 33 of 446 bird samples (7.4%) tested positive in 2025, compared with 8 of 397 (2%) in 2024. The authors could not tell whether the Arran birds picked up the virus on the island or elsewhere, and the winter follow-up was too small to rule out local spread, so they call for wider bird and mosquito surveillance. They describe the risk to people as very low.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Medical and Veterinary Entomology (2026), First Usutu virus detections in wild birds in Scotland, 2025",
+        "url": "https://doi.org/10.1111/mve.70166"
+      },
+      {
+        "kind": "paper",
+        "label": "Free full text: earlier preprint on bioRxiv, June 2026",
+        "url": "https://doi.org/10.64898/2026.06.11.731606"
+      }
+    ]
+  },
+  {
+    "id": "pigeons-gaze-following-predator-detection-2026-12-30",
+    "date": "2026-12-30",
+    "category": "birds",
+    "species": "Domestic pigeon (Columba livia domestica)",
+    "headline": "Pigeons follow where their flockmates are looking to find a predator before they flee",
+    "summary": "Researchers led by Mathilde Delacoux and Michael Chimento of the University of Konstanz and the Max Planck Institute of Animal Behavior, with Fumihiro Kano of Kyushu University, let flocks of 10 pigeons forage on scattered seed in a large indoor tracking hall. A screen then showed a looming shadow shaped like a bird of prey, followed by a model raptor pulled across the room. Twenty pigeons took part, giving 24 simulated predator events. Motion-capture markers on each bird's head and back let the team reconstruct where its sharpest vision was directed. Using models of how information spreads through a group, published in PLOS Biology, they found that pigeons often looked at the threat after flockmates had looked at it. The birds responded to how long others stared towards the predator, rather than to flockmates walking, running, flying or raising their heads, and seemed to pick up these cues mainly through peripheral vision. The model estimated that 28.1% of detections came through this social route.",
+    "why": "Watching where others look lets a bird check where a possible threat is before spending energy on escape, which could help flocks avoid costly false alarms. The study is a fresh analysis of experiments the team first reported in 2024. The authors note that most detections were still made individually, that it is not certain the pigeons saw the looming shadow as a predator, and that these were captive domestic pigeons tested indoors, so whether wild flocks behave the same way remains to be tested.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "PLOS Biology (2026), Pigeons rapidly transmit information about predator location through gaze-following",
+        "url": "https://doi.org/10.1371/journal.pbio.3004106"
+      }
+    ]
+  },
+  {
+    "id": "arctic-under-ice-zooplankton-polar-night-2026-12-30",
+    "date": "2026-12-30",
+    "category": "marine",
+    "species": "Arctic zooplankton, mainly copepods including Oithona, Microcalanus and Calanus glacialis",
+    "headline": "Tiny animals survive the Arctic polar night just under the sea ice, living close to their energy limit",
+    "summary": "During the year-long MOSAiC expedition, when the icebreaker Polarstern drifted with the sea ice across the central Arctic Ocean, Astrid Cornils of the Alfred Wegener Institute and colleagues used a remotely operated vehicle fitted with a fine plankton net to sample the water right under the ice and at 10 m depth. Across 22 stations visited between November 2019 and September 2020, they identified 43 kinds of animal from eight phyla, and copepods, small crustaceans, made up more than 90% of the individuals. Published in Nature Ecology & Evolution, the study found the community shifted through three seasonal states. In autumn and winter the under-ice layer served as a place to feed and shelter, while in spring it became a nursery full of young copepods. During the dark polar night, the estimated supply of food particles, probably released from the sea ice, only just met the animals' needs, and the gap was likely filled by hunting other animals, recycling by microbes and, in the larger copepods, stored fat reserves.",
+    "why": "The under-ice layer makes up less than 0.7% of the water in the deep central Arctic basins, yet in winter it held up to 3.9% of the zooplankton biomass. Because zooplankton feed fish, seals and whales, changes to this thin habitat as Arctic sea ice shrinks could ripple through the food web, although the authors say those consequences remain to be explored and the record comes from a single drift.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Ecology & Evolution (2026), Under-ice habitat enables survival of Arctic zooplankton during the polar night",
+        "url": "https://doi.org/10.1038/s41559-026-03220-0"
+      }
+    ]
+  },
+  {
+    "id": "hengduan-tree-shrew-oriental-vole-climate-genomics-2026-12-30",
+    "date": "2026-12-30",
+    "category": "mammals",
+    "species": "Northern tree shrew (Tupaia belangeri) and Oriental vole (Eothenomys miletus)",
+    "headline": "A mountain vole could gain habitat as the climate warms, but some of its populations still look vulnerable",
+    "summary": "Huairan Wang and Wanlong Zhu of Yunnan Normal University and Rongxing Wang of Dali University compared two small mammals of the Hengduan Mountains in south-west China: the northern tree shrew, found mostly at lower and middle altitudes, and the Oriental vole, which lives mainly at middle and high elevations. Published in Ecology and Evolution, their study read genetic markers across the genomes of 50 tree shrews and 161 voles from five populations of each species, although one tree shrew group was a laboratory colony. They combined this with models of where the climate suits each species now and in the future. The models projected that suitable area for the vole could grow by about 143–147%, while suitable area for the tree shrew could shrink by about 25–27%. No vole population was projected to lose range, yet the Shangri-La voles, with the lowest genetic diversity in their species, scored highest for vulnerability among the voles, at 50%. The Mengla tree shrews scored 93.3%, the highest of any population assessed, facing both habitat loss of up to 37.0% and fairly low genetic diversity.",
+    "why": "The results show that gaining habitat under climate change does not mean every population is safe, and that a wide distribution can hide risks at the edges of a species' range. The authors note that their models used only climate and species records, leaving out competition, disease and land-use change, that some tree shrew samples were small, and that real conservation decisions would also need population monitoring and habitat surveys.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Ecology and Evolution (2026), Integrating Population Genomics and Ecological Niche Modeling Reveals Differential Responses to Climate Change in Two Small Mammal Species From the Hengduan Mountains",
+        "url": "https://doi.org/10.1002/ece3.74977"
+      }
+    ]
+  },
   {
     "id": "east-greenland-baleen-whale-feeding-frenzies-2026-12-27",
     "date": "2026-12-27",
