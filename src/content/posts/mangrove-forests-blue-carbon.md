@@ -24,7 +24,7 @@ Those tangled roots slow the water and create shady, sheltered spaces where youn
 
 ## Natural flood defences
 
-Mangroves also protect people. A 2020 *Scientific Reports* study by Pelayo Menéndez and colleagues modelled flooding with and without mangroves and estimated that they avert more than about £51 billion in property damage each year (more than US$65 billion, at the Bank of England rate of £1 = US$1.2775 on 29 December 2026) and reduce flood risk for over 15 million people worldwide [[79]](https://www.nature.com/articles/s41598-020-61136-6).
+Mangroves also protect people. A 2020 *Scientific Reports* study by Pelayo Menéndez and colleagues modelled flooding with and without mangroves and estimated that they avert more than about £51 billion in property damage each year (more than US$65 billion) and reduce flood risk for over 15 million people worldwide [[79]](https://www.nature.com/articles/s41598-020-61136-6).
 
 ## Blue carbon
 
