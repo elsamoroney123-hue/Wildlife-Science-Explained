@@ -15,7 +15,7 @@ const b: BirdContent = {
     feeding: ["Swifts catch small flying invertebrates high in the sky, for themselves and their chicks [[rspb-swift]]. A decline in insect food is a likely cause of their losses [[bto-swift]]. " + C.digestionGeneral],
     communication: ["Screaming parties of swifts racing around rooftops are a summer sound [[bto-swift|rspb-swift]]. " + C.syrinxGeneral, C.breathingGeneral],
     migration: [
-      "Swifts winter in Africa, migrating more than 6,000 miles each way and refuelling in places like Portugal and France. They leave the UK from early August [[rspb-swift]].",
+      "Swifts winter in Africa, migrating more than 9,700 km (6,000 miles) each way and refuelling in places like Portugal and France. They leave the UK from early August [[rspb-swift]].",
       "Tracking with tiny data loggers showed that swifts can stay airborne for about ten months of the year outside the breeding season, and some individuals never landed at all [[hedenstrom2016]].",
     ],
     behaviour: ["Nesting swifts zoom around buildings at roof level [[rspb-swift]]. Swifts are the long-distance migrant most tied to people, nesting in our buildings [[bto-swift]]."],

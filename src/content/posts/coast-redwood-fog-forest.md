@@ -14,7 +14,7 @@ The tallest living thing on Earth is a tree called Hyperion, a coast redwood (*S
 
 Height brings a big problem: getting water all the way to the top. The National Park Service notes that redwoods depend on a maritime climate with stable temperatures, moisture and fog [[162]](https://www.nps.gov/articles/000/coast-redwood.htm). Save the Redwoods League explains that coast redwoods supplement groundwater with moisture absorbed directly from fog, helping them survive dry California summers [[163]](https://www.savetheredwoods.org/explore/learn-about-redwoods/coast-redwoods/).
 
-Surprisingly, they are not deeply anchored. The National Park Service says redwoods have no taproots: their roots go down only about 10 to 13 feet, then spread sideways for 60 to 80 feet, intertwining with neighbours' roots for stability [[162]](https://www.nps.gov/articles/000/coast-redwood.htm). A redwood grove is held up partly by teamwork.
+Surprisingly, they are not deeply anchored. The National Park Service says redwoods have no taproots: their roots go down only about 3 to 4 metres (10 to 13 feet), then spread sideways for about 18 to 24 metres (60 to 80 feet), intertwining with neighbours' roots for stability [[162]](https://www.nps.gov/articles/000/coast-redwood.htm). A redwood grove is held up partly by teamwork.
 
 ## Fog drip: a hidden water supply
 
@@ -22,7 +22,7 @@ One of the best studies of this is Todd Dawson's 1998 paper in *Oecologia*. Over
 
 ## Built for fire
 
-Redwood forests have always lived alongside fire. The National Park Service says mature trees resist fire thanks to bark up to 12 inches thick and a lack of flammable pitch or resin, and that bitter compounds called tannins keep insects and diseases at bay [[162]](https://www.nps.gov/articles/000/coast-redwood.htm). Save the Redwoods League notes that this forest developed in balance with fire, water and Indigenous stewardship over thousands of years [[163]](https://www.savetheredwoods.org/explore/learn-about-redwoods/coast-redwoods/).
+Redwood forests have always lived alongside fire. The National Park Service says mature trees resist fire thanks to bark up to about 30 cm (12 inches) thick and a lack of flammable pitch or resin, and that bitter compounds called tannins keep insects and diseases at bay [[162]](https://www.nps.gov/articles/000/coast-redwood.htm). Save the Redwoods League notes that this forest developed in balance with fire, water and Indigenous stewardship over thousands of years [[163]](https://www.savetheredwoods.org/explore/learn-about-redwoods/coast-redwoods/).
 
 ## What is left
 

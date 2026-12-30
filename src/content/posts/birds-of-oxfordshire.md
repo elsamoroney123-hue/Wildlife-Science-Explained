@@ -1,21 +1,21 @@
 ---
-title: "Birds of Kennington & Oxfordshire"
+title: "Birds of Oxfordshire"
 date: 2026-12-10
 category: birds
 scope: oxfordshire
 tags:
   - birds
   - places
-summary: "A free printable poster of 36 bird species you can see around Kennington and Oxfordshire, grouped by habitat, with scientific names and photo credits."
+summary: "A free printable poster of 36 bird species you can see around Oxfordshire, grouped by habitat, with scientific names and photo credits."
 ---
 
-I have put together a free poster you can print. It shows 36 bird species you can see around Kennington and Oxfordshire. It is a selection of well-known birds, not every species in the county.
+I have put together a free poster you can print. It shows 36 bird species you can see around Oxfordshire. It is a selection of well-known birds, not every species in the county.
 
 They are grouped into five habitats: garden; fields, hedges and woods; birds of prey and owls; Thames, lakes and rivers; and Otmoor and wet meadows. Each species has its scientific name, checked against the BOU British List.
 
 The picture here is the first page. The PDF has two pages, and page 2 is the photo credits. I have also written those credits out below, because the photos are Creative Commons images from Wikimedia Commons and the credit has to stay with the picture.
 
-![Poster titled Birds of Kennington and Oxfordshire. It shows 36 birds in five groups: garden birds; fields, hedges and woods; birds of prey and owls; Thames, lakes and rivers; and Otmoor and wet meadows. Each bird is named in English and with its scientific name.](/downloads/birds-poster-page1.png)
+![Poster titled Birds of Oxfordshire. It shows 36 birds in five groups: garden birds; fields, hedges and woods; birds of prey and owls; Thames, lakes and rivers; and Otmoor and wet meadows. Each bird is named in English and with its scientific name.](/downloads/birds-poster-page1.png)
 
 [Download the poster (PDF)](/downloads/birds-poster.pdf)
 

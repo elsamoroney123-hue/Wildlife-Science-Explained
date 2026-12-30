@@ -2914,7 +2914,7 @@ export const visitSites: VisitSite[] = [
   {
     place: "Farmoor Reservoir",
     see: "Tufted Duck, Coot, Cormorant, Little Grebe; occasional Great Northern Diver; hides at Pinkhill and Shrike Meadow, with a winter feeding station at Pinkhill",
-    notes: "Four mile walk around the reservoir. Owned by Thames Water",
+    notes: "6.4 km (four mile) walk around the reservoir. Owned by Thames Water",
     refs: [20, 21, 22],
     categories: ["birds", "places"],
   },
@@ -2959,7 +2959,7 @@ export const unverified: Caveat[] = [
     text: "Port Meadow, Farmoor and Radley Lakes figures come from council, club, trust and blog pages rather than peer-reviewed papers. Counts vary year to year.",
   },
   {
-    text: "Travel distances from Kennington were not checked. I also did not open the full Oxfordshire State of Nature report, the OOS bird reports or TVERC datasets, which would be the next step for county-level numbers.",
+    text: "Travel distances were not checked. I also did not open the full Oxfordshire State of Nature report, the OOS bird reports or TVERC datasets, which would be the next step for county-level numbers.",
   },
 ];
 

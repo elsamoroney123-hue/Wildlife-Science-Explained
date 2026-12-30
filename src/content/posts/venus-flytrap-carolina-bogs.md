@@ -8,7 +8,7 @@ tags:
 summary: "How a Venus flytrap counts touches with electrical signals, why it lives wild only around Wilmington in the Carolinas, and how fire and anti-poaching laws keep it alive."
 ---
 
-Most people know the Venus flytrap (*Dionaea muscipula*) as a garden-centre curiosity. Far fewer know that in the wild it lives in a tiny area of the south-eastern United States. NC State University says the plant occurs naturally only within a 75-mile radius of Wilmington, North Carolina [[160]](https://cnr.ncsu.edu/news/2021/01/five-things-about-venus-flytraps/), and the U.S. Fish & Wildlife Service says it grows wild only in North and South Carolina, in longleaf pine wetlands of the coastal plain and sandhills [[157]](https://www.fws.gov/press-release/2023-07/successful-protection-and-management-efforts-keep-venus-flytrap-endangered).
+Most people know the Venus flytrap (*Dionaea muscipula*) as a garden-centre curiosity. Far fewer know that in the wild it lives in a tiny area of the south-eastern United States. NC State University says the plant occurs naturally only within about 120 km (75 miles) of Wilmington, North Carolina [[160]](https://cnr.ncsu.edu/news/2021/01/five-things-about-venus-flytraps/), and the U.S. Fish & Wildlife Service says it grows wild only in North and South Carolina, in longleaf pine wetlands of the coastal plain and sandhills [[157]](https://www.fws.gov/press-release/2023-07/successful-protection-and-management-efforts-keep-venus-flytrap-endangered).
 
 ## A plant that counts
 

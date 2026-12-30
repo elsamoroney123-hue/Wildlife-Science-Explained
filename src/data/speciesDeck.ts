@@ -106,16 +106,16 @@ const kingfisher: FieldId = {
   sci: "Alcedo atthis",
   status: { label: "Least Concern", source: IUCN_WD, url: wd("Q79915") },
   where: "Poster group: Thames, lakes and rivers.",
-  note: "One of the 36 birds on the free Kennington and Oxfordshire poster.",
+  note: "One of the 36 birds on the free Oxfordshire poster.",
 };
 const barnOwl: FieldId = {
   name: "Barn owl",
   sci: "Tyto alba",
   status: { label: "Least Concern", source: IUCN_WD, url: wd("Q25317") },
   where: "Poster group: birds of prey and owls.",
-  note: "One of the 36 birds on the free Kennington and Oxfordshire poster.",
+  note: "One of the 36 birds on the free Oxfordshire poster.",
 };
-const blueTitGarden: FieldId = { ...blueTit, where: "Poster group: garden birds.", note: "One of the 36 birds on the free Kennington and Oxfordshire poster." };
+const blueTitGarden: FieldId = { ...blueTit, where: "Poster group: garden birds.", note: "One of the 36 birds on the free Oxfordshire poster." };
 
 const starling: FieldId = {
   name: "Common starling",
@@ -194,7 +194,7 @@ const META: Record<string, { caption: string; alt: string; id: FieldId }[]> = {
     { caption: "Golden plover in flight", alt: "A golden plover flying against a deep blue sky", id: goldenPlover },
     { caption: "Male wigeon, Osaka, Japan", alt: "A male wigeon with a chestnut head swimming", id: wigeon },
   ],
-  "birds-of-kennington-and-oxfordshire": [
+  "birds-of-oxfordshire": [
     { caption: "Kingfisher", alt: "A kingfisher perched on a branch", id: kingfisher },
     { caption: "Barn owl", alt: "A barn owl perched on a wooden post among reeds", id: barnOwl },
     { caption: "Blue tit", alt: "A blue tit perched on a twig", id: blueTitGarden },
@@ -320,9 +320,9 @@ const META: Record<string, { caption: string; alt: string; id: FieldId }[]> = {
     { caption: "Marsh helleborine flower, Estonia", alt: "A marsh helleborine orchid flower with a white frilly lip and reddish sepals", id: {"name":"Cothill Fen and Parsonage Moor","sci":"Alkaline fen habitat","status":{"label":"National Nature Reserve; nationally rare habitat","source":"England's National Nature Reserves","url":"https://englandsnationalnaturereserves.co.uk/cothill-nnr/"},"where":"Cothill, west of Abingdon, Oxfordshire; fed by springs from the Corallian limestone.","note":"Largest remaining alkaline fen in Central England, at only about 2 hectares."} },
   ],
   "venus-flytrap-carolina-bogs": [
-    { caption: "Venus flytraps in the wild, Green Swamp, North Carolina", alt: "Dozens of green and red-lined flytrap leaves among grasses", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 75 miles of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
-    { caption: "Venus flytrap digesting a fly", alt: "A potted flytrap with one trap closed over an insect", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 75 miles of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
-    { caption: "Venus flytrap flower", alt: "A small white five-petalled flower on a tall stalk", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 75 miles of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
+    { caption: "Venus flytraps in the wild, Green Swamp, North Carolina", alt: "Dozens of green and red-lined flytrap leaves among grasses", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 120 km (75 miles) of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
+    { caption: "Venus flytrap digesting a fly", alt: "A potted flytrap with one trap closed over an insect", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 120 km (75 miles) of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
+    { caption: "Venus flytrap flower", alt: "A small white five-petalled flower on a tall stalk", id: {"name":"Venus flytrap","sci":"Dionaea muscipula","status":{"label":"Vulnerable (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/39636/10253384"},"where":"Wet, open longleaf pine savannas within about 120 km (75 miles) of Wilmington, North Carolina.","note":"Snaps shut after two touches; poaching it became a felony in North Carolina in 2014."} },
   ],
   "coast-redwood-fog-forest": [
     { caption: "Coast redwoods, Lady Bird Johnson Grove, Redwood National Park", alt: "Looking straight up two massive furrowed redwood trunks", id: {"name":"Coast redwood","sci":"Sequoia sempervirens","status":{"label":"Endangered (IUCN)","source":"IUCN Red List","url":"https://www.iucnredlist.org/species/34051/2841558"},"where":"A narrow fog belt along the Pacific coast of California and southern Oregon.","note":"Hyperion measured 116.07 m in 2019, the tallest living tree."} },

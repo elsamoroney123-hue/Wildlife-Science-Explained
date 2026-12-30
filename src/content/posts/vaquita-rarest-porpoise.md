@@ -11,11 +11,11 @@ The vaquita (*Phocoena sinus*) is a small porpoise found only in the northern Gu
 
 ## A tiny porpoise with a tiny range
 
-Vaquitas are about 4 to 5 feet (1.2 to 1.5 metres) long and weigh 65 to 120 pounds, making them one of the smallest members of the whale, dolphin and porpoise family [[330]](https://www.fisheries.noaa.gov/species/vaquita). They have the smallest range of any whale, dolphin or porpoise [[330]](https://www.fisheries.noaa.gov/species/vaquita).
+Vaquitas are about 1.2 to 1.5 metres (4 to 5 feet) long and weigh about 29 to 54 kg (65 to 120 pounds), making them one of the smallest members of the whale, dolphin and porpoise family [[330]](https://www.fisheries.noaa.gov/species/vaquita). They have the smallest range of any whale, dolphin or porpoise [[330]](https://www.fisheries.noaa.gov/species/vaquita).
 
 ## Caught in the wrong nets
 
-The main threat is entanglement in gillnets [[330]](https://www.fisheries.noaa.gov/species/vaquita). From 1997, the year of the first complete survey, to 2008, vaquitas fell from around 600 to about 200, mainly because of legal fishing for shrimp [[330]](https://www.fisheries.noaa.gov/species/vaquita). Then, from around 2011, illegal fishing for a large fish called the totoaba caused a catastrophic decline of close to 50 percent of the population each year [[330]](https://www.fisheries.noaa.gov/species/vaquita). Because totoaba and vaquitas are similar in size, gillnets set for totoaba are the deadliest for vaquitas [[330]](https://www.fisheries.noaa.gov/species/vaquita). Totoaba are caught for their swim bladders, which are smuggled to China for soup with claimed medicinal value; fishers can earn up to $8,500 for each kilogram [[330]](https://www.fisheries.noaa.gov/species/vaquita).
+The main threat is entanglement in gillnets [[330]](https://www.fisheries.noaa.gov/species/vaquita). From 1997, the year of the first complete survey, to 2008, vaquitas fell from around 600 to about 200, mainly because of legal fishing for shrimp [[330]](https://www.fisheries.noaa.gov/species/vaquita). Then, from around 2011, illegal fishing for a large fish called the totoaba caused a catastrophic decline of close to 50 percent of the population each year [[330]](https://www.fisheries.noaa.gov/species/vaquita). Because totoaba and vaquitas are similar in size, gillnets set for totoaba are the deadliest for vaquitas [[330]](https://www.fisheries.noaa.gov/species/vaquita). Totoaba are caught for their swim bladders, which are smuggled to China for soup with claimed medicinal value; fishers can earn up to about £6,650 for each kilogram (US$8,500, at the Bank of England rate of £1 = US$1.2775 on 29 December 2026) [[330]](https://www.fisheries.noaa.gov/species/vaquita).
 
 ## The 2024 survey
 
