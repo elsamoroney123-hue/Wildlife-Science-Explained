@@ -111,7 +111,7 @@ body.sr .brand-logo {
   width: 42px;
   height: 42px;
   box-shadow: none;
-  border: 1px solid var(--ed-line);
+  border: 0;
 }
 body.sr .brand-name,
 body.sr .brand .brand-name {
