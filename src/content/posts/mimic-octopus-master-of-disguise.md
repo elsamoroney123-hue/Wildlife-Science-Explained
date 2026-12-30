@@ -11,7 +11,7 @@ Most octopuses hide by matching their background. The mimic octopus (*Thaumoctop
 
 ## A daytime hunter on open sand
 
-The mimic octopus lives mainly in the Indo-Malayan Archipelago, from New Caledonia to Indonesia, Malaysia and the Philippines, in shallow water of 0.5 to 37 metres on soft sediment [[338]](https://mapress.com/mrs/article/view/mr.25.2.1). It is active by day, foraging for small fish and crustaceans [[338]](https://mapress.com/mrs/article/view/mr.25.2.1). It is about 2 feet (60 cm) long [[339]](https://www.amnh.org/explore/news-blogs/mimic-octopus-behavior).
+The mimic octopus lives mainly in the Indo-Malayan Archipelago, from New Caledonia to Indonesia, Malaysia and the Philippines, in shallow water of 0.5 to 37 metres on soft sediment [[338]](https://mapress.com/mrs/article/view/mr.25.2.1). It is active by day, foraging for small fish and crustaceans [[338]](https://mapress.com/mrs/article/view/mr.25.2.1). It is about 60 cm (2 feet) long [[339]](https://www.amnh.org/explore/news-blogs/mimic-octopus-behavior).
 
 ## Dynamic mimicry
 

@@ -7,7 +7,7 @@ tags:
   - marine
 summary: "How humpback whale songs travel like 'cultural ripples' from Australia to French Polynesia, how groups trap fish in nets of bubbles, and how the species has bounced back after commercial whaling."
 ---
-Humpback whales (*Megaptera novaeangliae*) can reach about 60 feet (18 metres) long and weigh up to about 40 tons, and they live in every ocean [[328]](https://www.fisheries.noaa.gov/species/humpback-whale). They are famous for their long, haunting songs, and research has shown those songs are passed between whales as a kind of culture.
+Humpback whales (*Megaptera novaeangliae*) can reach about 18 metres (60 feet) long and weigh up to about 36 tonnes (NOAA gives up to about 40 tons), and they live in every ocean [[328]](https://www.fisheries.noaa.gov/species/humpback-whale). They are famous for their long, haunting songs, and research has shown those songs are passed between whales as a kind of culture.
 
 ## Songs as culture
 

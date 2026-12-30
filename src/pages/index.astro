@@ -32,7 +32,7 @@ if (pictured.length < 8) throw new Error("Homepage needs more pictured notes");
 const featured = pictured[0];
 const latest = pictured.slice(1, 5);
 const fieldNotes = pictured.slice(5);
-const kennington = pictured.find((item) => item.slug === "birds-of-kennington-and-oxfordshire");
+const oxfordshireBirds = pictured.find((item) => item.slug === "birds-of-oxfordshire");
 const latestNews = loadNews().slice(0, 3);
 const rssUrl = withBase("/rss.xml");
 const noteCount = notes.length;
@@ -182,14 +182,14 @@ const PAGE_SIZE = 6;
       <li>Species photos (Wikimedia Commons):
         {[featured, ...latest, ...fieldNotes].map((c, i) => (<>{i > 0 && "; "}<a href={c.photo.source} target="_blank" rel="noopener">{c.note.data.title.split(":")[0]}</a> by {c.photo.artist}, <a href={c.photo.licenceUrl} target="_blank" rel="noopener">{c.photo.licence}</a></>))}.
       </li>
-      {kennington && (
+      {oxfordshireBirds && (
         <li>
-          Birds of Kennington &amp; Oxfordshire:
+          Birds of Oxfordshire:
           {" "}
-          <a href={kennington.photo.source} target="_blank" rel="noopener">{kennington.note.data.title}</a>
-          {" "}by {kennington.photo.artist},
+          <a href={oxfordshireBirds.photo.source} target="_blank" rel="noopener">{oxfordshireBirds.note.data.title}</a>
+          {" "}by {oxfordshireBirds.photo.artist},
           {" "}
-          <a href={kennington.photo.licenceUrl} target="_blank" rel="noopener">{kennington.photo.licence}</a>.
+          <a href={oxfordshireBirds.photo.licenceUrl} target="_blank" rel="noopener">{oxfordshireBirds.photo.licence}</a>.
         </li>
       )}
     </ul>

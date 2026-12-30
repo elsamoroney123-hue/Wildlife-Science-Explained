@@ -12,7 +12,7 @@ const searchIndex = (searchIndexJson as HubPhotoRow[]).map(localizePhoto);
 // "Read on Wild Nature Guide": index of Elsa's blog posts, built at build time.
 // binomials = Latin binomials written in the post (mostly in italics); commons = English species names
 // from the title's subject and from names written just before an italic binomial, e.g. "The West European hedgehog (*Erinaceus europaeus*)".
-const GENERIC_WORDS = new Set(["bird", "birds", "animal", "animals", "wildlife", "forest", "forests", "nature", "study", "studies", "species", "dog", "dogs", "life", "world", "plant", "plants", "tree", "trees", "fish", "insect", "insects", "mammal", "mammals", "fungi", "fungus", "flower", "flowers", "wood", "woods", "woodland", "garden", "gardens", "river", "rivers", "sea", "ocean", "reef", "reefs", "oxford", "oxfordshire", "britain", "british", "england", "science", "research", "conservation", "kennington", "coral", "corals", "habitat", "habitats"]);
+const GENERIC_WORDS = new Set(["bird", "birds", "animal", "animals", "wildlife", "forest", "forests", "nature", "study", "studies", "species", "dog", "dogs", "life", "world", "plant", "plants", "tree", "trees", "fish", "insect", "insects", "mammal", "mammals", "fungi", "fungus", "flower", "flowers", "wood", "woods", "woodland", "garden", "gardens", "river", "rivers", "sea", "ocean", "reef", "reefs", "oxford", "oxfordshire", "britain", "british", "england", "science", "research", "conservation", "coral", "corals", "habitat", "habitats"]);
 const LEADING = /^(the|a|an|why|what|how|where|who)\s+/i;
 const cleanCommon = (c: string) => c.replace(/\s+/g, " ").replace(/^(the|a|an)\s+/i, "").replace(/['\u2019]s$/i, "").trim();
 const usefulCommon = (c: string) => {
@@ -152,6 +152,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
 <script>
   import { withBase } from "../../lib/url";
   import { canonicalScientificName, matchesSpeciesQuery } from "../../lib/speciesNameMatch";
+  import { EVERYDAY_LOOKUP, speciesSearchRank } from "../../lib/speciesSearchRank";
   import {
     gbifHumanObservationPhotoSearch,
     inatFieldPhoto,
@@ -231,6 +232,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
     type Sp = {
       key: number; canonicalName?: string; scientificName?: string; authorship?: string;
       kingdom?: string; phylum?: string; class?: string; order?: string; family?: string; genus?: string;
+      groups?: string[];
       vernacularNames?: Vern[];
       matchedTerm?: string; commonName?: string;
       source?: "inat" | "gbif"; inatId?: number; gbifKey?: number;
@@ -428,17 +430,14 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       status.classList.toggle("ws-error", isError);
     };
 
-    const prefixMatch = (s: Sp, q: string) => {
-      const needle = q.toLocaleLowerCase();
-      return englishName(s).toLocaleLowerCase().startsWith(needle) || sciName(s).toLocaleLowerCase().startsWith(needle);
-    };
     const currentList = () => {
-      const list = pool.filter((s) => !query || matchesSpeciesQuery(s, query));
+      const extra = query ? EVERYDAY_LOOKUP[query.toLocaleLowerCase()] : "";
+      const list = pool.filter((s) => !query || matchesSpeciesQuery(s, query) || (extra ? matchesSpeciesQuery(s, extra) : false));
       if (!query) return list.sort(byName);
       return list.sort((a, b) => {
-        const ap = prefixMatch(a, query) ? 0 : 1;
-        const bp = prefixMatch(b, query) ? 0 : 1;
-        return ap - bp || byName(a, b);
+        const ar = speciesSearchRank(englishName(a), sciName(a), query);
+        const br = speciesSearchRank(englishName(b), sciName(b), query);
+        return ar - br || byName(a, b);
       });
     };
 
@@ -453,7 +452,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       if (!list.length && exhausted) {
         setStatus("No species found" + (query ? " for \u201c" + query + "\u201d" : "") + ". Try another name, or clear the search to browse all species.");
       } else if (query) {
-        setStatus(nf.format(apiCount) + (apiCount === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, shown A to Z" + (busy ? " (loading...)" : "."));
+        setStatus(nf.format(apiCount) + (apiCount === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, best matches first" + (busy ? " (loading...)" : "."));
       } else {
         setStatus("Showing " + nf.format(apiCount) + " species (" + scope + "), A to Z" + (busy ? " (loading...)" : "."));
       }
@@ -533,8 +532,9 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         if (common.startsWith(needle) || sci.startsWith(needle)) prefix.push(row);
         else if (common.includes(needle) || sci.includes(needle)) sub.push(row);
       }
-      const byLabel = (a: IndexItem, b: IndexItem) => (a.common || a.name).localeCompare(b.common || b.name, undefined, { sensitivity: "base" });
-      return [...prefix.sort(byLabel), ...sub.sort(byLabel)];
+      const byRank = (a: IndexItem, b: IndexItem) => speciesSearchRank(a.common || "", a.name || "", q) - speciesSearchRank(b.common || "", b.name || "", q)
+        || (a.common || a.name).localeCompare(b.common || b.name, undefined, { sensitivity: "base" });
+      return [...prefix, ...sub].sort(byRank);
     };
     const autocompleteUrl = (q: string) => {
       const u = new URL("https://api.inaturalist.org/v1/taxa/autocomplete");
@@ -570,12 +570,12 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       if (!list.length && exhausted) {
         setStatus("No species found for \u201c" + query + "\u201d. Try another name, or clear the search to browse all species.");
       } else if (query) {
-        setStatus(nf.format(Math.max(apiCount, list.length)) + (Math.max(apiCount, list.length) === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, shown A to Z" + (busy ? " (loading...)" : "."));
+        setStatus(nf.format(Math.max(apiCount, list.length)) + (Math.max(apiCount, list.length) === 1 ? " result" : " results") + " for \u201c" + query + "\u201d, best matches first" + (busy ? " (loading...)" : "."));
       }
       if (!shown) { moreWrap.hidden = true; return; }
       moreWrap.hidden = false;
       moreBtn.hidden = !(shown < list.length || !exhausted);
-      countEl.textContent = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + " matching species loaded, A to Z";
+      countEl.textContent = "Showing " + nf.format(shown) + " of " + nf.format(list.length) + " matching species loaded, best matches first";
     };
     const applyLocalSearch = (q: string) => {
       query = q;
@@ -604,6 +604,7 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         canonicalName: row.name, scientificName: row.name,
         vernacularNames: row.common ? [{ vernacularName: row.common, language: "eng" }] : [],
         commonName: row.common,
+        groups: "groups" in row ? (row as IndexItem).groups : undefined,
       };
       if (row.photo) {
         const src = isLocalPhoto(row.photo) ? row.photo : upgradePhotoUrl(row.photo);
@@ -734,10 +735,18 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
       }
       busy = true;
       try {
+        const extra = EVERYDAY_LOOKUP[q.toLocaleLowerCase()];
         const d = await getJson(autocompleteUrl(q), listCtrl?.signal) as { total_results?: number; results?: InatTaxon[] };
         if (my !== reqId) return;
-        const rawLive = (d.results || []).map(fromInat).filter((s): s is Sp => !!s);
-        const live = rawLive.filter((s) => matchesSpeciesQuery(s, q));
+        let extraRows: InatTaxon[] = [];
+        if (extra) {
+          const more = await getJson(autocompleteUrl(extra), listCtrl?.signal) as { results?: InatTaxon[] };
+          if (my !== reqId) return;
+          extraRows = more.results || [];
+        }
+        const rawLive = [...extraRows, ...(d.results || [])].map(fromInat).filter((s): s is Sp => !!s);
+        const preferred = EVERYDAY_LOOKUP[q.toLocaleLowerCase()] ? [extra || ""] : [];
+        const live = rawLive.filter((s) => matchesSpeciesQuery(s, q) || (extra ? matchesSpeciesQuery(s, extra) : false) || preferred.includes(englishName(s).toLocaleLowerCase()) || preferred.includes((s.commonName || "").toLocaleLowerCase()));
         if (live.length !== rawLive.length) droppedNameMisses = true;
         searchCache.set(key, live);
         mergeLiveRows(live);
@@ -1330,6 +1339,8 @@ const fallback: Record<string, string> = {"all": "2,614,593", "animals": "1,822,
         detail: {
           scientific: sciName(s),
           common: common,
+          kingdom: s.kingdom,
+          groups: s.groups,
           gbifKey: resolveGbifKey(s),
           wrap,
           notes: reads.map((a) => ({ title: a.title, url: a.url })),

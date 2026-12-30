@@ -7,7 +7,7 @@ tags:
   - marine
 summary: "How the nautilus uses its chambered shell to float, why it travels hundreds of metres up and down coral reef walls every day, and how the shell trade led to CITES protection."
 ---
-The chambered nautilus (*Nautilus pompilius*) is a cephalopod, a relative of squid and octopuses, but unlike them it lives inside a beautiful coiled shell [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus). More than 90 suckerless tentacles stick out of the shell [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus), and the shell is typically 5 to 9 inches across when mature [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus).
+The chambered nautilus (*Nautilus pompilius*) is a cephalopod, a relative of squid and octopuses, but unlike them it lives inside a beautiful coiled shell [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus). More than 90 suckerless tentacles stick out of the shell [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus), and the shell is typically about 13 to 23 cm (5 to 9 inches) across when mature [[350]](https://www.fisheries.noaa.gov/species/chambered-nautilus).
 
 ## Floating on chambers
 

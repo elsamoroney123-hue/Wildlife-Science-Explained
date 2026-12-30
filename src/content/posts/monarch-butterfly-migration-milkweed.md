@@ -24,7 +24,7 @@ Monarch caterpillars eat milkweed, which contains toxic chemicals called cardeno
 
 ## Counting butterflies by the hectare
 
-Because the butterflies pack together so tightly, scientists measure the population by the area of forest they cover. WWF Mexico and partners found that in winter 2024 to 2025 monarchs occupied about four acres (around 1.8 hectares) of forest, 99% more than the 2.2 acres of the winter before [[206]](https://www.worldwildlife.org/publications/monarch-butterfly-survey-report-2024-2025/).
+Because the butterflies pack together so tightly, scientists measure the population by the area of forest they cover. WWF Mexico and partners found that in winter 2024 to 2025 monarchs occupied 1.79 hectares of forest, 99% more than the 0.90 hectares of the winter before [[206]](https://www.worldwildlife.org/publications/monarch-butterfly-survey-report-2024-2025/).
 
 ## Endangered, then Vulnerable
 

@@ -11,7 +11,7 @@ The Mekong giant catfish (*Pangasianodon gigas*) is one of the largest freshwate
 
 ## A true giant
 
-National Geographic reports that the species can grow to about 3 metres (10 feet) and up to 646 pounds, about 293 kg [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish). A fish caught in northern Thailand in 2005, nine feet long and weighing 646 pounds, is cited as the largest exclusively freshwater fish ever recorded [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish). It also has one of the fastest growth rates of any fish, reaching up to 440 pounds in only six years, and can live up to 60 years [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish).
+National Geographic reports that the species can grow to about 3 metres (10 feet) and up to about 293 kg (646 pounds) [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish). A fish caught in northern Thailand in 2005, about 2.7 metres (nine feet) long and weighing about 293 kg (646 pounds), is cited as the largest exclusively freshwater fish ever recorded [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish). It also has one of the fastest growth rates of any fish, reaching up to about 200 kg (440 pounds) in only six years, and can live up to 60 years [[319]](https://www.nationalgeographic.com/animals/fish/facts/mekong-giant-catfish).
 
 ## A plant-eating giant
 

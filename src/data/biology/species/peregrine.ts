@@ -4,7 +4,7 @@ import * as C from "../common";
 const name = "Peregrine";
 const b: BirdContent = {
   slug: "peregrine", name, sci: "Falco peregrinus", family: "Falconidae", familyCommon: "falcons", order: "Falconiformes", rspbSlug: "peregrine-falcon",
-  intro: "With a streamlined body, razor-sharp talons and incredible eyesight, the peregrine is the ultimate high-speed hunter: in a stoop it can reach around 200 mph, making it the fastest animal on the planet [[rspb-peregrine]]. After crashing in the 1960s, it has made a remarkable comeback [[bto-peregrine|rspb-peregrine]].",
+  intro: "With a streamlined body, razor-sharp talons and incredible eyesight, the peregrine is the ultimate high-speed hunter: in a stoop it can reach around 320 km/h (about 200 mph), making it the fastest animal on the planet [[rspb-peregrine]]. After crashing in the 1960s, it has made a remarkable comeback [[bto-peregrine|rspb-peregrine]].",
   sections: {
     anatomy: [
       C.anatomyGeneral(name),
