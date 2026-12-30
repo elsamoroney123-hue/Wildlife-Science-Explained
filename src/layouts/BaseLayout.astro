@@ -91,7 +91,7 @@ const rssUrl = withBase("/rss.xml");
 // Structured data (JSON-LD) so search engines know who writes the site and which pages are articles.
 const homeUrl = new URL(withBase("/"), siteUrl).href;
 const author = { "@type": "Person", name: "Elsa", url: new URL(withBase("/about/"), siteUrl).href };
-const publisher = { "@type": "Organization", name: site.name, url: homeUrl, logo: { "@type": "ImageObject", url: new URL(withBase("/logo-bluebell.webp"), siteUrl).href } };
+const publisher = { "@type": "Organization", name: site.name, url: homeUrl, logo: { "@type": "ImageObject", url: new URL(withBase("/logo-bluebell-photo-512.png"), siteUrl).href } };
 const isHome = pagePath === "";
 const jsonLd: Record<string, unknown>[] = [];
 if (isHome) {
@@ -153,9 +153,9 @@ const appTabs = [
     <meta name="twitter:image:alt" content={imageAlt} />
     {jsonLdHtml.map((block) => <script type="application/ld+json" set:html={block} />)}
     <slot name="head" />
-    <link rel="icon" href={withBase("/favicon.ico")} sizes="any" />
-    <link rel="icon" href={withBase("/favicon-32.png")} type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href={withBase("/icons/apple-touch-icon.png")} />
+    <link rel="icon" href={withBase("/favicon-bluebell.ico")} sizes="any" />
+    <link rel="icon" href={withBase("/favicon-bluebell-32.png")} type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase("/icons/apple-touch-icon-bluebell.png")} />
     <script is:inline>
       if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
         document.documentElement.classList.add("is-standalone");
@@ -167,7 +167,7 @@ const appTabs = [
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href={withBase("/")}>
-          <img class="brand-logo" src={withBase("/logo-bluebell.webp")} width="50" height="50" alt="" decoding="async" />
+          <img class="brand-logo" src={withBase("/logo-bluebell-photo.webp")} width="50" height="50" alt="" decoding="async" />
           <span class="brand-text">
             <span class="brand-name">{site.name}</span>
           </span>

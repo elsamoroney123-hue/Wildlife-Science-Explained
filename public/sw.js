@@ -4,7 +4,7 @@
    Species photos may be cached. Audio, video, Range requests, and /sounds/
    URLs must never be intercepted: iOS AVPlayer needs native byte-range streaming. */
 
-const VERSION = "wng-v5";
+const VERSION = "wng-v6";
 const PAGE_CACHE = VERSION + "-pages";
 const ASSET_CACHE = VERSION + "-assets";
 const IMG_CACHE = "wng-img-v2";
@@ -17,11 +17,11 @@ const PHOTO_HOSTS = new Set([
 const PRECACHE = [
   "./",
   "./manifest.webmanifest",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png",
-  "./logo-bluebell.webp",
+  "./icons/icon-bluebell-192.png",
+  "./icons/icon-bluebell-512.png",
+  "./icons/icon-bluebell-maskable-512.png",
+  "./icons/apple-touch-icon-bluebell.png",
+  "./logo-bluebell-photo.webp",
 ];
 const AUDIO_EXT = /\.(?:mp3|m4a|wav|aac|ogg|oga|opus|webm|mp4|m4v|mov)(?:$|\?)/i;
 
