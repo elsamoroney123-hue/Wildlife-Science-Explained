@@ -351,8 +351,9 @@ const appTabs = [
           <a href={withBase("/tally")}>Garden bird tally</a>
           <a href={withBase("/2026-in-conservation-science")}>2026 in Conservation Science</a>
           <a href={rssUrl}>RSS feed</a>
+          <a href={withBase("/about/#privacy")}>Privacy</a>
         </nav>
-        <p class="footer-small">Nothing on this site is tracked.</p>
+        <p class="footer-small">Visits are counted with GoatCounter. It sets no cookies and does not identify visitors.</p>
         <div class="pwa-install" data-pwa-install hidden>
           <button class="pwa-install-btn" type="button" data-pwa-install-btn>Install App</button>
           <p class="pwa-install-tip" data-pwa-install-tip hidden>Tap Share → Add to Home Screen</p>
@@ -492,6 +493,9 @@ const appTabs = [
         for (const item of installBlocks) item.hidden = true;
       });
     </script>
+    {import.meta.env.PROD && !Astro.url.pathname.replace(/\/$/, "").endsWith("/write") && (
+      <script is:inline data-goatcounter="https://wildnatureguide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+    )}
   </body>
 </html>
 <style>
