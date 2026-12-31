@@ -1,6 +1,22 @@
 [
 
   {
+    "id": "zombie-ant-cadavers-borneo-2026-12-31",
+    "date": "2026-12-31",
+    "category": "insects",
+    "species": "Ants (Formicidae), including Colobopsis ants, and other arthropods killed by insect-infecting fungi such as the zombie-ant fungus (Ophiocordyceps unilateralis sensu lato)",
+    "headline": "Ants killed by 'zombie' fungi stay clamped to rainforest leaves for many months, outlasting other fungus victims",
+    "summary": "Some fungi kill insects and spiders from the inside, and the best known, the zombie-ant fungus, steers infected ants up onto plants before they die so its spores can rain down from above. To find out how long these bodies stay put, Qian Qun Koid of the Biology Centre of the Czech Academy of Sciences, Tom Fayle of Queen Mary University of London and colleagues marked out three 25 m² plots of primary rainforest in the Danum Valley Conservation Area, Sabah, in Malaysian Borneo. Between May 2023 and March 2024 they visited seven times over 298 days, tagging every fungus-killed arthropod on living plants up to 2.2 m high and noting which bodies vanished and which were new. They tracked 417 cadavers, an average of 5.6 per square metre. Of the 388 that could be identified, 61.3% were ants, 26.0% were true bugs and 9.5% were spiders, with small numbers of flies, moths or butterflies, cockroach-group insects and a single beetle. By the final visit, 62.2% of the ants (148 of 238) were still in place, compared with 42.7% of the other arthropods (64 of 150). A statistical model put the typical (median) staying time at about 413 days for ants and 240 days for the rest. Bodies higher off the ground lasted longer in both groups, and the cadavers tended to be bunched together rather than scattered at random.",
+    "why": "Infected ants are known to make a final 'death grip', biting hard into a leaf or stem just before they die, and the authors suggest this, together with ants' tough outer skeletons, may help explain why their bodies last so long in a hot, damp forest where most remains rot quickly. Sitting higher up may also keep bodies away from competing fungi on the forest floor. The ants were found lower down than the other victims, at about 32 cm above the ground on average compared with about 78 cm. There are important caveats: the 413-day and 240-day figures are projections beyond the ten-month study, the fungi and hosts were not identified to species because the bodies were left in place, and the team did not test whether old cadavers were still producing spores. The plots were also few in number and close to forest trails. Even so, these fungi are a natural check on insect numbers in tropical forests, and knowing how long their victims linger, and where they cluster, helps scientists understand how infections build up and spread.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "PeerJ (2026), Spatiotemporal dynamics of entomopathogenic fungal infections in Bornean lowland tropical rainforest (open access)",
+        "url": "https://doi.org/10.7717/peerj.22065"
+      }
+    ]
+  },
+  {
     "id": "arran-blackbirds-usutu-virus-scotland-2026-12-30",
     "date": "2026-12-30",
     "category": "birds",
