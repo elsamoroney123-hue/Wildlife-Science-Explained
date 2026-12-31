@@ -16,7 +16,7 @@ Butterfly Conservation suggests looking up at prominent ash trees along wood edg
 
 ## An Oxfordshire speciality
 
-In the UK, Butterfly Conservation says the brown hairstreak is restricted to three main centres (south-west Wales, Devon and Somerset, and Surrey and Sussex), with smaller populations around Oxford and on Salisbury Plain [[187]](https://butterfly-conservation.org/butterflies/brown-hairstreak). Close to Oxford, BBOWT's Bernwood Meadows reserve, about 7 miles north-east of the city, has carefully managed ancient hedgerows that support both the rare black and brown hairstreaks [[188]](https://www.bbowt.org.uk/nature-reserves/bernwood-meadows). Two of the photos here were taken at RSPB Otmoor, another hedge-rich place near Oxford.
+In the UK, Butterfly Conservation says the brown hairstreak is restricted to three main centres (south-west Wales, Devon and Somerset, and Surrey and Sussex), with smaller populations around Oxford and on Salisbury Plain [[187]](https://butterfly-conservation.org/butterflies/brown-hairstreak). Close to Oxford, BBOWT's Bernwood Meadows reserve, about 11 km (7 miles) north-east of the city, has carefully managed ancient hedgerows that support both the rare black and brown hairstreaks [[188]](https://www.bbowt.org.uk/nature-reserves/bernwood-meadows). Two of the photos here were taken at RSPB Otmoor, another hedge-rich place near Oxford.
 
 ## Counting eggs in winter
 

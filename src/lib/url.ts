@@ -26,4 +26,5 @@ export const social = {
   tiktok: { label: "TikTok", handle: "@elsa_4892", url: "https://www.tiktok.com/@elsa_4892" },
   youtube: { label: "YouTube", handle: "@elsamoroney", url: "https://www.youtube.com/@elsamoroney" },
   etsy: { label: "Etsy shop", handle: "Studio of Things", url: "https://studioofthings.etsy.com" },
+  substack: { label: "Substack", handle: "Wild Nature Guide", url: "https://elsamoroney.substack.com" },
 };

@@ -1,6 +1,7 @@
 import { fetchSeasonality, renderSeasonality } from "../lib/seasonality";
 import { fetchPlayableSounds } from "../lib/inatSound";
 import { mountSoundPlayer } from "../lib/inatSoundPlayer";
+import { taxonMayHaveSound } from "../lib/speciesSound";
 import {
   fetchTaxonByName,
   fetchTaxonLite,
@@ -162,13 +163,22 @@ if (root) {
       if (!still(slot, gen)) return;
       const inatId = tax?.inatId || merged.inatId;
       parts.player.replaceChildren();
+      if (!taxonMayHaveSound(tax?.taxonomy || merged.taxonomy)) {
+        parts.player.hidden = true;
+        return;
+      }
       if (!inatId) {
-        mountSoundPlayer(parts.player, { candidates: [], preload: "none" });
+        parts.player.hidden = true;
         return;
       }
       try {
         const sounds = await fetchPlayableSounds(inatId, ctrl.signal);
         if (!still(slot, gen)) return;
+        if (!sounds.candidates.length) {
+          parts.player.hidden = true;
+          return;
+        }
+        parts.player.hidden = false;
         mountSoundPlayer(parts.player, {
           candidates: sounds.candidates,
           observationUri: sounds.observationUri,
@@ -176,7 +186,7 @@ if (root) {
         });
       } catch (err) {
         if (!still(slot, gen) || isAbortError(err)) return;
-        mountSoundPlayer(parts.player, { candidates: [], preload: "none" });
+        parts.player.hidden = true;
       }
     });
 

@@ -12,11 +12,14 @@ export default defineConfig({
   site: process.env.SITE_URL || "https://wildnatureguide.com",
   base: process.env.BASE_PATH || "/",
   output: "static",
+  redirects: {
+    "/blog/birds-of-kennington-and-oxfordshire": "/blog/birds-of-oxfordshire/",
+  },
   compressHTML: true,
   integrations: [
     sitemap({
       // Elsa's private writing desk stays reachable at /write/ but is not listed for search engines.
-      filter: (page) => !/\/write\/?$/.test(page),
+      filter: (page) => !/\/write\/?$/.test(page) && !/birds-of-kennington-and-oxfordshire/.test(page),
     }),
   ],
   markdown: {

@@ -12,7 +12,7 @@ The giant anteater (*Myrmecophaga tridactyla*) looks like it was assembled from 
 
 ## A tongue built for ants
 
-Giant anteaters have no teeth. Instead, the Smithsonian's National Zoo explains, they have a tongue about 60 cm (2 feet) long that can flick in and out up to 150 times a minute, covered in sticky saliva to collect ants and termites [[127]](https://www.nationalzoo.si.edu/animals/giant-anteater). Strong claws rip open termite mounds and ant nests, but the anteater feeds for only a short time at each one, which stops it from destroying its food supply.
+Giant anteaters have no teeth. Instead, the Smithsonian's National Zoo explains, they have a tongue about 60 cm long that can flick in and out up to 150 times a minute, covered in sticky saliva to collect ants and termites [[127]](https://www.nationalzoo.si.edu/animals/giant-anteater). Strong claws rip open termite mounds and ant nests, but the anteater feeds for only a short time at each one, which stops it from destroying its food supply.
 
 ## Living life slowly
 

@@ -12,7 +12,7 @@ const b: BirdContent = {
     feeding: ["Swallows fly at speed just above grassland, snatching insects [[bto-swallow]], and prefer open countryside where flying insects are plentiful [[rspb-swallow]]. " + C.digestionGeneral],
     communication: ["Swallows have twittering, trilling calls quite unlike the screams of swifts [[rspb-swallow]]. " + C.syrinxGeneral, C.breathingGeneral],
     migration: [
-      "The first swallows arrive in March and stay into October; many winter in South Africa, and a few have tried to overwinter in the UK [[bto-swallow]]. Migrating swallows cover more than 200 miles a day at 17 to 22 mph [[rspb-swallow]].",
+      "The first swallows arrive in March and stay into October; many winter in South Africa, and a few have tried to overwinter in the UK [[bto-swallow]]. Migrating swallows cover more than 320 km (200 miles) a day at about 27 to 35 km/h (17 to 22 mph) [[rspb-swallow]].",
       "People once believed swallows spent the winter at the bottom of ponds [[rspb-swallow]]. Their numbers are linked to rainfall in the western Sahel before their spring passage through West Africa [[bto-swallow]].",
     ],
     behaviour: ["Before leaving in autumn, swallows gather in large groups on wires and in reedbeds [[rspb-swallow]]."],

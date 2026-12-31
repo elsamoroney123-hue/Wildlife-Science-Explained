@@ -9,7 +9,7 @@ tags:
 summary: "How a gift in 1942 turned Wytham Woods into one of the most studied woods on Earth, from oaks, winter moths and great tits to one of the densest badger populations known."
 ---
 
-Just west of Oxford is a hill of woodland that scientists have been watching for longer than almost any other wood in the world. Wytham Woods covers about 1,000 acres and is home to more than 500 plant species and 800 species of butterflies and moths [[52]](https://www.ox.ac.uk/news/pulse/nature-climate-universe/wytham-woods). Its real value is time: decades of careful, repeated measurements that let ecologists see how a whole woodland changes.
+Just west of Oxford is a hill of woodland that scientists have been watching for longer than almost any other wood in the world. Wytham Woods covers about 385 hectares and is home to more than 500 plant species and 800 species of butterflies and moths [[52]](https://www.ox.ac.uk/news/pulse/nature-climate-universe/wytham-woods). Its real value is time: decades of careful, repeated measurements that let ecologists see how a whole woodland changes.
 
 ## A gift with conditions
 

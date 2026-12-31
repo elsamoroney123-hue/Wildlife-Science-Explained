@@ -71,7 +71,7 @@ export const postCalls: Record<string, string[]> = {
   "where-to-see-birds-near-oxford-this-winter": ["Vanellus vanellus"],
   "otmoor-starling-murmuration": ["Sturnus vulgaris"],
   "kakapo-flightless-night-parrot": ["Strigops habroptilus"],
-  "birds-of-kennington-and-oxfordshire": ["Erithacus rubecula", "Cyanistes caeruleus", "Aegithalos caudatus", "Tyto alba"],
+  "birds-of-oxfordshire": ["Erithacus rubecula", "Cyanistes caeruleus", "Aegithalos caudatus", "Tyto alba"],
   "green-woodpecker-garden-yaffle": ["Picus viridis"],
   "long-tailed-tit-family-flocks": ["Aegithalos caudatus"],
 };

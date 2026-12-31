@@ -77,7 +77,7 @@ These lines are still part of the bird research. They are not separate essays.
 ## Citizen science and volunteering
 
 - RSPB Big Garden Birdwatch 2027: pick one hour between Friday 29 and Sunday 31 January 2027 and count the birds that land. It is free, and results go online by 28 February [[28]](https://www.rspb.org.uk/whats-happening/big-garden-birdwatch/faqs).
-- BTO Garden BirdWatch: free to join with a MyBTO account, recording as often as you like. An optional subscription is 17 pounds a year [[29]](https://www.bto.org/get-involved/volunteer/projects/gbw/get-involved).
+- BTO Garden BirdWatch: free to join with a MyBTO account, recording as often as you like. An optional subscription is £17 a year [[29]](https://www.bto.org/get-involved/volunteer/projects/gbw/get-involved).
 - BBOWT: 85 nature reserves and about 1,700 volunteers, with work parties, livestock checks and training [[30]](https://www.bbowt.org.uk/get-involved/volunteer). Volunteer wildlife surveyors who can identify birds are allocated surveys between late January and March, via volunteering@bbowt.org.uk [[31]](https://www.bbowt.org.uk/what-we-do/wildlife-conservation/wildlife-monitoring). Water vole, mink and otter sightings can be emailed to watervole@bbowt.org.uk [[31]](https://www.bbowt.org.uk/what-we-do/wildlife-conservation/wildlife-monitoring).
 - Oxford City Council runs regular volunteering and working parties across Oxford [[19]](https://www.oxford.gov.uk/directory-record/673/port-meadow).
 - Oxfordshire Mammal Group and River Thame Conservation Trust welcome volunteers for mammal and river monitoring [[25]](https://www.wildoxfordshire.org.uk/news-blogs/water-voles-spotted-in-the-river-thame-catchment-for-first-time-in-decades).
@@ -89,7 +89,7 @@ Every bird note on the blog, each with its own checked source list.
 **Oxfordshire**
 
 - [Barn owls: how a ghostly hunter hears in the dark and flies in silence](/blog/barn-owl-silent-hunter)
-- [Birds of Kennington & Oxfordshire](/blog/birds-of-kennington-and-oxfordshire)
+- [Birds of Oxfordshire](/blog/birds-of-oxfordshire)
 - [Hedgerows: the wildlife motorways of Oxfordshire's farmland](/blog/hedgerows-wildlife-corridors)
 - [Lapwings at RSPB Otmoor: why they are here and how the science of a peewit works](/blog/otmoor-lapwing-wet-grassland)
 - [Starling murmurations at RSPB Otmoor: why they dance, where they go, and how to see them](/blog/otmoor-starling-murmuration)

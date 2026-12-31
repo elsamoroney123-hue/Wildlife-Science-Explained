@@ -1,4 +1,269 @@
 [
+
+  {
+    "id": "zombie-ant-cadavers-borneo-2026-12-31",
+    "date": "2026-12-31",
+    "category": "insects",
+    "species": "Ants (Formicidae), including Colobopsis ants, and other arthropods killed by insect-infecting fungi such as the zombie-ant fungus (Ophiocordyceps unilateralis sensu lato)",
+    "headline": "Ants killed by 'zombie' fungi stay clamped to rainforest leaves for many months, outlasting other fungus victims",
+    "summary": "Some fungi kill insects and spiders from the inside, and the best known, the zombie-ant fungus, steers infected ants up onto plants before they die so its spores can rain down from above. To find out how long these bodies stay put, Qian Qun Koid of the Biology Centre of the Czech Academy of Sciences, Tom Fayle of Queen Mary University of London and colleagues marked out three 25 m² plots of primary rainforest in the Danum Valley Conservation Area, Sabah, in Malaysian Borneo. Between May 2023 and March 2024 they visited seven times over 298 days, tagging every fungus-killed arthropod on living plants up to 2.2 m high and noting which bodies vanished and which were new. They tracked 417 cadavers, an average of 5.6 per square metre. Of the 388 that could be identified, 61.3% were ants, 26.0% were true bugs and 9.5% were spiders, with small numbers of flies, moths or butterflies, cockroach-group insects and a single beetle. By the final visit, 62.2% of the ants (148 of 238) were still in place, compared with 42.7% of the other arthropods (64 of 150). A statistical model put the typical (median) staying time at about 413 days for ants and 240 days for the rest. Bodies higher off the ground lasted longer in both groups, and the cadavers tended to be bunched together rather than scattered at random.",
+    "why": "Infected ants are known to make a final 'death grip', biting hard into a leaf or stem just before they die, and the authors suggest this, together with ants' tough outer skeletons, may help explain why their bodies last so long in a hot, damp forest where most remains rot quickly. Sitting higher up may also keep bodies away from competing fungi on the forest floor. The ants were found lower down than the other victims, at about 32 cm above the ground on average compared with about 78 cm. There are important caveats: the 413-day and 240-day figures are projections beyond the ten-month study, the fungi and hosts were not identified to species because the bodies were left in place, and the team did not test whether old cadavers were still producing spores. The plots were also few in number and close to forest trails. Even so, these fungi are a natural check on insect numbers in tropical forests, and knowing how long their victims linger, and where they cluster, helps scientists understand how infections build up and spread.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "PeerJ (2026), Spatiotemporal dynamics of entomopathogenic fungal infections in Bornean lowland tropical rainforest (open access)",
+        "url": "https://doi.org/10.7717/peerj.22065"
+      }
+    ]
+  },
+  {
+    "id": "arran-blackbirds-usutu-virus-scotland-2026-12-30",
+    "date": "2026-12-30",
+    "category": "birds",
+    "species": "Eurasian blackbird (Turdus merula)",
+    "headline": "Mosquito-borne Usutu virus found in wild birds in Scotland for the first time, after blackbird deaths on Arran",
+    "summary": "In summer 2025, people on the Isle of Arran reported a cluster of 20 to 22 Eurasian blackbirds showing neurological signs, such as poor coordination, or found dead between 17 June and 28 July. Writing in Medical and Veterinary Entomology, Andra-Maria Ionescu of the Animal and Plant Health Agency and colleagues examined three of the carcasses. They found genetic material (RNA) from Usutu virus in two, one of them a juvenile, while tests for West Nile virus, avian influenza and avian paramyxovirus were negative. Sequencing placed the virus in the Africa 3.2 lineage, close to earlier UK and Danish detections, suggesting it spread north from areas where it already circulates in Britain rather than arriving fresh from abroad. Later surveys on Arran, from October 2025 to February 2026, found Culex pipiens mosquitoes, a known UK carrier of the virus, but none of the 28 mosquitoes or 67 birds sampled tested positive.",
+    "why": "Usutu virus has been linked to blackbird population declines in Europe and has circulated in south-east England since 2020, but UK bird surveillance had not detected it north of Cambridgeshire before 2025. Across the UK, 33 of 446 bird samples (7.4%) tested positive in 2025, compared with 8 of 397 (2%) in 2024. The authors could not tell whether the Arran birds picked up the virus on the island or elsewhere, and the winter follow-up was too small to rule out local spread, so they call for wider bird and mosquito surveillance. They describe the risk to people as very low.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Medical and Veterinary Entomology (2026), First Usutu virus detections in wild birds in Scotland, 2025",
+        "url": "https://doi.org/10.1111/mve.70166"
+      },
+      {
+        "kind": "paper",
+        "label": "Free full text: earlier preprint on bioRxiv, June 2026",
+        "url": "https://doi.org/10.64898/2026.06.11.731606"
+      }
+    ]
+  },
+  {
+    "id": "pigeons-gaze-following-predator-detection-2026-12-30",
+    "date": "2026-12-30",
+    "category": "birds",
+    "species": "Domestic pigeon (Columba livia domestica)",
+    "headline": "Pigeons follow where their flockmates are looking to find a predator before they flee",
+    "summary": "Researchers led by Mathilde Delacoux and Michael Chimento of the University of Konstanz and the Max Planck Institute of Animal Behavior, with Fumihiro Kano of Kyushu University, let flocks of 10 pigeons forage on scattered seed in a large indoor tracking hall. A screen then showed a looming shadow shaped like a bird of prey, followed by a model raptor pulled across the room. Twenty pigeons took part, giving 24 simulated predator events. Motion-capture markers on each bird's head and back let the team reconstruct where its sharpest vision was directed. Using models of how information spreads through a group, published in PLOS Biology, they found that pigeons often looked at the threat after flockmates had looked at it. The birds responded to how long others stared towards the predator, rather than to flockmates walking, running, flying or raising their heads, and seemed to pick up these cues mainly through peripheral vision. The model estimated that 28.1% of detections came through this social route.",
+    "why": "Watching where others look lets a bird check where a possible threat is before spending energy on escape, which could help flocks avoid costly false alarms. The study is a fresh analysis of experiments the team first reported in 2024. The authors note that most detections were still made individually, that it is not certain the pigeons saw the looming shadow as a predator, and that these were captive domestic pigeons tested indoors, so whether wild flocks behave the same way remains to be tested.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "PLOS Biology (2026), Pigeons rapidly transmit information about predator location through gaze-following",
+        "url": "https://doi.org/10.1371/journal.pbio.3004106"
+      }
+    ]
+  },
+  {
+    "id": "arctic-under-ice-zooplankton-polar-night-2026-12-30",
+    "date": "2026-12-30",
+    "category": "marine",
+    "species": "Arctic zooplankton, mainly copepods including Oithona, Microcalanus and Calanus glacialis",
+    "headline": "Tiny animals survive the Arctic polar night just under the sea ice, living close to their energy limit",
+    "summary": "During the year-long MOSAiC expedition, when the icebreaker Polarstern drifted with the sea ice across the central Arctic Ocean, Astrid Cornils of the Alfred Wegener Institute and colleagues used a remotely operated vehicle fitted with a fine plankton net to sample the water right under the ice and at 10 m depth. Across 22 stations visited between November 2019 and September 2020, they identified 43 kinds of animal from eight phyla, and copepods, small crustaceans, made up more than 90% of the individuals. Published in Nature Ecology & Evolution, the study found the community shifted through three seasonal states. In autumn and winter the under-ice layer served as a place to feed and shelter, while in spring it became a nursery full of young copepods. During the dark polar night, the estimated supply of food particles, probably released from the sea ice, only just met the animals' needs, and the gap was likely filled by hunting other animals, recycling by microbes and, in the larger copepods, stored fat reserves.",
+    "why": "The under-ice layer makes up less than 0.7% of the water in the deep central Arctic basins, yet in winter it held up to 3.9% of the zooplankton biomass. Because zooplankton feed fish, seals and whales, changes to this thin habitat as Arctic sea ice shrinks could ripple through the food web, although the authors say those consequences remain to be explored and the record comes from a single drift.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Nature Ecology & Evolution (2026), Under-ice habitat enables survival of Arctic zooplankton during the polar night",
+        "url": "https://doi.org/10.1038/s41559-026-03220-0"
+      }
+    ]
+  },
+  {
+    "id": "hengduan-tree-shrew-oriental-vole-climate-genomics-2026-12-30",
+    "date": "2026-12-30",
+    "category": "mammals",
+    "species": "Northern tree shrew (Tupaia belangeri) and Oriental vole (Eothenomys miletus)",
+    "headline": "A mountain vole could gain habitat as the climate warms, but some of its populations still look vulnerable",
+    "summary": "Huairan Wang and Wanlong Zhu of Yunnan Normal University and Rongxing Wang of Dali University compared two small mammals of the Hengduan Mountains in south-west China: the northern tree shrew, found mostly at lower and middle altitudes, and the Oriental vole, which lives mainly at middle and high elevations. Published in Ecology and Evolution, their study read genetic markers across the genomes of 50 tree shrews and 161 voles from five populations of each species, although one tree shrew group was a laboratory colony. They combined this with models of where the climate suits each species now and in the future. The models projected that suitable area for the vole could grow by about 143–147%, while suitable area for the tree shrew could shrink by about 25–27%. No vole population was projected to lose range, yet the Shangri-La voles, with the lowest genetic diversity in their species, scored highest for vulnerability among the voles, at 50%. The Mengla tree shrews scored 93.3%, the highest of any population assessed, facing both habitat loss of up to 37.0% and fairly low genetic diversity.",
+    "why": "The results show that gaining habitat under climate change does not mean every population is safe, and that a wide distribution can hide risks at the edges of a species' range. The authors note that their models used only climate and species records, leaving out competition, disease and land-use change, that some tree shrew samples were small, and that real conservation decisions would also need population monitoring and habitat surveys.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Ecology and Evolution (2026), Integrating Population Genomics and Ecological Niche Modeling Reveals Differential Responses to Climate Change in Two Small Mammal Species From the Hengduan Mountains",
+        "url": "https://doi.org/10.1002/ece3.74977"
+      }
+    ]
+  },
+  {
+    "id": "east-greenland-baleen-whale-feeding-frenzies-2026-12-27",
+    "date": "2026-12-27",
+    "category": "marine",
+    "species": "Humpback whale (Megaptera novaeangliae), fin whale (Balaenoptera physalus) and common minke whale (Balaenoptera acutorostrata)",
+    "headline": "Around 15,400 baleen whales now feast in East Greenland's warming Arctic waters",
+    "summary": "Writing in Frontiers in Marine Science, Mads Peter Heide-Jørgensen at the Greenland Institute of Natural Resources and colleagues from Greenland, Denmark and Iceland combined aerial surveys from 2015, 2022 and 2024, ship sightings dating back to 1987, Inuit hunters' accounts and satellite tracks from 15 tagged whales to show that humpback, fin and minke whales have become far more common along East Greenland's coast, reaching as far north as 70°N. Ship surveys recorded no humpbacks at all until 2006, but more than 150 sightings in 2024, and the team's 2024 survey estimates about 3,900 humpbacks, 5,150 fin whales and 6,370 minke whales in the study area, roughly 15,400 whales in total. These are estimates with wide uncertainty. Sea surface temperatures there have risen by about 1°C since the late 1990s and summer sea ice has retreated, and the whales appear to be following capelin, a small cold-water fish whose feeding grounds have shifted from north of Iceland into the Greenland Sea since the mid-2000s.",
+    "why": "It is a vivid example of climate change reshuffling an entire marine ecosystem: while these temperate whales gain a rich new feeding ground, the authors warn that ice-dependent Arctic species such as narwhals are increasingly sharing their habitat with, or being displaced by, the newcomers in what they describe as a major ecological regime shift.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Frontiers in Marine Science (2026), Feeding frenzies of baleen whales along East Greenland",
+        "url": "https://doi.org/10.3389/fmars.2026.1839547"
+      },
+      {
+        "kind": "news",
+        "label": "ScienceDaily, 25 Dec 2026",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261215225731.htm"
+      }
+    ]
+  },
+  {
+    "id": "guinea-baboons-learning-curiosity-plos-one-2026-12-27",
+    "date": "2026-12-27",
+    "category": "mammals",
+    "species": "Guinea baboon (Papio papio)",
+    "headline": "Some baboons give up easy food to tackle harder puzzles — a sign they may enjoy learning for its own sake",
+    "summary": "At the CNRS Primatology Station in Rousset-sur-Arc, France, 22 Guinea baboons could walk into touchscreen booths whenever they chose and pick between tasks of different difficulty, each rewarding them with food for spotting the correct symbol among zero to three wrong ones. After each baboon had completed 1,500 trials, Noëmon Baudouin of Paris Sciences et Lettres University and colleagues used mathematical models, published in PLOS One, to work out what drove their choices. Most baboons sensibly picked the easiest task about two-thirds of the time, but two individuals, Mako and Lome, consistently preferred harder tasks, giving up guaranteed easy rewards for challenges they could improve at.",
+    "why": "Curiosity driven by the satisfaction of learning progress had previously been documented only in humans, so this hints that the motivation to learn for its own sake may have deeper evolutionary roots. The authors stress the sample was small, captive and highly trained, and that analogies with humans are 'tempting but premature' — but the voluntary-participation design offers a promising way to compare learning motivation across species.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "PLOS One (2026), Do Guinea baboons learn for the sake of it?",
+        "url": "https://doi.org/10.1371/journal.pone.0362752"
+      },
+      {
+        "kind": "news",
+        "label": "ScienceDaily, 24 Dec 2026",
+        "url": "https://www.sciencedaily.com/releases/2026/12/261222065115.htm"
+      }
+    ]
+  },
+  {
+    "id": "lemmings-snow-co2-camera-traps-norway-2026-12-27",
+    "date": "2026-12-27",
+    "category": "mammals",
+    "species": "Norwegian lemming (Lemmus lemmus) and other Arctic lemmings",
+    "headline": "Could toxic carbon dioxide under the snow be driving lemmings out of their winter tunnels?",
+    "summary": "Lemmings don't really leap off cliffs, but scientists have recorded large numbers suddenly abandoning their insulated tunnels beneath the Arctic snow, exposing themselves to freezing air, predators and starvation — behaviour linked to their famous population crashes. This autumn, researchers at the Climate-Ecological Observatory for Arctic Tundra, including Prof Rolf Anker Ims of the Arctic University of Norway in Tromsø, fitted 32 camera traps in northern Norway with CO₂ sensors to test a half-century-old idea: that carbon dioxide released by soil and organisms can build up to harmful levels under the snowpack, especially where thaws and rain-on-snow events form ice layers that block gas exchange. By comparing lemming behaviour with gas levels, snow conditions and food availability, they hope to pin down what triggers these mass evacuations, though other researchers note that flooding, iced-over food or exhausted food supplies may also play a part.",
+    "why": "Lemmings are a keystone of the tundra — their grazing shapes Arctic vegetation and 'everyone eats lemmings', from snowy owls to Arctic foxes — so understanding how warmer, wetter winters affect their survival under the snow matters for whole Arctic food webs.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "The Guardian, 24 Dec 2026",
+        "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow"
+      }
+    ]
+  },
+  {
+    "id": "italian-red-deer-calabria-rewilding-2026-12-26",
+    "date": "2026-12-26",
+    "category": "mammals",
+    "species": "Italian red deer (Cervus elaphus italicus)",
+    "headline": "Italy's 'Operation Red Deer' brings endemic Mesola deer back from fewer than 300 survivors",
+    "summary": "Until 2023, every living Italian red deer (Cervus elaphus italicus) — a distinct, smaller endemic subspecies adapted to nutrient-poor coastal woodland — was confined to a single fenced 1,058-hectare reserve in northeastern Italy's Mesola forest, with fewer than 300 animals descending from roughly a dozen post-war founders. Through Operation Italian Red Deer, researchers led by Francesco Ferretti at the University of Siena and deer specialist Stefano Mattioli have translocated deer from Mesola into Calabria's Serre regional nature park across releases in 2023, 2024 and October 2026, tracking them with camera traps and satellite telemetry. Before the latest October release, around 35 deer had already established themselves in the mountain reserve, including 12 calves born in the wild — from both Mesola-mated females and matings in the Serre itself — with early wolf-related mortality dropping sharply once later releases targeted habitats the deer preferred.",
+    "why": "Having a single isolated population left the subspecies acutely vulnerable to disease, drought or fire. Establishing a second, free-ranging and breeding population in Calabria's beech, fir and holm oak mountains is a critical safeguard for one of Europe's rarest large mammals, and shows how adaptive telemetry monitoring can cut post-release mortality in reintroductions.",
+    "links": [
+      {
+        "kind": "news",
+        "label": "The Guardian, 26 Dec 2026",
+        "url": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe"
+      }
+    ]
+  },
+  {
+    "id": "giant-dung-beetles-chimpanzee-seed-dispersal-2026-12-26",
+    "date": "2026-12-26",
+    "category": "insects",
+    "species": "Giant dung beetle (Heliocopris dianae) and tunnelling dung beetles",
+    "headline": "Giant dung beetles help chimpanzees regenerate West African rainforests",
+    "summary": "In Côte d'Ivoire's Taï National Park, western chimpanzees (Pan troglodytes verus) disperse seeds of more than 20 rainforest tree species in their droppings, but seeds left on the forest floor rarely survive to sprout. Writing in The Science of Nature, Sylvestre Koffi at Nangui Abrogoua University and colleagues moulded chimp dung into 210 identical droppings packed with 5,880 seeds from four tree species and placed them around chimp nests across three territories. Tunnelling dung beetles — including the giant dung beetle (Heliocopris dianae) — moved more than half of the seeds and buried 12% of those dispersed, and a companion germination trial showed seeds buried 2–5 cm deep were 55–65 times more likely to germinate than surface seeds, with only a single surface seed developing into a viable seedling.",
+    "why": "Even though beetles bury only a modest share of chimp-dispersed seeds, that shallow burial acts as a vital ecological filter shielding seeds of dominant trees like ebony (Diospyros mannii) and Guinea plum (Uapaca guineense) from predators and drying out. The findings underline that conserving charismatic primates alone is not enough to keep tropical forests regenerating — overlooked invertebrates such as dung beetles are essential partners in the same food web.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "The Science of Nature (2026), dung beetles and chimpanzee secondary seed dispersal in Taï National Park",
+        "url": "https://doi.org/10.1007/s00114-026-02196-y"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/short-article/giant-dung-beetles-help-chimpanzees-regenerate-rainforests/"
+      }
+    ]
+  },
+  {
+    "id": "human-noise-alters-80-percent-species-science-2026-12-26",
+    "date": "2026-12-26",
+    "category": "ecology",
+    "species": "177 terrestrial, freshwater and marine animal species",
+    "headline": "Global analysis finds human-made noise alters 80% of wild animal species studied",
+    "summary": "In a global meta-analysis published in Science, Hansjoerg Kunc and Rouven Schmidt at Queen's University Belfast pooled 214 controlled experiments covering 177 species across six continents and the global ocean — from songbirds, bats, frogs and crickets to whales, fish, lobsters and corals. Human-made noise from traffic, aircraft, shipping and construction altered at least one aspect of behaviour, physiology or development in 80% of the species tested, raising stress hormones, weakening immunity and cutting animal abundance by roughly 37% in noisy areas compared with quiet ones. Tracing effects beyond individual animals into food webs, the researchers found predators worked 2.5 times harder in noisy conditions yet caught 25% less prey on average, while some enclosed shelters acted as 'acoustic traps' that drove prey like lobsters into the open.",
+    "why": "Because noise pushes some species in opposite directions, simple averages can mask genuine biological disruption, creating winners and losers across entire ecosystems. The authors argue that protecting physical habitat alone is no longer enough: conservation plans need to safeguard natural soundscapes too, using quieter technology, barriers and low-noise acoustic refuges.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Science (2026), Echoes of the Anthropocene: Noise pollution as a global threat",
+        "url": "https://doi.org/10.1126/science.adu9593"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 24 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/human-made-noise-changes-80-of-species-studied-analysis-finds/"
+      }
+    ]
+  },
+  {
+    "id": "barren-ground-caribou-parasite-outbreak-2026-12-25",
+    "date": "2026-12-25",
+    "category": "mammals",
+    "species": "Barren-ground caribou (Rangifer tarandus groenlandicus)",
+    "headline": "Inuit hunters help scientists uncover climate-linked parasite outbreak in Arctic caribou",
+    "summary": "Through a decade-long community wildlife health programme in Kugluktuk, Nunavut, Inuit hunters alerted researchers after finding discoloured organs and thick yellow fluid in roughly 25% of the barren-ground caribou they harvested from the Bluenose-East herd in September 2023. Writing in Scientific Reports, University of Calgary researchers led by Rachele Vada and Susan Kutz diagnosed the condition within a month as eosinophilic peritonitis and pleuritis caused by two insect-borne filarioid nematodes — Setaria yehi and Onchocerca cf. cervipedis — marking the first documented outbreak of its kind in Canadian caribou. While the worms are non-zoonotic and do not infect humans, the team warns that Arctic warming is lengthening the biting-insect season and speeding parasite development.",
+    "why": "The Bluenose-East caribou herd has plunged from more than 100,000 animals in 2000 to around 28,700 in 2025, making emerging climate-sensitive diseases a serious added threat alongside habitat change and nutritional stress. The rapid diagnosis also shows how Indigenous-led monitoring provides early warnings across vast northern landscapes that conventional scientific surveys alone cannot cover, while reassuring harvesters that meat remains safe once affected tissue is discarded.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Scientific Reports (2026), climate-sensitive emerging disease in barren-ground caribou",
+        "url": "https://doi.org/10.1038/s41598-026-68029-0"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/indigenous-hunters-in-canada-help-scientists-detect-caribou-disease-likely-worsened-by-climate-change/"
+      }
+    ]
+  },
+  {
+    "id": "caribbean-manatees-reappear-lesser-antilles-2026-12-25",
+    "date": "2026-12-25",
+    "category": "marine",
+    "species": "Greater Caribbean manatee (Trichechus manatus manatus)",
+    "headline": "Endangered manatees are reappearing across Caribbean islands after a century-long absence",
+    "summary": "Greater Caribbean manatees are turning up across the Lesser Antilles island chain where few or none have been recorded for generations, including Guadeloupe's first confirmed free-ranging manatee in about 100 years — a rehabilitated female named Taicaraya who travelled roughly 500 km from Puerto Rico — alongside first confirmed sightings since July 2025 in Anguilla, Antigua and Saint Barthélemy. Recent studies in Aquatic Conservation and the Latin American Journal of Aquatic Mammals document rising sightings in the Virgin Islands since 2018 and spatial redistribution within Puerto Rico's population. With only an estimated 7,300 Greater Caribbean manatees remaining across their range, researchers are still investigating whether these wanderers represent natural recolonisation or shifting ocean conditions.",
+    "why": "When lone manatees arrive in islands without national action plans or marine mammal specialists, delays in rescue permits can prove fatal — as happened when Taicaraya died in January 2026 before a planned health check could take place. The newly formed Wider Caribbean Manatee Alliance, linking conservationists and governments across 17 countries, aims to build coordinated cross-border monitoring and rapid response before recolonising animals are lost.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Aquatic Conservation (2026), spatial redistribution of Greater Caribbean manatees in Puerto Rico",
+        "url": "https://doi.org/10.1002/aqc.70496"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 25 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/as-manatees-reappear-across-the-caribbean-conservationists-push-for-regional-cooperation/"
+      }
+    ]
+  },
+  {
+    "id": "australian-reptiles-pet-trade-traits-2026-12-25",
+    "date": "2026-12-25",
+    "category": "amphibians-reptiles",
+    "species": "Australian snakes and lizards (Squamata)",
+    "headline": "Body size and uniqueness — not bright colours — drive illegal global pet trade in Australian reptiles",
+    "summary": "Although Australia banned the commercial export of live native wildlife in 1982, roughly 15% of its endemic snakes and lizards still appear in the international exotic pet trade. Writing in Conservation Science and Practice, researchers at Adelaide University's Wildlife Crime Research Hub, led by Sebastian Chekunov, analysed trait data for more than 900 Australian squamate species alongside over 5,000 photographs of nearly 800 species to work out what attracts overseas buyers. Surprisingly, bright colours and bold patterns mattered far less than large body size — especially non-venomous snakes longer than 2 metres — and evolutionary uniqueness, with endemic species and geckos far more heavily targeted than skinks.",
+    "why": "Using their model, the team identified 59 Australian reptile species at high risk of future poaching and withheld the species' names so traffickers cannot use the list as a shopping guide. Pinpointing the exact traits that fuel demand gives customs officers and wildlife crime agencies a proactive way to focus enforcement before rare endemic reptiles are smuggled out — or released abroad as damaging invasive species.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Conservation Science and Practice (2026), predicting international trade in Australian squamates",
+        "url": "https://doi.org/10.1111/csp2.70233"
+      },
+      {
+        "kind": "news",
+        "label": "Mongabay, 24 Dec 2026",
+        "url": "https://news.mongabay.com/2026/12/these-two-traits-spark-demand-for-australian-reptiles-in-global-pet-trade-researchers-find/"
+      }
+    ]
+  },
   {
     "id": "northern-bobwhite-unique-calls-ibis-2026-12-24",
     "date": "2026-12-24",

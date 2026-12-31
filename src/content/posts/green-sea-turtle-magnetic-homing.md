@@ -7,7 +7,7 @@ tags:
   - marine
 summary: "How sea turtles find their way back to the beach where they hatched using Earth's magnetic field, why green turtles are the ocean's seagrass grazers, and how hot sand is turning hatchlings female."
 ---
-The green turtle (*Chelonia mydas*) is the largest hard-shelled sea turtle in the world [[333]](https://www.fisheries.noaa.gov/species/green-turtle). A typical adult is 3 to 4 feet long and weighs 300 to 350 pounds [[333]](https://www.fisheries.noaa.gov/species/green-turtle). Its name comes not from its shell but from the colour of its fat [[333]](https://www.fisheries.noaa.gov/species/green-turtle).
+The green turtle (*Chelonia mydas*) is the largest hard-shelled sea turtle in the world [[333]](https://www.fisheries.noaa.gov/species/green-turtle). A typical adult is about 0.9 to 1.2 metres (3 to 4 feet) long and weighs about 136 to 159 kg (300 to 350 pounds) [[333]](https://www.fisheries.noaa.gov/species/green-turtle). Its name comes not from its shell but from the colour of its fat [[333]](https://www.fisheries.noaa.gov/species/green-turtle).
 
 ## Sea-going gardeners
 

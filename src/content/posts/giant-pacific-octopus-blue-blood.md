@@ -7,7 +7,7 @@ tags:
   - marine
 summary: "Meet the largest octopus in the world: why it has three hearts and copper-based blue blood, how clever it is, and why a mother guards her eggs until she dies."
 ---
-The giant Pacific octopus (*Enteroctopus dofleini*) lives up to its name: it is the largest octopus species in the world [[355]](https://www.seattleaquarium.org/animals/giant-pacific-octopus/). Adults usually weigh 40 to 100 pounds with a relaxed arm span of 12 to 14 feet, and animals up to 160 pounds have been found [[355]](https://www.seattleaquarium.org/animals/giant-pacific-octopus/). It lives across the North Pacific, from Japan to Alaska and California [[356]](https://oceana.ca/en/marine-life/giant-pacific-octopus/).
+The giant Pacific octopus (*Enteroctopus dofleini*) lives up to its name: it is the largest octopus species in the world [[355]](https://www.seattleaquarium.org/animals/giant-pacific-octopus/). Adults usually weigh about 18 to 45 kg (40 to 100 pounds) with a relaxed arm span of about 3.7 to 4.3 metres (12 to 14 feet), and animals up to about 73 kg (160 pounds) have been found [[355]](https://www.seattleaquarium.org/animals/giant-pacific-octopus/). It lives across the North Pacific, from Japan to Alaska and California [[356]](https://oceana.ca/en/marine-life/giant-pacific-octopus/).
 
 ## Three hearts and blue blood
 

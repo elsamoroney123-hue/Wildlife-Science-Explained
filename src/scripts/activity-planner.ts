@@ -2,7 +2,7 @@ import { moonInfo } from "../lib/moon";
 import { fetchJson } from "../lib/apiCache";
 
 const PLACES: Record<string, { lat: number; lon: number; label: string }> = {
-  oxford: { lat: 51.737, lon: -1.246, label: "Oxford / Kennington, UK" },
+  oxford: { lat: 51.7520, lon: -1.2577, label: "Oxford, UK" },
   london: { lat: 51.507, lon: -0.128, label: "London, UK" },
   edinburgh: { lat: 55.953, lon: -3.188, label: "Edinburgh, UK" },
   cardiff: { lat: 51.481, lon: -3.179, label: "Cardiff, UK" },
