@@ -1,6 +1,22 @@
 [
 
   {
+    "id": "black-seabream-diver-recognition-2027-01-01",
+    "date": "2027-01-01",
+    "category": "fish",
+    "species": "Black seabream (Spondyliosoma cantharus) and saddled seabream (Oblada melanura)",
+    "headline": "Wild seabream can still pick out 'their' diver when both divers wear identical kit",
+    "summary": "Fish are often assumed to have little interest in telling people apart, but a field experiment in the Mediterranean suggests otherwise. Katinka Soller, Elba Festo and colleagues in Alex Jordan's group at the Max Planck Institute of Animal Behavior in Konstanz, Germany, worked with wild seabream at the STARESO research station in Corsica, where the fish are used to people and swim up to divers of their own accord. Between 8 and 16 July 2025, at depths of 4 to 8 m, the two researchers hovered at a starting point while fish gathered, then swam off in different directions to spots 50 m away. Only fish that followed one particular diver were rewarded with food. For the first 40 trials the divers wore clearly different kit, including different fins, masks and a red swim top; for the next 40 they wore matching kit. No fish were caught or tagged, and each trial simply counted whichever fish chose to join in. The team logged 1,568 choices by black seabream and 249 by saddled seabream. Black seabream started at the level of random guessing but learned to follow the rewarding diver, reaching an estimated 69% correct by the end of the first phase. As soon as the kit was matched, accuracy dropped to about 48%, no better than chance. The fish then began improving again at a similar rate to before, and by the end of the experiment they were once more choosing the right diver more often than chance would predict. Saddled seabream showed a similar pattern, but too few took part for firm conclusions. The study was published in Biology Letters on 9 December 2026.",
+    "why": "The results suggest the fish lean heavily on bold, obvious features such as brightly coloured equipment, but can switch to subtler clues belonging to the person underneath when those features disappear. With wetsuits and masks matched, the clearest visible difference left was hair colour, as one diver was fair-haired and the other dark-haired, so the authors see hair as the leading candidate, though body shape, posture or the way each person swam could also have helped, and smell, sound or water movement have not been ruled out. There are important caveats: only two divers took part, so the study cannot show whether the fish can tell people apart in general, and because the fish were unmarked, most results describe the group rather than individuals (only seven fish could be recognised from natural markings). The work also makes a useful point about method: comparing only the end of each phase would have missed the sudden drop, while stopping soon after the switch would have missed the recovery. Black seabream are not just a Mediterranean fish, either. They also live around the British coast, where males guard nests on the seabed, for example in the Kingmere Marine Conservation Zone off Sussex, so studies like this add to a growing picture of how much wild fish notice about the people who share their waters.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Biology Letters (2026), Wild fish continue to discriminate human divers using subtle cues (open access)",
+        "url": "https://doi.org/10.1098/rsbl.2026.0486"
+      }
+    ]
+  },
+  {
     "id": "zombie-ant-cadavers-borneo-2026-12-31",
     "date": "2026-12-31",
     "category": "insects",
