@@ -1,0 +1,183 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Personal field sightings log"
+  current="sightings"
+  description="A private wildlife sightings notebook stored only on your device. Record species, date, habitat, count and notes, then export a CSV for surveys or college work."
+>
+  <section class="feat-hero">
+    <p class="kicker">Field notebook</p>
+    <h1>Sightings log</h1>
+    <p>A fast notebook for walks, surveys and college work. Entries stay private on your own device.</p>
+  </section>
+
+  <form class="sight-form" data-sight-form>
+    <label>Species name <input name="species" required maxlength="80" autocomplete="off" /></label>
+    <label>Date <input name="date" type="date" required /></label>
+    <label>Location or habitat
+      <select name="habitat">
+        <option>Woodland</option>
+        <option>Garden</option>
+        <option>Wetland</option>
+        <option>Heathland</option>
+        <option>Grassland</option>
+        <option>River or coast</option>
+        <option>Town or park</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label>Count <input name="count" type="number" min="1" value="1" required /></label>
+    <label class="sight-notes">Field notes <textarea name="notes" rows="3" maxlength="600"></textarea></label>
+    <label>Photo thumbnail (optional) <input name="photo" type="file" accept="image/*" /></label>
+    <div class="sight-actions">
+      <button class="fc-btn fc-btn--next" type="submit" data-save>Save sighting</button>
+      <button class="fc-btn" type="button" data-cancel hidden>Cancel edit</button>
+    </div>
+    <p class="sight-status" data-sight-status aria-live="polite"></p>
+  </form>
+
+  <section class="sight-tools" aria-labelledby="sight-tools-h">
+    <h2 id="sight-tools-h">Your records</h2>
+    <div class="sight-stats" data-sight-stats></div>
+    <div class="sight-filters">
+      <label>Search <input type="search" data-sight-search placeholder="Species or habitat" /></label>
+      <button class="fc-btn fc-btn--next" type="button" data-export>Export CSV</button>
+    </div>
+    <ul class="sight-list" data-sight-list></ul>
+  </section>
+</BaseLayout>
+
+<script>
+  interface Sighting {
+    id: string; species: string; date: string; habitat: string; count: number; notes: string; photo?: string;
+  }
+  const KEY = "wse-sightings";
+  const form = document.querySelector<HTMLFormElement>("[data-sight-form]")!;
+  const list = document.querySelector<HTMLElement>("[data-sight-list]")!;
+  const stats = document.querySelector<HTMLElement>("[data-sight-stats]")!;
+  const status = document.querySelector<HTMLElement>("[data-sight-status]")!;
+  const search = document.querySelector<HTMLInputElement>("[data-sight-search]")!;
+  const cancel = document.querySelector<HTMLButtonElement>("[data-cancel]")!;
+  const dateInput = form.elements.namedItem("date") as HTMLInputElement;
+  dateInput.value = new Date().toISOString().slice(0, 10);
+  let editing: string | null = null;
+
+  const load = (): Sighting[] => {
+    try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
+  };
+  const save = (rows: Sighting[]) => {
+    try { localStorage.setItem(KEY, JSON.stringify(rows)); return true; }
+    catch { status.textContent = "This device is out of storage. Delete an old photo or entry and try again."; return false; }
+  };
+
+  function compress(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const scale = Math.min(1, 480 / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL("image/jpeg", 0.7));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("photo")); };
+      img.src = url;
+    });
+  }
+
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const rows = load().filter((r) => !q || r.species.toLowerCase().includes(q) || r.habitat.toLowerCase().includes(q));
+    const all = load();
+    const species = new Set(all.map((r) => r.species.toLowerCase()));
+    stats.textContent = all.length + " sighting" + (all.length === 1 ? "" : "s") + " · " + species.size + " species";
+    list.innerHTML = "";
+    if (!rows.length) {
+      const li = document.createElement("li");
+      li.className = "sight-empty";
+      li.textContent = all.length ? "No records match that search." : "No sightings yet. Add your first record above.";
+      list.appendChild(li);
+      return;
+    }
+    for (const r of rows) {
+      const li = document.createElement("li");
+      li.className = "sight-item";
+      li.innerHTML = (r.photo ? '<img alt="" src="' + r.photo + '">' : "") +
+        "<div><strong></strong><p class='sight-meta'></p><p class='sight-note'></p></div>" +
+        "<div class='sight-item-btns'><button type='button' data-edit>Edit</button><button type='button' data-del>Delete</button></div>";
+      li.querySelector("strong")!.textContent = r.species;
+      li.querySelector(".sight-meta")!.textContent = r.date + " · " + r.habitat + " · count " + r.count;
+      li.querySelector(".sight-note")!.textContent = r.notes;
+      li.querySelector("[data-edit]")!.addEventListener("click", () => startEdit(r));
+      li.querySelector("[data-del]")!.addEventListener("click", () => {
+        save(load().filter((x) => x.id !== r.id));
+        render();
+      });
+      list.appendChild(li);
+    }
+  }
+
+  function startEdit(r: Sighting) {
+    editing = r.id;
+    (form.elements.namedItem("species") as HTMLInputElement).value = r.species;
+    dateInput.value = r.date;
+    (form.elements.namedItem("habitat") as HTMLSelectElement).value = r.habitat;
+    (form.elements.namedItem("count") as HTMLInputElement).value = String(r.count);
+    (form.elements.namedItem("notes") as HTMLTextAreaElement).value = r.notes;
+    cancel.hidden = false;
+    status.textContent = "Editing " + r.species + ".";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const species = (form.elements.namedItem("species") as HTMLInputElement).value.trim();
+    const date = dateInput.value;
+    const habitat = (form.elements.namedItem("habitat") as HTMLSelectElement).value;
+    const count = Number((form.elements.namedItem("count") as HTMLInputElement).value || 1);
+    const notes = (form.elements.namedItem("notes") as HTMLTextAreaElement).value.trim();
+    const file = (form.elements.namedItem("photo") as HTMLInputElement).files?.[0];
+    let photo: string | undefined;
+    if (file) {
+      try { photo = await compress(file); }
+      catch { status.textContent = "That photo could not be read. The sighting can still be saved without it."; }
+    }
+    const rows = load();
+    if (editing) {
+      const i = rows.findIndex((r) => r.id === editing);
+      if (i >= 0) rows[i] = { ...rows[i], species, date, habitat, count, notes, photo: photo ?? rows[i].photo };
+    } else {
+      rows.unshift({ id: crypto.randomUUID(), species, date, habitat, count, notes, photo });
+    }
+    if (!save(rows)) return;
+    form.reset();
+    dateInput.value = new Date().toISOString().slice(0, 10);
+    editing = null;
+    cancel.hidden = true;
+    status.textContent = "Saved on this device.";
+    render();
+  });
+  cancel.addEventListener("click", () => {
+    editing = null; cancel.hidden = true; form.reset();
+    dateInput.value = new Date().toISOString().slice(0, 10);
+    status.textContent = "";
+  });
+  search.addEventListener("input", render);
+  document.querySelector("[data-export]")?.addEventListener("click", () => {
+    const rows = load();
+    const csv = ["species,date,habitat,count,notes"].concat(rows.map((r) =>
+      [r.species, r.date, r.habitat, String(r.count), r.notes].map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")
+    )).join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wildlife-sightings.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  render();
+</script>

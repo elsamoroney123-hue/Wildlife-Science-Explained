@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { seasonalMonths } from "../../data/seasonalWildlife";
+---
+
+<BaseLayout
+  title="What to spot this month"
+  current="seasonal"
+  description="A 12-month UK wildlife calendar: birds, mammals, fungi, plants and invertebrates to look for each month, with field tips and a private Seen it checklist."
+>
+  <section class="feat-hero">
+    <p class="kicker">Seasonal wildlife</p>
+    <h1>What to spot this month</h1>
+    <p>A UK wildlife calendar. It opens on the current month. Tap a month to browse the year, and tick Seen it when you find something. Ticks stay on this device only.</p>
+  </section>
+
+  <div class="month-tabs ed-tabs ed-tabs--scroll" role="tablist" aria-label="Months" data-month-tabs>
+    {seasonalMonths.map((m) => (
+      <button class="month-tab" type="button" role="tab" data-month={m.month} aria-selected="false">{m.name.slice(0, 3)}</button>
+    ))}
+  </div>
+  <p class="seen-progress" data-seen-progress aria-live="polite"></p>
+
+  {seasonalMonths.map((m) => (
+    <section class="month-panel" data-month-panel={m.month} hidden>
+      <h2>{m.name}</h2>
+      <p class="study-lead">{m.intro}</p>
+      <ul class="season-grid">
+        {m.items.map((item) => (
+          <li class="season-card">
+            <p class="season-group">{item.group}</p>
+            <h3>{item.name}</h3>
+            <p>{item.tip}</p>
+            <button class="seen-btn" type="button" data-seen={item.id} aria-pressed="false">Seen it</button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+
+<script>
+  const KEY = "wse-seasonal-seen";
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-month]"));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>("[data-month-panel]"));
+  const progress = document.querySelector<HTMLElement>("[data-seen-progress]");
+  const load = (): Record<string, boolean> => {
+    try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
+  };
+  const save = (data: Record<string, boolean>) => localStorage.setItem(KEY, JSON.stringify(data));
+  let month = new Date().getMonth() + 1;
+
+  function paint() {
+    const seen = load();
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(Number(t.dataset.month) === month)));
+    panels.forEach((p) => { p.hidden = Number(p.dataset.monthPanel) !== month; });
+    const panel = panels.find((p) => Number(p.dataset.monthPanel) === month);
+    const buttons = Array.from(panel?.querySelectorAll<HTMLButtonElement>("[data-seen]") ?? []);
+    let n = 0;
+    for (const b of buttons) {
+      const on = !!seen[b.dataset.seen || ""];
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "Seen ✓" : "Seen it";
+      if (on) n++;
+    }
+    if (progress) progress.textContent = n + " of " + buttons.length + " spotted this month";
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => { month = Number(t.dataset.month); paint(); }));
+  document.querySelectorAll<HTMLButtonElement>("[data-seen]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const seen = load();
+      const id = b.dataset.seen || "";
+      seen[id] = !seen[id];
+      save(seen);
+      paint();
+    });
+  });
+  paint();
+</script>
