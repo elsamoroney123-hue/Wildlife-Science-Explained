@@ -1,6 +1,27 @@
 [
 
   {
+    "id": "amber-led-lesser-horseshoe-bats-2027-01-02",
+    "date": "2027-01-02",
+    "category": "mammals",
+    "species": "Lesser horseshoe bat (Rhinolophus hipposideros)",
+    "headline": "'Bat-friendly' amber street lights still hold back lesser horseshoe bats leaving their roosts",
+    "summary": "Amber and red LED lights are increasingly sold and installed as a 'wildlife-friendly' choice near places where bats live, on the idea that longer, warmer wavelengths bother them less than cold white light. Researchers from the University of Bath's Bat Conservation Research Lab and the University of Exeter put that claim to a field test at eight lesser horseshoe bat maternity roosts in South West England, where females gather each summer to give birth and raise their pups. On different nights, each roost entrance was either left dark, lit with a white LED (4000 K) or lit with a phosphor-converted (PC) amber LED (1750 K), the type currently promoted in the UK as bat-safe. The team then recorded when the bats flew out to feed, how long the gaps were between one bat leaving and the next, and how many came out in total. Both kinds of light disrupted emergence compared with darkness: the gaps between departing bats grew longer and the colony's middle point of emergence came later. According to the University of Bath, bats left on average 16 minutes later under white light and 15 minutes later under amber light. White light had the stronger effect and also cut the number of bats that emerged at all, whereas amber light mainly delayed them rather than keeping them in. The study, led by Thomas Foxley with senior author Emma Stone, appeared in Biological Conservation (volume 324, December 2026) and was publicised by the university on 23 December 2026.",
+    "why": "Bats need the early part of the night, when flying insects are most plentiful, and for mothers at a maternity roost a late start could mean less time to feed while they are supporting young. This study gives the first solid experimental evidence that PC amber LEDs, already being fitted near bat habitats as a safer option, still change how lesser horseshoe bats behave at these vital sites. The authors argue that colour alone should not be treated as a fix, and that long-wavelength lighting needs stronger evidence before it is rolled out widely; the researchers also stress that keeping dark areas around roosts matters more than choosing a particular colour of light. There are caveats: the work looked at one species, at a single stage of the year, and measured short-term behaviour on the night rather than effects on breeding success or population size, which the team says still needs research. A separate Bath study in railway tunnels, covering eight bat species, likewise found that no single light colour suited every species. Lesser horseshoe bats are among Britain's rarer bats, found mainly in Wales and the west of England, and all UK bat roosts are protected by law, so the findings are directly relevant to councils, developers and anyone planning outdoor lighting near old buildings where these bats roost.",
+    "links": [
+      {
+        "kind": "paper",
+        "label": "Biological Conservation (2026), Can artificial lighting be 'wildlife-friendly'? Testing the impact of PC amber LED light on bat emergence behaviour (open access)",
+        "url": "https://doi.org/10.1016/j.biocon.2026.112153"
+      },
+      {
+        "kind": "news",
+        "label": "University of Bath press release (23 December 2026)",
+        "url": "https://www.bath.ac.uk/announcements/new-study-finds-bat-friendly-amber-lighting-may-not-be-so-bat-friendly-after-all/"
+      }
+    ]
+  },
+  {
     "id": "black-seabream-diver-recognition-2027-01-01",
     "date": "2027-01-01",
     "category": "fish",
